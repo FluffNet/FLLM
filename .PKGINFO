@@ -15,7 +15,7 @@ replaces = plasma-login-manager
 conflict = plasma-login-manager
 conflict = plasma-keyboard
 provides = plasma-login-manager
-provides = plasma-keyboard=6.8.1
+provides = plasma-keyboard
 depend = glibc
 depend = gcc-libs
 depend = qt6-base>=6.11.0
