@@ -7,6 +7,8 @@ trap 'rm -rf -- "$fixture"' EXIT
 root="$fixture/root"
 mkdir -p "$root/etc/systemd/system/graphical.target.wants"
 fail_enable=0
+fail_disable=0
+disable_calls=0
 systemctl() {
     [ "$1" = "--root=$root" ] || return 1
     shift
@@ -15,7 +17,9 @@ systemctl() {
             [ "$fail_enable" = 0 ] || return 1
             ln -sfn /usr/lib/systemd/system/fllm.service "$root/etc/systemd/system/display-manager.service"
             ;;
-        'disable plasmalogin.service') return 1 ;; # removed unit
+        'disable plasmalogin.service')
+            disable_calls=$((disable_calls + 1))
+            [ "$fail_disable" = 0 ] ;;
         'is-enabled --quiet fllm.service')
             [ "$(readlink "$root/etc/systemd/system/display-manager.service")" = /usr/lib/systemd/system/fllm.service ] ;;
         *) printf 'Unexpected systemctl operation: %s\n' "$*" >&2; return 1 ;;
@@ -32,6 +36,16 @@ fllm_enable_service "$root"
 [ ! -L "$root/etc/systemd/system/graphical.target.wants/plasmalogin.service" ]
 [ -L "$root/etc/systemd/system/example.service" ]
 [ "$(readlink "$root/etc/systemd/system/display-manager.service")" = /usr/lib/systemd/system/fllm.service ]
+[ "$disable_calls" = 0 ]
+# Existing legacy units are disabled, and real failures remain failures.
+mkdir -p "$root/usr/lib/systemd/system"
+: > "$root/usr/lib/systemd/system/plasmalogin.service"
+fllm_enable_service "$root"
+[ "$disable_calls" = 1 ]
+fail_disable=1
+if fllm_enable_service "$root"; then exit 1; fi
+[ "$disable_calls" = 2 ]
+fail_disable=0
 # Failed initial enable leaves the old boot selection untouched.
 ln -sfn /usr/lib/systemd/system/plasmalogin.service "$root/etc/systemd/system/display-manager.service"
 fail_enable=1

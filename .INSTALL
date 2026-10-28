@@ -156,13 +156,17 @@ fllm_migrate_account() {
 }
 
 fllm_enable_service() {
-    local root="${1:-/}" link target
+    local root="${1:-/}" link target unit_dir
     # Offline enable/disable also works inside an archiso/package chroot.
     # Enable first so a failure cannot deliberately remove the old boot choice.
     systemctl --root="$root" enable --force fllm.service || return 1
-    if ! systemctl --root="$root" disable plasmalogin.service; then
-        printf 'FLLM: old service unit absent or disable failed; removing remaining legacy enablement links.\n' >&2
-    fi
+    # Missing legacy units are normal after pacman removes the old package.
+    for unit_dir in etc/systemd/system run/systemd/system usr/local/lib/systemd/system usr/lib/systemd/system lib/systemd/system; do
+        if [ -e "$root/$unit_dir/plasmalogin.service" ]; then
+            systemctl --root="$root" disable plasmalogin.service || return 1
+            break
+        fi
+    done
     # The old unit may already have been removed by the package transaction.
     # Remove only links pointing to that exact service, including dangling ones.
     if [ -d "$root/etc/systemd/system" ]; then
