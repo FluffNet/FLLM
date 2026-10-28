@@ -10,6 +10,7 @@ class QShortcut;
 class KeyboardController : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(bool localeResolved READ localeResolved NOTIFY changed)
     Q_PROPERTY(QString dateLocale READ dateLocale NOTIFY changed)
     Q_PROPERTY(bool ready READ ready NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
@@ -18,6 +19,7 @@ class KeyboardController : public QObject
     Q_PROPERTY(QString shortCode READ shortCode NOTIFY changed)
 public:
     explicit KeyboardController(PLASMALOGIN::GreeterProxy *proxy, QObject *parent = nullptr);
+    bool localeResolved() const { return m_localeResolved; }
     QString dateLocale() const { return m_dateLocale; }
     bool ready() const { return m_ready; }
     QString error() const { return m_error; }
@@ -44,6 +46,7 @@ private:
     QString m_user, m_error, m_dateLocale;
     QStringList m_languages;
     quint32 m_serial = 0, m_pendingSerial = 0, m_applyingSerial = 0;
+    bool m_localeResolved = false;
     bool m_connected = false, m_ready = false, m_pending = false, m_applying = false, m_confirming = false;
     QJsonObject m_profile, m_appliedProfile;
     QVariantList m_layouts;

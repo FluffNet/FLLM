@@ -16,6 +16,9 @@ import org.kde.kirigami as Kirigami
 ColumnLayout {
     id: root
 
+    // Reserve the clock geometry while the selected account locale is loading.
+    opacity: PlasmaLogin.Keyboard.localeResolved ? 1 : 0
+
     readonly property var dateLocale: PlasmaLogin.Keyboard.dateLocale.length
         ? Qt.locale(PlasmaLogin.Keyboard.dateLocale) : Qt.locale()
     readonly property string clockFormat: PlasmaLogin.Settings.clockFormat === "24h" ? "HH:mm"

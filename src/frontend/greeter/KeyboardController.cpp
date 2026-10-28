@@ -66,6 +66,7 @@ QString KeyboardController::shortCode() const
 void KeyboardController::selectUser(const QString &user)
 {
     m_user = user;
+    m_localeResolved = false;
     m_dateLocale.clear();
     ++m_serial;
     m_ready = false;
@@ -80,6 +81,8 @@ void KeyboardController::selectUser(const QString &user)
         if (!m_applying) m_timeout.start();
     } else if (!m_proxy) {
         receive(m_serial, "{}");
+    } else {
+        m_timeout.start();
     }
 }
 
@@ -91,6 +94,7 @@ void KeyboardController::receive(quint32 serial, const QString &json)
     for (const auto &language : m_profile.take("Languages").toArray()) m_languages.append(language.toString());
     emit languageRequested(m_languages);
     m_dateLocale = m_profile.take("DateLocale").toString();
+    m_localeResolved = true;
     emit changed();
     m_pendingSerial = serial;
     m_pending = true;
@@ -258,6 +262,8 @@ void KeyboardController::switchLayout(int index)
 void KeyboardController::fail(const QString &reason)
 {
     m_timeout.stop();
+    // A failed lookup may now show the system locale; never show it speculatively.
+    m_localeResolved = true;
     m_ready = false;
     m_applying = false;
     m_confirming = false;
