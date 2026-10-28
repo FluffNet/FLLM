@@ -218,7 +218,7 @@ fllm_prepare_legacy_greeter() {
     done
     [ "$running" = 1 ] || return 0
     [ ! -L "$marker" ] || return 1
-    printf 'FLLM: stopping the legacy login manager and greeter for account migration; FLLM will start after installation.\n'
+    printf 'FLLM: stopping the legacy login manager and greeter for account migration; FLLM will start after installation without switching away from an active desktop.\n'
     (umask 077; printf 'restart\n' > "$marker") || return 1
     for unit in plasmalogin.service fllm.service; do
         if systemctl is-active --quiet "$unit"; then

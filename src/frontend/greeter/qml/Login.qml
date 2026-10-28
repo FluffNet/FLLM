@@ -114,7 +114,7 @@ SessionManagementScreen {
         PlasmaComponents3.ToolButton {
             id: onScreenKeyboardButton
             focusPolicy: Qt.NoFocus
-            visible: passwordBox.visible
+            visible: passwordBox.visible && PlasmaLogin.Keyboard.layouts.length > 1
             enabled: PlasmaLogin.Keyboard.ready
             readonly property string actionLabel: Keyboards.KWinVirtualKeyboard.visible
                 ? i18nd("plasma_login", "Hide On-Screen Keyboard")
@@ -152,7 +152,7 @@ SessionManagementScreen {
                 parent: passwordBox._rightActionsRow
                 text: PlasmaLogin.Keyboard.shortCode
                 Layout.preferredWidth: implicitWidth + Kirigami.Units.smallSpacing
-                visible: passwordBox.visible
+                visible: passwordBox.visible && PlasmaLogin.Keyboard.layouts.length > 1
                 Layout.fillHeight: true
                 horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter

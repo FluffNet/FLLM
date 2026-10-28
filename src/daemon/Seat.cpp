@@ -16,6 +16,7 @@
  ***************************************************************************/
 
 #include "Seat.h"
+#include "ActiveDesktop.h"
 
 #include "DaemonApp.h"
 #include "MainConfigLoader.h"
@@ -45,8 +46,21 @@ Seat::Seat(const QString &name, QObject *parent)
     : QObject(parent)
     , m_name(name)
 {
+    const QString inheritedSession = activeDesktopSession(m_name);
     auto display = createDisplay();
-    setupAutoLogin(display);
+    if (inheritedSession.isEmpty()) {
+        setupAutoLogin(display);
+    } else {
+        // An upgrade can replace the manager while its desktop session survives.
+        // Leave that desktop in front and show our new greeter when it ends.
+        auto manager = new OrgFreedesktopLogin1ManagerInterface(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus(), this);
+        connect(manager, &OrgFreedesktopLogin1ManagerInterface::SessionRemoved, this,
+                [this, inheritedSession](const QString &id, const QDBusObjectPath &) {
+                    if (id == inheritedSession && activeDesktopSession(m_name).isEmpty() && !m_displays.isEmpty()) {
+                        VirtualTerminal::jumpToVt(m_displays.last()->terminalId(), true);
+                    }
+                });
+    }
     display->start();
 }
 

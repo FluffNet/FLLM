@@ -12,6 +12,7 @@
 #include <QSocketNotifier>
 
 #include "Constants.h"
+#include "ActiveDesktop.h"
 #include "HelperApp.h"
 #include "MainConfigLoader.h"
 #include "UserSession.h"
@@ -40,6 +41,8 @@ UserSession::UserSession(HelperApp *parent)
 bool UserSession::start()
 {
     QProcessEnvironment env = processEnvironment();
+    m_activateVt = env.value(QStringLiteral("XDG_SESSION_CLASS")) != QLatin1String("greeter")
+        || activeDesktopSession(env.value(QStringLiteral("XDG_SEAT"), QStringLiteral("seat0"))).isEmpty();
 
     bool isWaylandGreeter = false;
 
@@ -143,7 +146,7 @@ void UserSession::childModifier()
         }
     }
 
-    if (vtNumber > 0) {
+    if (vtNumber > 0 && m_activateVt) {
         VirtualTerminal::jumpToVt(vtNumber, x11Session);
     }
 
