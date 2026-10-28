@@ -32,7 +32,7 @@ ColumnLayout {
                 + date.toLocaleDateString(dateLocale, format) + String.fromCharCode(0x2069);
         }
         return (dateLocale.textDirection === Qt.RightToLeft ? String.fromCharCode(0x200f) : String.fromCharCode(0x200e))
-            + String.fromCharCode(0x2068) + date.toLocaleDateString(dateLocale, "dddd") + "\u2069, "
+            + String.fromCharCode(0x2068) + date.toLocaleDateString(dateLocale, "dddd") + "\u2069 "
             + String.fromCharCode(0x2068) + date.toLocaleDateString(dateLocale, numericDateFormat) + String.fromCharCode(0x2069);
     }
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
