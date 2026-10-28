@@ -23,13 +23,13 @@ ColumnLayout {
     readonly property string numericDateFormat: dateLocale.name.startsWith("he_")
         ? "dd/MM/yyyy" : dateLocale.dateFormat(Locale.ShortFormat)
     function dateText(date) {
-        // ShortFormat uses numeric separators even for locales whose normal
-        // written dates use year/month/day markers. LongFormat also supplies
-        // the locale's weekday placement, so do not append another weekday.
+        // Preserve native date markers, with the weekday first and separated.
         if (/^(ja|zh|ko)(_|$)/.test(dateLocale.name)) {
-            return String.fromCharCode(0x2068)
-                + date.toLocaleDateString(dateLocale, Locale.LongFormat)
-                + String.fromCharCode(0x2069);
+            const weekday = date.toLocaleDateString(dateLocale, "dddd");
+            const format = dateLocale.dateFormat(Locale.LongFormat)
+                .replace(/dddd|ddd/g, "").trim();
+            return String.fromCharCode(0x2068) + weekday + "  "
+                + date.toLocaleDateString(dateLocale, format) + String.fromCharCode(0x2069);
         }
         return (dateLocale.textDirection === Qt.RightToLeft ? String.fromCharCode(0x200f) : String.fromCharCode(0x200e))
             + String.fromCharCode(0x2068) + date.toLocaleDateString(dateLocale, "dddd") + "\u2069, "
