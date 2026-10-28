@@ -13,6 +13,8 @@ systemctl() {
         'is-active --quiet plasmalogin.service') [ "$active" = 1 ] ;;
         'is-active --quiet fllm.service') return 3 ;;
         'is-active --quiet user@950.service') [ "$greeter" = 1 ] ;;
+        'mask --runtime plasmalogin.service'|'unmask --runtime plasmalogin.service') ;;
+        'kill --kill-whom=main --signal=SIGKILL plasmalogin.service') ;;
         'stop plasmalogin.service') [ "$fail_stop" = 0 ] || return 1; active=0 ;;
         'stop user@950.service') greeter=0 ;;
         daemon-reload) ;;
@@ -26,6 +28,7 @@ legacy=0; fllm_prepare_legacy_greeter "$marker"; [ -z "$calls" ]; [ ! -e "$marke
 legacy=1; fllm_prepare_legacy_greeter "$marker"
 [ -f "$marker" ]; [ "$active" = 0 ]; [ "$greeter" = 0 ]
 [[ "$calls" == *'terminate-user 950'* ]]
+[[ "$calls" == *'mask --runtime plasmalogin.service|kill --kill-whom=main --signal=SIGKILL plasmalogin.service|stop plasmalogin.service|unmask --runtime plasmalogin.service'* ]]
 fail_start=1
 if fllm_start_after_migration "$marker"; then exit 1; fi
 [ -f "$marker" ]
@@ -34,4 +37,5 @@ calls=''; fllm_start_after_migration "$marker"; [ -z "$calls" ]
 active=1; fail_stop=1
 if fllm_prepare_legacy_greeter "$marker"; then exit 1; fi
 [ -f "$marker" ]; [ "$active" = 1 ]
+[[ "$calls" == *'unmask --runtime plasmalogin.service' ]]
 printf 'PASS: live legacy preparation, fresh install, service-account targeting, stop/start failures and retries.\n'

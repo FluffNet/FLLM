@@ -43,7 +43,6 @@ private:
     void childModifier();
 
     QString m_path{};
-    bool m_activateVt = true;
 };
 }
 

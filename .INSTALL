@@ -208,6 +208,25 @@ fllm_migrate_vendor_configs() {
     done
 }
 
+# PLM's normal shutdown terminates the PAM helpers for logged-in desktops.
+# Stop only the manager process, preserving helpers in logind session scopes.
+# A temporary mask prevents Restart=always from racing the replacement.
+fllm_stop_legacy_manager() {
+    local unit="$1" masked=0 status=0
+    if [ "$(readlink "/run/systemd/system/$unit" 2>/dev/null)" != /dev/null ]; then
+        systemctl mask --runtime "$unit" || return 1
+        masked=1
+    fi
+    systemctl kill --kill-whom=main --signal=SIGKILL "$unit" || status=1
+    if [ "$status" = 0 ]; then
+        systemctl stop "$unit" || status=1
+    fi
+    if [ "$masked" = 1 ]; then
+        systemctl unmask --runtime "$unit" || status=1
+    fi
+    return "$status"
+}
+
 fllm_prepare_legacy_greeter() {
     local marker="${1:-/run/fllm-package-restart}" account uid unit running=0
     account=$(getent passwd plasmalogin) || return 0
@@ -222,7 +241,7 @@ fllm_prepare_legacy_greeter() {
     (umask 077; printf 'restart\n' > "$marker") || return 1
     for unit in plasmalogin.service fllm.service; do
         if systemctl is-active --quiet "$unit"; then
-            systemctl stop "$unit" || return 1
+            fllm_stop_legacy_manager "$unit" || return 1
         fi
     done
     # Terminate only the service account, never the logged-in desktop users.

@@ -46,22 +46,25 @@ Seat::Seat(const QString &name, QObject *parent)
     : QObject(parent)
     , m_name(name)
 {
-    const QString inheritedSession = activeDesktopSession(m_name);
     auto display = createDisplay();
-    if (inheritedSession.isEmpty()) {
+    if (activeDesktopSession(m_name).isEmpty()) {
         setupAutoLogin(display);
+        display->start();
     } else {
-        // An upgrade can replace the manager while its desktop session survives.
-        // Leave that desktop in front and show our new greeter when it ends.
+        // Starting KWin on an inactive VT can leave it without DRM outputs.
+        // Keep the new manager ready, but wait until the existing desktop ends
+        // before starting its compositor. Do not autologin again after upgrade.
         auto manager = new OrgFreedesktopLogin1ManagerInterface(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus(), this);
         connect(manager, &OrgFreedesktopLogin1ManagerInterface::SessionRemoved, this,
-                [this, inheritedSession](const QString &id, const QDBusObjectPath &) {
-                    if (id == inheritedSession && activeDesktopSession(m_name).isEmpty() && !m_displays.isEmpty()) {
-                        VirtualTerminal::jumpToVt(m_displays.last()->terminalId(), true);
+                [this, display, manager](const QString &, const QDBusObjectPath &) {
+                    if (activeDesktopSession(m_name).isEmpty()) {
+                        manager->disconnect(this);
+                        manager->deleteLater();
+                        display->start();
                     }
                 });
+        qInfo() << "Waiting for the active desktop to end before starting the greeter on" << m_name;
     }
-    display->start();
 }
 
 const QString &Seat::name() const
