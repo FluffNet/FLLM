@@ -107,14 +107,14 @@ SessionManagementScreen {
     RowLayout {
         Layout.fillWidth: true
         // In the username form, place the side buttons outside the field width.
-        Layout.leftMargin: root.showUsernamePrompt ? -(onScreenKeyboardButton.width + spacing) : -3
-        Layout.rightMargin: root.showUsernamePrompt ? -(loginButton.width + spacing) : -3
+        Layout.leftMargin: root.showUsernamePrompt ? (onScreenKeyboardButton.visible ? -(onScreenKeyboardButton.width + spacing) : 0) : -3
+        Layout.rightMargin: root.showUsernamePrompt ? (loginButton.visible ? -(loginButton.width + spacing) : 0) : -3
 
 
         PlasmaComponents3.ToolButton {
             id: onScreenKeyboardButton
             focusPolicy: Qt.NoFocus
-            visible: passwordBox.visible && PlasmaLogin.Keyboard.layouts.length > 1
+            visible: passwordBox.visible
             enabled: PlasmaLogin.Keyboard.ready
             readonly property string actionLabel: Keyboards.KWinVirtualKeyboard.visible
                 ? i18nd("plasma_login", "Hide On-Screen Keyboard")
