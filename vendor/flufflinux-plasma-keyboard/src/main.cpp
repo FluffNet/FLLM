@@ -46,7 +46,7 @@ int main(int argc, char **argv)
     KLocalizedString::setApplicationDomain("plasma-keyboard");
 
     KAboutData aboutData(QStringLiteral("plasma-keyboard"),
-                         i18n("Plasma Keyboard"),
+                         i18n("Fluff Linux Keyboard"),
                          QStringLiteral(PLASMA_KEYBOARD_VERSION_STRING),
                          i18n("An on-screen keyboard for Plasma"),
                          KAboutLicense::GPL,
@@ -133,7 +133,7 @@ int main(int argc, char **argv)
     });
 #endif
 
-    qCDebug(PlasmaKeyboard) << "Starting Plasma Keyboard application";
+    qCDebug(PlasmaKeyboard) << "Starting Fluff Linux Keyboard application";
 
     return application.exec();
 }

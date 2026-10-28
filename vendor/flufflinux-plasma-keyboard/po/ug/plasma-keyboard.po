@@ -30,8 +30,8 @@ msgstr "sahranbay@gmail.com, gheyret@gmail.com"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Plasma ھەرپتاختا"
+msgid "Fluff Linux Keyboard"
+msgstr "Fluff Linux ھەرپتاختا"
 
 #: main.cpp:49
 #, kde-format

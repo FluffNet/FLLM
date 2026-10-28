@@ -270,6 +270,40 @@ pre_install() {
 }
 pre_upgrade() { pre_install; }
 
+# Seed the desktop keyboard once, without resetting later user preferences.
+# KWin reads the system default for new accounts; existing overrides need migration.
+fllm_set_default_keyboard() {
+    local root="${1:-}" marker home name password uid gid gecos shell minimum
+    marker="$root/var/lib/FLLM/default-keyboard-v1"
+    [ -f "$marker" ] && return 0
+    local keyboard=/usr/share/applications/org.kde.plasma.keyboard.desktop
+    mkdir -p "$root/etc/xdg" || return 1
+    kwriteconfig6 --file "$root/etc/xdg/kwinrc" --group Wayland --key InputMethod "$keyboard" || return 1
+    if [ -f "$root/etc/skel/.config/kwinrc" ]; then
+        kwriteconfig6 --file "$root/etc/skel/.config/kwinrc" --group Wayland --key InputMethod "$keyboard" || return 1
+    fi
+    minimum=$(awk '$1 == "UID_MIN" { print $2; exit }' "$root/etc/login.defs" 2>/dev/null)
+    minimum=${minimum:-1000}
+    while IFS=: read -r name password uid gid gecos home shell; do
+        case "$uid" in ''|*[!0-9]*) continue ;; esac
+        [ "$uid" -ge "$minimum" ] && [ "$uid" -lt 65534 ] || continue
+        case "$shell" in ''|*/nologin|*/false) continue ;; esac
+        [ -d "$home" ] || continue
+        # Never write user-controlled paths as root. Keep a recovery copy.
+        runuser -u "$name" -- env HOME="$home" sh -c '
+            mkdir -p "$HOME/.config" || exit 1
+            if [ -f "$HOME/.config/kwinrc" ] && [ ! -e "$HOME/.config/kwinrc.pre-fllm-keyboard" ]; then
+                cp -p -- "$HOME/.config/kwinrc" "$HOME/.config/kwinrc.pre-fllm-keyboard" || exit 1
+            fi
+            kwriteconfig6 --file "$HOME/.config/kwinrc" --group Wayland --key InputMethod "$1"
+        ' sh "$keyboard" || return 1
+    done <<EOF
+$(getent passwd)
+EOF
+    mkdir -p "${marker%/*}" || return 1
+    touch "$marker"
+}
+
 fllm_finish_install() {
     fllm_migrate_vendor_configs /usr/lib || return 1
     fllm_migrate_configs /etc || return 1
@@ -277,6 +311,7 @@ fllm_finish_install() {
     fllm_migrate_account || return 1
     systemd-tmpfiles --create /usr/lib/tmpfiles.d/FLLM.conf || return 1
     fllm_enable_service / || return 1
+    fllm_set_default_keyboard || return 1
     # Runtime sockets/authentication files must be recreated, never copied.
     # Only start when pre-install deliberately stopped the legacy greeter.
     fllm_start_after_migration

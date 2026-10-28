@@ -29,8 +29,8 @@ msgstr "sergiu@cip.md"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Tastatură Plasma"
+msgid "Fluff Linux Keyboard"
+msgstr "Tastatură Fluff Linux"
 
 #: main.cpp:49
 #, kde-format

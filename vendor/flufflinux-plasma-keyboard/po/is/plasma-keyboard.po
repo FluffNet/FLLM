@@ -29,8 +29,8 @@ msgstr "sv1@fellsnet.is"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Plasma-lyklaborð"
+msgid "Fluff Linux Keyboard"
+msgstr "Fluff Linux-lyklaborð"
 
 #: main.cpp:49
 #, kde-format

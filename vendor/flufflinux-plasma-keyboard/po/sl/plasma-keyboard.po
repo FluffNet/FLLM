@@ -29,8 +29,8 @@ msgstr "matjaz.jeran@amis.net"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Plasma tipkovnica"
+msgid "Fluff Linux Keyboard"
+msgstr "Fluff Linux tipkovnica"
 
 #: main.cpp:49
 #, kde-format

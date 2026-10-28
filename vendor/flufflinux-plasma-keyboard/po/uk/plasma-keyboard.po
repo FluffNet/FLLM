@@ -29,8 +29,8 @@ msgstr "yurchor@ukr.net"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Клавіатура Плазми"
+msgid "Fluff Linux Keyboard"
+msgstr "Клавіатура Fluff Linux"
 
 #: main.cpp:49
 #, kde-format

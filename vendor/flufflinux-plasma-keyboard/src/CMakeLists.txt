@@ -71,7 +71,7 @@ ecm_qt_declare_logging_category(plasma-keyboard
     HEADER logging.h
     IDENTIFIER "PlasmaKeyboard"
     CATEGORY_NAME "org.kde.plasma.keyboard"
-    DESCRIPTION "Plasma Keyboard"
+    DESCRIPTION "Fluff Linux Keyboard"
     DEFAULT_SEVERITY Warning
 )
 

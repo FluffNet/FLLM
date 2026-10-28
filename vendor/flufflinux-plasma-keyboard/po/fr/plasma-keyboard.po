@@ -26,8 +26,8 @@ msgstr "xavier.besnard@kde.org"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Clavier de Plasma"
+msgid "Fluff Linux Keyboard"
+msgstr "Clavier de Fluff Linux"
 
 #: main.cpp:49
 #, kde-format

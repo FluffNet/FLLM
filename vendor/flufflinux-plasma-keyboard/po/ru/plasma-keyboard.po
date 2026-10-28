@@ -29,8 +29,8 @@ msgstr "kekcuha@gmail.com"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Клавиатура для Plasma"
+msgid "Fluff Linux Keyboard"
+msgstr "Клавиатура для Fluff Linux"
 
 #: main.cpp:49
 #, kde-format

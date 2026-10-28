@@ -31,8 +31,8 @@ msgstr "txemaq@gmail.com"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Teclat del Plasma"
+msgid "Fluff Linux Keyboard"
+msgstr "Teclat del Fluff Linux"
 
 #: main.cpp:49
 #, kde-format

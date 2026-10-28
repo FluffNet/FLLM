@@ -160,3 +160,10 @@ To check actual KDE catalog loading from a staged package, build the small test
 in `tests/translations` and run
 `python3 tests/translations/check-runtime.py fakeroot build-translation-tests/translation-runtime`.
 This exercises language, script and country aliases against the compiled catalogs.
+
+The bundled virtual keyboard is named Fluff Linux Keyboard in the interface. On
+first installation of this migration, `.INSTALL` selects it for existing login
+accounts and sets the KDE system default for new accounts. Existing user KWin
+configuration is backed up as `kwinrc.pre-fllm-keyboard`. Subsequent upgrades
+preserve user choices. Existing desktop sessions pick up the default at their
+next login. Internal desktop IDs and executable names remain compatible.

@@ -29,8 +29,8 @@ msgstr "mail@kisaragi-hiu.com"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Plasma 鍵盤"
+msgid "Fluff Linux Keyboard"
+msgstr "Fluff Linux 鍵盤"
 
 #: main.cpp:49
 #, kde-format

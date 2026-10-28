@@ -14,8 +14,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: vendor/flufflinux-plasma-keyboard/src/main.cpp:49
-msgid "Plasma Keyboard"
-msgstr "Plasma යතුරු පුවරුව"
+msgid "Fluff Linux Keyboard"
+msgstr "Fluff Linux යතුරු පුවරුව"
 
 #: vendor/flufflinux-plasma-keyboard/src/main.cpp:51
 msgid "An on-screen keyboard for Plasma"

@@ -29,8 +29,8 @@ msgstr "kde-l10n-he@kde.org"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "מקלדת פלזמה"
+msgid "Fluff Linux Keyboard"
+msgstr "מקלדת Fluff Linux"
 
 #: main.cpp:49
 #, kde-format

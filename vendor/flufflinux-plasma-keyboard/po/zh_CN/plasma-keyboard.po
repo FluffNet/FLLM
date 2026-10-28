@@ -30,8 +30,8 @@ msgstr "tds00@qq.com"
 
 #: main.cpp:47
 #, kde-format
-msgid "Plasma Keyboard"
-msgstr "Plasma 键盘"
+msgid "Fluff Linux Keyboard"
+msgstr "Fluff Linux 键盘"
 
 #: main.cpp:49
 #, kde-format
