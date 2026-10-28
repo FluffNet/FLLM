@@ -298,6 +298,7 @@ Item {
 
         Footer {
             id: footer
+            visible: loginScreenRoot.uiVisible
 
             onOskActivated: {
                 if (mainStack.currentItem && mainStack.currentItem.mainPasswordBox)
