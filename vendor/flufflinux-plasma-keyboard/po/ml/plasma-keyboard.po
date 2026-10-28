@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: ml\n"
+"Language: ml\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:49
+msgid "Plasma Keyboard"
+msgstr "Plasma കീബോർഡ്"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:51
+msgid "An on-screen keyboard for Plasma"
+msgstr "Plasma-യ്ക്കായുള്ള സ്ക്രീൻ കീബോർഡ്"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:53
+msgid "Copyright 2024, Aleix Pol Gonzalez"
+msgstr "Copyright 2024, Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Author"
+msgstr "രചയിതാവ്"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/textexpansiontrigger.cpp:27
+msgctxt "@label Name of the text expansion overlay trigger"
+msgid "Text Expansion"
+msgstr "പാഠ വികസനം"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/longpresstrigger.cpp:40
+msgctxt "@label Name of the diacritics overlay trigger"
+msgid "Diacritics (Long Press)"
+msgstr "ഉച്ചാരണചിഹ്നങ്ങൾ (ദീർഘമായി അമർത്തൽ)"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/prefixquerytrigger.cpp:25
+msgctxt "@label Name of the emoji overlay trigger"
+msgid "Emoji (Prefix Search)"
+msgstr "ഇമോജി (പൂർവ്വപ്രത്യയ തിരയൽ)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/LanguagePopup.qml:116
+msgid "Settings"
+msgstr "ക്രമീകരണങ്ങൾ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "ചിരിമുഖങ്ങളും ആളുകളും"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "ആളുകളും ആംഗ്യങ്ങളും"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "മൃഗങ്ങളും പ്രകൃതിയും"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "ഭക്ഷണവും പാനീയങ്ങളും"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "പ്രവർത്തനങ്ങൾ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "യാത്രയും സ്ഥലങ്ങളും"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "വസ്തുക്കൾ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "ചിഹ്നങ്ങൾ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "പതാകകൾ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "അടുത്തിടെ ഉപയോഗിച്ചവ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "സ്പേസ്"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "പിന്നിലേക്ക് മായ്ക്കുക"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "കീബോർഡ് മറയ്ക്കുക"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "ഇമോജി തിരഞ്ഞെടുക്കൽ (നടപ്പാക്കിയിട്ടില്ല)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "പാഠ വികസനത്തിന്റെ തിരനോട്ടം"

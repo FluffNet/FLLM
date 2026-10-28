@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-03-14 00:46+0000\n"
-"PO-Revision-Date: 2026-06-14 15:44+0900\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Mint <5602mint@gmail.com>\n"
 "Language-Team: Japanese <kde-i18n-doc@kde.org>\n"
 "Language: ja\n"
@@ -13,8 +13,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Accelerator-Marker: &\n"
-"X-Text-Markup: kde4\n"
 "X-Generator: Lokalize 26.04.2\n"
+"X-Text-Markup: kde4\n"
 
 #: ui/LocaleSelectorListView.qml:68
 msgid "Filter languages…"
@@ -25,15 +25,10 @@ msgid "Filter languages"
 msgstr "言語の検索"
 
 #: ui/LocaleSelectorListView.qml:82
-msgid ""
-"No languages selected. The default keyboard layout for the system will be "
-"used."
-msgstr ""
-"言語が選択されていません。このシステム標準のキーボードレイアウトが使用されま"
-"す。"
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "言語が選択されていません。このシステム標準のキーボードレイアウトが使用されます。"
 
-#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70
-#: ui/main_mediacenter.qml:40
+#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70 ui/main_mediacenter.qml:40
 msgid "Languages"
 msgstr "言語"
 

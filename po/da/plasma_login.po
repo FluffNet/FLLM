@@ -126,3 +126,68 @@ msgstr "Kunne ikke logge ind"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Skrivebordssession: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Kunne ikke anvende tastaturlayouts. Vælg brugeren igen for at prøve igen."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Forbindelsen til tastaturindstillingstjenesten blev afbrudt."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Systemets tastaturindstillinger er ikke tilgængelige."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Kunne ikke forberede tastaturindstillingerne."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Kunne ikke skrive midlertidige tastaturindstillinger."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Kunne ikke gemme midlertidige tastaturindstillinger."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Kunne ikke underrette KWin om tastaturændringer."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin kunne ikke vælge standardtastaturlayoutet."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Kunne ikke skifte tastaturlayout."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Skjul skærmtastatur"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Vis skærmtastatur"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Skjul adgangskode"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Vis adgangskode"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Aktivt tastaturlayout: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Tastaturlayout"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Strømindstillinger"

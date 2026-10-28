@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: mi\n"
+"Language: mi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:70 vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorSidebar.qml:25
+msgid "Languages"
+msgstr "Ngā reo"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:47
+msgid "Key press feedback"
+msgstr "Urupare pēhi pātuhi"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:82
+msgid "General"
+msgstr "Whānui"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:91 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:104 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:68
+msgid "Auto-capitalization"
+msgstr "Pūmatua aunoa"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:29
+msgid "Test the virtual keyboard…"
+msgstr "Whakamātauria te papapātuhi mariko…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "Urupare"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:34
+msgid "Sound"
+msgstr "Oro"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:41
+msgid "Whether to emit a sound on key press"
+msgstr "Me whakatangi oro ina pēhia he pātuhi"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:54 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:45
+msgid "Vibration"
+msgstr "Wiri"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:55
+msgid "Whether to vibrate on key press"
+msgstr "Me wiri ina pēhia he pātuhi"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:76
+msgid "Keyboard Languages"
+msgstr "Ngā reo papapātuhi"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:84
+msgctxt "@title:group"
+msgid "General"
+msgstr "Whānui"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:90 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:57
+msgid "Keyboard navigation"
+msgstr "Whakatere papapātuhi"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:91
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Me whakamahi ngā pātuhi pere hei whakatere i te papapātuhi"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:105
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Whakamatuatia aunoatia te pū tuatahi o ngā rerenga"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:33
+msgid "Key press feedback:"
+msgstr "Urupare pēhi pātuhi:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:56
+msgid "General:"
+msgstr "Whānui:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:79
+msgid "Alternate characters:"
+msgstr "Ngā pūāhua kē:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:80
+msgid "Show popup when holding a key"
+msgstr "Whakaatu pahūake ina puritia he pātuhi"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:91
+msgid "Hold delay:"
+msgstr "Takaroa pupuri:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:101
+msgid "milliseconds"
+msgstr "manomano hēkona"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:68
+msgid "Filter languages…"
+msgstr "Tātari reo…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:69
+msgid "Filter languages"
+msgstr "Tātari reo"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:82
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "Kāore he reo i tīpakohia. Ka whakamahia te whakatakotoranga papapātuhi taunoa o te pūnaha."

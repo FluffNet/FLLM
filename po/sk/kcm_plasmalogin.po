@@ -31,19 +31,20 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Nie je možné synchronizovať nastavenia Plasma, pretože používateľ "
-"'flufflinuxlogin' neexistuje. Skontrolujte inštaláciu Fluff Linux Login Manager."
+"'flufflinuxlogin' neexistuje. Skontrolujte inštaláciu Fluff Linux Login "
+"Manager."
 
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nie je možné obnoviť nastavenia Plasma, pretože používateľ 'flufflinuxlogin' "
-"neexistuje. Skontrolujte inštaláciu Fluff Linux Login Manager."
+"Nie je možné obnoviť nastavenia Plasma, pretože používateľ 'flufflinuxlogin'"
+" neexistuje. Skontrolujte inštaláciu Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -84,41 +85,40 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Použiť Plasma nastavenia"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Toto spôsobí, že prihlasovacia obrazovka Plasma bude odrážať vaše "
-"prispôsobenia nasledujúcich nastavení Plasma:"
+"Toto spôsobí, že prihlasovacia obrazovka Fluff Linux Login bude odrážať vaše"
+" prispôsobenia nasledujúcich nastavení Plasma:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Nastavenie jazyka a národného prostredia</"
-"item><item>Rozloženia klávesnice</item><item>Nastavenie usporiadania, mierky "
-"a orientácie obrazovky</item><item>Predvoľba NumLock</item><item>Nastavenie "
-"písma a jeho vykresľovania</item><item>Farebná schéma</item><item>Téma a "
-"veľkosť kurzora</item><item>Téma Plasma</item></list></para>"
+"<para><list><item>Nastavenie jazyka a národného "
+"prostredia</item><item>Rozloženia klávesnice</item><item>Nastavenie "
+"usporiadania, mierky a orientácie obrazovky</item><item>Predvoľba "
+"NumLock</item><item>Nastavenie písma a jeho "
+"vykresľovania</item><item>Farebná schéma</item><item>Téma a veľkosť "
+"kurzora</item><item>Téma Plasma</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
-"Upozorňujeme, že súbory tém a písem musia byť nainštalované globálne, aby sa "
-"prejavili na prihlasovacej obrazovke Plasma."
+"Upozorňujeme, že súbory tém a písem musia byť nainštalované globálne, aby sa"
+" prejavili na prihlasovacej obrazovke Fluff Linux Login."
 
 #: ui/main.qml:71
 #, kde-format
@@ -141,7 +141,8 @@ msgstr "Automatické prihlásenie"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Automaticky prihlásiť:"
 
@@ -181,8 +182,8 @@ msgstr "Vyberte reláciu pre automatické prihlásenie"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Automatické prihlásenie nepodporuje automatické odomknutie KDE Peňaženky, "
@@ -240,3 +241,19 @@ msgstr "Posledná prihlásená relácia"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Vyberte predvolenú reláciu zobrazenú na prihlasovacej obrazovke"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Formát času:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Podľa miestnych nastavení času používateľa"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-hodinový"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-hodinový"

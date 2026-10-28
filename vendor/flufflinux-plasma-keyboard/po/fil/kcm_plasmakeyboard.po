@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: fil\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:70 vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorSidebar.qml:25
+msgid "Languages"
+msgstr "Mga wika"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:47
+msgid "Key press feedback"
+msgstr "Tugon sa pagpindot ng key"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:82
+msgid "General"
+msgstr "Pangkalahatan"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:91 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:104 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:68
+msgid "Auto-capitalization"
+msgstr "Awtomatikong malaking titik"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:29
+msgid "Test the virtual keyboard…"
+msgstr "Subukan ang virtual keyboard…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "Tugon"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:34
+msgid "Sound"
+msgstr "Tunog"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:41
+msgid "Whether to emit a sound on key press"
+msgstr "Kung magpapatunog kapag pinindot ang key"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:54 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:45
+msgid "Vibration"
+msgstr "Pag-vibrate"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:55
+msgid "Whether to vibrate on key press"
+msgstr "Kung magva-vibrate kapag pinindot ang key"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:76
+msgid "Keyboard Languages"
+msgstr "Mga wika ng keyboard"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:84
+msgctxt "@title:group"
+msgid "General"
+msgstr "Pangkalahatan"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:90 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:57
+msgid "Keyboard navigation"
+msgstr "Pag-navigate sa keyboard"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:91
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "Kung gagamitin ang mga arrow key para mag-navigate sa keyboard"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:105
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Awtomatikong gawing malaki ang unang titik ng mga pangungusap"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:33
+msgid "Key press feedback:"
+msgstr "Tugon sa pagpindot ng key:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:56
+msgid "General:"
+msgstr "Pangkalahatan:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:79
+msgid "Alternate characters:"
+msgstr "Mga alternatibong karakter:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:80
+msgid "Show popup when holding a key"
+msgstr "Magpakita ng popup kapag pinipigilan ang isang key"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:91
+msgid "Hold delay:"
+msgstr "Tagal ng pagpigil:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:101
+msgid "milliseconds"
+msgstr "millisecond"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:68
+msgid "Filter languages…"
+msgstr "Salain ang mga wika…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:69
+msgid "Filter languages"
+msgstr "Salain ang mga wika"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:82
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "Walang napiling wika. Gagamitin ang default na layout ng keyboard ng sistema."

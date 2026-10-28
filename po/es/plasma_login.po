@@ -128,3 +128,69 @@ msgstr "Inicio de sesión fallido"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Sesión de escritorio: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"No se pudieron aplicar las distribuciones del teclado. Seleccione de nuevo "
+"al usuario para reintentarlo."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "El servicio de configuración del teclado se ha desconectado."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "La configuración del teclado del sistema no está disponible."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "No se pudo preparar la configuración del teclado."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "No se pudo escribir la configuración temporal del teclado."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "No se pudo guardar la configuración temporal del teclado."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "No se pudo notificar a KWin sobre los cambios del teclado."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin no pudo seleccionar la distribución de teclado predeterminada."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "No se pudo cambiar la distribución del teclado."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Ocultar teclado en pantalla"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Mostrar teclado en pantalla"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Ocultar contraseña"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Mostrar contraseña"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Distribución de teclado activa: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Distribución del teclado"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Opciones de energía"

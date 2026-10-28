@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
@@ -11,11 +12,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Crowdin-Project: kdeorg\n"
-"X-Crowdin-Project-ID: 269464\n"
-"X-Crowdin-Language: zh-CN\n"
 "X-Crowdin-File: /kf6-trunk/messages/plasma-login-manager/plasma_login.pot\n"
 "X-Crowdin-File-ID: 57418\n"
+"X-Crowdin-Language: zh-CN\n"
+"X-Crowdin-Project: kdeorg\n"
+"X-Crowdin-Project-ID: 269464\n"
 
 #: ../settings/models/sessionmodel.cpp:77
 #, kde-format
@@ -126,3 +127,67 @@ msgstr "登录失败"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "桌面会话：%1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr "无法应用键盘布局。请重新选择用户以重试。"
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "键盘配置服务已断开连接。"
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "系统键盘配置不可用。"
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "无法准备键盘配置。"
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "无法写入临时键盘配置。"
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "无法保存临时键盘配置。"
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "无法通知 KWin 键盘设置已更改。"
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin 无法选择默认键盘布局。"
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "无法切换键盘布局。"
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "隐藏屏幕键盘"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "显示屏幕键盘"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "隐藏密码"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "显示密码"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "当前键盘布局：%1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "键盘布局"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "电源选项"

@@ -1,0 +1,219 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: fil\n"
+"Language: fil\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Ilapat ang mga setting ng Plasma…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "I-configure ang hitsura…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Ilapat ang mga setting ng Plasma"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Ilalapat nito sa screen ng Fluff Linux Login Manager ang mga pagbabago mo sa"
+" sumusunod na setting ng Plasma:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Mga setting ng wika at rehiyon</item><item>Mga layout ng "
+"keyboard</item><item>Ayos, sukat, at oryentasyon ng "
+"screen</item><item>Kagustuhan sa NumLock</item><item>Mga setting ng font at "
+"pag-render nito</item><item>Iskema ng kulay</item><item>Tema at laki ng "
+"cursor</item><item>Tema ng Plasma</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"Kailangang naka-install para sa buong sistema ang mga file ng tema at font "
+"upang makita sa screen ng Fluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Ilapat"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Ibalik ang mga default na setting"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Awtomatikong pag-log in"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Awtomatikong mag-log in:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "bilang user:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "Awtomatikong mag-log in gamit ang partikular na user at session"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "Pumili ng user para sa awtomatikong pag-log in"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "gamit ang session:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "Pumili ng session para sa awtomatikong pag-log in"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"Hindi awtomatikong ina-unlock ng awtomatikong pag-log in ang KDE Wallet, "
+"kaya hihilingin nitong i-unlock ito sa bawat pag-log in.<nl/><nl/>Upang "
+"maiwasan ito, maaaring gawing blangko ang password ng wallet. Hindi ito "
+"ligtas at dapat gawin lamang sa pinagkakatiwalaang kapaligiran."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "Buksan ang mga setting ng KDE Wallet"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Mag-log in muli kaagad pagkatapos mag-log out"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Mga default"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "Default na user:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Huling naka-log in na user"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "Piliin ang default na user na ipapakita sa login screen"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "Default na session:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Huling ginamit na session"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "Piliin ang default na session na ipapakita sa login screen"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Hitsura"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "Orasan"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "Ipakita ang orasan"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Format ng oras:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Sundin ang rehiyonal na format ng oras ng user"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 na oras"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 oras"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "Uri ng wallpaper:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"Hindi mai-save ang mga setting dahil hindi magawa ang pansamantalang "
+"direktoryo."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr ""
+"Hindi mai-save ang mga setting dahil hindi mabuksan ang configuration."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Hindi ma-synchronize ang mga setting ng Plasma: walang user na "
+"'flufflinuxlogin'. Suriin ang pagkaka-install ng Fluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Hindi ma-reset ang mga setting ng Plasma: walang user na 'flufflinuxlogin'. "
+"Suriin ang pagkaka-install ng Fluff Linux Login Manager."

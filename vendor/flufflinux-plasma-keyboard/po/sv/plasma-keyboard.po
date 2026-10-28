@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-07-07 00:45+0000\n"
-"PO-Revision-Date: 2026-07-05 17:27+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
 "Language: sv\n"
@@ -73,3 +73,63 @@ msgstr "Textexpansion"
 #: qml/LanguagePopup.qml:116
 msgid "Settings"
 msgstr "Inställningar"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "Smileys och människor"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "Människor och gester"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "Djur och natur"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "Mat och dryck"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "Aktiviteter"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "Resor och platser"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "Föremål"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "Symboler"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "Flaggor"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "Senast använda"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "Mellanslag"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "Backsteg"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "Dölj tangentbord"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "Emojiväljare (inte implementerad)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "Förhandsgranskning av textutökning"

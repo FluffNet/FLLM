@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-07-07 00:45+0000\n"
-"PO-Revision-Date: 2026-03-14 12:53+0300\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -73,3 +73,63 @@ msgstr "Metin genişletme"
 #: qml/LanguagePopup.qml:116
 msgid "Settings"
 msgstr "Ayarlar"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "Yüzler ve kişiler"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "Kişiler ve hareketler"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "Hayvanlar ve doğa"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "Yiyecek ve içecek"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "Etkinlikler"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "Seyahat ve yerler"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "Nesneler"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "Semboller"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "Bayraklar"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "Son kullanılanlar"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "Boşluk"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "Geri sil"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "Klavyeyi gizle"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "Emoji seçici (henüz uygulanmadı)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "Metin genişletme önizlemesi"

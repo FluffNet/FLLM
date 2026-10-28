@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
-"|| n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Lokalize 26.08.0\n"
 
 #: kcm.cpp:78
@@ -30,11 +29,12 @@ msgstr "Nie można zapisać ustawień, bo nie można otworzyć pliku ustawień."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nie można zsynchronizować ustawień Plazmy, bo użytkownik 'flufflinuxlogin' nie "
-"istnieje. Upewnij się, że masz poprawnie wgrane Fluff Linux Login Manager."
+"Nie można zsynchronizować ustawień Plazmy, bo użytkownik 'flufflinuxlogin' "
+"nie istnieje. Upewnij się, że masz poprawnie wgrane Fluff Linux Login "
+"Manager."
 
 #: kcm.cpp:269
 msgid ""
@@ -83,12 +83,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Zastosuj ustawienia Plazmy"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
 "Sprawi to, że twój ekran logowania Plazmy odzwierciedli to, co dostosowałeś "
 "w ustawieniach Plazmy:"
@@ -97,19 +96,18 @@ msgstr ""
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
 "<para><list><item>Ustawienia językowe i regionalne</item><item>Układy "
-"klawiatury</item><item>Układy, skala i kierunek obrotu wyświetlacza</"
-"item><item>Zachowane klawisza NumLock</item><item>Ustawienia czcionki i jej "
-"wyświetlania</item><item>Zestaw barw</item><item>Zestaw wskaźników i ich "
-"rozmiar</item><item>Wygląd Plazmy</item></list></para>"
+"klawiatury</item><item>Układy, skala i kierunek obrotu "
+"wyświetlacza</item><item>Zachowane klawisza NumLock</item><item>Ustawienia "
+"czcionki i jej wyświetlania</item><item>Zestaw barw</item><item>Zestaw "
+"wskaźników i ich rozmiar</item><item>Wygląd Plazmy</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -140,7 +138,8 @@ msgstr "Autologowanie"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Zaloguj samoczynnie po czasie:"
 
@@ -180,12 +179,12 @@ msgstr "Wybierz posiedzenie, na które samoczynnie zalogować"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
-"Samoczynne logowanie nie obsługuje samoczynnego odblokowywania Portfela KDE, "
-"więc zostaniesz zapytany o jego odblokowanie za każdym razem, gdy się "
+"Samoczynne logowanie nie obsługuje samoczynnego odblokowywania Portfela KDE,"
+" więc zostaniesz zapytany o jego odblokowanie za każdym razem, gdy się "
 "zalogujesz.<nl/><nl/>Aby tego uniknąć, możesz nadać portfelowi puste hasło. "
 "Wiedz, że jest to niebezpieczne i powinno być robione tylko w zaufanych "
 "środowiskach."
@@ -238,3 +237,19 @@ msgstr "Ostatnio zalogowany rodzaj pulpitu"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Pokaż na ekranie logowania domyślne posiedzenie"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Format czasu:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Użyj ustawień regionalnych czasu użytkownika"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-godzinny"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-godzinny"

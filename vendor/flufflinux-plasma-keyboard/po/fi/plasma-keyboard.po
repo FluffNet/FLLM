@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-07-07 00:45+0000\n"
-"PO-Revision-Date: 2026-08-24 19:57+0300\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -73,3 +73,63 @@ msgstr "Kokeile laajennusta"
 #: qml/LanguagePopup.qml:116
 msgid "Settings"
 msgstr "Asetukset"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "Hymiöt ja ihmiset"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "Ihmiset ja eleet"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "Eläimet ja luonto"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "Ruoka ja juoma"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "Toiminta"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "Matkat ja paikat"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "Esineet"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "Symbolit"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "Liput"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "Äskettäin käytetyt"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "Välilyönti"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "Askelpalautin"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "Piilota näppäimistö"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "Emojivalitsin (ei toteutettu)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "Tekstin laajennuksen esikatselu"

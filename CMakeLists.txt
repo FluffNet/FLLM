@@ -106,6 +106,7 @@ if (BUILD_TESTING)
 endif()
 
 ki18n_install(po)
+include(cmake/TranslationAliases.cmake)
 
 # Display feature summary
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)

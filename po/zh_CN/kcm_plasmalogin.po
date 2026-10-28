@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
@@ -11,12 +12,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"X-Crowdin-File: /kf6-trunk/messages/plasma-login-manager/kcm_plasmalogin.pot\n"
+"X-Crowdin-File-ID: 58058\n"
+"X-Crowdin-Language: zh-CN\n"
 "X-Crowdin-Project: kdeorg\n"
 "X-Crowdin-Project-ID: 269464\n"
-"X-Crowdin-Language: zh-CN\n"
-"X-Crowdin-File: /kf6-trunk/messages/plasma-login-manager/kcm_plasmalogin."
-"pot\n"
-"X-Crowdin-File-ID: 58058\n"
 
 #: kcm.cpp:78
 msgid ""
@@ -27,23 +27,17 @@ msgstr "无法保存设置，因为无法创建临时目录。"
 msgid "Unable to save settings because the config could not be opened."
 msgstr "无法保存设置，因为无法打开配置文件。"
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
-msgstr ""
-"无法同步 Plasma 设置，因为用户“plasmalogin”不存在。请检查您的 Plasma 登录程序"
-"是否正确安装。"
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr "无法同步 Plasma 设置，因为用户“plasmalogin”不存在。请检查您的 Plasma 登录程序是否正确安装。"
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
-msgstr ""
-"无法重置 Plasma 设置，因为不存在“plasmalogin”用户。请检查您的 Plasma 登录程序"
-"是否正确安装。"
+msgstr "无法重置 Plasma 设置，因为不存在“plasmalogin”用户。请检查您的 Plasma 登录程序是否正确安装。"
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -84,36 +78,34 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "应用 Plasma 设置"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
-msgstr "这将让 Plasma 登录屏幕使用您对下列 Plasma 设置的自定义选项："
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr "这将让 Fluff Linux Login 登录屏幕使用您对下列 Plasma 设置的自定义选项："
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>语言和区域设置</item><item>键盘布局</item><item>屏幕排列、"
-"缩放和方向设置</item><item>NumLock 首选项</item><item>字体和字体渲染设置</"
-"item><item>配色方案</item><item>光标主题和大小</item><item>Plasma 主题</"
-"item></list></para>"
+"<para><list><item>语言和区域设置</item><item>键盘布局</item><item>屏幕排列、缩放和方向设置</item><item>NumLock"
+" "
+"首选项</item><item>字体和字体渲染设置</item><item>配色方案</item><item>光标主题和大小</item><item>Plasma"
+" 主题</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
-msgstr "提示：主题和字体文件必须安装到系统全局才能被在 Plasma 登录屏幕上生效。"
+msgstr "提示：主题和字体文件必须安装到系统全局才能被在 Fluff Linux Login 登录屏幕上生效。"
 
 #: ui/main.qml:71
 #, kde-format
@@ -134,16 +126,17 @@ msgid "Auto-login"
 msgstr "自动登录"
 
 #: ui/main.qml:89
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@option:check"
 #| msgid "Automatically log in:"
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "自动登录："
 
 #: ui/main.qml:103
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
 #| "@label:listbox, the following combobox selects the user to log in "
 #| "automatically"
@@ -154,21 +147,23 @@ msgctxt ""
 msgid "as user:"
 msgstr "作为用户："
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:127
 #, kde-format
 msgid "Automatically log in with a specific user and session"
-msgstr ""
+msgstr "使用指定用户和会话自动登录"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:149
 #, kde-format
 msgid "Select a user for automatic log in"
-msgstr ""
+msgstr "选择自动登录的用户"
 
 #: ui/main.qml:161
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
-#| "@label:listbox, the following combobox selects the session that is "
-#| "started automatically"
+#| "@label:listbox, the following combobox selects the session that is started "
+#| "automatically"
 #| msgid "with session:"
 msgctxt ""
 "@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
@@ -176,29 +171,29 @@ msgctxt ""
 msgid "with session:"
 msgstr "跟随会话："
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:183
 #, kde-format
 msgid "Select a session for automatic log in"
-msgstr ""
+msgstr "选择自动登录的会话"
 
 #: ui/main.qml:195
-#, fuzzy, kde-kuit-format
+#, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
-#| "Auto-login does not support unlocking your KDE Wallet automatically, so "
-#| "it will ask you to unlock it every time you log in.    <nl/><nl/>    To "
-#| "avoid this, you can change the wallet to have a blank password. Note that "
-#| "this is insecure and should only be done in a trusted environment."
+#| "Auto-login does not support unlocking your KDE Wallet automatically, so it "
+#| "will ask you to unlock it every time you log in.    <nl/><nl/>    To avoid "
+#| "this, you can change the wallet to have a blank password. Note that this is "
+#| "insecure and should only be done in a trusted environment."
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
-"自动登录不支持自动解锁 KDE 密码库，您必须在每次登录之后手动解锁它。<nl/><nl/>"
-"为避免这种情况，可将密码库的密码设为空密码。请注意：空密码不安全，请只在可信"
-"任的环境中如此设置。"
+"自动登录不支持自动解锁 KDE "
+"密码库，您必须在每次登录之后手动解锁它。<nl/><nl/>为避免这种情况，可将密码库的密码设为空密码。请注意：空密码不安全，请只在可信任的环境中如此设置。"
 
 #: ui/main.qml:200
 #, kde-format
@@ -218,7 +213,7 @@ msgid "Defaults"
 msgstr "默认值"
 
 #: ui/main.qml:227
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default user:"
 msgid "Default user:"
@@ -230,13 +225,14 @@ msgctxt "@option:radio"
 msgid "Last logged-in user"
 msgstr "最近登录的用户"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:295
 #, kde-format
 msgid "Select the default user to be shown at the login screen"
-msgstr ""
+msgstr "选择登录屏幕上显示的默认用户"
 
 #: ui/main.qml:303
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default session:"
 msgid "Default session:"
@@ -248,7 +244,24 @@ msgctxt "@option:radio"
 msgid "Last logged-in session"
 msgstr "最近登录的会话"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:369
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
-msgstr ""
+msgstr "选择登录屏幕上显示的默认会话"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "时间格式："
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "遵循用户的时间区域设置"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 小时制"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 小时制"

@@ -40,19 +40,21 @@ msgstr "Ezarpenak ezin izan dira gorde, konfigurazioa ezin izan delako ireki."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasmaren ezarpenak ezin izan dira sinkronizatu, «flufflinuxlogin» erabiltzailea "
-"existitzen ez delako. Mesedez, egiaztatu zure Fluff Linux Login Manager instalazioa."
+"Plasmaren ezarpenak ezin izan dira sinkronizatu, «flufflinuxlogin» "
+"erabiltzailea existitzen ez delako. Mesedez, egiaztatu zure Fluff Linux "
+"Login Manager instalazioa."
 
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasmaren ezarpenak ezin izan dira berrezarri, «flufflinuxlogin» erabiltzailea "
-"existitzen ez delako. Mesedez, egiaztatu zure Fluff Linux Login Manager instalazioa."
+"Plasmaren ezarpenak ezin izan dira berrezarri, «flufflinuxlogin» "
+"erabiltzailea existitzen ez delako. Mesedez, egiaztatu zure Fluff Linux "
+"Login Manager instalazioa."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -93,42 +95,40 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasmaren ezarpenak aplikatu"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Honen bidez, Plasmaren saioa hasteko pantailak Plasmaren ondoko ezarpenetan "
-"egin dituzun moldaketak islatuko ditu:"
+"Honen bidez, Fluff Linux Loginren saioa hasteko pantailak Plasmaren ondoko "
+"ezarpenetan egin dituzun moldaketak islatuko ditu:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
 "<para><list><item>Hizkuntza- eta eskualde-ezarpenak</item><item>Teklatu-"
 "antolaerak</item><item>Pantailen antolaeraren, eskalaren eta orientazioaren "
 "ezarpenak</item><item>ZkGiltz hobespena</item><item>Letra-tipoen eta haien "
-"errendatzearen ezarpenak</item><item>Kolore-antolaera</"
-"item><item>Kurtsorearen gaia eta neurria</item><item>Plasma gaia</item></"
-"list></para>"
+"errendatzearen ezarpenak</item><item>Kolore-"
+"antolaera</item><item>Kurtsorearen gaia eta neurria</item><item>Plasma "
+"gaia</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
-"Kontuan izan Plasmaren saioa hasteko pantailan islatu daitezen, gaien eta "
-"letra-tipoen fitxategiak sistema osorako instalatu behar direla."
+"Kontuan izan Fluff Linux Loginren saioa hasteko pantailan islatu daitezen, "
+"gaien eta letra-tipoen fitxategiak sistema osorako instalatu behar direla."
 
 #: ui/main.qml:71
 #, kde-format
@@ -151,7 +151,8 @@ msgstr "Saioa automatikoki hastea"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Saioa automatikoki hasi:"
 
@@ -191,8 +192,8 @@ msgstr "Saioa automatikoki hasteko saio bat hautatu"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Saioa automatikoki hasteak ez du KDE Zorroa giltzapetik automatikoki "
@@ -232,7 +233,8 @@ msgstr "Saioa hasi zuen azken erabiltzailea"
 #: ui/main.qml:295
 #, kde-format
 msgid "Select the default user to be shown at the login screen"
-msgstr "Saioa hasteko pantailan erakutsiko den erabiltzaile lehenetsia hautatu"
+msgstr ""
+"Saioa hasteko pantailan erakutsiko den erabiltzaile lehenetsia hautatu"
 
 #: ui/main.qml:303
 #, kde-format
@@ -249,3 +251,19 @@ msgstr "Erabilitako azken saioa"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Saioa hasteko pantailan erakutsiko den saio lehenetsia hautatu"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Ordu-formatua:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Erabili erabiltzailearen orduaren eskualde-ezarpena"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 ordukoa"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 ordukoa"

@@ -26,16 +26,14 @@ msgstr "Bir geçici dizin oluşturulamadığından ayarlar kaydedilemedi."
 msgid "Unable to save settings because the config could not be opened."
 msgstr "Yapılandırma açılamadığından ayarlar kaydedilemedi."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Plasma ayarları eşzamanlanamıyor; çünkü “plasmalogin” kullanıcısı yok. "
 "Lütfen Plasma Oturum Aç kurulumunuzu denetleyin."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
@@ -83,41 +81,39 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma Ayarlarını Uygula"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Bu, Plasma oturum açma ekranının aşağıdaki Plasma ayarlarına yönelik "
-"özelleştirmelerinizi yansıtmasını sağlayacaktır:"
+"Bu, Fluff Linux Login oturum açma ekranının aşağıdaki Plasma ayarlarına "
+"yönelik özelleştirmelerinizi yansıtmasını sağlayacaktır:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Dil ve yerel ayarlar</item><item>Klavye yerleşimleri</"
-"item><item>Ekran düzeni, ölçeği ve yönelimi ayarları</item><item>Sayı Kilidi "
-"tercihi</item><item>Yazıtipi ve yazıtipi sunma ayarları</item><item>Renk "
-"şeması</item><item>İmleç teması ve boyutu</item><item>Plasma teması</item></"
-"list></para>"
+"<para><list><item>Dil ve yerel ayarlar</item><item>Klavye "
+"yerleşimleri</item><item>Ekran düzeni, ölçeği ve yönelimi "
+"ayarları</item><item>Sayı Kilidi tercihi</item><item>Yazıtipi ve yazıtipi "
+"sunma ayarları</item><item>Renk şeması</item><item>İmleç teması ve "
+"boyutu</item><item>Plasma teması</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
-"Plasma oturum açma ekranında yansıtılabilmesi için tema ve yazıtipi "
-"dosyalarının global olarak kurulması gerektiğini unutmayın."
+"Fluff Linux Login oturum açma ekranında yansıtılabilmesi için tema ve "
+"yazıtipi dosyalarının global olarak kurulması gerektiğini unutmayın."
 
 #: ui/main.qml:71
 #, kde-format
@@ -140,7 +136,8 @@ msgstr "Kendiliğinden Oturum Aç"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Kendiliğinden"
 
@@ -180,15 +177,15 @@ msgstr "Kendiliğinden oturum açmak için bir oturum seçin"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Kendiliğinden oturum açma, KDE Cüzdan’ın kilidini kendiliğinden açmayı "
 "desteklemez; bu yüzden her oturum açışınızda sizden onun kilidini açmanızı "
 "isteyecektir.<nl/><nl/>Bundan kaçınmak için cüzdan parolanızı boş olarak "
-"ayarlayın. Bunun güvensiz olduğunu ve yalnızca güvendiğiniz bir çevrede/"
-"ortamda yapılması gerektiğini unutmayın."
+"ayarlayın. Bunun güvensiz olduğunu ve yalnızca güvendiğiniz bir "
+"çevrede/ortamda yapılması gerektiğini unutmayın."
 
 #: ui/main.qml:200
 #, kde-format
@@ -238,3 +235,19 @@ msgstr "Son oturum açılan oturum"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Oturum açma ekranında gösterilecek öntanımlı oturumu seçin"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Saat biçimi:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Kullanıcının saat yerel ayarını izle"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 saat"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 saat"

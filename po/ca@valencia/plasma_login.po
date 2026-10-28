@@ -128,3 +128,70 @@ msgstr "No s'ha pogut fer l'inici de la sessió"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Sessió d'escriptori: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"No s'han pogut aplicar les disposicions del teclat. Torneu a seleccionar "
+"l'usuari per a tornar-ho a provar."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "S'ha desconnectat el servei de configuració del teclat."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "La configuració del teclat del sistema no està disponible."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "No s'ha pogut preparar la configuració del teclat."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "No s'ha pogut escriure la configuració temporal del teclat."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "No s'ha pogut desar la configuració temporal del teclat."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "No s'ha pogut notificar al KWin els canvis del teclat."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr ""
+"El KWin no ha pogut seleccionar la disposició predeterminada del teclat."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "No s'ha pogut canviar la disposició del teclat."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Oculta el teclat en pantalla"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Mostra el teclat en pantalla"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Oculta la contrasenya"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Mostra la contrasenya"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Disposició activa del teclat: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Disposició del teclat"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Opcions d'energia"

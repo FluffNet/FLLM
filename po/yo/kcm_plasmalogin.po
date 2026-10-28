@@ -1,0 +1,216 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: yo\n"
+"Language: yo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Lo àwọn ètò Plasma…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Ṣètò ìrísí…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Lo àwọn ètò Plasma"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Èyí yóò lo àwọn àtúnṣe rẹ sí àwọn ètò Plasma wọ̀nyí lórí ojú ìwọlé Fluff "
+"Linux Login Manager:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Ètò èdè àti agbègbè</item><item>Ìṣètò àtẹ "
+"bọ́tìnì</item><item>Ètò, ìwọ̀n àti ìdarí iboju</item><item>Ààyò "
+"NumLock</item><item>Ètò fọ́ǹtì àti bí a ṣe ń fi hàn</item><item>Ètò "
+"àwọ̀</item><item>Àkòrí àti ìwọ̀n kọ́sọ̀</item><item>Àkòrí "
+"Plasma</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"A gbọ́dọ̀ fi fáìlì àkòrí àti fọ́ǹtì sí gbogbo ètò kí wọ́n tó hàn lórí ojú "
+"Fluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Lo"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Dá àwọn ètò àiyipada padà"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Ìwọlé aládàáṣiṣẹ́"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Wọlé láìfọwọ́yí:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "gẹ́gẹ́ bí aṣàmúlò:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "Wọlé láìfọwọ́yí pẹ̀lú aṣàmúlò àti sáà kan pàtó"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "Yan aṣàmúlò fún ìwọlé aládàáṣiṣẹ́"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "pẹ̀lú sáà:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "Yan sáà fún ìwọlé aládàáṣiṣẹ́"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"Ìwọlé aládàáṣiṣẹ́ kò ṣí KDE Wallet láìfọwọ́yí, nítorí náà yóò béèrè pé kí o "
+"ṣí i ní gbogbo ìgbà tí o bá wọlé.<nl/><nl/>Láti yẹra fún èyí, o lè fi ọ̀rọ̀ "
+"aṣínà àpamọ́ sílẹ̀ láìsí ohun kankan. Èyí kò ní ààbò, a sì gbọ́dọ̀ ṣe é ní "
+"àyíká tí a gbẹ́kẹ̀ lé nìkan."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "Ṣí àwọn ètò KDE Wallet"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Wọlé lẹ́ẹ̀kan sí i lẹ́sẹ̀kẹsẹ̀ lẹ́yìn jíjáde"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Àiyipada"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "Aṣàmúlò àiyipada:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Aṣàmúlò tó wọlé gbẹ̀yìn"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "Yan aṣàmúlò àiyipada tí yóò hàn lójú ìwọlé"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "Sáà àiyipada:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Sáà ìwọlé tó gbẹ̀yìn"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "Yan sáà àiyipada tí yóò hàn lójú ìwọlé"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Ìrísí"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "Aago"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "Fi aago hàn"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Ọ̀nà ìfihàn àkókò:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Tẹ̀lé ètò agbègbè àkókò aṣàmúlò"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "Wákàtí 24"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "Wákàtí 12"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "Irú àwòrán abẹ́lẹ̀:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr "A kò lè fi àwọn ètò pamọ́ nítorí a kò lè dá àpò ìgbà díẹ̀ sílẹ̀."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr "A kò lè fi àwọn ètò pamọ́ nítorí a kò lè ṣí ìṣètò."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"A kò lè mú àwọn ètò Plasma dọ́gba: aṣàmúlò 'flufflinuxlogin' kò sí. Ṣàyẹ̀wò "
+"fífi Fluff Linux Login Manager sílò."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"A kò lè tún àwọn ètò Plasma ṣètò: aṣàmúlò 'flufflinuxlogin' kò sí. Ṣàyẹ̀wò "
+"fífi Fluff Linux Login Manager sílò."

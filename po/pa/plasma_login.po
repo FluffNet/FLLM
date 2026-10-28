@@ -126,3 +126,69 @@ msgstr "ਲਾਗਇਨ ਫੇਲ੍ਹ ਹੈ"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "ਡੈਸਕਟਾਪ ਸ਼ੈਸ਼ਨ: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"ਕੀਬੋਰਡ ਲੇਆਉਟ ਲਾਗੂ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਲਈ ਵਰਤੋਂਕਾਰ ਨੂੰ ਫੇਰ "
+"ਚੁਣੋ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "ਕੀਬੋਰਡ ਸੰਰਚਨਾ ਸੇਵਾ ਦਾ ਸੰਪਰਕ ਟੁੱਟ ਗਿਆ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "ਸਿਸਟਮ ਦੀ ਕੀਬੋਰਡ ਸੰਰਚਨਾ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "ਕੀਬੋਰਡ ਸੰਰਚਨਾ ਤਿਆਰ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "ਆਰਜ਼ੀ ਕੀਬੋਰਡ ਸੰਰਚਨਾ ਲਿਖੀ ਨਹੀਂ ਜਾ ਸਕੀ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "ਆਰਜ਼ੀ ਕੀਬੋਰਡ ਸੰਰਚਨਾ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "KWin ਨੂੰ ਕੀਬੋਰਡ ਤਬਦੀਲੀਆਂ ਬਾਰੇ ਸੂਚਿਤ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin ਮੂਲ ਕੀਬੋਰਡ ਲੇਆਉਟ ਨਹੀਂ ਚੁਣ ਸਕਿਆ।"
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "ਕੀਬੋਰਡ ਲੇਆਉਟ ਬਦਲਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ।"
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "ਸਕਰੀਨ ਕੀਬੋਰਡ ਓਹਲੇ ਕਰੋ"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "ਸਕਰੀਨ ਕੀਬੋਰਡ ਵੇਖਾਓ"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "ਪਾਸਵਰਡ ਓਹਲੇ ਕਰੋ"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "ਪਾਸਵਰਡ ਵੇਖਾਓ"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "ਸਰਗਰਮ ਕੀਬੋਰਡ ਲੇਆਉਟ: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "ਕੀਬੋਰਡ ਲੇਆਉਟ"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "ਪਾਵਰ ਚੋਣਾਂ"

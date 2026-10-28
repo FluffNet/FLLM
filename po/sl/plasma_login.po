@@ -11,8 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n%100==4 ? 3 : 0);\n"
 "X-Generator: Poedit 3.8\n"
 
 #: ../settings/models/sessionmodel.cpp:77
@@ -124,6 +123,72 @@ msgstr "Prijava ni uspela"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Seja namizja: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Razporeditev tipkovnice ni bilo mogoče uveljaviti. Za ponoven poskus znova "
+"izberite uporabnika."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Storitev za nastavitev tipkovnice je prekinila povezavo."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Sistemske nastavitve tipkovnice niso na voljo."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Nastavitev tipkovnice ni bilo mogoče pripraviti."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Začasnih nastavitev tipkovnice ni bilo mogoče zapisati."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Začasnih nastavitev tipkovnice ni bilo mogoče shraniti."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "KWin ni bilo mogoče obvestiti o spremembah tipkovnice."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin ni mogel izbrati privzete razporeditve tipkovnice."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Razporeditve tipkovnice ni bilo mogoče preklopiti."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Skrij zaslonsko tipkovnico"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Pokaži zaslonsko tipkovnico"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Skrij geslo"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Pokaži geslo"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Dejavna razporeditev tipkovnice: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Razporeditev tipkovnice"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Možnosti napajanja"
 
 #~ msgid "Other+//3//f/9-"
 #~ msgstr "Drugo+//3//f/9-"

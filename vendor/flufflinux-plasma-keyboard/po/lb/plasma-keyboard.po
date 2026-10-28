@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: lb\n"
+"Language: lb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:49
+msgid "Plasma Keyboard"
+msgstr "Plasma-Tastatur"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:51
+msgid "An on-screen keyboard for Plasma"
+msgstr "Eng Bildschiermtastatur fir Plasma"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:53
+msgid "Copyright 2024, Aleix Pol Gonzalez"
+msgstr "Copyright 2024, Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Author"
+msgstr "Auteur"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/textexpansiontrigger.cpp:27
+msgctxt "@label Name of the text expansion overlay trigger"
+msgid "Text Expansion"
+msgstr "Texterweiderung"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/longpresstrigger.cpp:40
+msgctxt "@label Name of the diacritics overlay trigger"
+msgid "Diacritics (Long Press)"
+msgstr "Diakritesch Zeechen (laang drécken)"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/prefixquerytrigger.cpp:25
+msgctxt "@label Name of the emoji overlay trigger"
+msgid "Emoji (Prefix Search)"
+msgstr "Emoji (Prefixsich)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/LanguagePopup.qml:116
+msgid "Settings"
+msgstr "Astellungen"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "Smileys a Leit"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "Leit a Gesten"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "Déieren an Natur"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "Iessen a Gedrénks"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "Aktivitéiten"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "Reesen a Plazen"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "Géigestänn"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "Symboler"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "Fändelen"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "Rezent benotzt"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "Espace"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "Récktast"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "Tastatur verstoppen"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "Emoji-Auswiel (net implementéiert)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "Virschau vun der Texterweiderung"

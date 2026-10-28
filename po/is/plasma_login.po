@@ -126,3 +126,69 @@ msgstr "Innskráning mistókst"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Skjáborðsseta: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Ekki tókst að virkja lyklaborðsuppsetningar. Veldu notandann aftur til að "
+"reyna aftur."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Tenging við stillingaþjónustu lyklaborðs rofnaði."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Lyklaborðsstillingar kerfisins eru ekki tiltækar."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Ekki tókst að undirbúa lyklaborðsstillingar."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Ekki tókst að skrifa tímabundnar lyklaborðsstillingar."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Ekki tókst að vista tímabundnar lyklaborðsstillingar."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Ekki tókst að tilkynna KWin um breytingar á lyklaborði."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin gat ekki valið sjálfgefna lyklaborðsuppsetningu."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Ekki tókst að skipta um lyklaborðsuppsetningu."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Fela skjályklaborð"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Sýna skjályklaborð"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Fela lykilorð"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Sýna lykilorð"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Virk lyklaborðsuppsetning: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Lyklaborðsuppsetning"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Aflvalkostir"

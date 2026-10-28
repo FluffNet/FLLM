@@ -1,0 +1,169 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 10:10+0200\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: th\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr "ไม่สามารถใช้ผังแป้นพิมพ์ได้ โปรดเลือกผู้ใช้อีกครั้งเพื่อลองใหม่"
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "บริการตั้งค่าแป้นพิมพ์ถูกตัดการเชื่อมต่อ"
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "การตั้งค่าแป้นพิมพ์ของระบบไม่พร้อมใช้งาน"
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "ไม่สามารถเตรียมการตั้งค่าแป้นพิมพ์ได้"
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "ไม่สามารถเขียนการตั้งค่าแป้นพิมพ์ชั่วคราวได้"
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "ไม่สามารถบันทึกการตั้งค่าแป้นพิมพ์ชั่วคราวได้"
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "ไม่สามารถแจ้ง KWin เกี่ยวกับการเปลี่ยนแปลงแป้นพิมพ์ได้"
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin ไม่สามารถเลือกผังแป้นพิมพ์เริ่มต้นได้"
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "ไม่สามารถสลับผังแป้นพิมพ์ได้"
+
+#: src/frontend/settings/models/sessionmodel.cpp:77
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:82
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:89
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:91
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:94
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: src/frontend/greeter/qml/KeyboardButton.qml:15
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "สลับผัง"
+
+#: src/frontend/greeter/qml/Login.qml:98
+msgid "Username"
+msgstr "ชื่อผู้ใช้"
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "ซ่อนแป้นพิมพ์บนหน้าจอ"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "แสดงแป้นพิมพ์บนหน้าจอ"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "ซ่อนรหัสผ่าน"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "แสดงรหัสผ่าน"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "ผังแป้นพิมพ์ที่ใช้งาน: %1"
+
+#: src/frontend/greeter/qml/Login.qml:169
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+#: src/frontend/greeter/qml/Login.qml:210
+#: src/frontend/greeter/qml/Login.qml:216
+msgid "Log In"
+msgstr "เข้าสู่ระบบ"
+
+#: src/frontend/greeter/qml/SessionButton.qml:23
+msgid "Desktop Session: %1"
+msgstr "เซสชันเดสก์ท็อป: %1"
+
+#: src/frontend/greeter/qml/Main.qml:175 src/frontend/greeter/qml/Main.qml:267
+msgid "Caps Lock is on"
+msgstr "เปิด Caps Lock อยู่"
+
+#: src/frontend/greeter/qml/Main.qml:286
+msgid "Type in Username and Password"
+msgstr "พิมพ์ชื่อผู้ใช้และรหัสผ่าน"
+
+#: src/frontend/greeter/qml/Main.qml:328
+msgid "Login Failed"
+msgstr "เข้าสู่ระบบไม่สำเร็จ"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "ผังแป้นพิมพ์"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "ตัวเลือกพลังงาน"
+
+#: src/frontend/greeter/qml/Footer.qml:122
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "พักเครื่อง"
+
+#: src/frontend/greeter/qml/Footer.qml:132
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "จำศีล"
+
+#: src/frontend/greeter/qml/Footer.qml:142
+msgid "Restart"
+msgstr "เริ่มใหม่"
+
+#: src/frontend/greeter/qml/Footer.qml:149
+msgid "Shut Down"
+msgstr "ปิดเครื่อง"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgid "List Users"
+msgstr "รายชื่อผู้ใช้"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "ผู้ใช้อื่น…"

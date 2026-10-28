@@ -1,0 +1,222 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: el\n"
+"Language: el\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Εφαρμογή ρυθμίσεων Plasma…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Διαμόρφωση εμφάνισης…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Εφαρμογή ρυθμίσεων Plasma"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Αυτό θα εφαρμόσει στην οθόνη του Fluff Linux Login Manager τις προσαρμογές "
+"σας στις ακόλουθες ρυθμίσεις Plasma:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Ρυθμίσεις γλώσσας και περιοχής</item><item>Διατάξεις "
+"πληκτρολογίου</item><item>Διάταξη, κλίμακα και προσανατολισμός "
+"οθονών</item><item>Προτίμηση NumLock</item><item>Ρυθμίσεις γραμματοσειρών "
+"και απόδοσής τους</item><item>Συνδυασμός χρωμάτων</item><item>Θέμα και "
+"μέγεθος δρομέα</item><item>Θέμα Plasma</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"Τα αρχεία θεμάτων και γραμματοσειρών πρέπει να είναι εγκατεστημένα για όλο "
+"το σύστημα ώστε να εμφανίζονται στην οθόνη του Fluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Εφαρμογή"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Επαναφορά προεπιλεγμένων ρυθμίσεων"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Αυτόματη σύνδεση"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Αυτόματη σύνδεση:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "ως χρήστης:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "Αυτόματη σύνδεση με συγκεκριμένο χρήστη και συνεδρία"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "Επιλέξτε χρήστη για αυτόματη σύνδεση"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "με συνεδρία:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "Επιλέξτε συνεδρία για αυτόματη σύνδεση"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"Η αυτόματη σύνδεση δεν ξεκλειδώνει αυτόματα το Πορτοφόλι KDE, επομένως θα "
+"σας ζητείται να το ξεκλειδώσετε σε κάθε σύνδεση.<nl/><nl/>Για να το "
+"αποφύγετε, μπορείτε να ορίσετε κενό κωδικό πρόσβασης για το πορτοφόλι. Αυτό "
+"δεν είναι ασφαλές και πρέπει να γίνεται μόνο σε έμπιστο περιβάλλον."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "Άνοιγμα ρυθμίσεων Πορτοφολιού KDE"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Άμεση επανασύνδεση μετά την αποσύνδεση"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Προεπιλογές"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "Προεπιλεγμένος χρήστης:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Τελευταίος συνδεδεμένος χρήστης"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "Επιλέξτε τον προεπιλεγμένο χρήστη που εμφανίζεται στην οθόνη σύνδεσης"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "Προεπιλεγμένη συνεδρία:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Τελευταία συνεδρία σύνδεσης"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr ""
+"Επιλέξτε την προεπιλεγμένη συνεδρία που εμφανίζεται στην οθόνη σύνδεσης"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Εμφάνιση"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "Ρολόι"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "Εμφάνιση ρολογιού"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Μορφή ώρας:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Χρήση των τοπικών ρυθμίσεων ώρας του χρήστη"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24ωρη"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12ωρη"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "Τύπος ταπετσαρίας:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"Δεν είναι δυνατή η αποθήκευση των ρυθμίσεων επειδή δεν δημιουργήθηκε "
+"προσωρινός κατάλογος."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr ""
+"Δεν είναι δυνατή η αποθήκευση των ρυθμίσεων επειδή δεν άνοιξε η διαμόρφωση."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Δεν είναι δυνατός ο συγχρονισμός των ρυθμίσεων Plasma: ο χρήστης "
+"'flufflinuxlogin' δεν υπάρχει. Ελέγξτε την εγκατάσταση του Fluff Linux Login"
+" Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Δεν είναι δυνατή η επαναφορά των ρυθμίσεων Plasma: ο χρήστης "
+"'flufflinuxlogin' δεν υπάρχει. Ελέγξτε την εγκατάσταση του Fluff Linux Login"
+" Manager."

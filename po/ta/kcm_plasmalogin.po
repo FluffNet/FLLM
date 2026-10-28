@@ -17,26 +17,35 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 26.08.1\n"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:78
 msgid ""
 "Unable to save settings because a temporary directory could not be created."
-msgstr ""
+msgstr "தற்காலிக அடைவை உருவாக்க முடியாததால் அமைப்புகளைச் சேமிக்க முடியவில்லை."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:139
 msgid "Unable to save settings because the config could not be opened."
 msgstr ""
+"அமைப்புக் கோப்பைத் திறக்க முடியாததால் அமைப்புகளைச் சேமிக்க முடியவில்லை."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
+"Plasma அமைப்புகளை ஒத்திசைக்க முடியவில்லை: 'flufflinuxlogin' பயனர் இல்லை. "
+"Fluff Linux Login Manager நிறுவலைச் சரிபார்க்கவும்."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
+"Plasma அமைப்புகளை மீட்டமைக்க முடியவில்லை: 'flufflinuxlogin' பயனர் இல்லை. "
+"Fluff Linux Login Manager நிறுவலைச் சரிபார்க்கவும்."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -77,142 +86,194 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "பிளாஸ்மா அமைப்புகளை செயல்படுத்துவது"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
+"பின்வரும் Plasma அமைப்புகளில் உங்கள் மாற்றங்கள் Fluff Linux Login Manager "
+"திரையில் பயன்படுத்தப்படும்:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
+"<para><list><item>மொழி மற்றும் வட்டார அமைப்புகள்</item><item>விசைப்பலகைத் "
+"தளவமைப்புகள்</item><item>திரை அமைப்பு, அளவு மற்றும் திசை</item><item>NumLock"
+" விருப்பம்</item><item>எழுத்துரு மற்றும் எழுத்துருக் காட்சியாக்க "
+"அமைப்புகள்</item><item>நிறத் திட்டம்</item><item>சுட்டியின் தோற்றம் மற்றும் "
+"அளவு</item><item>Plasma தோற்றம்</item></list></para>"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
+"தோற்றம் மற்றும் எழுத்துருக் கோப்புகள் கணினி முழுவதற்கும் "
+"நிறுவப்பட்டிருந்தால் மட்டுமே Fluff Linux Login Manager திரையில் "
+"காட்டப்படும்."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:71
 #, kde-format
 msgctxt "@action:button"
 msgid "Apply"
-msgstr ""
+msgstr "பயன்படுத்து"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:76
 #, kde-format
 msgctxt "@action:button"
 msgid "Reset to Default Settings"
-msgstr ""
+msgstr "இயல்புநிலை அமைப்புகளை மீட்டமை"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:86
 #, kde-format
 msgctxt "@title:group"
 msgid "Auto-login"
-msgstr ""
+msgstr "தானியக்க நுழைவு"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
-msgstr ""
+msgstr "தானாக நுழை:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:103
 #, kde-format
 msgctxt ""
 "@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
 "with session: bar]'"
 msgid "as user:"
-msgstr ""
+msgstr "இந்தப் பயனராக:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:127
 #, kde-format
 msgid "Automatically log in with a specific user and session"
-msgstr ""
+msgstr "குறிப்பிட்ட பயனர் மற்றும் அமர்வுடன் தானாக நுழை"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:149
 #, kde-format
 msgid "Select a user for automatic log in"
-msgstr ""
+msgstr "தானியக்க நுழைவுக்கான பயனரைத் தேர்ந்தெடுக்கவும்"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:161
 #, kde-format
 msgctxt ""
 "@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
 "with session: [bar]'"
 msgid "with session:"
-msgstr ""
+msgstr "இந்த அமர்வுடன்:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:183
 #, kde-format
 msgid "Select a session for automatic log in"
-msgstr ""
+msgstr "தானியக்க நுழைவுக்கான அமர்வைத் தேர்ந்தெடுக்கவும்"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:195
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
+"தானியக்க நுழைவு KDE Wallet-ஐத் தானாகத் திறக்காது. ஒவ்வொரு நுழைவிலும் அதைத் "
+"திறக்குமாறு கேட்கப்படும்.<nl/><nl/>இதைத் தவிர்க்க பணப்பையின் கடவுச்சொல்லைக் "
+"காலியாக்கலாம். இது பாதுகாப்பற்றது; நம்பகமான சூழலில் மட்டுமே செய்யவும்."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:200
 #, kde-format
 msgid "Open KDE Wallet Settings"
-msgstr ""
+msgstr "KDE Wallet அமைப்புகளைத் திற"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:210
 #, kde-format
 msgctxt "@option:check"
 msgid "Log in again immediately after logging off"
-msgstr ""
+msgstr "வெளியேறியவுடன் மீண்டும் நுழை"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:224
 #, kde-format
 msgctxt "@title:group"
 msgid "Defaults"
-msgstr ""
+msgstr "இயல்புநிலைகள்"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:227
 #, kde-format
 msgid "Default user:"
-msgstr ""
+msgstr "இயல்புநிலைப் பயனர்:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:235
 #, kde-format
 msgctxt "@option:radio"
 msgid "Last logged-in user"
-msgstr ""
+msgstr "கடைசியாக நுழைந்த பயனர்"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:295
 #, kde-format
 msgid "Select the default user to be shown at the login screen"
-msgstr ""
+msgstr "நுழைவுத் திரையில் காட்டப்படும் இயல்புநிலைப் பயனரைத் தேர்ந்தெடுக்கவும்"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:303
 #, kde-format
 msgid "Default session:"
-msgstr ""
+msgstr "இயல்புநிலை அமர்வு:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:311
 #, kde-format
 msgctxt "@option:radio"
 msgid "Last logged-in session"
-msgstr ""
+msgstr "கடைசி நுழைவு அமர்வு"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:369
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
-msgstr ""
+msgstr "நுழைவுத் திரையில் காட்டப்படும் இயல்புநிலை அமர்வைத் தேர்ந்தெடுக்கவும்"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "நேர வடிவம்:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "பயனரின் நேர வட்டார அமைப்பைப் பின்பற்று"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 மணி"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 மணி"

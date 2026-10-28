@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-07-07 00:45+0000\n"
-"PO-Revision-Date: 2026-10-04 12:44+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Kishore G <kishore96@gmail.com>\n"
 "Language-Team: Tamil <kde-l10n-ta@kde.org>\n"
 "Language: ta\n"
@@ -32,44 +32,104 @@ msgstr ""
 msgid "Plasma Keyboard"
 msgstr "பிளாஸ்மா விசைப்பலகை"
 
-#: main.cpp:49
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:51
 #, kde-format
 msgid "An on-screen keyboard for Plasma"
-msgstr ""
+msgstr "Plasma-விற்கான திரை விசைப்பலகை"
 
-#: main.cpp:51
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:53
 #, kde-format
 msgid "Copyright 2024, Aleix Pol Gonzalez"
-msgstr ""
+msgstr "Copyright 2024, Aleix Pol Gonzalez"
 
-#: main.cpp:53
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
 #, kde-format
 msgid "Aleix Pol Gonzalez"
-msgstr ""
+msgstr "Aleix Pol Gonzalez"
 
-#: main.cpp:53
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
 #, kde-format
 msgid "Author"
-msgstr ""
+msgstr "ஆசிரியர்"
 
-#: overlay/longpresstrigger.cpp:40
+#: vendor/flufflinux-plasma-keyboard/src/overlay/longpresstrigger.cpp:40
 #, kde-format
 msgctxt "@label Name of the diacritics overlay trigger"
 msgid "Diacritics (Long Press)"
-msgstr ""
+msgstr "ஒலிக்குறிகள் (நெடுநேர அழுத்தம்)"
 
-#: overlay/prefixquerytrigger.cpp:25
+#: vendor/flufflinux-plasma-keyboard/src/overlay/prefixquerytrigger.cpp:25
 #, kde-format
 msgctxt "@label Name of the emoji overlay trigger"
 msgid "Emoji (Prefix Search)"
-msgstr ""
+msgstr "உணர்ச்சிக்குறிகள் (முன்னொட்டுத் தேடல்)"
 
-#: overlay/textexpansiontrigger.cpp:27
+#: vendor/flufflinux-plasma-keyboard/src/overlay/textexpansiontrigger.cpp:27
 #, kde-format
 msgctxt "@label Name of the text expansion overlay trigger"
 msgid "Text Expansion"
-msgstr ""
+msgstr "உரை விரிவாக்கம்"
 
-#: qml/LanguagePopup.qml:116
+#: vendor/flufflinux-plasma-keyboard/src/qml/LanguagePopup.qml:116
 msgid "Settings"
-msgstr ""
+msgstr "அமைப்புகள்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "புன்னகைகளும் மக்களும்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "மக்களும் சைகைகளும்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "விலங்குகளும் இயற்கையும்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "உணவும் பானமும்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "செயல்பாடுகள்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "பயணமும் இடங்களும்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "பொருட்கள்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "குறியீடுகள்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "கொடிகள்"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "அண்மையில் பயன்படுத்தியவை"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "இடைவெளி"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "பின்நீக்கு"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "விசைப்பலகையை மறை"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "உணர்ச்சிக்குறி தேர்வி (செயல்படுத்தப்படவில்லை)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "உரை விரிவாக்க முன்னோட்டம்"

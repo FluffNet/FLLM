@@ -17,26 +17,37 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Lokalize 25.04.0\n"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:78
 msgid ""
 "Unable to save settings because a temporary directory could not be created."
 msgstr ""
+"Tidak dapat menyimpan pengaturan karena direktori sementara tidak dapat "
+"dibuat."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:139
 msgid "Unable to save settings because the config could not be opened."
 msgstr ""
+"Tidak dapat menyimpan pengaturan karena konfigurasi tidak dapat dibuka."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
+"Tidak dapat menyinkronkan pengaturan Plasma: pengguna 'flufflinuxlogin' "
+"tidak ada. Periksa instalasi Fluff Linux Login Manager."
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
+"Tidak dapat mengatur ulang pengaturan Plasma: pengguna 'flufflinuxlogin' "
+"tidak ada. Periksa instalasi Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -49,10 +60,11 @@ msgstr "Penampilan"
 msgid "Clock"
 msgstr "Jam"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/Appearance.qml:38
 #, kde-format
 msgid "Show clock"
-msgstr ""
+msgstr "Tampilkan jam"
 
 #: ui/Appearance.qml:54
 #, kde-format
@@ -77,48 +89,48 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Terapkan Pengaturan Plasma"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Ini akan membuat layar login Plasma menampilkan kustomisasi Anda ke "
-"pengaturan Plasma berikut:"
+"Ini akan membuat layar login Fluff Linux Login menampilkan kustomisasi Anda "
+"ke pengaturan Plasma berikut:"
 
 #: ui/main.qml:66
-#, fuzzy, kde-kuit-format
+#, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
-#| "<para><list><item>Color scheme</item><item>Cursor theme and size</"
-#| "item><item>Font and font rendering</item><item>NumLock preference</"
-#| "item><item>Plasma theme</item><item>Scaling DPI</item><item>Screen "
-#| "configuration (Wayland only)</item></list></para>"
+#| "<para><list><item>Color scheme</item><item>Cursor theme and "
+#| "size</item><item>Font and font rendering</item><item>NumLock "
+#| "preference</item><item>Plasma theme</item><item>Scaling "
+#| "DPI</item><item>Screen configuration (Wayland only)</item></list></para>"
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Skema warna</item><item>Ukuran dan tema warna</"
-"item><item>Font and perenderan font</item><item>Preferensi NumLock</"
-"item><item>Tema Plasma</item><item>Penskalaan DPI</item><item>Konfigurasi "
-"layar (hanya Wayland)</item></list></para>"
+"<para><list><item>Pengaturan bahasa dan lokal</item><item>Tata letak "
+"keyboard</item><item>Pengaturan susunan, skala, dan orientasi "
+"layar</item><item>Preferensi NumLock</item><item>Pengaturan font dan "
+"perenderan font</item><item>Skema warna</item><item>Tema dan ukuran "
+"kursor</item><item>Tema Plasma</item></list></para>"
 
 #: ui/main.qml:67
-#, fuzzy, kde-format
+#, kde-format
 #| msgid ""
-#| "Please note that theme files must be installed globally to be reflected "
-#| "on the Fluff Linux Login Manager screen."
+#| "Please note that theme files must be installed globally to be reflected on "
+#| "the Fluff Linux Login Manager screen."
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Harap dicatat bahwa file tema harus dipasang secara global agar dapat "
-"ditampilkan di layar login Plasma."
+"ditampilkan di layar login Fluff Linux Login."
 
 #: ui/main.qml:71
 #, kde-format
@@ -139,16 +151,17 @@ msgid "Auto-login"
 msgstr "Auto login"
 
 #: ui/main.qml:89
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@option:check"
 #| msgid "Automatically log in:"
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Login secara otomatis:"
 
 #: ui/main.qml:103
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
 #| "@label:listbox, the following combobox selects the user to log in "
 #| "automatically"
@@ -159,21 +172,23 @@ msgctxt ""
 msgid "as user:"
 msgstr "Sebagai pengguna:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:127
 #, kde-format
 msgid "Automatically log in with a specific user and session"
-msgstr ""
+msgstr "Masuk otomatis dengan pengguna dan sesi tertentu"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:149
 #, kde-format
 msgid "Select a user for automatic log in"
-msgstr ""
+msgstr "Pilih pengguna untuk masuk otomatis"
 
 #: ui/main.qml:161
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
-#| "@label:listbox, the following combobox selects the session that is "
-#| "started automatically"
+#| "@label:listbox, the following combobox selects the session that is started "
+#| "automatically"
 #| msgid "with session:"
 msgctxt ""
 "@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
@@ -181,31 +196,32 @@ msgctxt ""
 msgid "with session:"
 msgstr "dengan sesi:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:183
 #, kde-format
 msgid "Select a session for automatic log in"
-msgstr ""
+msgstr "Pilih sesi untuk masuk otomatis"
 
 #: ui/main.qml:195
-#, fuzzy, kde-kuit-format
+#, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
-#| "Auto-login does not support unlocking your KDE Wallet automatically, so "
-#| "it will ask you to unlock it every time you log in.    <nl/><nl/>    To "
-#| "avoid this, you can change the wallet to have a blank password. Note that "
-#| "this is insecure and should only be done in a trusted environment."
+#| "Auto-login does not support unlocking your KDE Wallet automatically, so it "
+#| "will ask you to unlock it every time you log in.    <nl/><nl/>    To avoid "
+#| "this, you can change the wallet to have a blank password. Note that this is "
+#| "insecure and should only be done in a trusted environment."
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Auto login tidak mendukung pembukaan kunci Wallet KDE Anda secara otomatis, "
-"sehingga Anda akan diminta untuk membuka kuncinya setiap kali Anda login.    "
-"<nl/><nl/>   Untuk menghindari ini, Anda bisa mengubah dengan mengosongkan "
-"kata sandi pada wallet. Ingat bahwa ini adalah tidak aman dan seharusnya "
-"hanya dilakukan dalam lingkungan yang terpercaya."
+"sehingga Anda akan diminta untuk membuka kuncinya setiap kali Anda login."
+"    <nl/><nl/>   Untuk menghindari ini, Anda bisa mengubah dengan "
+"mengosongkan kata sandi pada wallet. Ingat bahwa ini adalah tidak aman dan "
+"seharusnya hanya dilakukan dalam lingkungan yang terpercaya."
 
 #: ui/main.qml:200
 #, kde-format
@@ -225,7 +241,7 @@ msgid "Defaults"
 msgstr "Baku"
 
 #: ui/main.qml:227
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default user:"
 msgid "Default user:"
@@ -237,13 +253,14 @@ msgctxt "@option:radio"
 msgid "Last logged-in user"
 msgstr "Pengguna yang terakhir kali login"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:295
 #, kde-format
 msgid "Select the default user to be shown at the login screen"
-msgstr ""
+msgstr "Pilih pengguna bawaan yang ditampilkan di layar masuk"
 
 #: ui/main.qml:303
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default session:"
 msgid "Default session:"
@@ -255,7 +272,24 @@ msgctxt "@option:radio"
 msgid "Last logged-in session"
 msgstr "Sesi yang terakhir kali login"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:369
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
-msgstr ""
+msgstr "Pilih sesi bawaan yang ditampilkan di layar masuk"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Format waktu:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Ikuti lokal waktu pengguna"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 jam"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 jam"

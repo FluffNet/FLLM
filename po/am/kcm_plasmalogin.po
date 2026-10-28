@@ -1,0 +1,214 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: am\n"
+"Language: am\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "የPlasma ቅንብሮችን ተግብር…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "ገጽታን አዋቅር…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "የPlasma ቅንብሮችን ተግብር"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"ይህ በሚከተሉት የPlasma ቅንብሮች ላይ ያደረጉትን ለውጥ በFluff Linux Login Manager ማያ ላይ "
+"ይተገብራል፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>የቋንቋ እና የክልል ቅንብሮች</item><item>የቁልፍ ሰሌዳ "
+"አቀማመጦች</item><item>የማያ አቀማመጥ፣ ልኬት እና አቅጣጫ</item><item>የNumLock "
+"ምርጫ</item><item>የፊደል ቅርጽ እና ማሳያ ቅንብሮች</item><item>የቀለም ንድፍ</item><item>የጠቋሚ "
+"ገጽታ እና መጠን</item><item>የPlasma ገጽታ</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"የገጽታ እና የፊደል ቅርጽ ፋይሎች በFluff Linux Login Manager ማያ ላይ እንዲታዩ ለመላው ስርዓት መጫን "
+"አለባቸው።"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "ተግብር"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "ነባሪ ቅንብሮችን መልስ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "ራስ-ሰር መግቢያ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "በራስ-ሰር ግባ፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "እንደ ተጠቃሚ፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "በተወሰነ ተጠቃሚ እና ክፍለ ጊዜ በራስ-ሰር ግባ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "ለራስ-ሰር መግቢያ ተጠቃሚ ይምረጡ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "በክፍለ ጊዜ፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "ለራስ-ሰር መግቢያ ክፍለ ጊዜ ይምረጡ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"ራስ-ሰር መግቢያ KDE Walletን በራስ-ሰር አይከፍትም፤ ስለዚህ በእያንዳንዱ መግቢያ እንዲከፍቱት "
+"ይጠይቃል።<nl/><nl/>ይህን ለማስቀረት የቦርሳውን የይለፍ ቃል ባዶ ማድረግ ይችላሉ። ይህ ደህንነቱ ያልተጠበቀ ነው፤ "
+"በታመነ አካባቢ ብቻ ያድርጉት።"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "የKDE Wallet ቅንብሮችን ክፈት"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "ከወጡ ወዲያውኑ እንደገና ግባ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "ነባሪዎች"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "ነባሪ ተጠቃሚ፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "በመጨረሻ የገባው ተጠቃሚ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "በመግቢያ ማያ የሚታየውን ነባሪ ተጠቃሚ ይምረጡ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "ነባሪ ክፍለ ጊዜ፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "የመጨረሻው የመግቢያ ክፍለ ጊዜ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "በመግቢያ ማያ የሚታየውን ነባሪ ክፍለ ጊዜ ይምረጡ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "ገጽታ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "ሰዓት"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "ሰዓት አሳይ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "የሰዓት ቅርጽ፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "የተጠቃሚውን የክልል ሰዓት ቅንብር ተከተል"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 ሰዓት"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 ሰዓት"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "የጀርባ ምስል አይነት፦"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr "ጊዜያዊ ማውጫ መፍጠር ስላልተቻለ ቅንብሮችን ማስቀመጥ አልተቻለም።"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr "ውቅሩን መክፈት ስላልተቻለ ቅንብሮችን ማስቀመጥ አልተቻለም።"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"የPlasma ቅንብሮችን ማመሳሰል አልተቻለም: 'flufflinuxlogin' ተጠቃሚ የለም። የFluff Linux Login "
+"Manager ጭነትን ያረጋግጡ።"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"የPlasma ቅንብሮችን ዳግም ማስጀመር አልተቻለም: 'flufflinuxlogin' ተጠቃሚ የለም። የFluff Linux "
+"Login Manager ጭነትን ያረጋግጡ።"

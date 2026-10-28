@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: so\n"
+"Language: so\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:70 vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorSidebar.qml:25
+msgid "Languages"
+msgstr "Luuqadaha"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:47
+msgid "Key press feedback"
+msgstr "Jawaabta riixista furaha"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:82
+msgid "General"
+msgstr "Guud"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:91 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:104 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:68
+msgid "Auto-capitalization"
+msgstr "Xarfo waaweyn oo toos ah"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:29
+msgid "Test the virtual keyboard…"
+msgstr "Tijaabi kiiboodhka muuqaalka ah…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "Jawaab"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:34
+msgid "Sound"
+msgstr "Cod"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:41
+msgid "Whether to emit a sound on key press"
+msgstr "In cod la sameeyo marka fure la riixo"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:54 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:45
+msgid "Vibration"
+msgstr "Gariir"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:55
+msgid "Whether to vibrate on key press"
+msgstr "In la gariiro marka fure la riixo"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:76
+msgid "Keyboard Languages"
+msgstr "Luuqadaha kiiboodhka"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:84
+msgctxt "@title:group"
+msgid "General"
+msgstr "Guud"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:90 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:57
+msgid "Keyboard navigation"
+msgstr "Dhex-socodka kiiboodhka"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:91
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "In furayaasha fallaarta loo adeegsado dhex-socodka kiiboodhka"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:105
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "Si toos ah u weynee xarafka koowaad ee weedhaha"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:33
+msgid "Key press feedback:"
+msgstr "Jawaabta riixista furaha:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:56
+msgid "General:"
+msgstr "Guud:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:79
+msgid "Alternate characters:"
+msgstr "Xarfo kale:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:80
+msgid "Show popup when holding a key"
+msgstr "Muuji daaqad soo baxda marka fure la hayo"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:91
+msgid "Hold delay:"
+msgstr "Dib-u-dhaca haynta:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:101
+msgid "milliseconds"
+msgstr "millisekan"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:68
+msgid "Filter languages…"
+msgstr "Shaandhee luuqadaha…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:69
+msgid "Filter languages"
+msgstr "Shaandhee luuqadaha"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:82
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "Luuqado lama dooran. Waxaa la adeegsan doonaa qaabka kiiboodhka caadiga ah ee nidaamka."

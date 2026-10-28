@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n"
-"%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
 "X-Generator: Poedit 3.9\n"
 
 #: kcm.cpp:78
@@ -28,16 +27,14 @@ msgstr "Nepavyko įrašyti nuostatų, nes nepavyko sukurti laikinojo katalogo."
 msgid "Unable to save settings because the config could not be opened."
 msgstr "Nepavyko įrašyti nuostatų, nes nepavyko atverti konfigūracijos."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nepavyko sinchronizuoti Plasma nuostatų, nes nėra „flufflinuxlogin“ naudotojo. "
-"Patikrinkite, ar gerai įdiegtas Plasma prisijungimas."
+"Nepavyko sinchronizuoti Plasma nuostatų, nes nėra „flufflinuxlogin“ "
+"naudotojo. Patikrinkite, ar gerai įdiegtas Plasma prisijungimas."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
@@ -85,34 +82,32 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Taikyti Plasma nuostatas"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Šis veiksmas padarys taip, kad Plasma prisijungimo langas atvaizduotų "
-"tinkinimus, kurie buvo atlikti šiose Plasma nuostatose:"
+"Šis veiksmas padarys taip, kad Fluff Linux Login prisijungimo langas "
+"atvaizduotų tinkinimus, kurie buvo atlikti šiose Plasma nuostatose:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
 "<para><list><item>Kalbos ir lokalės nuostatos</item><item>Klaviatūros "
-"išdėstymai</item><item>Ekrano išdėstymo, mastelio ir padėties nuostatos</"
-"item><item>Skaitmenų klaviatūros (NumLock) nuostata</item><item>Šrifto ir "
-"šrifto atvaizdavimo nuostatos</item><item>Spalvų rinkinys</"
-"item><item>Žymeklio apipavidalinimas ir dydis</item><item>Plasma "
-"apipavidalinimas</item></list></para>"
+"išdėstymai</item><item>Ekrano išdėstymo, mastelio ir padėties "
+"nuostatos</item><item>Skaitmenų klaviatūros (NumLock) "
+"nuostata</item><item>Šrifto ir šrifto atvaizdavimo "
+"nuostatos</item><item>Spalvų rinkinys</item><item>Žymeklio apipavidalinimas "
+"ir dydis</item><item>Plasma apipavidalinimas</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -120,8 +115,8 @@ msgid ""
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Turėkite omenyje, jog tam, kad apipavidalinimo ir šrifto failai būtų "
-"atvaizduojami Plasma prisijungimo lange, jie privalo būti įdiegti visuotiniu "
-"lygmeniu."
+"atvaizduojami Fluff Linux Login prisijungimo lange, jie privalo būti įdiegti"
+" visuotiniu lygmeniu."
 
 #: ui/main.qml:71
 #, kde-format
@@ -144,7 +139,8 @@ msgstr "Automatinis prisijungimas"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Automatiškai prisijungti:"
 
@@ -184,15 +180,15 @@ msgstr "Pasirinkti automatiniam prisijungimui skirtą seansą"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Automatinis prisijungimas nepalaiko automatinio jūsų KDE slaptažodinės "
-"atrakinimo, todėl kas kartą jums prisijungus, jūsų bus prašoma ją atrakinti."
-"<nl/><nl/>Norėdami to išvengti, galite pakeisti slaptažodinės slaptažodį į "
-"tuščią. Turėkite omenyje, jog tai yra nesaugu ir turėtų būti atliekama tik "
-"saugioje aplinkoje."
+"atrakinimo, todėl kas kartą jums prisijungus, jūsų bus prašoma ją "
+"atrakinti.<nl/><nl/>Norėdami to išvengti, galite pakeisti slaptažodinės "
+"slaptažodį į tuščią. Turėkite omenyje, jog tai yra nesaugu ir turėtų būti "
+"atliekama tik saugioje aplinkoje."
 
 #: ui/main.qml:200
 #, kde-format
@@ -242,3 +238,19 @@ msgstr "Paskutinis seansas, prie kurio buvo prisijungta"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Pasirinkti numatytąjį seansą, kuris bus rodomas prisijungimo lange"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Laiko formatas:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Naudoti naudotojo laiko lokalę"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 valandų"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 valandų"

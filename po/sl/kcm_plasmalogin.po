@@ -11,8 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
-"%100==4 ? 3 : 0);\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n%100==4 ? 3 : 0);\n"
 "X-Generator: Poedit 3.9\n"
 
 #: kcm.cpp:78
@@ -27,16 +26,14 @@ msgid "Unable to save settings because the config could not be opened."
 msgstr ""
 "Nastavitev ni mogoče shraniti, ker konfiguracije ni bilo mogoče odpreti."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nastavitev Plasme ni mogoče sinhronizirati, ker uporabnik 'flufflinuxlogin' ne "
-"obstaja. Preverite namestitev prijave v Plasmo."
+"Nastavitev Plasme ni mogoče sinhronizirati, ker uporabnik 'flufflinuxlogin' "
+"ne obstaja. Preverite namestitev prijave v Plasmo."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
@@ -84,42 +81,40 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Uveljavi nastavitve Plasme"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"S tem bo prijavni zaslon Plasma odražala prilagoditve naslednjih nastavitev "
-"Plasme:"
+"S tem bo prijavni zaslon Fluff Linux Login odražala prilagoditve naslednjih "
+"nastavitev Plasme:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Nastavitve jezika in področnih nastavitev</"
-"item><item>Razporeditve tipkovnice</item><item>Nastavitve razporeditve, "
-"merila in orientacije zaslona</item><item>Nastavitve NumLock</"
-"item><item>Nastavitve pisave in upodabljanja pisave</item><item>Barvna "
-"shema</item><item>Tema in velikost kazalca</item><item>Tema Plasme</item></"
-"list></para>"
+"<para><list><item>Nastavitve jezika in področnih "
+"nastavitev</item><item>Razporeditve tipkovnice</item><item>Nastavitve "
+"razporeditve, merila in orientacije zaslona</item><item>Nastavitve "
+"NumLock</item><item>Nastavitve pisave in upodabljanja "
+"pisave</item><item>Barvna shema</item><item>Tema in velikost "
+"kazalca</item><item>Tema Plasme</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
-"Upoštevajte, da morajo biti datoteke teme in pisav nameščene globalno, da se "
-"odražajo na prijavnem zaslonu Plasme."
+"Upoštevajte, da morajo biti datoteke teme in pisav nameščene globalno, da se"
+" odražajo na prijavnem zaslonu Plasme."
 
 #: ui/main.qml:71
 #, kde-format
@@ -142,7 +137,8 @@ msgstr "Samodejna prijava"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Samodejna prijava:"
 
@@ -182,14 +178,15 @@ msgstr "Izberite sejo za samodejno prijavo."
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Samodejna prijava ne podpira samodejnega odklepanja vaše listnice KDE (KDE "
-"Wallet), zato jo boste morali ob vsaki prijavi odkleniti ročno.<nl/><nl/"
-">Temu se lahko izognete tako, da za listnico nastavite prazno geslo. "
-"Upoštevajte, da to ni varno in je priporočljivo le v zaupanja vrednem okolju."
+"Wallet), zato jo boste morali ob vsaki prijavi odkleniti "
+"ročno.<nl/><nl/>Temu se lahko izognete tako, da za listnico nastavite prazno"
+" geslo. Upoštevajte, da to ni varno in je priporočljivo le v zaupanja "
+"vrednem okolju."
 
 #: ui/main.qml:200
 #, kde-format
@@ -240,11 +237,26 @@ msgstr "Zadnja prijavljena seja"
 msgid "Select the default session to be shown at the login screen"
 msgstr "Izberite privzeto sejo, ki naj bo prikazana na zaslonu za prijavo."
 
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Oblika časa:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Uporabi uporabnikove krajevne nastavitve časa"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-urna"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-urna"
+
 #~ msgid "Apply Plasma Settings+//3//f/9-"
 #~ msgstr "Uporabi nastavitve Plasma+//3//f/9-"
 
 #~ msgid ""
-#~ "+ACI-Auto+AC0-login does not support unlocking your KDE Wallet "
-#~ "automatically"
+#~ "+ACI-Auto+AC0-login does not support unlocking your KDE Wallet automatically"
 #~ msgstr ""
 #~ "+ACI-Auto+AC0-login ne podpira samodejnega odklepanja denarnice KDE Wallet"

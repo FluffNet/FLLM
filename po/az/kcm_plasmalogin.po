@@ -32,8 +32,8 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Plasma ayarlarını eyniləşdirmək mümkün olmadı, çünki \"plasmalogin\" "
 "istifadəçi mövcud deyil. Fluff Linux Login Manager tətbiqinin quraşdırılıb "
@@ -44,9 +44,9 @@ msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasma ayarlarını sıfırlamaq mümkün olmadı, çünki \"plasmalogin\" istifadəçi "
-"mövcud deyil. Fluff Linux Login Manager tətbiqinin quraşdırılıb quraşdırılmadığını "
-"yoxlayın."
+"Plasma ayarlarını sıfırlamaq mümkün olmadı, çünki \"plasmalogin\" istifadəçi"
+" mövcud deyil. Fluff Linux Login Manager tətbiqinin quraşdırılıb "
+"quraşdırılmadığını yoxlayın."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -87,48 +87,48 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma ayarlarını tətbiq etmək"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Bununla cari Plasma ayarlarına etdiyiniz dəyişikliklər Plama girişi "
-"ekranında öz əksini tapacaq.:"
+"Bununla cari Fluff Linux Login ayarlarına etdiyiniz dəyişikliklər Plama "
+"girişi ekranında öz əksini tapacaq.:"
 
 #: ui/main.qml:66
-#, fuzzy, kde-kuit-format
+#, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
-#| "<para><list><item>Color scheme</item><item>Cursor theme and size</"
-#| "item><item>Font and font rendering</item><item>NumLock preference</"
-#| "item><item>Plasma theme</item><item>Scaling DPI</item><item>Screen "
-#| "configuration</item></list></para>"
+#| "<para><list><item>Color scheme</item><item>Cursor theme and "
+#| "size</item><item>Font and font rendering</item><item>NumLock "
+#| "preference</item><item>Plasma theme</item><item>Scaling "
+#| "DPI</item><item>Screen configuration</item></list></para>"
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Rəng sxemi</item><item>Kursor görünüşü və ölçüsü</"
-"item><item>Şrift və şriftin görünüşü</item><item>NumLock seçimləri</"
-"item><item>Plasma görünüşü</item><item>DPI dəyərləri</item><item>Ekran "
-"tənzimləməsi</item></list></para>"
+"<para><list><item>Dil və yerli parametrlər</item><item>Klaviatura "
+"düzümləri</item><item>Ekranların düzülüşü, miqyası və "
+"istiqaməti</item><item>NumLock seçimi</item><item>Şrift və şriftin "
+"göstərilməsi parametrləri</item><item>Rəng sxemi</item><item>Kursor mövzusu "
+"və ölçüsü</item><item>Plasma mövzusu</item></list></para>"
 
 #: ui/main.qml:67
-#, fuzzy, kde-format
+#, kde-format
 #| msgid ""
-#| "Please note that theme files must be installed globally to be reflected "
-#| "on the Fluff Linux Login Manager screen."
+#| "Please note that theme files must be installed globally to be reflected on "
+#| "the Fluff Linux Login Manager screen."
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
-"Nəzərə alın ki, görünüş mövzusunun Plasma giriş ekranında tam əksini tapması "
-"üçün mövzu faylları bütün sistem üçün quraşdırılmalıdır."
+"Nəzərə alın ki, görünüş mövzusunun Fluff Linux Login giriş ekranında tam "
+"əksini tapması üçün mövzu faylları bütün sistem üçün quraşdırılmalıdır."
 
 #: ui/main.qml:71
 #, kde-format
@@ -149,16 +149,17 @@ msgid "Auto-login"
 msgstr "Avtomatik giriş"
 
 #: ui/main.qml:89
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@option:check"
 #| msgid "Automatically log in:"
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Avtomatik daxil olmaq:"
 
 #: ui/main.qml:103
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
 #| "@label:listbox, the following combobox selects the user to log in "
 #| "automatically"
@@ -169,21 +170,23 @@ msgctxt ""
 msgid "as user:"
 msgstr "bu istifadəçi kimi:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:127
 #, kde-format
 msgid "Automatically log in with a specific user and session"
-msgstr ""
+msgstr "Müəyyən istifadəçi və sessiya ilə avtomatik daxil olun"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:149
 #, kde-format
 msgid "Select a user for automatic log in"
-msgstr ""
+msgstr "Avtomatik giriş üçün istifadəçi seçin"
 
 #: ui/main.qml:161
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
-#| "@label:listbox, the following combobox selects the session that is "
-#| "started automatically"
+#| "@label:listbox, the following combobox selects the session that is started "
+#| "automatically"
 #| msgid "with session:"
 msgctxt ""
 "@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
@@ -191,30 +194,31 @@ msgctxt ""
 msgid "with session:"
 msgstr "bu sessiya ilə:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:183
 #, kde-format
 msgid "Select a session for automatic log in"
-msgstr ""
+msgstr "Avtomatik giriş üçün sessiya seçin"
 
 #: ui/main.qml:195
-#, fuzzy, kde-kuit-format
+#, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
-#| "Auto-login does not support unlocking your KDE Wallet automatically, so "
-#| "it will ask you to unlock it every time you log in.    <nl/><nl/>    To "
-#| "avoid this, you can change the wallet to have a blank password. Note that "
-#| "this is insecure and should only be done in a trusted environment."
+#| "Auto-login does not support unlocking your KDE Wallet automatically, so it "
+#| "will ask you to unlock it every time you log in.    <nl/><nl/>    To avoid "
+#| "this, you can change the wallet to have a blank password. Note that this is "
+#| "insecure and should only be done in a trusted environment."
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
-"Avtomatik giriş KDE cüzdanının avtomatik kiliddən çıxarılmasını dəstəkləmir, "
-"belə ki, hər girişdə o şifrə tələb edəcək.    <nl/><nl/>    Bunun qarşısını "
-"almaq üçün cüzdanın şifrəsini boş olaraq dəyişdirməlisiniz. Nəzərə alın ki, "
-"bu təhlükəli ola bilər və yalnız etibarlı mühitdə istifadə olunmalıdır."
+"Avtomatik giriş KDE cüzdanının avtomatik kiliddən çıxarılmasını dəstəkləmir,"
+" belə ki, hər girişdə o şifrə tələb edəcək.    <nl/><nl/>    Bunun qarşısını"
+" almaq üçün cüzdanın şifrəsini boş olaraq dəyişdirməlisiniz. Nəzərə alın ki,"
+" bu təhlükəli ola bilər və yalnız etibarlı mühitdə istifadə olunmalıdır."
 
 #: ui/main.qml:200
 #, kde-format
@@ -234,7 +238,7 @@ msgid "Defaults"
 msgstr "Əsas istifadəçi və sessiya"
 
 #: ui/main.qml:227
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default user:"
 msgid "Default user:"
@@ -246,13 +250,14 @@ msgctxt "@option:radio"
 msgid "Last logged-in user"
 msgstr "Sistemə son daxil olan istifadəçi"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:295
 #, kde-format
 msgid "Select the default user to be shown at the login screen"
-msgstr ""
+msgstr "Giriş ekranında göstəriləcək standart istifadəçini seçin"
 
 #: ui/main.qml:303
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default session:"
 msgid "Default session:"
@@ -264,7 +269,24 @@ msgctxt "@option:radio"
 msgid "Last logged-in session"
 msgstr "Son istifadə olunan sessiya"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:369
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
-msgstr ""
+msgstr "Giriş ekranında göstəriləcək standart sessiyanı seçin"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Vaxt formatı:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "İstifadəçinin vaxt dilinə uyğun"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 saatlıq"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 saatlıq"

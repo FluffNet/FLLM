@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-03-14 00:46+0000\n"
-"PO-Revision-Date: 2026-04-26 20:55+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
 "Language: ko\n"
@@ -26,13 +26,10 @@ msgid "Filter languages"
 msgstr "언어 필터"
 
 #: ui/LocaleSelectorListView.qml:82
-msgid ""
-"No languages selected. The default keyboard layout for the system will be "
-"used."
+msgid "No languages selected. The default keyboard layout for the system will be used."
 msgstr "선택한 언어가 없습니다. 시스템 기본 키보드 레이아웃을 선택합니다."
 
-#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70
-#: ui/main_mediacenter.qml:40
+#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70 ui/main_mediacenter.qml:40
 msgid "Languages"
 msgstr "언어"
 

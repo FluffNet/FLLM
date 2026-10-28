@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-03-14 00:46+0000\n"
-"PO-Revision-Date: 2026-07-05 17:25+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Stefan Asserhäll <stefan.asserhall@gmail.com>\n"
 "Language-Team: Swedish <kde-i18n-doc@kde.org>\n"
 "Language: sv\n"
@@ -26,13 +26,10 @@ msgid "Filter languages"
 msgstr "Filtrera språk"
 
 #: ui/LocaleSelectorListView.qml:82
-msgid ""
-"No languages selected. The default keyboard layout for the system will be "
-"used."
+msgid "No languages selected. The default keyboard layout for the system will be used."
 msgstr "Inga språk valda. Systemets normala tangentbordslayout används."
 
-#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70
-#: ui/main_mediacenter.qml:40
+#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70 ui/main_mediacenter.qml:40
 msgid "Languages"
 msgstr "Språk"
 

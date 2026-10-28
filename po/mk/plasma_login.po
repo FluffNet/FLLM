@@ -1,0 +1,171 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 10:10+0200\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: mk\n"
+"Language: mk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Не може да се применат распоредите на тастатурата. Изберете го корисникот "
+"повторно за да се обидете пак."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Услугата за поставување на тастатурата се исклучи."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Системските поставки на тастатурата не се достапни."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Не може да се подготват поставките на тастатурата."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Не може да се запишат привремените поставки на тастатурата."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Не може да се зачуваат привремените поставки на тастатурата."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Не може да се извести KWin за промените на тастатурата."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin не можеше да го избере стандардниот распоред на тастатурата."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Не може да се смени распоредот на тастатурата."
+
+#: src/frontend/settings/models/sessionmodel.cpp:77
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:82
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:89
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:91
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:94
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: src/frontend/greeter/qml/KeyboardButton.qml:15
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Смени распоред"
+
+#: src/frontend/greeter/qml/Login.qml:98
+msgid "Username"
+msgstr "Корисничко име"
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Сокриј екранска тастатура"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Прикажи екранска тастатура"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Сокриј лозинка"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Прикажи лозинка"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Активен распоред на тастатурата: %1"
+
+#: src/frontend/greeter/qml/Login.qml:169
+msgid "Password"
+msgstr "Лозинка"
+
+#: src/frontend/greeter/qml/Login.qml:210
+#: src/frontend/greeter/qml/Login.qml:216
+msgid "Log In"
+msgstr "Најава"
+
+#: src/frontend/greeter/qml/SessionButton.qml:23
+msgid "Desktop Session: %1"
+msgstr "Работна сесија: %1"
+
+#: src/frontend/greeter/qml/Main.qml:175 src/frontend/greeter/qml/Main.qml:267
+msgid "Caps Lock is on"
+msgstr "Caps Lock е вклучен"
+
+#: src/frontend/greeter/qml/Main.qml:286
+msgid "Type in Username and Password"
+msgstr "Внесете корисничко име и лозинка"
+
+#: src/frontend/greeter/qml/Main.qml:328
+msgid "Login Failed"
+msgstr "Најавата не успеа"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Распоред на тастатурата"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Опции за напојување"
+
+#: src/frontend/greeter/qml/Footer.qml:122
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Спиење"
+
+#: src/frontend/greeter/qml/Footer.qml:132
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Хибернација"
+
+#: src/frontend/greeter/qml/Footer.qml:142
+msgid "Restart"
+msgstr "Рестартирај"
+
+#: src/frontend/greeter/qml/Footer.qml:149
+msgid "Shut Down"
+msgstr "Исклучи"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgid "List Users"
+msgstr "Список на корисници"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "Друг корисник…"

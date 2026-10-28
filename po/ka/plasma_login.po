@@ -127,3 +127,69 @@ msgstr "შესვლა ჩავარდა"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "სამუშაო მაგიდის სესია: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"კლავიატურის განლაგებების გამოყენება ვერ მოხერხდა. ხელახლა საცდელად "
+"მომხმარებელი თავიდან აირჩიეთ."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "კლავიატურის მორგების სერვისი გაითიშა."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "სისტემის კლავიატურის კონფიგურაცია ხელმისაწვდომი არაა."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "კლავიატურის კონფიგურაციის მომზადება ვერ მოხერხდა."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "კლავიატურის დროებითი კონფიგურაციის ჩაწერა ვერ მოხერხდა."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "კლავიატურის დროებითი კონფიგურაციის შენახვა ვერ მოხერხდა."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "კლავიატურის ცვლილებების შესახებ KWin-ის შეტყობინება ვერ მოხერხდა."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin-მა კლავიატურის ნაგულისხმევი განლაგება ვერ აირჩია."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "კლავიატურის განლაგების გადართვა ვერ მოხერხდა."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "ეკრანის კლავიატურის დამალვა"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "ეკრანის კლავიატურის ჩვენება"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "პაროლის დამალვა"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "პაროლის ჩვენება"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "კლავიატურის აქტიური განლაგება: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "კლავიატურის განლაგება"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "კვების პარამეტრები"

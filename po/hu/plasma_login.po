@@ -126,3 +126,70 @@ msgstr "Sikertelen bejelentkezés"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Asztali munkamenet: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Nem sikerült alkalmazni a billentyűzetkiosztásokat. Az újrapróbálkozáshoz "
+"válassza ki ismét a felhasználót."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "A billentyűzetbeállító szolgáltatás kapcsolata megszakadt."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "A rendszer billentyűzetbeállítása nem érhető el."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Nem sikerült előkészíteni a billentyűzetbeállítást."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Nem sikerült kiírni az ideiglenes billentyűzetbeállítást."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Nem sikerült menteni az ideiglenes billentyűzetbeállítást."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Nem sikerült értesíteni a KWint a billentyűzet változásairól."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr ""
+"A KWin nem tudta kiválasztani az alapértelmezett billentyűzetkiosztást."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Nem sikerült váltani a billentyűzetkiosztást."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Képernyő-billentyűzet elrejtése"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Képernyő-billentyűzet megjelenítése"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Jelszó elrejtése"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Jelszó megjelenítése"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Aktív billentyűzetkiosztás: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Billentyűzetkiosztás"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Energiabeállítások"

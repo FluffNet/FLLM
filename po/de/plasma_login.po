@@ -128,3 +128,71 @@ msgstr "Anmeldung fehlgeschlagen"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Arbeitsflächen-Sitzung: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Die Tastaturbelegungen konnten nicht angewendet werden. Wählen Sie den "
+"Benutzer erneut aus, um es noch einmal zu versuchen."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Die Verbindung zum Dienst für Tastatureinstellungen wurde getrennt."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Die Tastatureinstellungen des Systems sind nicht verfügbar."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Die Tastatureinstellungen konnten nicht vorbereitet werden."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr ""
+"Die temporären Tastatureinstellungen konnten nicht geschrieben werden."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr ""
+"Die temporären Tastatureinstellungen konnten nicht gespeichert werden."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "KWin konnte nicht über die Tastaturänderungen informiert werden."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin konnte die Standard-Tastaturbelegung nicht auswählen."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Die Tastaturbelegung konnte nicht gewechselt werden."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Bildschirmtastatur ausblenden"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Bildschirmtastatur anzeigen"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Passwort ausblenden"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Passwort anzeigen"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Aktive Tastaturbelegung: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Tastaturbelegung"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Energieoptionen"

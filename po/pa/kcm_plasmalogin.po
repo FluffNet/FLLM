@@ -17,26 +17,35 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 26.08.1\n"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:78
 msgid ""
 "Unable to save settings because a temporary directory could not be created."
 msgstr ""
+"ਆਰਜ਼ੀ ਡਾਇਰੈਕਟਰੀ ਬਣਾਈ ਨਹੀਂ ਜਾ ਸਕੀ, ਇਸ ਕਰਕੇ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:139
 msgid "Unable to save settings because the config could not be opened."
-msgstr ""
+msgstr "ਸੰਰਚਨਾ ਖੋਲ੍ਹੀ ਨਹੀਂ ਜਾ ਸਕੀ, ਇਸ ਕਰਕੇ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਨਹੀਂ ਜਾ ਸਕੀਆਂ।"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
+"Plasma ਸੈਟਿੰਗਾਂ ਸਿੰਕ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕੀਆਂ: 'flufflinuxlogin' ਵਰਤੋਂਕਾਰ ਮੌਜੂਦ "
+"ਨਹੀਂ ਹੈ। Fluff Linux Login Manager ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਜਾਂਚੋ।"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
+"Plasma ਸੈਟਿੰਗਾਂ ਮੁੜ-ਸੈੱਟ ਨਹੀਂ ਕੀਤੀਆਂ ਜਾ ਸਕੀਆਂ: 'flufflinuxlogin' ਵਰਤੋਂਕਾਰ "
+"ਮੌਜੂਦ ਨਹੀਂ ਹੈ। Fluff Linux Login Manager ਦੀ ਇੰਸਟਾਲੇਸ਼ਨ ਜਾਂਚੋ।"
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -77,30 +86,42 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "ਪਲਾਜ਼ਮਾ ਸੈਟਿੰਗਾਂ ਨੂੰ ਲਾਗੂ ਕਰੋ"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
+"ਇਸ ਨਾਲ ਹੇਠਲੀਆਂ Plasma ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਤੁਹਾਡੀਆਂ ਤਬਦੀਲੀਆਂ Fluff Linux Login "
+"Manager ਸਕਰੀਨ ਉੱਤੇ ਲਾਗੂ ਹੋਣਗੀਆਂ:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
+"<para><list><item>ਭਾਸ਼ਾ ਅਤੇ ਖੇਤਰੀ ਸੈਟਿੰਗਾਂ</item><item>ਕੀਬੋਰਡ "
+"ਖਾਕੇ</item><item>ਸਕਰੀਨਾਂ ਦੀ ਤਰਤੀਬ, ਪੈਮਾਨਾ ਅਤੇ ਦਿਸ਼ਾ</item><item>NumLock "
+"ਪਸੰਦ</item><item>ਫੋਂਟ ਅਤੇ ਫੋਂਟ ਵਿਖਾਉਣ ਦੀਆਂ ਸੈਟਿੰਗਾਂ</item><item>ਰੰਗ "
+"ਸਕੀਮ</item><item>ਕਰਸਰ ਥੀਮ ਅਤੇ ਆਕਾਰ</item><item>Plasma "
+"ਥੀਮ</item></list></para>"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
+"ਥੀਮ ਅਤੇ ਫੋਂਟ ਫਾਈਲਾਂ ਪੂਰੇ ਸਿਸਟਮ ਲਈ ਇੰਸਟਾਲ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ ਤਾਂ ਜੋ Fluff "
+"Linux Login Manager ਸਕਰੀਨ ਉੱਤੇ ਵਿਖਾਈ ਦੇਣ।"
 
 #: ui/main.qml:71
 #, kde-format
@@ -123,7 +144,8 @@ msgstr "ਆਟੋ-ਲਾਗਇਨ"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "ਆਪਣੇ-ਆਪ ਲਾਗਇਨ ਕਰੋ:"
 
@@ -158,15 +180,20 @@ msgstr "ਸ਼ੈਸ਼ਨ ਨਾਲ:"
 msgid "Select a session for automatic log in"
 msgstr "ਆਪਣੇ-ਆਪ ਲਾਗਇਨ ਲਈ ਸ਼ੈਸ਼ਨ ਨੂੰ ਚੁਣੋ"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:195
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
+"ਆਪਣੇ-ਆਪ ਲਾਗਇਨ KDE Wallet ਨੂੰ ਆਪਣੇ-ਆਪ ਅਣਲਾਕ ਨਹੀਂ ਕਰਦਾ, ਇਸ ਲਈ ਹਰ ਲਾਗਇਨ ਉੱਤੇ ਇਸ"
+" ਨੂੰ ਅਣਲਾਕ ਕਰਨ ਲਈ ਕਿਹਾ ਜਾਵੇਗਾ।<nl/><nl/>ਇਸ ਤੋਂ ਬਚਣ ਲਈ ਵਾਲਿਟ ਦਾ ਪਾਸਵਰਡ ਖਾਲੀ "
+"ਰੱਖ ਸਕਦੇ ਹੋ। ਇਹ ਅਸੁਰੱਖਿਅਤ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਭਰੋਸੇਯੋਗ ਮਾਹੌਲ ਵਿੱਚ ਹੀ ਕਰਨਾ ਚਾਹੀਦਾ "
+"ਹੈ।"
 
 #: ui/main.qml:200
 #, kde-format
@@ -196,10 +223,11 @@ msgctxt "@option:radio"
 msgid "Last logged-in user"
 msgstr "ਪਿਛਲੇ ਲਾਗਇਨ ਹੋਏ ਵਰਤੋਂਕਾਰ"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:295
 #, kde-format
 msgid "Select the default user to be shown at the login screen"
-msgstr ""
+msgstr "ਲਾਗਇਨ ਸਕਰੀਨ ਉੱਤੇ ਵਿਖਾਉਣ ਲਈ ਮੂਲ ਵਰਤੋਂਕਾਰ ਚੁਣੋ"
 
 #: ui/main.qml:303
 #, kde-format
@@ -212,7 +240,24 @@ msgctxt "@option:radio"
 msgid "Last logged-in session"
 msgstr "ਪਿਛਲਾ ਲਾਗਇਨ ਹੋਇਆ ਸ਼ੈਸ਼ਨ"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:369
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
-msgstr ""
+msgstr "ਲਾਗਇਨ ਸਕਰੀਨ ਉੱਤੇ ਵਿਖਾਉਣ ਲਈ ਮੂਲ ਸ਼ੈਸ਼ਨ ਚੁਣੋ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "ਸਮੇਂ ਦਾ ਫਾਰਮੈਟ:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "ਵਰਤੋਂਕਾਰ ਦੀ ਸਮੇਂ ਦੀ ਲੋਕੇਲ ਵਰਤੋ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-ਘੰਟੇ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-ਘੰਟੇ"

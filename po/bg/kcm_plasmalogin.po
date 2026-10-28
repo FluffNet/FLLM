@@ -30,15 +30,14 @@ msgstr ""
 "Неуспешно запазване на настройките, защото файлът config не можа да се "
 "отвори."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Невъзможно е да се синхронизират настройките на Plasma, защото потребителят "
-"„flufflinuxlogin“ не съществува. Моля, проверете инсталацията на приложението за "
-"влизане в Plasma."
+"„flufflinuxlogin“ не съществува. Моля, проверете инсталацията на "
+"приложението за влизане в Plasma."
 
 #: kcm.cpp:269
 msgid ""
@@ -87,32 +86,32 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Прилагане на настройките на Plasma"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
-msgstr "Това ще рефлектира върху следните потребителските настройки на Plasma:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Това ще рефлектира върху следните потребителските настройки на Fluff Linux "
+"Login:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Настройки за език и регионален формат</"
-"item><item>Клавиатурни разположения</item><item>Настройки за подреждане на "
-"екрана, мащаб и ориентация</item><item>Предпочитания за NumLock</"
-"item><item>Настройки за шрифт и рендиране на шрифтове</item><item>Цветова "
-"схема</item><item>Тема и размер на курсора</item><item>Тема на Plasma</"
-"item></list></para>"
+"<para><list><item>Настройки за език и регионален "
+"формат</item><item>Клавиатурни разположения</item><item>Настройки за "
+"подреждане на екрана, мащаб и ориентация</item><item>Предпочитания за "
+"NumLock</item><item>Настройки за шрифт и рендиране на "
+"шрифтове</item><item>Цветова схема</item><item>Тема и размер на "
+"курсора</item><item>Тема на Plasma</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -120,7 +119,8 @@ msgid ""
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Моля, обърнете внимание, че файловете за тема и шрифт трябва да бъдат "
-"инсталирани глобално, за да се отразят на екрана за вход в Plasma."
+"инсталирани глобално, за да се отразят на екрана за вход в Fluff Linux "
+"Login."
 
 #: ui/main.qml:71
 #, kde-format
@@ -143,7 +143,8 @@ msgstr "Автоматично влизане"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Автоматично влизане:"
 
@@ -183,12 +184,12 @@ msgstr "Избор на сесия за автоматично влизане"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
-"Автоматичното влизане не поддържа автоматично отключване на KDE Wallet, така "
-"че ще бъдете подкани да го отключите при всяко влизане.<nl/><nl/>За "
+"Автоматичното влизане не поддържа автоматично отключване на KDE Wallet, така"
+" че ще бъдете подкани да го отключите при всяко влизане.<nl/><nl/>За "
 "избягване на това може да промените паролата на портфейла на празна. Имайте "
 "предвид, че това е несигурно и трябва да се прави само в доверена среда."
 
@@ -240,3 +241,19 @@ msgstr "Последно използвана сесия"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Избор на сесия по подразбиране за екрана за вход"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Формат на часа:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Според регионалните настройки на потребителя"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-часов"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-часов"

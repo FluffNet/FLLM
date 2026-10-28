@@ -26,23 +26,19 @@ msgstr "임시 디렉터리를 만들 수 없어서 설정을 저장할 수 없�
 msgid "Unable to save settings because the config could not be opened."
 msgstr "설정을 열 수 없어서 설정을 저장할 수 없습니다."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"'flufflinuxlogin' 사용자가 없어서 Plasma 설정을 동기화할 수 없습니다. Plasma 로그"
-"인 설치 상태를 확인하십시오."
+"'flufflinuxlogin' 사용자가 없어서 Plasma 설정을 동기화할 수 없습니다. Plasma 로그인 설치 상태를 확인하십시오."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"'flufflinuxlogin' 사용자가 없어서 Plasma 설정을 초기화할 수 없습니다. Plasma 로그"
-"인 설치 상태를 확인하십시오."
+"'flufflinuxlogin' 사용자가 없어서 Plasma 설정을 초기화할 수 없습니다. Plasma 로그인 설치 상태를 확인하십시오."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -83,37 +79,33 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma 설정 적용"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
-msgstr "다음 사용자 정의 Plasma 설정을 Plasma 로그인 화면에도 적용합니다:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr "다음 사용자 정의 Fluff Linux Login 설정을 Plasma 로그인 화면에도 적용합니다:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>언어와 로캘 설정</item><item>키보드 레이아웃</item><item>화"
-"면 배열, 크기 조정, 방향 설정</item><item>NumLock 설정</item><item>글꼴과 글"
-"꼴 렌더링 설정</item><item>색 구성표</item><item>커서 테마와 크기</"
-"item><item>Plasma 테마</item></list></para>"
+"<para><list><item>언어와 로캘 설정</item><item>키보드 레이아웃</item><item>화면 배열, 크기 조정, "
+"방향 설정</item><item>NumLock 설정</item><item>글꼴과 글꼴 렌더링 설정</item><item>색 "
+"구성표</item><item>커서 테마와 크기</item><item>Plasma 테마</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
-msgstr ""
-"Plasma 로그인 화면에 적용하려면 테마와 글꼴을 전역적으로 설치해야 합니다."
+msgstr "Fluff Linux Login 로그인 화면에 적용하려면 테마와 글꼴을 전역적으로 설치해야 합니다."
 
 #: ui/main.qml:71
 #, kde-format
@@ -136,7 +128,8 @@ msgstr "자동 로그인"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "자동 로그인:"
 
@@ -176,14 +169,12 @@ msgstr "자동으로 로그인할 세션 선택"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
-"자동 로그인 시에는 KDE 지갑이 자동으로 열리지 않습니다. 로그인할 때마다 잠금 "
-"해제 여부를 물어 볼 것입니다.<nl/><nl/>문제를 해결하려면 지갑 암호를 빈 암호"
-"로 지정하십시오. 보안상 안전하지 않은 선택이며 신뢰할 수 있는 환경에서만 사용"
-"하십시오."
+"자동 로그인 시에는 KDE 지갑이 자동으로 열리지 않습니다. 로그인할 때마다 잠금 해제 여부를 물어 볼 것입니다.<nl/><nl/>문제를"
+" 해결하려면 지갑 암호를 빈 암호로 지정하십시오. 보안상 안전하지 않은 선택이며 신뢰할 수 있는 환경에서만 사용하십시오."
 
 #: ui/main.qml:200
 #, kde-format
@@ -233,3 +224,19 @@ msgstr "마지막으로 로그인한 세션"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "로그인 화면에 표시할 기본 세션 선택"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "시간 형식:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "사용자의 시간 로캘 따르기"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24시간제"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12시간제"

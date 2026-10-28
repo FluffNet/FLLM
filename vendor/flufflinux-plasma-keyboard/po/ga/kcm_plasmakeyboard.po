@@ -8,113 +8,109 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-03-14 00:46+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Irish Gaelic <kde-i18n-doc@kde.org>\n"
 "Language: ga\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n < 11 ? "
-"3 : 4\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n < 11 ? 3 : 4\n"
 
-#: ui/LocaleSelectorListView.qml:68
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:68
 msgid "Filter languages…"
-msgstr ""
+msgstr "Scag teangacha…"
 
-#: ui/LocaleSelectorListView.qml:69
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:69
 msgid "Filter languages"
-msgstr ""
+msgstr "Scag teangacha"
 
-#: ui/LocaleSelectorListView.qml:82
-msgid ""
-"No languages selected. The default keyboard layout for the system will be "
-"used."
-msgstr ""
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:82
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "Níl teanga roghnaithe. Úsáidfear leagan amach réamhshocraithe méarchláir an chórais."
 
-#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70
-#: ui/main_mediacenter.qml:40
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:70 vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorSidebar.qml:25
 msgid "Languages"
-msgstr ""
+msgstr "Teangacha"
 
-#: ui/main.qml:33
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:33
 msgid "Key press feedback:"
-msgstr ""
+msgstr "Aiseolas ar bhrú eochrach:"
 
-#: ui/main.qml:34 ui/main_handset.qml:40
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:34
 msgid "Sound"
-msgstr ""
+msgstr "Fuaim"
 
-#: ui/main.qml:45 ui/main_handset.qml:54
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:54 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:45
 msgid "Vibration"
-msgstr ""
+msgstr "Creathadh"
 
-#: ui/main.qml:56
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:56
 msgid "General:"
-msgstr ""
+msgstr "Ginearálta:"
 
-#: ui/main.qml:57 ui/main_handset.qml:90
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:90 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:57
 msgid "Keyboard navigation"
-msgstr ""
+msgstr "Nascleanúint méarchláir"
 
-#: ui/main.qml:68 ui/main_handset.qml:104 ui/main_mediacenter.qml:91
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:91 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:104 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:68
 msgid "Auto-capitalization"
-msgstr ""
+msgstr "Ceannlitriú uathoibríoch"
 
-#: ui/main.qml:79
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:79
 msgid "Alternate characters:"
-msgstr ""
+msgstr "Carachtair mhalartacha:"
 
-#: ui/main.qml:80
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:80
 msgid "Show popup when holding a key"
-msgstr ""
+msgstr "Taispeáin preabfhuinneog agus eochair á coinneáil síos"
 
-#: ui/main.qml:91
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:91
 msgid "Hold delay:"
-msgstr ""
+msgstr "Moill coinneála:"
 
-#: ui/main.qml:101
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:101
 msgid "milliseconds"
-msgstr ""
+msgstr "milleasoicind"
 
-#: ui/main_handset.qml:29
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:29
 msgid "Test the virtual keyboard…"
-msgstr ""
+msgstr "Bain triail as an méarchlár fíorúil…"
 
-#: ui/main_handset.qml:34
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:34
 msgctxt "@title:group"
 msgid "Feedback"
-msgstr ""
+msgstr "Aiseolas"
 
-#: ui/main_handset.qml:41
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:41
 msgid "Whether to emit a sound on key press"
-msgstr ""
+msgstr "An seinnfear fuaim nuair a bhrúitear eochair"
 
-#: ui/main_handset.qml:55
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:55
 msgid "Whether to vibrate on key press"
-msgstr ""
+msgstr "An gcreathfar nuair a bhrúitear eochair"
 
-#: ui/main_handset.qml:76
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:76
 msgid "Keyboard Languages"
-msgstr ""
+msgstr "Teangacha an mhéarchláir"
 
-#: ui/main_handset.qml:84
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:84
 msgctxt "@title:group"
 msgid "General"
-msgstr ""
+msgstr "Ginearálta"
 
-#: ui/main_handset.qml:91
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:91
 msgid "Whether to use the arrow keys to navigate the keyboard"
-msgstr ""
+msgstr "An úsáidfear na saigheadeochracha chun an méarchlár a nascleanúint"
 
-#: ui/main_handset.qml:105
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:105
 msgid "Automatically capitalize the first letter of sentences"
-msgstr ""
+msgstr "Déan ceannlitir den chéad litir in abairtí go huathoibríoch"
 
-#: ui/main_mediacenter.qml:47
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:47
 msgid "Key press feedback"
-msgstr ""
+msgstr "Aiseolas ar bhrú eochrach"
 
-#: ui/main_mediacenter.qml:82
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:82
 msgid "General"
-msgstr ""
+msgstr "Ginearálta"

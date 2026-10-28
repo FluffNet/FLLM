@@ -136,3 +136,69 @@ msgstr "Saioa hastean huts egin du"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Mahaigaineko saioa: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Ezin izan dira teklatu-antolamenduak aplikatu. Hautatu erabiltzailea berriz "
+"beste saiakera bat egiteko."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Teklatuaren konfigurazio-zerbitzua deskonektatu da."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Sistemaren teklatu-konfigurazioa ez dago erabilgarri."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Ezin izan da teklatu-konfigurazioa prestatu."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Ezin izan da aldi baterako teklatu-konfigurazioa idatzi."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Ezin izan da aldi baterako teklatu-konfigurazioa gorde."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Ezin izan zaio KWin-i teklatuaren aldaketen berri eman."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin-ek ezin izan du teklatu-antolamendu lehenetsia hautatu."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Ezin izan da teklatu-antolamendua aldatu."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Ezkutatu pantailako teklatua"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Erakutsi pantailako teklatua"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Ezkutatu pasahitza"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Erakutsi pasahitza"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Teklatu-antolamendu aktiboa: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Teklatu-antolamendua"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Energia-aukerak"

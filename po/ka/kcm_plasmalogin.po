@@ -32,11 +32,12 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Plasma-ის პარამეტრების სინქრონიზაცია ვერ მოხერხდა, რადგან მომხმარებელი "
-"'flufflinuxlogin' არ არსებობს. შეამოწმეთ, დაყენებული გაქვთ თუ არა Fluff Linux Login Manager."
+"'flufflinuxlogin' არ არსებობს. შეამოწმეთ, დაყენებული გაქვთ თუ არა Fluff "
+"Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
@@ -44,7 +45,8 @@ msgid ""
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Plasma-ის პარამეტრების ჩამოყრა ვერ მოხერხდა, რადგან მომხმარებელი "
-"'flufflinuxlogin' არ არსებობს. შეამოწმეთ, დაყენებული გაქვთ თუ არა Fluff Linux Login Manager."
+"'flufflinuxlogin' არ არსებობს. შეამოწმეთ, დაყენებული გაქვთ თუ არა Fluff "
+"Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -85,41 +87,39 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma-ის პარამეტრების გადატარება"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"ეს აიძულებს Plasma-ის შესვლის ეკრანს, აიღოს თქვენი მორგებები შემდეგი Plasma-"
-"ის პარამეტრებიდან:"
+"ეს აიძულებს Fluff Linux Login-ის შესვლის ეკრანს, აიღოს თქვენი მორგებები "
+"შემდეგი Plasma-ის პარამეტრებიდან:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
 "<para><list><item>ენისა და ლოკალის პარამეტრები</item><item>კლავიატურის "
 "განლაგებები</item><item>ეკრანის განლაგების, მასშტაბისა და ორიენტაციის "
 "მორგება</item><item>NumLock-ის პარამეტრები</item><item>ფონტი და მისი "
-"რენდერი</item><item>ფერთა სქემა</item><item>კურსორის თემა და ზომა</"
-"item><item>Plasma-ის თემა</item></list></para>"
+"რენდერი</item><item>ფერთა სქემა</item><item>კურსორის თემა და "
+"ზომა</item><item>Plasma-ის თემა</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
-"დაიმახსოვრეთ, რომ იმისათვის, რომ თემა და ფონტის ფაილები Plasma-ის შესვლის "
-"ეკრანზე აისახოს, ის გლობალურად უნდა იყოს დაყენებული."
+"დაიმახსოვრეთ, რომ იმისათვის, რომ თემა და ფონტის ფაილები Fluff Linux Login-ის"
+" შესვლის ეკრანზე აისახოს, ის გლობალურად უნდა იყოს დაყენებული."
 
 #: ui/main.qml:71
 #, kde-format
@@ -142,7 +142,8 @@ msgstr "ავტომატური შესვლა"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "ავტომატურად შესვლა:"
 
@@ -182,13 +183,13 @@ msgstr "აირჩიეთ სესია ავტომატური შ
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "სისტემაში ავტომატური შესვლას თქვენი KDE-ის საფულის ავტომატური განბლოკვის "
-"მხარდაჭერა არ აქვს, ასე რომ, ის პაროლს ყოველი შესვლისას მოგთხოვთ. <nl/><nl/"
-">   იმისათვის, რომ ეს თავიდან აიცილოთ, შეცვალეთ საფულე, რომ მას ცარიელი "
+"მხარდაჭერა არ აქვს, ასე რომ, ის პაროლს ყოველი შესვლისას მოგთხოვთ. <nl/><nl/>"
+"   იმისათვის, რომ ეს თავიდან აიცილოთ, შეცვალეთ საფულე, რომ მას ცარიელი "
 "პაროლი ჰქონდეს. დაიმახსოვრეთ, რომ ეს უსაფრთხო არაა და, მხოლოდ, სანდო "
 "გარემოში უნდა გააკეთოთ."
 
@@ -241,3 +242,19 @@ msgstr "ბოლოს შესული სესია"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "აირჩიეთ ნაგულისხმევი სესია, რომელიც შესვლის ეკრანზე იქნება ნაჩვენები"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "დროის ფორმატი:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "მომხმარებლის დროის ლოკალის გამოყენება"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-საათიანი"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-საათიანი"

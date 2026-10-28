@@ -14,9 +14,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.1\n"
-"X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
+"X-Environment: kde\n"
+"X-Generator: Lokalize 26.08.1\n"
 "X-Text-Markup: kde4\n"
 
 #: kcm.cpp:78
@@ -31,16 +31,14 @@ msgid "Unable to save settings because the config could not be opened."
 msgstr ""
 "Klarte ikkje lagra innstillingane, då det ikkje var mogleg å opna oppsettet."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Kan ikkje synkronisera Plasma-innstillingar, då brukaren «flufflinuxlogin» ikkje "
-"finst. Kontroller installeringa av Plasma-innloggaren."
+"Kan ikkje synkronisera Plasma-innstillingar, då brukaren «flufflinuxlogin» "
+"ikkje finst. Kontroller installeringa av Plasma-innloggaren."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
@@ -88,33 +86,31 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Bruk innstillingar frå Plasma"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Dette vil få Plasma-innloggingsbiletet til å følgja endringane du har gjort "
-"i desse Plasma-innstillingane:"
+"Dette vil få Fluff Linux Login-innloggingsbiletet til å følgja endringane du"
+" har gjort i desse Plasma-innstillingane:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Språk- og region</item><item>Tastaturoppsett</"
-"item><item>Skjermoppsett, skalering og retning</item><item>NumLock-"
-"innstilling</item><item>Skrift og skriftvising</item><item>Fargetema</"
-"item><item>Peikartema og -storleik</item><item>Plasma-tema</item></list></"
-"para>"
+"<para><list><item>Språk- og "
+"region</item><item>Tastaturoppsett</item><item>Skjermoppsett, skalering og "
+"retning</item><item>NumLock-innstilling</item><item>Skrift og "
+"skriftvising</item><item>Fargetema</item><item>Peikartema og "
+"-storleik</item><item>Plasma-tema</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -122,7 +118,7 @@ msgid ""
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Merk at tema- og skrift­filene må vera installerte globalt for å kunna "
-"brukast på innloggings­biletet til Plasma."
+"brukast på innloggings­biletet til Fluff Linux Login."
 
 #: ui/main.qml:71
 #, kde-format
@@ -145,7 +141,8 @@ msgstr "Automatisk innlogging"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Logg automatisk inn:"
 
@@ -185,14 +182,15 @@ msgstr "Vel økt for automatisk innlogging"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Den automatiske innlogginga støttar ikkje automatisk opplåsing av KDE-"
-"lommeboka, så du vert spurd om å låsa ho opp for kvar innlogging.<nl/><nl/"
-">For å unngå dette kan du la lommeboka ha tomt passord. Men merk at dette "
-"ikkje er trygt, og du bør berre bruka det i miljø du stolar heilt på."
+"lommeboka, så du vert spurd om å låsa ho opp for kvar "
+"innlogging.<nl/><nl/>For å unngå dette kan du la lommeboka ha tomt passord. "
+"Men merk at dette ikkje er trygt, og du bør berre bruka det i miljø du "
+"stolar heilt på."
 
 #: ui/main.qml:200
 #, kde-format
@@ -242,3 +240,19 @@ msgstr "Siste innlogga økt"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Vel standardøkta som skal visast på innloggingsbiletet"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Tidsformat:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Følg dei regionale tidsinnstillingane til brukaren"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 timar"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 timar"

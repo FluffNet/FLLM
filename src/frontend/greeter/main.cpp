@@ -113,7 +113,7 @@ bool LoginGreeter::testModeEnabled()
 
 int main(int argc, char *argv[])
 {
-    KLocalizedString::setApplicationDomain(QByteArrayLiteral("plasma-login"));
+    KLocalizedString::setApplicationDomain(QByteArrayLiteral("plasma_login"));
 
     QCommandLineParser parser;
     parser.addOption(QCommandLineOption(QStringLiteral("test"), QStringLiteral("Run in test mode")));

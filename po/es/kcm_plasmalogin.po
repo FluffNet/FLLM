@@ -32,25 +32,23 @@ msgstr ""
 "No se han podido guardar las preferencias porque no se puede abrir la "
 "configuración."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "No se han podido sincronizar las preferencias de Plasma porque el usuario "
-"«flufflinuxlogin» no existe. Compruebe la instalación del inicio de sesión de "
-"Plasma."
+"«flufflinuxlogin» no existe. Compruebe la instalación del inicio de sesión "
+"de Plasma."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "No se han podido reiniciar las preferencias de Plasma porque el usuario "
-"«flufflinuxlogin» no existe. Compruebe la instalación del inicio de sesión de "
-"Plasma."
+"«flufflinuxlogin» no existe. Compruebe la instalación del inicio de sesión "
+"de Plasma."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -91,33 +89,32 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Aplicar las preferencias de Plasma"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Esto hará que la pantalla de inicio de sesión de Plasma refleje su "
-"personalización de las siguientes preferencias de Plasma:"
+"Esto hará que la pantalla de inicio de sesión de Fluff Linux Login refleje "
+"su personalización de las siguientes preferencias de Plasma:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Preferencias de idioma y región</item><item>Distribuciones "
-"del teclado</item><item>Preferencias de organización, escalado y orientación "
-"de la pantalla</item><item>Preferencia de bloqueo numérico</item><item>Tipo "
-"de letra y representación</item><item>Esquema de color</item><item>Tema y "
-"tamaño del cursor</item><item>Tema de Plasma</item></list></para>"
+"<para><list><item>Preferencias de idioma y región</item><item>Distribuciones"
+" del teclado</item><item>Preferencias de organización, escalado y "
+"orientación de la pantalla</item><item>Preferencia de bloqueo "
+"numérico</item><item>Tipo de letra y representación</item><item>Esquema de "
+"color</item><item>Tema y tamaño del cursor</item><item>Tema de "
+"Plasma</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -126,7 +123,7 @@ msgid ""
 msgstr ""
 "Tenga en cuenta que los archivos de temas y de tipos de letra se deben "
 "instalar de forma global para que se reflejen en la pantalla de inicio de "
-"sesión de Plasma."
+"sesión de Fluff Linux Login."
 
 #: ui/main.qml:71
 #, kde-format
@@ -149,7 +146,8 @@ msgstr "Inicio de sesión automático"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Iniciar sesión automáticamente:"
 
@@ -189,14 +187,14 @@ msgstr "Seleccione una sesión para inicio automático"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "El inicio de sesión automático no permite desbloquear la cartera de KDE de "
-"forma automática, por lo que se le solicitará que la desbloquee cada vez que "
-"inicie sesión.<nl/><nl/>Para evitarlo, puede hacer que la cartera tenga una "
-"contraseña en blanco. Tenga en cuenta que esto no es seguro y que solo "
+"forma automática, por lo que se le solicitará que la desbloquee cada vez que"
+" inicie sesión.<nl/><nl/>Para evitarlo, puede hacer que la cartera tenga una"
+" contraseña en blanco. Tenga en cuenta que esto no es seguro y que solo "
 "debería hacerlo en un entorno de confianza."
 
 #: ui/main.qml:200
@@ -249,5 +247,21 @@ msgstr "Última sesión que se haya usado"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr ""
-"Seleccione la sesión predeterminada que se mostrará en la pantalla de inicio "
-"de sesión"
+"Seleccione la sesión predeterminada que se mostrará en la pantalla de inicio"
+" de sesión"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Formato de hora:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Seguir la configuración regional de hora del usuario"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 horas"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 horas"

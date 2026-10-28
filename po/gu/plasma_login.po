@@ -1,0 +1,170 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 10:10+0200\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: gu\n"
+"Language: gu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"કીબોર્ડ લેઆઉટ લાગુ કરી શકાયા નથી. ફરી પ્રયાસ કરવા વપરાશકર્તાને ફરી પસંદ કરો."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "કીબોર્ડ ગોઠવણી સેવાનું જોડાણ તૂટી ગયું."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "સિસ્ટમની કીબોર્ડ ગોઠવણી ઉપલબ્ધ નથી."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "કીબોર્ડ ગોઠવણી તૈયાર કરી શકાઈ નથી."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "કામચલાઉ કીબોર્ડ ગોઠવણી લખી શકાઈ નથી."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "કામચલાઉ કીબોર્ડ ગોઠવણી સાચવી શકાઈ નથી."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "કીબોર્ડ ફેરફારો વિશે KWin ને જાણ કરી શકાઈ નથી."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin મૂળભૂત કીબોર્ડ લેઆઉટ પસંદ કરી શક્યું નથી."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "કીબોર્ડ લેઆઉટ બદલી શકાયું નથી."
+
+#: src/frontend/settings/models/sessionmodel.cpp:77
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:82
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:89
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:91
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:94
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: src/frontend/greeter/qml/KeyboardButton.qml:15
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "લેઆઉટ બદલો"
+
+#: src/frontend/greeter/qml/Login.qml:98
+msgid "Username"
+msgstr "વપરાશકર્તા નામ"
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "સ્ક્રીન કીબોર્ડ છુપાવો"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "સ્ક્રીન કીબોર્ડ બતાવો"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "પાસવર્ડ છુપાવો"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "પાસવર્ડ બતાવો"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "સક્રિય કીબોર્ડ લેઆઉટ: %1"
+
+#: src/frontend/greeter/qml/Login.qml:169
+msgid "Password"
+msgstr "પાસવર્ડ"
+
+#: src/frontend/greeter/qml/Login.qml:210
+#: src/frontend/greeter/qml/Login.qml:216
+msgid "Log In"
+msgstr "પ્રવેશ કરો"
+
+#: src/frontend/greeter/qml/SessionButton.qml:23
+msgid "Desktop Session: %1"
+msgstr "ડેસ્કટોપ સત્ર: %1"
+
+#: src/frontend/greeter/qml/Main.qml:175 src/frontend/greeter/qml/Main.qml:267
+msgid "Caps Lock is on"
+msgstr "Caps Lock ચાલુ છે"
+
+#: src/frontend/greeter/qml/Main.qml:286
+msgid "Type in Username and Password"
+msgstr "વપરાશકર્તા નામ અને પાસવર્ડ લખો"
+
+#: src/frontend/greeter/qml/Main.qml:328
+msgid "Login Failed"
+msgstr "પ્રવેશ નિષ્ફળ"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "કીબોર્ડ લેઆઉટ"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "પાવર વિકલ્પો"
+
+#: src/frontend/greeter/qml/Footer.qml:122
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "નિદ્રા"
+
+#: src/frontend/greeter/qml/Footer.qml:132
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "સુષુપ્તિ"
+
+#: src/frontend/greeter/qml/Footer.qml:142
+msgid "Restart"
+msgstr "ફરી શરૂ કરો"
+
+#: src/frontend/greeter/qml/Footer.qml:149
+msgid "Shut Down"
+msgstr "બંધ કરો"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgid "List Users"
+msgstr "વપરાશકર્તાઓની યાદી"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "અન્ય વપરાશકર્તા…"

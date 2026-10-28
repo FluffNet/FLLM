@@ -126,3 +126,69 @@ msgstr "Giriş mümkün olmadı"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "İş masası sessiyası: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Klaviatura düzülüşləri tətbiq edilə bilmədi. Yenidən cəhd üçün istifadəçini "
+"təkrar seçin."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Klaviatura ayarları xidməti ilə əlaqə kəsildi."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Sistemin klaviatura ayarları əlçatan deyil."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Klaviatura ayarları hazırlana bilmədi."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Müvəqqəti klaviatura ayarları yazıla bilmədi."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Müvəqqəti klaviatura ayarları saxlanıla bilmədi."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Klaviatura dəyişiklikləri barədə KWin məlumatlandırıla bilmədi."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin standart klaviatura düzülüşünü seçə bilmədi."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Klaviatura düzülüşü dəyişdirilə bilmədi."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Ekran klaviaturasını gizlət"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Ekran klaviaturasını göstər"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Şifrəni gizlət"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Şifrəni göstər"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Aktiv klaviatura düzülüşü: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Klaviatura düzülüşü"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Enerji seçimləri"

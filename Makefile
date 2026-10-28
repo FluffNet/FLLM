@@ -2,7 +2,7 @@ CMAKE ?= cmake
 BUILD_DIR ?= build
 JOBS ?= 2
 
-.PHONY: all configure build fakeroot
+.PHONY: all configure build fakeroot check-translations
 .DEFAULT_GOAL := all
 
 all: build
@@ -26,3 +26,6 @@ build: configure
 
 fakeroot: build
 	"$(CMAKE)" "-DFLLM_SOURCE_DIR=$(CURDIR)" "-DFLLM_BUILD_DIR=$(BUILD_DIR)" -P cmake/StagePackage.cmake
+
+check-translations:
+	python3 tests/translations/check.py

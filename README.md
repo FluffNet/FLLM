@@ -110,7 +110,7 @@ succeed before service activation proceeds.
 
 `vendor/flufflinux-plasma-keyboard` contains the FluffNet fork of KDE Plasma
 Keyboard 6.8.1. It builds and stages together with FLLM through `make fakeroot`.
-The package provides `plasma-keyboard=6.8.1` and conflicts with the standalone
+The package provides `plasma-keyboard` and conflicts with the standalone
 package, retaining its executable and desktop integration paths.
 
 Only FLLM's KWin session enables `FLLM_GREETER_KEYBOARD=1`. In that session,
@@ -140,3 +140,23 @@ Vendor configuration snippets use `/usr/lib/FLLM/FLLM.conf.d/`. The package inst
 `/usr/lib/sysusers.d/FLLM.conf` and `/usr/lib/tmpfiles.d/FLLM.conf`. Install and
 upgrade hooks copy legacy vendor defaults and snippets before package replacement,
 without overwriting existing FLLM configuration.
+
+### Translations
+
+`translations/languages.tsv` records the shared Fluff language inventory and
+its KDE catalog names; `translations/regions.tsv` maps all 172 regional choices. The greeter, login settings, virtual keyboard and keyboard
+settings each have a PO catalog for every supported language/script choice,
+with separate Brazilian Portuguese and Swiss German catalogs. Regional aliases use the same
+translated text; Chinese and Punjabi script choices and Serbian Latin remain
+separate. Catalogs are compiled and included by `make fakeroot`.
+
+Run `make check-translations` after changing user-visible strings. It extracts
+current messages and checks all supported catalogs for missing/fuzzy entries,
+valid gettext syntax, matching contexts, placeholders and markup. It needs
+Python 3 and gettext, with no additional Python packages. Edit translations in
+`po/` and `vendor/flufflinux-plasma-keyboard/po/`.
+
+To check actual KDE catalog loading from a staged package, build the small test
+in `tests/translations` and run
+`python3 tests/translations/check-runtime.py fakeroot build-translation-tests/translation-runtime`.
+This exercises language, script and country aliases against the compiled catalogs.

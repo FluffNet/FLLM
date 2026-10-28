@@ -1,0 +1,216 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: xh\n"
+"Language: xh\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Sebenzisa iisetingi zePlasma…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Lungisa inkangeleko…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Sebenzisa iisetingi zePlasma"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Oku kuya kusebenzisa utshintsho lwakho kwezi setingi zePlasma kwisikrini "
+"seFluff Linux Login Manager:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Iisetingi zolwimi nengingqi</item><item>Uyilo lwebhodi "
+"yezitshixo</item><item>Ulungelelwaniso, isikali nendlela "
+"yezikrini</item><item>Ukhetho lweNumLock</item><item>Iisetingi zeefonti "
+"nokuzibonisa</item><item>Isikimu semibala</item><item>Umxholo nobukhulu "
+"besalathisi</item><item>Umxholo wePlasma</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"Iifayile zemixholo neefonti kufuneka zifakwe kwinkqubo yonke ukuze "
+"zibonakale kwisikrini seFluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Sebenzisa"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Buyisela iisetingi ezimiselweyo"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Ukungena ngokuzenzekelayo"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Ngena ngokuzenzekelayo:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "njengomsebenzisi:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "Ngena ngokuzenzekelayo ngomsebenzisi neseshoni ethile"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "Khetha umsebenzisi wokungena ngokuzenzekelayo"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "ngeseshoni:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "Khetha iseshoni yokungena ngokuzenzekelayo"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"Ukungena ngokuzenzekelayo akuvuli iKDE Wallet ngokuzenzekelayo, ngoko iya "
+"kucela ukuba uyivule ngalo lonke ixesha ungena.<nl/><nl/>Ukuphepha oku, "
+"unokuseta igama lokugqitha lesipaji elingenanto. Oku akukhuselekanga kwaye "
+"kufuneka kwenziwe kuphela kwindawo ethembekileyo."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "Vula iisetingi zeKDE Wallet"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Ngena kwakhona ngoko nangoko emva kokuphuma"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Okumiselweyo"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "Umsebenzisi omiselweyo:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Umsebenzisi ongene ekugqibeleni"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "Khetha umsebenzisi omiselweyo oza kubonakala kwisikrini sokungena"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "Iseshoni emiselweyo:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Iseshoni yokugqibela yokungena"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "Khetha iseshoni emiselweyo eza kubonakala kwisikrini sokungena"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Inkangeleko"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "Iwotshi"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "Bonisa iwotshi"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Ifomathi yexesha:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Landela iisetingi zengingqi zexesha zomsebenzisi"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "Iiyure ezingama-24"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "Iiyure ezili-12"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "Uhlobo lomfanekiso ongasemva:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr "Iisetingi azinakugcinwa kuba uvimba wethutyana awukwazanga ukwenziwa."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr "Iisetingi azinakugcinwa kuba uqwalaselo alukwazanga ukuvulwa."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Iisetingi ze-Plasma azinakungqanyaniswa: umsebenzisi 'flufflinuxlogin' "
+"akakho. Jonga ufakelo lwe-Fluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Iisetingi ze-Plasma azinakusetwa kwakhona: umsebenzisi 'flufflinuxlogin' "
+"akakho. Jonga ufakelo lwe-Fluff Linux Login Manager."

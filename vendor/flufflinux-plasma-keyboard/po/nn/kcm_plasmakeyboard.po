@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-03-14 00:46+0000\n"
-"PO-Revision-Date: 2026-04-18 15:34+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
 "Language: nn\n"
@@ -14,9 +14,9 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.1\n"
-"X-Environment: kde\n"
 "X-Accelerator-Marker: &\n"
+"X-Environment: kde\n"
+"X-Generator: Lokalize 26.08.1\n"
 "X-Text-Markup: kde4\n"
 
 #: ui/LocaleSelectorListView.qml:68
@@ -28,14 +28,10 @@ msgid "Filter languages"
 msgstr "Filtrer språk"
 
 #: ui/LocaleSelectorListView.qml:82
-msgid ""
-"No languages selected. The default keyboard layout for the system will be "
-"used."
-msgstr ""
-"Ingen språk er valde. Systemstandard-tastaturoppsettet vert derfor brukt."
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "Ingen språk er valde. Systemstandard-tastaturoppsettet vert derfor brukt."
 
-#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70
-#: ui/main_mediacenter.qml:40
+#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70 ui/main_mediacenter.qml:40
 msgid "Languages"
 msgstr "Språk"
 

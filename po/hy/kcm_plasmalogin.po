@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: hy\n"
+"Language: hy\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Կիրառել Plasma-ի կարգավորումները…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Կարգավորել տեսքը…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Կիրառել Plasma-ի կարգավորումները"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Սա Fluff Linux Login Manager-ի էկրանին կկիրառի Plasma-ի հետևյալ "
+"կարգավորումների ձեր փոփոխությունները."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Լեզվի և տեղայնացման կարգավորումներ</item><item>Ստեղնաշարի "
+"դասավորություններ</item><item>Էկրանների դասավորություն, մասշտաբ և "
+"ուղղություն</item><item>NumLock-ի նախընտրանք</item><item>Տառատեսակների և "
+"դրանց արտապատկերման կարգավորումներ</item><item>Գունային "
+"սխեմա</item><item>Ցուցիչի թեմա և չափ</item><item>Plasma-ի "
+"թեմա</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"Թեմաների և տառատեսակների ֆայլերը պետք է տեղադրվեն ամբողջ համակարգի համար՝ "
+"Fluff Linux Login Manager-ի էկրանին երևալու համար։"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Կիրառել"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Վերականգնել լռելյայն կարգավորումները"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Ինքնաշխատ մուտք"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Ինքնաշխատ մուտք գործել."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "որպես օգտատեր."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "Ինքնաշխատ մուտք գործել նշված օգտատիրոջով և աշխատաշրջանով"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "Ընտրեք օգտատեր ինքնաշխատ մուտքի համար"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "աշխատաշրջանով."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "Ընտրեք աշխատաշրջան ինքնաշխատ մուտքի համար"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"Ինքնաշխատ մուտքը ինքնաշխատ չի ապակողպում KDE Wallet-ը, ուստի ամեն մուտքի "
+"ժամանակ կպահանջվի այն ապակողպել։<nl/><nl/>Դրանից խուսափելու համար կարող եք "
+"դրամապանակի գաղտնաբառը դատարկ թողնել։ Սա անվտանգ չէ և պետք է անել միայն "
+"վստահելի միջավայրում։"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "Բացել KDE Wallet-ի կարգավորումները"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Ելքից անմիջապես հետո նորից մուտք գործել"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Լռելյայն արժեքներ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "Լռելյայն օգտատեր."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Վերջին մուտք գործած օգտատերը"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "Ընտրեք մուտքի էկրանին ցուցադրվող լռելյայն օգտատիրոջը"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "Լռելյայն աշխատաշրջան."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Վերջին մուտքի աշխատաշրջանը"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "Ընտրեք մուտքի էկրանին ցուցադրվող լռելյայն աշխատաշրջանը"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Տեսք"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "Ժամացույց"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "Ցուցադրել ժամացույցը"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Ժամի ձևաչափ."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Հետևել օգտատիրոջ ժամի տեղայնացմանը"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-ժամյա"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-ժամյա"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "Պաստառի տեսակ."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"Հնարավոր չէ պահել կարգավորումները, քանի որ ժամանակավոր պանակը չի ստեղծվել։"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr "Հնարավոր չէ պահել կարգավորումները, քանի որ կազմաձևը չի բացվել։"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Հնարավոր չէ համաժամեցնել Plasma-ի կարգավորումները: 'flufflinuxlogin' "
+"օգտատերը գոյություն չունի։ Ստուգեք Fluff Linux Login Manager-ի տեղադրումը։"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Հնարավոր չէ վերակայել Plasma-ի կարգավորումները: 'flufflinuxlogin' օգտատերը "
+"գոյություն չունի։ Ստուգեք Fluff Linux Login Manager-ի տեղադրումը։"

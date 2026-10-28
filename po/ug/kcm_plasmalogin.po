@@ -27,23 +27,21 @@ msgstr "تەڭشەكنى ساقلىغىلى بولمىدى چۈنكى ۋاقىت
 msgid "Unable to save settings because the config could not be opened."
 msgstr "تەڭشەكنى ساقلىغىلى بولمىدى چۈنكى سەپلىمىنى ئاچقىلى بولمىدى."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasma تەڭشەكنى قەدەمداشلىغىلى بولمىدى چۈنكى «flufflinuxlogin» ئىشلەتكۈچى مەۋجۇت "
-"ئەمەس. Plasma تىزىمغا كىرىشنى ئورناتقانلىقىڭىزنى تەكشۈرۈڭ."
+"Plasma تەڭشەكنى قەدەمداشلىغىلى بولمىدى چۈنكى «flufflinuxlogin» ئىشلەتكۈچى "
+"مەۋجۇت ئەمەس. Plasma تىزىمغا كىرىشنى ئورناتقانلىقىڭىزنى تەكشۈرۈڭ."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasma تەڭشەكنى ئەسلىگە قايتۇرغىلى بولمىدى چۈنكى «flufflinuxlogin» ئىشلەتكۈچى "
-"مەۋجۇت ئەمەس. Plasma تىزىمغا كىرىشنى ئورناتقانلىقىڭىزنى تەكشۈرۈڭ."
+"Plasma تەڭشەكنى ئەسلىگە قايتۇرغىلى بولمىدى چۈنكى «flufflinuxlogin» "
+"ئىشلەتكۈچى مەۋجۇت ئەمەس. Plasma تىزىمغا كىرىشنى ئورناتقانلىقىڭىزنى تەكشۈرۈڭ."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -84,33 +82,31 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma تەڭشەكنى قوللان"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"بۇ Plasma تىزىمغا كىرىش ئېكرانى تۆۋەندىكى Plasma تەڭشىكىنىڭ ئىختىيارى "
-"تاللانمىسىغا تەسىر كۆرسىتىدۇ:"
+"بۇ Fluff Linux Login تىزىمغا كىرىش ئېكرانى تۆۋەندىكى Plasma تەڭشىكىنىڭ "
+"ئىختىيارى تاللانمىسىغا تەسىر كۆرسىتىدۇ:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>تىل ۋە يەرلىك تەڭشەك</item><item>ھەرپتاختا جايلاشتۇرۇش</"
-"item><item>ئېكران رەتلەش، نىسبىتى ۋە يۆنىلىش تەڭشىكى</item><item>NumLock "
-"مايىللىقى</item><item>خەت نۇسخا ۋە خەت نۇسخا شەكىللەندۈرۈش تەڭشىكى settings</"
-"item><item>رەڭ لايىھەسى</item><item>نۇر بەلگە ئۆرنىكى ۋە چوڭلۇقى</"
-"item><item>Plasma ئۆرنەك</item></list></para>"
+"<para><list><item>تىل ۋە يەرلىك تەڭشەك</item><item>ھەرپتاختا "
+"جايلاشتۇرۇش</item><item>ئېكران رەتلەش، نىسبىتى ۋە يۆنىلىش "
+"تەڭشىكى</item><item>NumLock مايىللىقى</item><item>خەت نۇسخا ۋە خەت نۇسخا "
+"شەكىللەندۈرۈش تەڭشىكى settings</item><item>رەڭ لايىھەسى</item><item>نۇر "
+"بەلگە ئۆرنىكى ۋە چوڭلۇقى</item><item>Plasma ئۆرنەك</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -118,7 +114,7 @@ msgid ""
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "ئەسكەرتىش ئۆرنەك ۋە خەت نۇسخا ھۆججىتى چوقۇم پۈتكۈل سىستېما مىقياسىدا "
-"ئورنىتىلغاندا ئاندىن Plasma تىزىمغا كىرىش ئېكرانىدا ئەكس ئېتىدۇ."
+"ئورنىتىلغاندا ئاندىن Fluff Linux Login تىزىمغا كىرىش ئېكرانىدا ئەكس ئېتىدۇ."
 
 #: ui/main.qml:71
 #, kde-format
@@ -141,7 +137,8 @@ msgstr "ئۆزلۈكىدىن تىزىمغا كىر"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "ئۆزلۈكىدىن تىزىمغا كىر:"
 
@@ -181,15 +178,15 @@ msgstr "ئۆزلۈكىدىن تىزىمغا كىرىدىغان جەريانچا�
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "ئۆزلۈكىدىن تىزىمغا كىرىش KDE ھەمياننىڭ قۇلۇپىنى ئۆزلۈكىدىن ئېچىشنى "
-"قوللىمايدۇ، شۇڭا ھەر قېتىم تىزىمغا كىرگەندىن كېيىن قۇلۇپ ئېچىشنى سورايدۇ.<nl/"
-"><nl/>بۇ خىل ئەھۋالدىن ساقلىنىش ئۈچۈن، ھەميانغا بوش ئىم تەڭشىسىڭىز بولىدۇ. "
-"ئەسكەرتىش بوش ئىم بىخەتەر ئەمەس پەقەت ئىشەنچلىك مۇھىتتىلا شۇنداق تەڭشەشكە "
-"بولىدۇ."
+"قوللىمايدۇ، شۇڭا ھەر قېتىم تىزىمغا كىرگەندىن كېيىن قۇلۇپ ئېچىشنى "
+"سورايدۇ.<nl/><nl/>بۇ خىل ئەھۋالدىن ساقلىنىش ئۈچۈن، ھەميانغا بوش ئىم "
+"تەڭشىسىڭىز بولىدۇ. ئەسكەرتىش بوش ئىم بىخەتەر ئەمەس پەقەت ئىشەنچلىك مۇھىتتىلا"
+" شۇنداق تەڭشەشكە بولىدۇ."
 
 #: ui/main.qml:200
 #, kde-format
@@ -239,3 +236,19 @@ msgstr "ئاخىرقى تىزىمغا كىرگەن جەريانچاق"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "تىزىمغا كىرىش ئېكرانىدا كۆرۈنىدىغان كۆڭۈلدىكى جەريانچاق تاللىنىدۇ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "ۋاقىت پىچىمى:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "ئىشلەتكۈچىنىڭ ۋاقىت يەرلىك تەڭشىكىگە ئەگىشىش"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 سائەتلىك"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 سائەتلىك"

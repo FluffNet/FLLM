@@ -126,3 +126,69 @@ msgstr "Aanmelden mislukt"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Bureaubladsessie: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Toetsenbordindelingen konden niet worden toegepast. Selecteer de gebruiker "
+"opnieuw om het nogmaals te proberen."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "De verbinding met de toetsenbordconfiguratiedienst is verbroken."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "De toetsenbordconfiguratie van het systeem is niet beschikbaar."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "De toetsenbordconfiguratie kon niet worden voorbereid."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "De tijdelijke toetsenbordconfiguratie kon niet worden geschreven."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "De tijdelijke toetsenbordconfiguratie kon niet worden opgeslagen."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "KWin kon niet worden geïnformeerd over toetsenbordwijzigingen."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin kon de standaard toetsenbordindeling niet selecteren."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "De toetsenbordindeling kon niet worden gewisseld."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Schermtoetsenbord verbergen"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Schermtoetsenbord tonen"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Wachtwoord verbergen"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Wachtwoord tonen"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Actieve toetsenbordindeling: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Toetsenbordindeling"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Energieopties"

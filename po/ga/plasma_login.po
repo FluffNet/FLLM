@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n < 11 ? "
-"3 : 4\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n < 11 ? 3 : 4\n"
 
 #: ../settings/models/sessionmodel.cpp:77
 #, kde-format
@@ -126,3 +125,70 @@ msgstr "Tá Logáil Isteach ag Teipthe"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Seisiún Deisce: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Níorbh fhéidir leaganacha amach an mhéarchláir a chur i bhfeidhm. Roghnaigh "
+"an t-úsáideoir arís chun triail eile a bhaint as."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Dícheanglaíodh seirbhís chumraíochta an mhéarchláir."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Níl cumraíocht mhéarchlár an chórais ar fáil."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Níorbh fhéidir cumraíocht an mhéarchláir a ullmhú."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Níorbh fhéidir cumraíocht shealadach an mhéarchláir a scríobh."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Níorbh fhéidir cumraíocht shealadach an mhéarchláir a shábháil."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Níorbh fhéidir athruithe an mhéarchláir a chur in iúl do KWin."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr ""
+"Níorbh fhéidir le KWin leagan amach réamhshocraithe an mhéarchláir a roghnú."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Níorbh fhéidir leagan amach an mhéarchláir a athrú."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Folaigh an Méarchlár Scáileáin"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Taispeáin an Méarchlár Scáileáin"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Folaigh an Focal Faire"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Taispeáin an Focal Faire"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Leagan amach gníomhach an mhéarchláir: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Leagan amach an mhéarchláir"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Roghanna cumhachta"

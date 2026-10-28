@@ -34,12 +34,12 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Die Plasma-Einstellungen können nicht synchronisiert werden, da der Benutzer "
-"„flufflinuxlogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation von "
-"Fluff Linux Login Manager."
+"Die Plasma-Einstellungen können nicht synchronisiert werden, da der Benutzer"
+" „flufflinuxlogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation "
+"von Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
@@ -47,8 +47,8 @@ msgid ""
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Die Plasma-Einstellungen können nicht zurückgesetzt werden, da der Benutzer "
-"„flufflinuxlogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation von "
-"Fluff Linux Login Manager."
+"„flufflinuxlogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation "
+"von Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -89,34 +89,32 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma-Einstellungen anwenden"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Hiermit wird der Plasma-Anmeldebildschirm für die Berücksichtigung folgender "
-"Plasma-Einstellungen eingerichtet:"
+"Hiermit wird der Fluff Linux Login-Anmeldebildschirm für die "
+"Berücksichtigung folgender Plasma-Einstellungen eingerichtet:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Sprach- und Regionseinstellungen</"
-"item><item>Tastaturbelegungen</item><item>Einstellungen zur "
-"Bildschirmanordnung, Skalierung und Ausrichtung</item><item>NumLock-"
+"<para><list><item>Sprach- und "
+"Regionseinstellungen</item><item>Tastaturbelegungen</item><item>Einstellungen"
+" zur Bildschirmanordnung, Skalierung und Ausrichtung</item><item>NumLock-"
 "Einstellungen</item><item>Einstellungen zur Schriftart und "
 "Schriftartdarstellung</item><item>Farbschema</item><item>Mauszeigerdesign "
 "und -größe</item><item>Plasma-Design</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -124,7 +122,8 @@ msgid ""
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Beachten Sie, dass Design- und Schriftartendateien global installiert sein "
-"müssen, damit sie im Plasma-Anmeldebildschirm verwendet werden können."
+"müssen, damit sie im Fluff Linux Login-Anmeldebildschirm verwendet werden "
+"können."
 
 #: ui/main.qml:71
 #, kde-format
@@ -147,7 +146,8 @@ msgstr "Automatische Anmeldung"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Automatisch anmelden:"
 
@@ -163,7 +163,8 @@ msgstr "als Benutzer:"
 #, kde-format
 msgid "Automatically log in with a specific user and session"
 msgstr ""
-"Automatisch als ein bestimmter Benutzer mit einer bestimmten Sitzung anmelden"
+"Automatisch als ein bestimmter Benutzer mit einer bestimmten Sitzung "
+"anmelden"
 
 #: ui/main.qml:149
 #, kde-format
@@ -188,8 +189,8 @@ msgstr "Wählen Sie eine Sitzung für das automatische Anmelden aus"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Das automatische Anmelden unterstützt nicht das automatische Entsperren des "
@@ -249,5 +250,21 @@ msgstr "Zuletzt angemeldete Sitzung"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr ""
-"Wählen Sie die Standard-Sitzung aus, die auf dem Anmeldebildschirm angezeigt "
-"werden soll"
+"Wählen Sie die Standard-Sitzung aus, die auf dem Anmeldebildschirm angezeigt"
+" werden soll"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Zeitformat:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Regionale Zeiteinstellung des Benutzers verwenden"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 Stunden"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 Stunden"

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasma-keyboard\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-03-14 00:46+0000\n"
-"PO-Revision-Date: 2026-03-14 10:05+0100\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca@valencia\n"
@@ -28,15 +28,10 @@ msgid "Filter languages"
 msgstr "Filtra idiomes"
 
 #: ui/LocaleSelectorListView.qml:82
-msgid ""
-"No languages selected. The default keyboard layout for the system will be "
-"used."
-msgstr ""
-"No s'ha seleccionat cap idioma. Es farà servir la disposició del teclat "
-"predeterminada del sistema."
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "No s'ha seleccionat cap idioma. Es farà servir la disposició del teclat predeterminada del sistema."
 
-#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70
-#: ui/main_mediacenter.qml:40
+#: ui/LocaleSelectorSidebar.qml:25 ui/main_handset.qml:70 ui/main_mediacenter.qml:40
 msgid "Languages"
 msgstr "Idiomes"
 

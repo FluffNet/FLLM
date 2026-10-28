@@ -30,19 +30,21 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Tókst ekki að samstilla stillingar Plasma þar sem notandinn 'flufflinuxlogin' er "
-"ekki til. Athugaðu uppsetninguna þína á Fluff Linux Login Manager."
+"Tókst ekki að samstilla stillingar Plasma þar sem notandinn "
+"'flufflinuxlogin' er ekki til. Athugaðu uppsetninguna þína á Fluff Linux "
+"Login Manager."
 
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Tókst ekki að endurstilla stillingar Plasma þar sem notandinn 'flufflinuxlogin' "
-"er ekki til. Athugaðu uppsetninguna þína á Fluff Linux Login Manager."
+"Tókst ekki að endurstilla stillingar Plasma þar sem notandinn "
+"'flufflinuxlogin' er ekki til. Athugaðu uppsetninguna þína á Fluff Linux "
+"Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -83,48 +85,49 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Virkja stillingar Plasma"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Þetta mun láta innskráningarskjá Plasma endurspegla sérstillingar þínar á "
-"eftirfarandi stillingum Plasma:"
+"Þetta mun láta innskráningarskjá Fluff Linux Login endurspegla sérstillingar"
+" þínar á eftirfarandi stillingum Plasma:"
 
 #: ui/main.qml:66
-#, fuzzy, kde-kuit-format
+#, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
-#| "<para><list><item>Color scheme</item><item>Cursor theme and size</"
-#| "item><item>Font and font rendering</item><item>NumLock preference</"
-#| "item><item>Plasma theme</item><item>Scaling DPI</item><item>Screen "
-#| "configuration</item><item>Keyboard layouts</item></list></para>"
+#| "<para><list><item>Color scheme</item><item>Cursor theme and "
+#| "size</item><item>Font and font rendering</item><item>NumLock "
+#| "preference</item><item>Plasma theme</item><item>Scaling "
+#| "DPI</item><item>Screen configuration</item><item>Keyboard "
+#| "layouts</item></list></para>"
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>Litastef</item><item>Bendilþema og stærð</item><item>Letur "
-"og myndgerð leturs</item><item>Kjörstilling NumLock</item><item>Plasma-þema</"
-"item><item>Kvörðun PÁT/DPI</item><item>Skjástillingar</"
-"item><item>Framsetning lyklaborðs</item></list></para>"
+"<para><list><item>Litastef</item><item>Bendilþema og stærð</item><item>Letur"
+" og myndgerð leturs</item><item>Kjörstilling NumLock</item><item>Plasma-"
+"þema</item><item>Kvörðun "
+"PÁT/DPI</item><item>Skjástillingar</item><item>Framsetning "
+"lyklaborðs</item></list></para>"
 
 #: ui/main.qml:67
-#, fuzzy, kde-format
+#, kde-format
 #| msgid ""
-#| "Please note that theme files must be installed globally to be reflected "
-#| "on the Fluff Linux Login Manager screen."
+#| "Please note that theme files must be installed globally to be reflected on "
+#| "the Fluff Linux Login Manager screen."
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Athugaðu að þemaskrár verða að vera settar upp fyrir allt kerfið svo þær "
-"geti haft áhrif á innskráningarskjá Plasma."
+"geti haft áhrif á innskráningarskjá Fluff Linux Login."
 
 #: ui/main.qml:71
 #, kde-format
@@ -145,16 +148,17 @@ msgid "Auto-login"
 msgstr "Sjálfvirk innskráning"
 
 #: ui/main.qml:89
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@option:check"
 #| msgid "Automatically log in:"
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Skrá sjálfkrafa inn:"
 
 #: ui/main.qml:103
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
 #| "@label:listbox, the following combobox selects the user to log in "
 #| "automatically"
@@ -165,21 +169,23 @@ msgctxt ""
 msgid "as user:"
 msgstr "sem notandi:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:127
 #, kde-format
 msgid "Automatically log in with a specific user and session"
-msgstr ""
+msgstr "Skrá inn sjálfkrafa með tilteknum notanda og setu"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:149
 #, kde-format
 msgid "Select a user for automatic log in"
-msgstr ""
+msgstr "Veldu notanda fyrir sjálfvirka innskráningu"
 
 #: ui/main.qml:161
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt ""
-#| "@label:listbox, the following combobox selects the session that is "
-#| "started automatically"
+#| "@label:listbox, the following combobox selects the session that is started "
+#| "automatically"
 #| msgid "with session:"
 msgctxt ""
 "@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
@@ -187,30 +193,31 @@ msgctxt ""
 msgid "with session:"
 msgstr "með setu:"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:183
 #, kde-format
 msgid "Select a session for automatic log in"
-msgstr ""
+msgstr "Veldu setu fyrir sjálfvirka innskráningu"
 
 #: ui/main.qml:195
-#, fuzzy, kde-kuit-format
+#, kde-kuit-format
 #| msgctxt "@info"
 #| msgid ""
-#| "Auto-login does not support unlocking your KDE Wallet automatically, so "
-#| "it will ask you to unlock it every time you log in.    <nl/><nl/>    To "
-#| "avoid this, you can change the wallet to have a blank password. Note that "
-#| "this is insecure and should only be done in a trusted environment."
+#| "Auto-login does not support unlocking your KDE Wallet automatically, so it "
+#| "will ask you to unlock it every time you log in.    <nl/><nl/>    To avoid "
+#| "this, you can change the wallet to have a blank password. Note that this is "
+#| "insecure and should only be done in a trusted environment."
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "Sjálfvirk innskráning styður ekki að aflæsa KDE-veskinu þínu sjálfkrafa, "
 "þannig að spurt verður um aflæsingu á því í hvert skipti sem skráð er inn. "
-"<nl/><nl/>Til að koma í veg fyrir þetta er hægt að láta veskið vera með tómt "
-"lykilorð. Slíkt er hinsvegar óöruggt og ætti ekki að gera nema í alveg "
+"<nl/><nl/>Til að koma í veg fyrir þetta er hægt að láta veskið vera með tómt"
+" lykilorð. Slíkt er hinsvegar óöruggt og ætti ekki að gera nema í alveg "
 "öruggu umhverfi."
 
 #: ui/main.qml:200
@@ -231,7 +238,7 @@ msgid "Defaults"
 msgstr "Sjálfgefin gildi"
 
 #: ui/main.qml:227
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default user:"
 msgid "Default user:"
@@ -243,13 +250,14 @@ msgctxt "@option:radio"
 msgid "Last logged-in user"
 msgstr "Síðast innskráður notandi"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:295
 #, kde-format
 msgid "Select the default user to be shown at the login screen"
-msgstr ""
+msgstr "Veldu sjálfgefinn notanda sem birtist á innskráningarskjánum"
 
 #: ui/main.qml:303
-#, fuzzy, kde-format
+#, kde-format
 #| msgctxt "@label"
 #| msgid "Default session:"
 msgid "Default session:"
@@ -261,7 +269,24 @@ msgctxt "@option:radio"
 msgid "Last logged-in session"
 msgstr "Síðasta innskráða seta"
 
+#. FLLM translation draft; native-speaker review welcome.
 #: ui/main.qml:369
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
-msgstr ""
+msgstr "Veldu sjálfgefna setu sem birtist á innskráningarskjánum"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Tímasnið:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Fylgja svæðisstillingum notanda fyrir tíma"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 klukkustundir"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 klukkustundir"

@@ -34,11 +34,12 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "No s'ha pogut sincronitzar la configuració del Plasma perquè l'usuari "
-"«flufflinuxlogin» no existeix. Comproveu la instal·lació del Fluff Linux Login Manager."
+"«flufflinuxlogin» no existeix. Comproveu la instal·lació del Fluff Linux "
+"Login Manager."
 
 #: kcm.cpp:269
 msgid ""
@@ -46,7 +47,8 @@ msgid ""
 "exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "No s'ha pogut reinicialitzar la configuració del Plasma perquè l'usuari "
-"«flufflinuxlogin» no existeix. Comproveu la instal·lació del Fluff Linux Login Manager."
+"«flufflinuxlogin» no existeix. Comproveu la instal·lació del Fluff Linux "
+"Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -87,34 +89,32 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Aplica l'arranjament del Plasma"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Això farà que la pantalla d'inici de sessió del Plasma assumeixi la "
-"personalització de la configuració següent del Plasma:"
+"Això farà que la pantalla d'inici de sessió del Fluff Linux Login assumeixi "
+"la personalització de la configuració següent del Plasma:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
 "<para><list><item>Idioma i configuració regional</item><item>Disposicions "
 "del teclat</item><item>Configuració de l'arranjament de la pantalla, escala "
 "i orientació</item><item>Preferència de la tecla de fixació de teclat "
-"numèric</item><item>Configuració i renderització de la lletra</"
-"item><item>Esquema de color</item><item>Tema i mida de cursor</"
-"item><item>Tema del Plasma</item></list></para>"
+"numèric</item><item>Configuració i renderització de la "
+"lletra</item><item>Esquema de color</item><item>Tema i mida de "
+"cursor</item><item>Tema del Plasma</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -122,7 +122,8 @@ msgid ""
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Cal tenir en compte que els fitxers de temes i lletres s'han d'instal·lar "
-"globalment perquè els assumeixi la pantalla d'inici de sessió del Plasma."
+"globalment perquè els assumeixi la pantalla d'inici de sessió del Fluff "
+"Linux Login."
 
 #: ui/main.qml:71
 #, kde-format
@@ -145,7 +146,8 @@ msgstr "Inici de sessió automàtic"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Inicia la sessió automàticament:"
 
@@ -185,15 +187,15 @@ msgstr "Seleccioneu una per a l'inici de sessió automàtic"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "L'inici automàtic de la sessió no permet desbloquejar automàticament la "
-"vostra cartera KDE, per tant, se us demanarà desbloquejar-la cada vegada que "
-"inicieu la sessió.<nl/><nl/>Per a evitar-ho, podeu canviar la cartera perquè "
-"tingui una contrasenya en blanc. Tingueu en compte que això és insegur i "
-"només s'hauria de fer en un entorn de confiança."
+"vostra cartera KDE, per tant, se us demanarà desbloquejar-la cada vegada que"
+" inicieu la sessió.<nl/><nl/>Per a evitar-ho, podeu canviar la cartera "
+"perquè tingui una contrasenya en blanc. Tingueu en compte que això és "
+"insegur i només s'hauria de fer en un entorn de confiança."
 
 #: ui/main.qml:200
 #, kde-format
@@ -247,3 +249,19 @@ msgid "Select the default session to be shown at the login screen"
 msgstr ""
 "Seleccioneu la sessió predeterminada que es mostrarà a la pantalla d'inici "
 "de sessió"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Format de l'hora:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Segueix la configuració regional de l'hora de l'usuari"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 hores"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 hores"

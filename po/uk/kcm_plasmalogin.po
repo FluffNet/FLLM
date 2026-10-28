@@ -14,8 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Lokalize 25.12.1\n"
 
 #: kcm.cpp:78
@@ -28,16 +27,17 @@ msgstr ""
 #: kcm.cpp:139
 msgid "Unable to save settings because the config could not be opened."
 msgstr ""
-"Не вдалося зберегти параметри, оскільки не вдалося відкрити файл налаштувань."
+"Не вдалося зберегти параметри, оскільки не вдалося відкрити файл "
+"налаштувань."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Не вдалося синхронізувати параметри Плазми, оскільки запису користувач "
-"«flufflinuxlogin» не існує. Будь ласка, перевірте встановлені компоненти Plasma "
-"Login."
+"«flufflinuxlogin» не існує. Будь ласка, перевірте встановлені компоненти "
+"Plasma Login."
 
 #: kcm.cpp:269
 msgid ""
@@ -87,33 +87,31 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Застосування параметрів Плазми"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"Позначення цього пункту призведе до показу на екрані входу до системи Плазми "
-"таких вказаних вами параметрів Плазми:"
+"Позначення цього пункту призведе до показу на екрані входу до системи Плазми"
+" таких вказаних вами параметрів Плазми:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>параметрів мови і локалі</item><item>розкладки клавіатури</"
-"item><item>упорядкування екранів, параметри масштабування та орієнтації</"
-"item><item>налаштування NumLock</item><item>параметри шрифту та обробки "
-"шрифтів</item><item>схему кольорів</item><item>тему та розмір вказівника</"
-"item><item>тему Плазми</item></list></para>"
+"<para><list><item>параметрів мови і локалі</item><item>розкладки "
+"клавіатури</item><item>упорядкування екранів, параметри масштабування та "
+"орієнтації</item><item>налаштування NumLock</item><item>параметри шрифту та "
+"обробки шрифтів</item><item>схему кольорів</item><item>тему та розмір "
+"вказівника</item><item>тему Плазми</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
@@ -121,7 +119,8 @@ msgid ""
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Будь ласка, зауважте, що файли теми і шрифтів має бути встановлено на "
-"загальносистемному рівні для відтворення на сторінці входу до системи Плазми."
+"загальносистемному рівні для відтворення на сторінці входу до системи "
+"Плазми."
 
 #: ui/main.qml:71
 #, kde-format
@@ -144,7 +143,8 @@ msgstr "Автоматичний вхід"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Автоматично увійти:"
 
@@ -185,15 +185,15 @@ msgstr "Виберіть сеанс для автоматичного входу
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "У засобі автоматичного входу до системи не передбачено підтримки "
 "автоматичного розблокування вашої Торбинки KDE, тому він проситиме вас "
-"розблокувати Торбинку кожного разу, коли ви входите до системи.<nl/><nl/>Щоб "
-"уникнути цього, ви можете змінити пароль до торбинки на порожній. Зауважте, "
-"що це погіршить умови захисту. Так слід робити лише у надійному середовищі."
+"розблокувати Торбинку кожного разу, коли ви входите до системи.<nl/><nl/>Щоб"
+" уникнути цього, ви можете змінити пароль до торбинки на порожній. Зауважте,"
+" що це погіршить умови захисту. Так слід робити лише у надійному середовищі."
 
 #: ui/main.qml:200
 #, kde-format
@@ -243,3 +243,19 @@ msgstr "Останні сеанс входу"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "Виберіть типовий сеанс, який буде показано на сторінці входу"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Формат часу:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Використовувати локаль часу користувача"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-годинний"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-годинний"

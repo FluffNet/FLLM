@@ -26,23 +26,17 @@ msgstr "無法儲存設定，因為有暫存目錄無法建立。"
 msgid "Unable to save settings because the config could not be opened."
 msgstr "無法儲存設定，因為設定檔案無法開啟。"
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
-msgstr ""
-"無法同步 Plasma 設定，因為 'flufflinuxlogin' 使用者不存在。請確定您的 Plasma 登入"
-"畫面的安裝。"
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr "無法同步 Plasma 設定，因為 'flufflinuxlogin' 使用者不存在。請確定您的 Plasma 登入畫面的安裝。"
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
 "exist. Please check your Fluff Linux Login Manager install."
-msgstr ""
-"無法重設 Plasma 設定，因為 'flufflinuxlogin' 使用者不存在。請確定您的 Plasma 登入"
-"畫面的安裝。"
+msgstr "無法重設 Plasma 設定，因為 'flufflinuxlogin' 使用者不存在。請確定您的 Plasma 登入畫面的安裝。"
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -83,38 +77,34 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "套用 Plasma 設定"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
-msgstr "這將會使 Plasma 登入畫面反映您對以下 Plasma 設定的自訂："
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr "這將會使 Fluff Linux Login 登入畫面反映您對以下 Plasma 設定的自訂："
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
-"<para><list><item>語言與地域設定</item><item>鍵盤佈局</item><item>螢幕配置、"
-"縮放與方向設定</item><item>NumLock 偏好設定</item><item>字型與字型算繪設定</"
-"item><item>配色方案</item><item>游標主題與大小</item><item>Plasma 主題</"
-"item></list></para>"
+"<para><list><item>語言與地域設定</item><item>鍵盤佈局</item><item>螢幕配置、縮放與方向設定</item><item>NumLock"
+" "
+"偏好設定</item><item>字型與字型算繪設定</item><item>配色方案</item><item>游標主題與大小</item><item>Plasma"
+" 主題</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
-msgstr ""
-"請注意，主題與字型必須要以全域安裝（不能只安裝在目前使用者）才能套用在 "
-"Plasma 登入畫面上。"
+msgstr "請注意，主題與字型必須要以全域安裝（不能只安裝在目前使用者）才能套用在 Fluff Linux Login 登入畫面上。"
 
 #: ui/main.qml:71
 #, kde-format
@@ -137,7 +127,8 @@ msgstr "自動登入"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "自動登入："
 
@@ -177,13 +168,12 @@ msgstr "選擇要自動登入的工作階段"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
-"自動登入不支援自動解鎖 KDE 錢包，因此每次登入後它都會要求解鎖。<nl/><nl/>將錢"
-"包密碼改為空白可以防止它每次登入都要求解鎖。但請注意這是不安全的，並請只在可"
-"信任的環境中這樣做。"
+"自動登入不支援自動解鎖 KDE "
+"錢包，因此每次登入後它都會要求解鎖。<nl/><nl/>將錢包密碼改為空白可以防止它每次登入都要求解鎖。但請注意這是不安全的，並請只在可信任的環境中這樣做。"
 
 #: ui/main.qml:200
 #, kde-format
@@ -233,3 +223,19 @@ msgstr "上次使用的工作階段"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "選擇登入畫面要預設顯示的工作階段"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "時間格式："
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "依照使用者的時間地區設定"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 小時制"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 小時制"

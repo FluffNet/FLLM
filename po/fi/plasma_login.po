@@ -126,3 +126,69 @@ msgstr "Kirjautuminen epäonnistui"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "Työpöytäistunto: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Näppäimistöasettelujen käyttöönotto epäonnistui. Yritä uudelleen "
+"valitsemalla käyttäjä uudestaan."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Yhteys näppäimistön määrityspalveluun katkesi."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Järjestelmän näppäimistömääritystä ei ole saatavilla."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Näppäimistömäärityksen valmistelu epäonnistui."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Väliaikaisen näppäimistömäärityksen kirjoittaminen epäonnistui."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Väliaikaisen näppäimistömäärityksen tallentaminen epäonnistui."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Näppäimistömuutoksista ilmoittaminen KWinille epäonnistui."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin ei voinut valita oletusnäppäimistöasettelua."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Näppäimistöasettelun vaihtaminen epäonnistui."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Piilota näyttönäppäimistö"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Näytä näyttönäppäimistö"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Piilota salasana"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Näytä salasana"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Aktiivinen näppäimistöasettelu: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Näppäimistöasettelu"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Virtavalinnat"

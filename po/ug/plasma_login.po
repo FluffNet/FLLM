@@ -127,3 +127,69 @@ msgstr "تىزىمغا كىرەلمىدى"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "ئۈستەلئۈستى جەريانچاق: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"ھەرپتاختا ئورۇنلاشتۇرۇشلىرىنى قوللانغىلى بولمىدى. قايتا سىناش ئۈچۈن "
+"ئىشلەتكۈچىنى قايتا تاللاڭ."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "ھەرپتاختا سەپلىمە مۇلازىمىتىنىڭ ئۇلىنىشى ئۈزۈلدى."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "سىستېمىنىڭ ھەرپتاختا سەپلىمىسىنى ئىشلەتكىلى بولمايدۇ."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "ھەرپتاختا سەپلىمىسىنى تەييارلىغىلى بولمىدى."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "ۋاقىتلىق ھەرپتاختا سەپلىمىسىنى يازغىلى بولمىدى."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "ۋاقىتلىق ھەرپتاختا سەپلىمىسىنى ساقلىغىلى بولمىدى."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "ھەرپتاختا ئۆزگىرىشلىرىنى KWin غا ئۇقتۇرغىلى بولمىدى."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin كۆڭۈلدىكى ھەرپتاختا ئورۇنلاشتۇرۇشىنى تاللىيالمىدى."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "ھەرپتاختا ئورۇنلاشتۇرۇشىنى ئالماشتۇرغىلى بولمىدى."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "ئېكران ھەرپتاختىسىنى يوشۇر"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "ئېكران ھەرپتاختىسىنى كۆرسەت"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "ئىمنى يوشۇر"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "ئىمنى كۆرسەت"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "ئاكتىپ ھەرپتاختا ئورۇنلاشتۇرۇشى: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "ھەرپتاختا ئورۇنلاشتۇرۇشى"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "توك مەنبە تاللانمىلىرى"

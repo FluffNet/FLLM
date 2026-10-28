@@ -30,16 +30,14 @@ msgstr ""
 "Impossibile salvare le impostazioni perché non è stato possibile aprire il "
 "file di configurazione."
 
-#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
-"not exist. Please check your Fluff Linux Login Manager install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Impossibile sincronizzare le impostazioni di Plasma perché l'utente "
 "«flufflinuxlogin» non esiste. Verifica l'installazione di Accesso a Plasma."
 
-#, fuzzy
 #: kcm.cpp:269
 msgid ""
 "Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
@@ -87,25 +85,24 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Applica le impostazioni Plasma"
 
-#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
-"following Plasma settings:"
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
 msgstr ""
-"In questo modo la schermata di accesso a Plasma rifletterà le tue "
-"personalizzazioni alle seguenti impostazioni di Plasma:"
+"In questo modo la schermata di accesso a Fluff Linux Login rifletterà le tue"
+" personalizzazioni alle seguenti impostazioni di Plasma:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
-"<para><list><item>Language and locale settings</item><item>Keyboard layouts</"
-"item><item>Screen arrangement, scale, and orientation settings</"
-"item><item>NumLock preference</item><item>Font and font rendering settings</"
-"item><item>Color scheme</item><item>Cursor theme and size</item><item>Plasma "
-"theme</item></list></para>"
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
 msgstr ""
 "<para><list><item>Lingua e impostazioni locali</item><item>Disposizioni "
 "tastiera</item><item>Impostazioni di disposizione, scala e orientazione "
@@ -113,16 +110,15 @@ msgstr ""
 "caratteri e resa caratteri</item><item>Schema di colori</item><item>Tema e "
 "dimensione cursore</item><item>Tema di Plasma</item></list></para>"
 
-#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
 "reflected on the Fluff Linux Login Manager screen."
 msgstr ""
-"Nota che, affinché siano riproposti nella schermata di accesso a Plasma, i "
-"file del tema e del tipo di carattere devono essere installati a livello "
-"globale."
+"Nota che, affinché siano riproposti nella schermata di accesso a Fluff Linux"
+" Login, i file del tema e del tipo di carattere devono essere installati a "
+"livello globale."
 
 #: ui/main.qml:71
 #, kde-format
@@ -145,7 +141,8 @@ msgstr "Accesso automatico"
 #: ui/main.qml:89
 #, kde-format
 msgctxt ""
-"part of a sentence: 'Automatically log in [as user: foo / with session: bar]'"
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
 msgid "Automatically log in:"
 msgstr "Accedi automaticamente:"
 
@@ -185,15 +182,16 @@ msgstr "Seleziona una sessione per l'accesso automatico"
 msgctxt "@info"
 msgid ""
 "Auto-login does not support unlocking your KDE Wallet automatically, so it "
-"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you "
-"can change the wallet to have a blank password. Note that this is insecure "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
 "and should only be done in a trusted environment."
 msgstr ""
 "L'accesso automatico non supporta lo sblocco automatico del tuo Portafoglio "
-"KDE, pertanto ti verrà chiesto di sbloccarlo ogni volta che accedi.<nl/><nl/"
-">Per evitare questo comportamento, puoi modificare il portafoglio in modo da "
-"avere una password vuota. Nota che questa operazione non è sicura e deve "
-"essere eseguita soltanto all'interno di un ambiente affidabile."
+"KDE, pertanto ti verrà chiesto di sbloccarlo ogni volta che "
+"accedi.<nl/><nl/>Per evitare questo comportamento, puoi modificare il "
+"portafoglio in modo da avere una password vuota. Nota che questa operazione "
+"non è sicura e deve essere eseguita soltanto all'interno di un ambiente "
+"affidabile."
 
 #: ui/main.qml:200
 #, kde-format
@@ -244,3 +242,19 @@ msgstr "Ultima sessione di accesso"
 msgid "Select the default session to be shown at the login screen"
 msgstr ""
 "Seleziona la sessione predefinita da mostrare nella schermata di accesso"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Formato dell'ora:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Segui le impostazioni locali dell'ora dell'utente"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 ore"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 ore"

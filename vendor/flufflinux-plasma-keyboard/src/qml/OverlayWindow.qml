@@ -145,7 +145,7 @@ InputPanelWindow {
             // TODO: Implement emoji list view
             Text {
                 anchors.centerIn: parent
-                text: "Emoji picker (not implemented)"
+                text: i18n("Emoji picker (not implemented)")
             }
         }
     }
@@ -160,7 +160,7 @@ InputPanelWindow {
             // This is a placeholder, for potential preview UI or candidate list maybe? Maybe not.
             Text {
                 anchors.centerIn: parent
-                text: "Text expansion preview"
+                text: i18n("Text expansion preview")
             }
         }
     }
