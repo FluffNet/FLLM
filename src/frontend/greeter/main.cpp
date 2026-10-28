@@ -37,6 +37,7 @@ public:
     explicit LoginGreeter(KeyboardController *keyboard, QObject *parent = nullptr)
         : QObject(parent)
         , m_engine(PlasmaQuick::globalEngine())
+        , m_keyboard(keyboard)
     {
         KLocalization::setupLocalizedContext(m_engine.get());
         const auto systemLanguages = KLocalizedString::languages();
@@ -92,11 +93,22 @@ private:
         window->setResizeMode(QQuickView::SizeRootObjectToView);
 
         window->setSource(QUrl("qrc:/qt/qml/org/kde/plasma/login/Main.qml"));
-        window->show();
+        // Construct QML first so GreeterState selects the initial account, but
+        // do not map a system-language frame before that account is resolved.
+        const auto showWhenLocalized = [this, window] {
+            if (window->isVisible() || !m_keyboard->localeResolved()) return;
+            qInfo() << "Showing localized greeter:" << m_engine->uiLanguage()
+                    << "date locale:" << m_keyboard->dateLocale()
+                    << "direction:" << QGuiApplication::layoutDirection();
+            window->show();
+        };
+        connect(m_keyboard, &KeyboardController::changed, window, showWhenLocalized, Qt::QueuedConnection);
+        QMetaObject::invokeMethod(window, showWhenLocalized, Qt::QueuedConnection);
     }
 
     static bool s_testMode;
     std::shared_ptr<QQmlEngine> m_engine;
+    KeyboardController *m_keyboard;
 };
 
 bool LoginGreeter::s_testMode = false;

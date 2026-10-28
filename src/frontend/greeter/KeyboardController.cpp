@@ -262,7 +262,8 @@ void KeyboardController::switchLayout(int index)
 void KeyboardController::fail(const QString &reason)
 {
     m_timeout.stop();
-    // A failed lookup may now show the system locale; never show it speculatively.
+    // Resolve language and direction too when the initial lookup fails.
+    if (!m_localeResolved) emit languageRequested({});
     m_localeResolved = true;
     m_ready = false;
     m_applying = false;
