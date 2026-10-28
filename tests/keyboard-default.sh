@@ -29,8 +29,16 @@ cmp "$work/original" "$work/alice/.config/kwinrc.pre-fllm-keyboard"
 grep -q 'Keep = yes' "$work/alice/.config/kwinrc"
 grep -q 'org.kde.plasma.keyboard.desktop' "$work/alice/.config/kwinrc"
 grep -q 'org.kde.plasma.keyboard.desktop' "$work/etc/xdg/kwinrc"
+grep -q 'org.kde.plasma.keyboard.desktop' "$work/etc/skel/.config/kwinrc"
 [ ! -e "$work/system/.config" ]
 printf '[Wayland]\nInputMethod=user-choice.desktop\n' > "$work/alice/.config/kwinrc"
 fllm_set_default_keyboard "$work"
 grep -q user-choice.desktop "$work/alice/.config/kwinrc"
+# An already-migrated installation must receive skel without resetting users.
+rm "$work/var/lib/FLLM/default-keyboard-skel-v1"
+printf '[Other]\nKeep=yes\n' > "$work/etc/skel/.config/kwinrc"
+fllm_set_default_keyboard "$work"
+grep -q user-choice.desktop "$work/alice/.config/kwinrc"
+grep -q 'Keep = yes' "$work/etc/skel/.config/kwinrc"
+grep -q 'org.kde.plasma.keyboard.desktop' "$work/etc/skel/.config/kwinrc"
 printf 'PASS: existing account migration, backup, unrelated settings, new-account default and later choices.\n'

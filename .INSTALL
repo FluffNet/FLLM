@@ -275,13 +275,16 @@ pre_upgrade() { pre_install; }
 fllm_set_default_keyboard() {
     local root="${1:-}" marker home name password uid gid gecos shell minimum
     marker="$root/var/lib/FLLM/default-keyboard-v1"
-    [ -f "$marker" ] && return 0
     local keyboard=/usr/share/applications/org.kde.plasma.keyboard.desktop
+    # Separate migration so installations with the original marker get skel too.
+    if [ ! -f "$root/var/lib/FLLM/default-keyboard-skel-v1" ]; then
+        mkdir -p "$root/etc/skel/.config" "$root/var/lib/FLLM" || return 1
+        kwriteconfig6 --file "$root/etc/skel/.config/kwinrc" --group Wayland --key InputMethod "$keyboard" || return 1
+        touch "$root/var/lib/FLLM/default-keyboard-skel-v1" || return 1
+    fi
+    [ -f "$marker" ] && return 0
     mkdir -p "$root/etc/xdg" || return 1
     kwriteconfig6 --file "$root/etc/xdg/kwinrc" --group Wayland --key InputMethod "$keyboard" || return 1
-    if [ -f "$root/etc/skel/.config/kwinrc" ]; then
-        kwriteconfig6 --file "$root/etc/skel/.config/kwinrc" --group Wayland --key InputMethod "$keyboard" || return 1
-    fi
     minimum=$(awk '$1 == "UID_MIN" { print $2; exit }' "$root/etc/login.defs" 2>/dev/null)
     minimum=${minimum:-1000}
     while IFS=: read -r name password uid gid gecos home shell; do
