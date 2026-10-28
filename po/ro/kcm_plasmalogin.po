@@ -31,19 +31,21 @@ msgstr ""
 "Configurările nu pot fi salvate deoarece fișierul cu configurări nu a putut "
 "fi deschis."
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Configurările Plasma nu pot fi sincronizate deoarece utilizatorul "
 "„plasmalogin” nu există. Verificați corectitudinea instalării Autentificării "
 "Plasma."
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Configurările Plasma nu pot fi reinițializate deoarece utilizatorul "
 "„plasmalogin” nu există. Verificați corectitudinea instalării Autentificării "
@@ -88,10 +90,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Aplică configurările Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Aceasta va face ca ecranul de autentificare Plasma să reflecte modificările "
@@ -123,10 +126,10 @@ msgstr ""
 #, fuzzy, kde-format
 #| msgid ""
 #| "Please note that theme files must be installed globally to be reflected "
-#| "on the Plasma login screen."
+#| "on the Fluff Linux Login Manager screen."
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Rețineți că fișierele de tematică trebuiesc instalate global pentru a fi "
 "reflectate pe ecranul de autentificare Plasma."

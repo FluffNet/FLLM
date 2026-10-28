@@ -106,8 +106,8 @@ msgstr "Slå av"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Annet …"
+msgid "Other User…"
+msgstr "Annen bruker…"
 
 #: qml/Main.qml:315
 #, kde-format

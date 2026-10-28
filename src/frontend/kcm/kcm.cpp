@@ -79,7 +79,7 @@ void PlasmaLoginKcm::save()
         return;
     }
 
-    const QString tempFileName = tempDir.path() + QLatin1String("/plasmalogin.conf");
+    const QString tempFileName = tempDir.path() + QLatin1String("/FLLM.conf");
     KConfig tempConfig(tempFileName, KConfig::SimpleConfig);
 
     // Write our config
@@ -117,7 +117,7 @@ void PlasmaLoginKcm::save()
 
             QUrl adjustedUri = QUrl();
             adjustedUri.setScheme(QStringLiteral("file"));
-            adjustedUri.setPath(KUser("plasmalogin").homeDir() + "/wallpapers/" + imageUri.fileName());
+            adjustedUri.setPath(KUser("flufflinuxlogin").homeDir() + "/wallpapers/" + imageUri.fileName());
             adjustedUri.setFragment(imageUri.fragment());
             imageWallpaperGroup.group("General").writeEntry("Image", adjustedUri);
         }
@@ -209,9 +209,9 @@ QVariantMap PlasmaLoginKcm::syncWallpaper(const QUrl &imageUri)
 
 void PlasmaLoginKcm::synchronizeSettings()
 {
-    if (KUser("plasmalogin").homeDir().isEmpty()) {
+    if (KUser("flufflinuxlogin").homeDir().isEmpty()) {
         Q_EMIT errorOccurred(QString::fromUtf8(
-            kli18n("Unable to synchronise Plasma settings because the 'plasmalogin' user does not exist. Please check your Plasma Login install.")
+            kli18n("Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does not exist. Please check your Fluff Linux Login Manager install.")
                 .untranslatedText()));
         return;
     }
@@ -264,9 +264,9 @@ void PlasmaLoginKcm::synchronizeSettings()
 
 void PlasmaLoginKcm::resetSynchronizedSettings()
 {
-    if (KUser("plasmalogin").homeDir().isEmpty()) {
+    if (KUser("flufflinuxlogin").homeDir().isEmpty()) {
         Q_EMIT errorOccurred(
-            QString::fromUtf8(kli18n("Unable to reset Plasma settings because the 'plasmalogin' user does not exist. Please check your Plasma Login install.")
+            QString::fromUtf8(kli18n("Unable to reset Plasma settings because the 'flufflinuxlogin' user does not exist. Please check your Fluff Linux Login Manager install.")
                                   .untranslatedText()));
         return;
     }

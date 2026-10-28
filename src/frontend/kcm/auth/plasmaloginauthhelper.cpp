@@ -38,14 +38,14 @@ static const QFile::Permissions standardPermissions = QFile::ReadOwner | QFile::
 static const QFile::Permissions standardDirectoryPermissions = QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner | QFile::ReadGroup | QFile::ExeGroup | QFile::ReadOther | QFile::ExeOther;
 
 /*
- * Return the plasmalogin user path
+ * Return the flufflinuxlogin user path
  */
 static std::optional<QString> plasmaloginUserHomeDir()
 {
     // we have to check with QString and isEmpty() instead of QDir and exists()
     // because QDir returns "." and true for exists() in the case of a
     // non-existent user
-    const QString plasmaloginHomeDirPath = KUser("plasmalogin").homeDir();
+    const QString plasmaloginHomeDirPath = KUser("flufflinuxlogin").homeDir();
     if (plasmaloginHomeDirPath.isEmpty()) {
         return std::nullopt;
     } else {
@@ -56,9 +56,9 @@ static std::optional<QString> plasmaloginUserHomeDir()
 template<typename Func>
 static bool runAsPlasmaLoginUser(Func function)
 {
-    KUser user("plasmalogin");
+    KUser user("flufflinuxlogin");
     if (!user.isValid()) {
-        qWarning() << "Could not find plasmalogin user";
+        qWarning() << "Could not find flufflinuxlogin user";
         return false;
     }
     pid_t pid = fork();
@@ -150,23 +150,23 @@ static bool adjustOwnershipRecursively(int dirFd, uid_t uid, gid_t gid, const QS
 bool PlasmaLoginAuthHelper::adjustPermissionsFromPlasma6_6()
 {
     // Plasma 6.6 ran some things as root. For 6.7 onwards we run them as the
-    // plasmalogin user, so upgraded installations may need ownership repaired.
-    KUser user(QStringLiteral("plasmalogin"));
+    // flufflinuxlogin user, so upgraded installations may need ownership repaired.
+    KUser user(QStringLiteral("flufflinuxlogin"));
     if (!user.isValid()) {
-        qWarning() << "Could not find plasmalogin user";
+        qWarning() << "Could not find flufflinuxlogin user";
         return false;
     }
 
     const QString homeDirPath = user.homeDir();
     if (homeDirPath.isEmpty()) {
-        qWarning() << "Could not determine home directory for plasmalogin user";
+        qWarning() << "Could not determine home directory for flufflinuxlogin user";
         return false;
     }
 
     const QByteArray homeDirPathUtf8 = homeDirPath.toUtf8();
     const int homeDirFd = open(homeDirPathUtf8.constData(), O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     if (homeDirFd < 0) {
-        qWarning() << "Could not open home directory for plasmalogin user:" << strerror(errno);
+        qWarning() << "Could not open home directory for flufflinuxlogin user:" << strerror(errno);
         return false;
     }
 
@@ -190,7 +190,7 @@ ActionReply PlasmaLoginAuthHelper::sync(const QVariantMap &args)
         // In plasma-framework, ThemePrivate::useCache documents the requirement to
         // clear the cache when colors change while the app that uses them isn't
         // running; that condition applies to the greeter here, so clear the cache
-        // if it exists to make sure plasma login has a fresh state
+        // if it exists to make sure Fluff Linux Login Manager has a fresh state
         QDir cacheLocation(homeDir + QStringLiteral("/.cache"));
         if (cacheLocation.exists()) {
             cacheLocation.removeRecursively();
@@ -327,12 +327,12 @@ ActionReply PlasmaLoginAuthHelper::save(const QVariantMap &args)
     }
 
     // Wallpaper stuff
-    // This is in /var/plasmalogin so we drop privileges
+    // This is in the greeter account home (/var/lib/FLLM), so we drop privileges
     QString homeDirPath;
     if (auto opt = plasmaloginUserHomeDir()) {
         homeDirPath = *opt;
     } else {
-        qWarning() << "Could not determine home directory for plasmalogin user";
+        qWarning() << "Could not determine home directory for flufflinuxlogin user";
         return ActionReply::HelperErrorReply();
     }
 

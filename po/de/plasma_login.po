@@ -106,8 +106,8 @@ msgstr "Herunterfahren"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Weitere …"
+msgid "Other User…"
+msgstr "Anderer Benutzer…"
 
 #: qml/Main.qml:315
 #, kde-format

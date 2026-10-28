@@ -34,19 +34,19 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Não foi possível sincronizar as configurações do Plasma porque o usuário "
-"\"plasmalogin\" não existe. Verifique a instalação do seu Plasma Login."
+"\"plasmalogin\" não existe. Verifique a instalação do seu Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Não foi possível redefinir as configurações do Plasma porque o usuário "
-"\"plasmalogin\" não existe. Verifique a instalação do Plasma Login."
+"\"plasmalogin\" não existe. Verifique a instalação do Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -87,10 +87,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Aplicar configurações do Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Isto irá fazer a tela de login do Plasma refletir suas personalizações das "
@@ -112,11 +113,12 @@ msgstr ""
 "e renderização de fontes</item><item>Esquema de cores</item><item>Tema e "
 "tamanho do cursor</item><item>Tema do Plasma</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Lembre-se de que os arquivos de fonte e do tema devem ser instalados "
 "globalmente para serem refletidos na tela de login do Plasma."

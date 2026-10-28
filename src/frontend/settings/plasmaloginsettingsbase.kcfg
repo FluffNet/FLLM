@@ -22,6 +22,9 @@
     <entry name="PreselectedSession" type="String">
       <default code="true">defaultPreselectedSession()</default>
     </entry>
+    <entry name="ClockFormat" type="String">
+      <default code="true">defaultClockFormat()</default>
+    </entry>
     <entry name="ShowClock" type="Bool">
       <default code="true">defaultShowClock()</default>
     </entry>

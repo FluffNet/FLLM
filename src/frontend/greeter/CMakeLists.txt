@@ -4,6 +4,7 @@ remove_definitions(-DQT_NO_CAST_FROM_BYTEARRAY=0)
 remove_definitions(-DQT_USE_QSTRINGBUILDER)
 
 set(LOGIN_GREETER_SRCS
+    KeyboardController.cpp
     main.cpp
     stateconfig.cpp
     backend/GreeterProxy.cpp
@@ -30,10 +31,13 @@ set_source_files_properties(qml/GreeterState.qml
 ecm_add_qml_module(plasma-login-greeter URI "org.kde.plasma.login" GENERATE_PLUGIN_SOURCE)
 ecm_target_qml_sources(plasma-login-greeter
     SOURCES
+    qml/UserClock.qml
     qml/Main.qml
     qml/Login.qml
     qml/SessionButton.qml
     qml/KeyboardButton.qml
+    qml/KeyboardIndicator.qml
+    qml/Footer.qml
     qml/GreeterState.qml
 
     RESOURCES
@@ -42,7 +46,10 @@ ecm_target_qml_sources(plasma-login-greeter
 
 kconfig_add_kcfg_files(plasma-login-greeter GENERATE_MOC stateconfig.kcfgc)
 
+pkg_check_modules(XKBCOMMON REQUIRED IMPORTED_TARGET xkbcommon)
+
 target_link_libraries(plasma-login-greeter PRIVATE
+    PkgConfig::XKBCOMMON
     settings
     Qt::Quick
     Qt::DBus

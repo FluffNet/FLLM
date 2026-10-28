@@ -15,11 +15,20 @@ import org.kde.plasma.components 3.0 as PlasmaComponents3
 import org.kde.plasma.extras 2.0 as PlasmaExtras
 import org.kde.kirigami 2.20 as Kirigami
 
+import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.login as PlasmaLogin
 
 SessionManagementScreen {
     id: root
     property Item mainPasswordBox: passwordBox
+
+    // Keep account positions stable when the selected user's language changes.
+    Item {
+        visible: false
+        Binding { target: root.userList; property: "LayoutMirroring.enabled"; value: false }
+        Binding { target: root.userList; property: "LayoutMirroring.childrenInherit"; value: true }
+        Binding { target: root.userList; property: "layoutDirection"; value: Qt.LeftToRight }
+    }
 
     property bool showUsernamePrompt: !showUserList
 
@@ -61,6 +70,7 @@ SessionManagementScreen {
      * If username field is visible, it will be taken from that, otherwise from the "name" property of the currentIndex
      */
     function startLogin() {
+        if (!PlasmaLogin.Keyboard.ready) return;
         const username = showUsernamePrompt ? userNameInput.text : userList.selectedUser
         const password = passwordBox.text
 
@@ -96,11 +106,65 @@ SessionManagementScreen {
 
     RowLayout {
         Layout.fillWidth: true
+        // In the username form, place the side buttons outside the field width.
+        Layout.leftMargin: root.showUsernamePrompt ? -(onScreenKeyboardButton.width + spacing) : -3
+        Layout.rightMargin: root.showUsernamePrompt ? -(loginButton.width + spacing) : -3
+
+
+        PlasmaComponents3.ToolButton {
+            id: onScreenKeyboardButton
+            focusPolicy: Qt.NoFocus
+            visible: passwordBox.visible
+            enabled: PlasmaLogin.Keyboard.ready
+            readonly property string actionLabel: Keyboards.KWinVirtualKeyboard.visible
+                ? i18nd("plasma_login", "Hide On-Screen Keyboard")
+                : i18nd("plasma_login", "Show On-Screen Keyboard")
+            display: QQC2.AbstractButton.IconOnly
+            Accessible.name: actionLabel
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.text: actionLabel
+            QQC2.ToolTip.delay: 500
+            icon.name: Keyboards.KWinVirtualKeyboard.visible ? "input-keyboard-virtual-hide" : "input-keyboard-virtual-show"
+            Layout.preferredHeight: passwordBox.implicitHeight
+            Layout.preferredWidth: passwordBox.implicitHeight
+            onClicked: {
+                passwordBox.forceActiveFocus();
+                if (Keyboards.KWinVirtualKeyboard.visible) {
+                    Keyboards.KWinVirtualKeyboard.active = false;
+                } else {
+                    Keyboards.KWinVirtualKeyboard.forceActivate();
+                }
+            }
+            Keys.onEnterPressed: clicked()
+            Keys.onReturnPressed: clicked()
+        }
 
         PlasmaExtras.PasswordField {
             id: passwordBox
+            Binding {
+                target: passwordBox.rightActions[0]
+                property: "text"
+                value: passwordBox.showPassword ? i18nd("plasma_login", "Hide Password") : i18nd("plasma_login", "Show Password")
+            }
+
+            PlasmaComponents3.Label {
+                objectName: "password-layout-code"
+                parent: passwordBox._rightActionsRow
+                text: PlasmaLogin.Keyboard.shortCode
+                Layout.preferredWidth: implicitWidth + Kirigami.Units.smallSpacing
+                visible: passwordBox.visible
+                Layout.fillHeight: true
+                horizontalAlignment: Text.AlignHCenter
+                verticalAlignment: Text.AlignVCenter
+                font.pointSize: Math.max(8, root.fontSize - 2)
+                font.weight: Font.Medium
+                Accessible.name: i18nd("plasma_login", "Active keyboard layout: %1", text)
+            }
+
+            enabled: PlasmaLogin.Keyboard.ready
             font.pointSize: fontSize + 1
             Layout.fillWidth: true
+
 
             placeholderText: i18nd("plasma_login", "Password")
             focus: !showUsernamePrompt
@@ -111,7 +175,7 @@ SessionManagementScreen {
                 }
             }
 
-            visible: root.showUsernamePrompt || userList.currentItem.needsPassword
+            visible: root.showUsernamePrompt || (userList.currentItem && userList.currentItem.needsPassword)
 
             Keys.onEscapePressed: {
                 mainStack.currentItem.forceActiveFocus();
@@ -142,13 +206,14 @@ SessionManagementScreen {
 
         PlasmaComponents3.Button {
             id: loginButton
+            enabled: PlasmaLogin.Keyboard.ready
             Accessible.name: i18nd("plasma_login", "Log In")
             Layout.preferredHeight: passwordBox.implicitHeight
             Layout.preferredWidth: text.length === 0 ? loginButton.Layout.preferredHeight : -1
 
             icon.name: text.length === 0 ? (root.LayoutMirroring.enabled ? "go-previous" : "go-next") : ""
 
-            text: root.showUsernamePrompt || userList.currentItem.needsPassword ? "" : i18n("Log In")
+            text: root.showUsernamePrompt || (userList.currentItem && userList.currentItem.needsPassword) ? "" : i18n("Log In")
             onClicked: startLogin()
             Keys.onEnterPressed: clicked()
             Keys.onReturnPressed: clicked()

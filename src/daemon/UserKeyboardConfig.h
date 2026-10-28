@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+#pragma once
+#include <QByteArray>
+#include <QJsonObject>
+#include <QString>
+
+namespace FllmKeyboard {
+QJsonObject parse(const QByteArray &contents);
+QJsonObject readUser(const QString &username);
+}

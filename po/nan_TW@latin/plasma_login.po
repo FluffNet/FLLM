@@ -104,8 +104,8 @@ msgstr "Kuainn-ki"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Kî-thann…"
+msgid "Other User…"
+msgstr "Kî-thann sú-iōng-chiá…"
 
 #: qml/Main.qml:315
 #, kde-format

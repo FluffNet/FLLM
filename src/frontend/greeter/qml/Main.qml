@@ -13,9 +13,9 @@ import Qt5Compat.GraphicalEffects
 import org.kde.kirigami as Kirigami
 import org.kde.breeze.components as BreezeComponents
 import org.kde.plasma.private.keyboardindicator as KeyboardIndicator
-import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.workspace.loginlockscreen as LoginLockScreen
 
+import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.login as PlasmaLogin
 
 Item {
@@ -103,7 +103,7 @@ Item {
             }
         }
 
-        BreezeComponents.Clock {
+        UserClock {
             id: clock
             property Item shadow: clockShadow
             visible: y > 0 && Settings.showClock
@@ -174,50 +174,18 @@ Item {
                     if (capsLockState.locked) {
                         parts.push(i18nd("plasma_login", "Caps Lock is on"));
                     }
+                    if (PlasmaLogin.Keyboard.error) {
+                        parts.push(PlasmaLogin.Keyboard.error);
+                    }
                     if (root.notificationMessage) {
                         parts.push(root.notificationMessage);
                     }
                     return parts.join(" • ");
                 }
 
-                //actionItemsVisible: !inputPanel.keyboardActive
-                actionItems: [
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-hibernate"
-                        text: i18ndc("plasma_login", "Suspend to disk", "Hibernate")
-                        visible: PlasmaLogin.SessionManagement.canHibernate
-                        onClicked: {
-                            PlasmaLogin.GreeterState.clearPasswords();
-                            PlasmaLogin.SessionManagement.hibernate();
-                        }
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-suspend"
-                        text: i18ndc("plasma_login", "Suspend to RAM", "Sleep")
-                        visible: PlasmaLogin.SessionManagement.canSuspend
-                        onClicked: {
-                            PlasmaLogin.GreeterState.clearPasswords();
-                            PlasmaLogin.SessionManagement.suspend();
-                        }
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-reboot"
-                        text: i18nd("plasma_login", "Restart")
-                        visible: PlasmaLogin.SessionManagement.canReboot
-                        onClicked: PlasmaLogin.SessionManagement.requestReboot(PlasmaLogin.SessionManagement.ConfirmationMode.Skip)
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-shutdown"
-                        text: i18nd("plasma_login", "Shut Down")
-                        visible: PlasmaLogin.SessionManagement.canShutdown
-                        onClicked: PlasmaLogin.SessionManagement.requestShutdown(PlasmaLogin.SessionManagement.ConfirmationMode.Skip)
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-user-prompt"
-                        text: i18ndc("plasma_login", "For switching to a username and password prompt", "Other…")
-                        onClicked: PlasmaLogin.GreeterState.loginState = PlasmaLogin.GreeterState.LoginState.UserPrompt
-                        visible: !userListComponent.showUsernamePrompt
-                    }]
+                // The shared screen measures its first action even when none are visible.
+                actionItems: [Item { visible: false; implicitWidth: 0; implicitHeight: 0 }]
+
 
                 onLoginRequest: (username, password) => root.handleLoginRequest(username, password)
             }
@@ -298,6 +266,9 @@ Item {
                     if (capsLockState.locked) {
                         parts.push(i18nd("plasma_login", "Caps Lock is on"));
                     }
+                    if (PlasmaLogin.Keyboard.error) {
+                        parts.push(PlasmaLogin.Keyboard.error);
+                    }
                     if (root.notificationMessage) {
                         parts.push(root.notificationMessage);
                     }
@@ -319,54 +290,21 @@ Item {
 
                 onLoginRequest: (username, password) => root.handleLoginRequest(username, password)
 
-                //actionItemsVisible: !inputPanel.keyboardActive
-                actionItems: [
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-hibernate"
-                        text: i18ndc("plasma_login", "Suspend to disk", "Hibernate")
-                        visible: PlasmaLogin.SessionManagement.canHibernate
-                        onClicked: {
-                            PlasmaLogin.GreeterState.clearPasswords();
-                            PlasmaLogin.SessionManagement.hibernate();
-                        }
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-suspend"
-                        text: i18ndc("plasma_login", "Suspend to RAM", "Sleep")
-                        visible: PlasmaLogin.SessionManagement.canSuspend
-                        onClicked: {
-                            PlasmaLogin.GreeterState.clearPasswords();
-                            PlasmaLogin.SessionManagement.suspend();
-                        }
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-reboot"
-                        text: i18nd("plasma_login", "Restart")
-                        visible: PlasmaLogin.SessionManagement.canReboot
-                        onClicked: PlasmaLogin.SessionManagement.requestReboot(PlasmaLogin.SessionManagement.ConfirmationMode.Skip)
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-shutdown"
-                        text: i18nd("plasma_login", "Shut Down")
-                        visible: PlasmaLogin.SessionManagement.canShutdown
-                        onClicked: PlasmaLogin.SessionManagement.requestShutdown(PlasmaLogin.SessionManagement.ConfirmationMode.Skip)
-                    },
-                    BreezeComponents.ActionButton {
-                        icon.name: "system-user-list"
-                        text: i18nd("plasma_login", "List Users")
-                        onClicked: PlasmaLogin.GreeterState.loginState = PlasmaLogin.GreeterState.LoginState.UserList
-                    }
-                ]
+                // The shared screen measures its first action even when none are visible.
+                actionItems: [Item { visible: false; implicitWidth: 0; implicitHeight: 0 }]
+
             }
         }
 
-        LoginLockScreen.Footer {
+        Footer {
             id: footer
 
             onOskActivated: {
-                userListComponent.mainPasswordBox.forceActiveFocus();
+                if (mainStack.currentItem && mainStack.currentItem.mainPasswordBox)
+                    mainStack.currentItem.mainPasswordBox.forceActiveFocus();
             }
         }
+
     }
 
     function handleLoginRequest(username, password) {

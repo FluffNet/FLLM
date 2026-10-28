@@ -1,0 +1,78 @@
+# Translation for plasma-keyboard.po to Euskara/Basque (eu).
+# Copyright (C) 2025-2026 This file is copyright:
+# This file is distributed under the same license as the plasma-keyboard package.
+# SPDX-FileCopyrightText: 2025, 2026 KDE euskaratzeko proiektuko arduraduna <xalba@ni.eus>
+#
+# Translators:
+# SPDX-FileCopyrightText: Iñigo Salvador Azurmendi <xalba@ni.eus>, 2025, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-keyboard\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-07-07 00:45+0000\n"
+"PO-Revision-Date: 2026-03-20 23:45+0100\n"
+"Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
+"Language-Team: Basque <kde-i18n-eu@kde.org>\n"
+"Language: eu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 25.12.3\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Iñigo Salvador Azurmendi"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "xalba@ni.eus"
+
+#: main.cpp:47
+#, kde-format
+msgid "Plasma Keyboard"
+msgstr "Plasma Teklatua"
+
+#: main.cpp:49
+#, kde-format
+msgid "An on-screen keyboard for Plasma"
+msgstr "Plasmarako pantailako teklatu bat"
+
+#: main.cpp:51
+#, kde-format
+msgid "Copyright 2024, Aleix Pol Gonzalez"
+msgstr "Copyright 2024, Aleix Pol Gonzalez"
+
+#: main.cpp:53
+#, kde-format
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: main.cpp:53
+#, kde-format
+msgid "Author"
+msgstr "Egilea"
+
+#: overlay/longpresstrigger.cpp:40
+#, kde-format
+msgctxt "@label Name of the diacritics overlay trigger"
+msgid "Diacritics (Long Press)"
+msgstr "Diakritikoak (Luze sakatuta)"
+
+#: overlay/prefixquerytrigger.cpp:25
+#, kde-format
+msgctxt "@label Name of the emoji overlay trigger"
+msgid "Emoji (Prefix Search)"
+msgstr "Emoji (aurrizki bidezko bilaketa)"
+
+#: overlay/textexpansiontrigger.cpp:27
+#, kde-format
+msgctxt "@label Name of the text expansion overlay trigger"
+msgid "Text Expansion"
+msgstr "Testu-hedapena"
+
+#: qml/LanguagePopup.qml:116
+msgid "Settings"
+msgstr "Ezarpenak"

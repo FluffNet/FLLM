@@ -19,12 +19,12 @@ class PlasmaLoginAuthHelper : public QObject
 
 public Q_SLOTS:
     /*
-     * Copy the user's Plasma configuration (e.g. Displays, fonts, colors) to the plasmalogin user
+     * Copy the user's Plasma configuration (e.g. Displays, fonts, colors) to the flufflinuxlogin user
      */
     ActionReply sync(const QVariantMap &args);
 
     /*
-     * Remove any Plasma configuration copied to the plasmalogin user
+     * Remove any Plasma configuration copied to the flufflinuxlogin user
      */
     ActionReply reset(const QVariantMap &args);
 

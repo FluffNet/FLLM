@@ -24,12 +24,14 @@ namespace PLASMALOGIN
 enum class GreeterMessages {
     Connect = 0,
     Login,
+    KeyboardConfig,
 };
 
 enum class DaemonMessages {
     LoginSucceeded,
     LoginFailed,
     InformationMessage,
+    KeyboardConfig,
 };
 
 enum class SessionType {

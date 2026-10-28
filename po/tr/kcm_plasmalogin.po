@@ -26,18 +26,20 @@ msgstr "Bir geçici dizin oluşturulamadığından ayarlar kaydedilemedi."
 msgid "Unable to save settings because the config could not be opened."
 msgstr "Yapılandırma açılamadığından ayarlar kaydedilemedi."
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Plasma ayarları eşzamanlanamıyor; çünkü “plasmalogin” kullanıcısı yok. "
 "Lütfen Plasma Oturum Aç kurulumunuzu denetleyin."
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Plasma ayarları sıfırlanamıyor; çünkü “plasmalogin” kullanıcısı yok. Lütfen "
 "Plasma Oturum Aç kurulumunuzu denetleyin."
@@ -81,10 +83,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma Ayarlarını Uygula"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Bu, Plasma oturum açma ekranının aşağıdaki Plasma ayarlarına yönelik "
@@ -106,11 +109,12 @@ msgstr ""
 "şeması</item><item>İmleç teması ve boyutu</item><item>Plasma teması</item></"
 "list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Plasma oturum açma ekranında yansıtılabilmesi için tema ve yazıtipi "
 "dosyalarının global olarak kurulması gerektiğini unutmayın."

@@ -1,6 +1,6 @@
-## Plasma Login
+## Fluff Linux Login Manager
 
-Plasma Login provides a display manager for KDE Plasma, forked from [SDDM](https://github.com/sddm/sddm) and with an new frontend providing a greeter, wallpaper plugin integration and System Settings module (KCM).
+Fluff Linux Login Manager provides a display manager for KDE Plasma, based on [KDE’s login manager](https://invent.kde.org/plasma/plasma-login-manager), originally forked from [SDDM](https://github.com/sddm/sddm), with a frontend providing a greeter, wallpaper plugin integration and System Settings module (KCM).
 
 ## Systemd
 
@@ -21,38 +21,122 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
     - Pairing trusted bluetooth devices
     - Login to known Wi-Fi for remote LDAP
 
-### Getting started
+### Build and stage for Fluff Linux packaging
 
-To try Plasma Login, you can build both repositories and install them on your system.
+Version: **2026.11-1** (`2026.11` application version, package release `1`).
 
-> [!caution]
-> It is not recommended to run the git latest this on your system — you should use a virtual machine instead. Installing this on real hardware will leave behind files not trivially uninstallable and could leave your system in a non-functional state.
+On Fluff Linux or Arch Linux, run as your normal user:
 
-You will need to:
-
-- On Arch Linux, install `base-devel`, `git`, `cmake` and `extra-cmake-modules`
-- Clone, build and install:
-
-```bash
-git clone https://invent.kde.org/plasma/plasma-login-manager.git
-cmake -S plasma-login-manager -B plasma-login-manager/build && sudo make install -C plasma-login-manager/build
+```sh
+make fakeroot
 ```
 
-- Trigger the system user to be created:
+This configures a Release build in `build/`, compiles FLLM, and prepares a fresh
+`fakeroot/` containing the installed filesystem and hidden `.PKGINFO` metadata and `.INSTALL` migration hook.
+Pass the contents of that directory to the Fluff Linux packaging tools.
+No sudo or separate fakeroot utility is needed. The command does not install
+onto the host, enable services, or create a package archive.
 
-```bash
-sudo systemd-sysusers
+The root `.PKGINFO` is the single source of truth for the release version.
+CMake reads its application version and package release from that file.
+Staging calculates
+`size` and `builddate`; `SOURCE_DATE_EPOCH` can supply a reproducible timestamp.
+Successful staging replaces previous output. Failed compilation or installation
+preserves the previous `fakeroot/`. Keep personal files outside that directory.
+
+```sh
+make fakeroot BUILD_DIR=build-package JOBS=4
 ```
 
-- Disable SDDM and enable Plasma Login:
+The default is two build jobs. `make build` compiles without staging. Keep the
+build directory separate from the source root and outside `fakeroot/`.
 
-```bash
-sudo systemctl disable sddm
-sudo systemctl enable plasmalogin
-```
+Build requirements include CMake 3.24+, a C++20 compiler, gettext, pkgconf,
+extra-cmake-modules 6.30+, Qt 6.11+ (including tools and shader tools), and the
+KDE/PAM/systemd development dependencies specified in `CMakeLists.txt`.
+The bundled Plasma Keyboard also needs Qt Virtual Keyboard, Qt Wayland private
+headers, and wayland-protocols.
+Runtime packages are listed in `.PKGINFO`. This imported development snapshot
+requires these versions; changing the FLLM version does not lower them.
 
-- …and finally reboot.
+The package installs `/usr/bin/fllm` and `fllm.service`, and uses Arch PAM configuration. It provides and replaces
+`plasma-login-manager`, and conflicts with it because their installed paths overlap.
 
 ### Configuration
 
-The Plasma Login frontend is configured by users through `/etc/plasmalogin.conf`, which overrides distro-provided defaults at `/usr/lib/plasmalogin/defaults.conf`. In managed scenarios, the latter file can be modified to set a default wallpaper or login session, with the settings module disabled via Kiosk.
+The Fluff Linux Login Manager frontend is configured by users through `/etc/FLLM.conf`, which overrides distro-provided defaults at `/usr/lib/FLLM/defaults.conf`. In managed scenarios, the latter file can be modified to set a default wallpaper or login session, with the settings module disabled via Kiosk.
+
+Local configuration snippets are read from `/etc/FLLM/` by both the daemon
+and frontend. The settings module writes `/etc/FLLM.conf`. On package installation and upgrade, `.INSTALL` copies legacy
+`/etc/plasmalogin.conf` to `/etc/FLLM.conf` and snippets from
+`/etc/plasmalogin.conf.d/` or `/etc/plasmalogin.d/` into `/etc/FLLM/`.
+Existing FLLM files win; conflicting legacy files are reported for manual review.
+Original files and their permissions are preserved. `.pacsave` files are used
+when their original is absent; `.pacnew` and `.pacorig` snippets are ignored.
+Symlinks are skipped with a message. Repeating migration leaves existing FLLM
+settings intact. Include both hidden metadata files when assembling the package.
+
+### Greeter account and persistent state
+
+The greeter runs as `flufflinuxlogin` (group `flufflinuxlogin`), with home and
+persistent state in `/var/lib/FLLM`. Runtime files use `/run/FLLM`.
+The install hook copies `/var/lib/plasmalogin` recursively, including hidden
+settings and wallpapers, retaining the original tree as a recovery copy.
+Existing destination entries win; conflicts are reported and remain in the old
+tree. Archive copying preserves permissions, ownership, symlinks and, on Linux,
+extended attributes. Migrated configuration files also update absolute wallpaper references from
+`/var/lib/plasmalogin/` to `/var/lib/FLLM/`; the originals remain unchanged.
+
+The hook renames the existing account and group using `usermod` and `groupmod`,
+keeping their numeric IDs and existing file ownership. It updates the account
+home before creating directories with systemd-tmpfiles. Fresh installs create
+the new account through systemd-sysusers. Conflicting accounts/groups and custom
+home directories require manual resolution. If the greeter is running and the
+rename fails, retry the upgrade from a maintenance session with the display
+manager stopped. The hook never kills sessions or restarts the display manager.
+It does not migrate live runtime sockets or authentication files.
+
+### Service activation
+
+Package installation and upgrade enable `fllm.service` and point the
+`display-manager.service` alias at it, even if no login manager was previously
+enabled. The hook disables `plasmalogin.service` and removes stale links to that
+old unit. It uses offline systemctl operations, so image/chroot installations
+are supported. It does not start, stop or restart the running display manager;
+the new service is selected for the next boot. Account/state migration must
+succeed before service activation proceeds.
+
+### Bundled virtual keyboard
+
+`vendor/flufflinux-plasma-keyboard` contains the FluffNet fork of KDE Plasma
+Keyboard 6.8.1. It builds and stages together with FLLM through `make fakeroot`.
+The package provides `plasma-keyboard=6.8.1` and conflicts with the standalone
+package, retaining its executable and desktop integration paths.
+
+Only FLLM's KWin session enables `FLLM_GREETER_KEYBOARD=1`. In that session,
+the native Plasma Keyboard uses the validated selected-user XKB profile and
+follows KWin's active layout. The tablet layout includes a wide spacebar, ABC/symbol controls, the installed Plasma emoji
+catalog (with a bundled fallback palette) and a language picker beside the spacebar. Downward flicks enter the
+small printed symbols; holding a key opens available alternatives. Normal desktop
+sessions retain Plasma Keyboard's existing locale settings and language picker.
+No virtual-keyboard selection writes the user's preferences.
+
+The emoji picker has horizontally swipeable categories and a bottom control row.
+Login sessions never create emoji history or show a recent/popular group. Regular
+desktop sessions keep a local list of the 48 most recently selected emoji.
+
+Hold an emoji with the small variant marker to choose a skin tone. The chooser
+uses existing sequences from the installed Plasma catalog, including supported
+joined and mixed-tone emoji. Holding or dismissing it inserts nothing; selecting
+a variant inserts only that variant. FLLM saves no tone preference or history.
+
+For emoji and letter alternatives, hold, slide over a choice, and release to
+insert it. The chooser owns that held gesture so it cannot scroll the emoji
+page; releasing outside after sliding cancels. A globe tap cycles layouts and a
+hold opens the compact layout list. The globe follows the current theme, and
+the emoji return key follows the active alphabet (for example, אבג in Hebrew).
+
+Vendor configuration snippets use `/usr/lib/FLLM/FLLM.conf.d/`. The package installs
+`/usr/lib/sysusers.d/FLLM.conf` and `/usr/lib/tmpfiles.d/FLLM.conf`. Install and
+upgrade hooks copy legacy vendor defaults and snippets before package replacement,
+without overwriting existing FLLM configuration.

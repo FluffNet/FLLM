@@ -30,18 +30,20 @@ msgstr ""
 "A beállítások mentése nem sikerült, mert a konfigurációs fájl nem nyitható "
 "meg."
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "A Plasma beállítások szinkronizálása nem sikerült, mert a „plasmalogin” "
 "felhasználó nem létezik. Ellenőrizze a Plasma Bejelentkezés telepítését."
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "A Plasma beállításai nem állíthatók vissza, mert a „plasmalogin” felhasználó "
 "nem létezik. Ellenőrizze a Plasma Bejelentkezés telepítését."
@@ -85,10 +87,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma beállítások alkalmazása"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Ezzel a Plasma bejelentkező képernyőn az alábbi Plasma beállítások "
@@ -120,10 +123,10 @@ msgstr ""
 #, fuzzy, kde-format
 #| msgid ""
 #| "Please note that theme files must be installed globally to be reflected "
-#| "on the Plasma login screen."
+#| "on the Fluff Linux Login Manager screen."
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Fontos, hogy a témákat globálisan kell telepíteni, hogy a Plasma "
 "bejelentkező képernyőn tükröződjenek."

@@ -105,8 +105,8 @@ msgstr "Вимкнути"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Інше…"
+msgid "Other User…"
+msgstr "Інший користувач…"
 
 #: qml/Main.qml:315
 #, kde-format

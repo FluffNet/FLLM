@@ -27,20 +27,22 @@ msgid "Unable to save settings because the config could not be opened."
 msgstr ""
 "Nastavitev ni mogoče shraniti, ker konfiguracije ni bilo mogoče odpreti."
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nastavitev Plasme ni mogoče sinhronizirati, ker uporabnik 'plasmalogin' ne "
+"Nastavitev Plasme ni mogoče sinhronizirati, ker uporabnik 'flufflinuxlogin' ne "
 "obstaja. Preverite namestitev prijave v Plasmo."
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nastavitev Plasme ni mogoče ponastaviti, ker uporabnik 'plasmalogin' ne "
+"Nastavitev Plasme ni mogoče ponastaviti, ker uporabnik 'flufflinuxlogin' ne "
 "obstaja. Preverite namestitev prijave v Plasmo."
 
 #: ui/Appearance.qml:25
@@ -82,10 +84,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Uveljavi nastavitve Plasme"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "S tem bo prijavni zaslon Plasma odražala prilagoditve naslednjih nastavitev "
@@ -108,11 +111,12 @@ msgstr ""
 "shema</item><item>Tema in velikost kazalca</item><item>Tema Plasme</item></"
 "list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Upoštevajte, da morajo biti datoteke teme in pisav nameščene globalno, da se "
 "odražajo na prijavnem zaslonu Plasme."

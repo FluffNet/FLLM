@@ -21,7 +21,7 @@ PlasmaLoginData::PlasmaLoginData(QObject *parent)
                                                       QStringLiteral("/org/freedesktop/systemd1"),
                                                       QStringLiteral("org.freedesktop.systemd1.Manager"),
                                                       QStringLiteral("GetUnitFileState"));
-    msg << QStringLiteral("plasmalogin.service");
+    msg << QStringLiteral("fllm.service");
 
     // it seems system settings wants things to be sync
     // It's not like systemd will ever be down

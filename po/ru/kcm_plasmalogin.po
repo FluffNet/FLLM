@@ -29,19 +29,19 @@ msgstr "Ошибка сохранения параметров: не удало�
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Ошибка сохранения параметров: пользователь «plasmalogin» не существует. "
-"Проверьте установку приложения Plasma Login."
+"Ошибка сохранения параметров: пользователь «flufflinuxlogin» не существует. "
+"Проверьте установку приложения Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Ошибка сброса параметров: пользователь «plasmalogin» не существует. "
-"Проверьте установку приложения Plasma Login."
+"Ошибка сброса параметров: пользователь «flufflinuxlogin» не существует. "
+"Проверьте установку приложения Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -82,10 +82,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Применение параметров Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Это действие приведёт к использованию экраном входа Plasma следующих "
@@ -107,11 +108,12 @@ msgstr ""
 "шрифтов</item><item>Цветовая схема</item><item>Тема и размер курсора</"
 "item><item>Тема Plasma</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Обратите внимание: чтобы файлы оформления и шрифтов применялись на экране "
 "входа Plasma, они должны быть установлены общесистемно."

@@ -34,19 +34,19 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "No s'ha pogut sincronitzar la configuració del Plasma perquè l'usuari "
-"«plasmalogin» no existeix. Comproveu la instal·lació del Plasma Login."
+"«flufflinuxlogin» no existeix. Comproveu la instal·lació del Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "No s'ha pogut reinicialitzar la configuració del Plasma perquè l'usuari "
-"«plasmalogin» no existeix. Comproveu la instal·lació del Plasma Login."
+"«flufflinuxlogin» no existeix. Comproveu la instal·lació del Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -87,10 +87,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Aplica l'arranjament del Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Això farà que la pantalla d'inici de sessió del Plasma assumeixi la "
@@ -113,11 +114,12 @@ msgstr ""
 "item><item>Esquema de color</item><item>Tema i mida de cursor</"
 "item><item>Tema del Plasma</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Cal tenir en compte que els fitxers de temes i lletres s'han d'instal·lar "
 "globalment perquè els assumeixi la pantalla d'inici de sessió del Plasma."

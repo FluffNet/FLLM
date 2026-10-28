@@ -27,20 +27,22 @@ msgstr ""
 msgid "Unable to save settings because the config could not be opened."
 msgstr "Не могу да сачувам поставке јер не могу да отворим поставу."
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Не могу да синхронизујем поставке Плазме јер корисник „plasmalogin“ не "
+"Не могу да синхронизујем поставке Плазме јер корисник „flufflinuxlogin“ не "
 "постоји. Проверите инсталацију менаџера пријављивања Плазме."
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Не могу да ресетујем поставке Плазме јер корисник „plasmalogin“ не постоји. "
+"Не могу да ресетујем поставке Плазме јер корисник „flufflinuxlogin“ не постоји. "
 "Проверите инсталацију менаџера пријављивања Плазме."
 
 #: ui/Appearance.qml:25
@@ -82,10 +84,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Примена поставки Плазме"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Пријавни екран Плазме ће тиме одражавати ваше измене следећих поставки "
@@ -107,11 +110,12 @@ msgstr ""
 "фонтова</item><item>Шема боја</item><item>Тема и величина показивача</"
 "item><item>Тема Плазме</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Имајте на уму да фајлови тема и фонтова морају бити инсталирани глобално да "
 "би се видели на пријавном екрану Плазме."

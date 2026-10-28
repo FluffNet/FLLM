@@ -29,19 +29,19 @@ msgstr "Kunne ikke gemme indstillinger da konfigurationen ikke kunne åbnes."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Kunne ikke synkronisere Plasma-indstillinger fordi `plasmalogin`-brugeren "
-"ikke findes. Tjek venligst din Plasma Login-installation."
+"ikke findes. Tjek venligst din Fluff Linux Login Manager-installation."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Kunne ikke nulstille Plasma-indstillinger fordi `plasmalogin`-brugeren ikke "
-"findes. Tjek venligst din Plasma Login-installation."
+"findes. Tjek venligst din Fluff Linux Login Manager-installation."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -82,10 +82,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Anvend indstillinger fra Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Dette vil få Plasma-loginskærmen til at afspejle dine tilpasninger til "
@@ -106,7 +107,7 @@ msgstr ""
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 
 #: ui/main.qml:71

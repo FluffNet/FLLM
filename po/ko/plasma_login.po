@@ -104,8 +104,8 @@ msgstr "컴퓨터 끄기"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "기타…"
+msgid "Other User…"
+msgstr "다른 사용자…"
 
 #: qml/Main.qml:315
 #, kde-format

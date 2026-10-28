@@ -20,6 +20,8 @@
 #include "Messages.h"
 #include "SocketWriter.h"
 #include "Utils.h"
+#include "UserKeyboardConfig.h"
+#include <QJsonDocument>
 
 #include <QDebug>
 #include <QLocalServer>
@@ -122,10 +124,12 @@ void SocketServer::readyRead()
     while (socket->bytesAvailable()) {
         // read message
         quint32 message;
+        input.startTransaction();
         input >> message;
 
         switch (GreeterMessages(message)) {
         case GreeterMessages::Connect: {
+            if (!input.commitTransaction()) return;
             // log message
             qDebug() << "Message received from greeter: Connect";
 
@@ -140,11 +144,21 @@ void SocketServer::readyRead()
             QString user, password, filename;
             Session session;
             input >> user >> password >> session;
+            if (!input.commitTransaction()) return;
 
             // emit signal
             emit login(socket, user, password, session);
         } break;
+        case GreeterMessages::KeyboardConfig: {
+            quint32 serial; QString username;
+            input >> serial >> username;
+            if (!input.commitTransaction()) return;
+            const auto settings = FllmKeyboard::readUser(username);
+            SocketWriter(socket) << quint32(DaemonMessages::KeyboardConfig) << serial
+                                 << QString::fromUtf8(QJsonDocument(settings).toJson(QJsonDocument::Compact));
+        } break;
         default: {
+            input.commitTransaction();
             // log message
             qWarning() << "Unknown message" << message;
         }

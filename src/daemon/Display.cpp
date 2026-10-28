@@ -153,7 +153,7 @@ void Display::startSocketServerAndGreeter()
     // start socket server
     m_socketServer->start(QString());
     // change the owner and group of the socket to avoid permission denied errors
-    struct passwd *pw = getpwnam("plasmalogin");
+    struct passwd *pw = getpwnam("flufflinuxlogin");
     if (pw) {
         if (chown(qPrintable(m_socketServer->socketAddress()), pw->pw_uid, pw->pw_gid) == -1) {
             qWarning() << "Failed to change owner of the socket";
@@ -213,7 +213,7 @@ void Display::login(QLocalSocket *socket, const QString &user, const QString &pa
 
     // the PLASMALOGIN user has special privileges that skip password checking so that we can load the greeter
     // block ever trying to log in as the PLASMALOGIN user
-    if (user == QLatin1String("plasmalogin")) {
+    if (user == QLatin1String("flufflinuxlogin")) {
         emit loginFailed(m_socket);
         return;
     }

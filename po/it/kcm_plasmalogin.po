@@ -30,21 +30,23 @@ msgstr ""
 "Impossibile salvare le impostazioni perché non è stato possibile aprire il "
 "file di configurazione."
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Impossibile sincronizzare le impostazioni di Plasma perché l'utente "
-"«plasmalogin» non esiste. Verifica l'installazione di Accesso a Plasma."
+"«flufflinuxlogin» non esiste. Verifica l'installazione di Accesso a Plasma."
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Impossibile ripristinare le impostazioni di Plasma perché l'utente "
-"«plasmalogin» non esiste. Verifica l'installazione di Accesso a Plasma."
+"«flufflinuxlogin» non esiste. Verifica l'installazione di Accesso a Plasma."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -85,10 +87,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Applica le impostazioni Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "In questo modo la schermata di accesso a Plasma rifletterà le tue "
@@ -110,11 +113,12 @@ msgstr ""
 "caratteri e resa caratteri</item><item>Schema di colori</item><item>Tema e "
 "dimensione cursore</item><item>Tema di Plasma</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Nota che, affinché siano riproposti nella schermata di accesso a Plasma, i "
 "file del tema e del tipo di carattere devono essere installati a livello "

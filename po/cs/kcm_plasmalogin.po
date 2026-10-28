@@ -31,19 +31,19 @@ msgstr "Nelze uložit nastavení protože nastavení nelze načíst."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nelze synchronizovat nastavení Plasma, protože uživatel 'plasmalogin' "
-"neexistuje. Prosím, prověřte svou instalaci Plasma Login."
+"Nelze synchronizovat nastavení Plasma, protože uživatel 'flufflinuxlogin' "
+"neexistuje. Prosím, prověřte svou instalaci Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Nelze pokračovat. Uživatel 'sddm' neexistuje. Prosím, prověřte svou "
-"instalaci Plasma Login."
+"instalaci Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -84,10 +84,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Provést nastavení Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Toto nastavení způsobí, že přihlašovací obrazovka Plasma bude odrážet vaše "
@@ -110,11 +111,12 @@ msgstr ""
 "item><item>Vzhled a velikost kurzoru</item><item>Motiv Plasma</item></list></"
 "para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Poznámka: soubory tématu a písma musí být nainstalovány globálně, aby se "
 "projevily na přihlašovací obrazovce Plasma."

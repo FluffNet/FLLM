@@ -32,19 +32,19 @@ msgstr "Klarte ikke lagre innstillinger fordi oppsettet ikke kunne åpnes."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Klarte ikke synkronisere Plasma-innstillinger fordi «plasmalogin»-brukeren "
-"ikke finnes. Kontroller din Plasma Login-installasjon."
+"Klarte ikke synkronisere Plasma-innstillinger fordi «flufflinuxlogin»-brukeren "
+"ikke finnes. Kontroller din Fluff Linux Login Manager-installasjon."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Klarte ikke tilbakestille Plasma-innstillinger fordi «plasmalogin»-brukeren "
-"ikke finnes. Kontroller din Plasma Login-installasjon."
+"Klarte ikke tilbakestille Plasma-innstillinger fordi «flufflinuxlogin»-brukeren "
+"ikke finnes. Kontroller din Fluff Linux Login Manager-installasjon."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -85,10 +85,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Bruk innstillinger fra Plasma"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Dette vil få Plasma-innloggingsbildet til å følge endringene du har gjort i "
@@ -119,10 +120,10 @@ msgstr ""
 #, fuzzy, kde-format
 #| msgid ""
 #| "Please note that theme files must be installed globally to be reflected "
-#| "on the Plasma login screen."
+#| "on the Fluff Linux Login Manager screen."
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Merk at temafilene må være globalt installerte for at de skal vises på "
 "Plasma-innloggingsbildet."

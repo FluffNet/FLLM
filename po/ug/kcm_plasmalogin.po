@@ -27,20 +27,22 @@ msgstr "تەڭشەكنى ساقلىغىلى بولمىدى چۈنكى ۋاقىت
 msgid "Unable to save settings because the config could not be opened."
 msgstr "تەڭشەكنى ساقلىغىلى بولمىدى چۈنكى سەپلىمىنى ئاچقىلى بولمىدى."
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasma تەڭشەكنى قەدەمداشلىغىلى بولمىدى چۈنكى «plasmalogin» ئىشلەتكۈچى مەۋجۇت "
+"Plasma تەڭشەكنى قەدەمداشلىغىلى بولمىدى چۈنكى «flufflinuxlogin» ئىشلەتكۈچى مەۋجۇت "
 "ئەمەس. Plasma تىزىمغا كىرىشنى ئورناتقانلىقىڭىزنى تەكشۈرۈڭ."
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasma تەڭشەكنى ئەسلىگە قايتۇرغىلى بولمىدى چۈنكى «plasmalogin» ئىشلەتكۈچى "
+"Plasma تەڭشەكنى ئەسلىگە قايتۇرغىلى بولمىدى چۈنكى «flufflinuxlogin» ئىشلەتكۈچى "
 "مەۋجۇت ئەمەس. Plasma تىزىمغا كىرىشنى ئورناتقانلىقىڭىزنى تەكشۈرۈڭ."
 
 #: ui/Appearance.qml:25
@@ -82,10 +84,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma تەڭشەكنى قوللان"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "بۇ Plasma تىزىمغا كىرىش ئېكرانى تۆۋەندىكى Plasma تەڭشىكىنىڭ ئىختىيارى "
@@ -107,11 +110,12 @@ msgstr ""
 "item><item>رەڭ لايىھەسى</item><item>نۇر بەلگە ئۆرنىكى ۋە چوڭلۇقى</"
 "item><item>Plasma ئۆرنەك</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "ئەسكەرتىش ئۆرنەك ۋە خەت نۇسخا ھۆججىتى چوقۇم پۈتكۈل سىستېما مىقياسىدا "
 "ئورنىتىلغاندا ئاندىن Plasma تىزىمغا كىرىش ئېكرانىدا ئەكس ئېتىدۇ."

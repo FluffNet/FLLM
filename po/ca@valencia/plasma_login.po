@@ -106,8 +106,8 @@ msgstr "Para"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Altres…"
+msgid "Other User…"
+msgstr "Un altre usuari…"
 
 #: qml/Main.qml:315
 #, kde-format

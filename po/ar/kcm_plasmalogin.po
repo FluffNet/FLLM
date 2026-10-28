@@ -29,19 +29,19 @@ msgstr "تعذر حفظ الإعدادات بسبب تعذر فتح ملف ال�
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "تعذر مزامنة إعدادات بلازما لأن المستخدم ”plasmalogin“ غير موجود. يرجى التحقق "
-"من تثبيت Plasma Login."
+"من تثبيت Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "تعذر تصفير إعدادات بلازما لأن المستخدم ”plasmalogin“ غير موجود. يرجى التحقق "
-"من تثبيت Plasma Login."
+"من تثبيت Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -82,10 +82,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "طبّق إعدادات بلازما"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "سيؤدي هذا إلى جعل شاشة ولوج بلازما تعكس تخصيصاتك لإعدادات البلازما التالية:"
@@ -106,11 +107,12 @@ msgstr ""
 "item><item>مخطط الألوان</item><item>سمة المؤشر وحجمه</item><item>سمة بلازما</"
 "item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "يرجى ملاحظة أنه يجب تثبيت ملفات السمات والخطوط بشكل عام حتى يظهر ذلك على "
 "شاشة ولوج بلازما."

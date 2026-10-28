@@ -104,8 +104,8 @@ msgstr "Múch"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Eile..."
+msgid "Other User…"
+msgstr "Úsáideoir eile…"
 
 #: qml/Main.qml:315
 #, kde-format

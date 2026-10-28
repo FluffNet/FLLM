@@ -104,8 +104,8 @@ msgstr "Kapat"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Diğer…"
+msgid "Other User…"
+msgstr "Başka kullanıcı…"
 
 #: qml/Main.qml:315
 #, kde-format

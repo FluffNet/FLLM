@@ -68,17 +68,16 @@ static void standardLogger(QtMsgType type, const QString &msg)
 
     // Try to open the log file if we're not outputting to a terminal
     if (!file.isOpen() && !isatty(STDERR_FILENO)) {
-        if (!file.open(QFile::Append | QFile::WriteOnly))
-            file.open(QFile::Truncate | QFile::WriteOnly);
-
         // If we can't open the file, create it in a writable location
         // It will look spmething like ~/.local/share/$appname/plasmalogin.log
-        // or for the plasmalogin user /var/lib/plasmalogin/.local/share/$appname/plasmalogin.log
-        if (!file.isOpen()) {
+        // or for the flufflinuxlogin user /var/lib/FLLM/.local/share/$appname/plasmalogin.log
+        if (!file.open(QFile::Append | QFile::WriteOnly)) {
             QDir().mkpath(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation));
             file.setFileName(QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QLatin1String("/plasmalogin.log"));
-            if (!file.open(QFile::Append | QFile::WriteOnly))
-                file.open(QFile::Truncate | QFile::WriteOnly);
+            if (!file.open(QFile::Append | QFile::WriteOnly)) {
+                // Keep stderr as the fallback; never truncate an existing log.
+                fprintf(stderr, "FLLM: cannot open log file: %s\n", qPrintable(file.errorString()));
+            }
         }
     }
 
@@ -118,7 +117,7 @@ static void messageHandler(QtMsgType type, const QMessageLogContext &context, co
 {
     // don't log to journald if running interactively, this is likely
     // the case when running plasmalogin in test mode
-    static bool isInteractive = isatty(STDERR_FILENO) && qgetenv("USER") != "plasmalogin";
+    static bool isInteractive = isatty(STDERR_FILENO) && qgetenv("USER") != "flufflinuxlogin";
     if (!isInteractive) {
         // log to journald
         journaldLogger(type, context, msg);

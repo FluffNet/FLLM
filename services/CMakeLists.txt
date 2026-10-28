@@ -1,7 +1,7 @@
 if(SYSTEMD_FOUND)
-    configure_file(plasmalogin.service.in plasmalogin.service)
+    configure_file(fllm.service.in fllm.service)
     install(
-        FILES "${CMAKE_CURRENT_BINARY_DIR}/plasmalogin.service"
+        FILES "${CMAKE_CURRENT_BINARY_DIR}/fllm.service"
         DESTINATION "${KDE_INSTALL_SYSTEMDUNITDIR}/system"
     )
 
@@ -9,7 +9,7 @@ if(SYSTEMD_FOUND)
     install(
         FILES "${CMAKE_CURRENT_BINARY_DIR}/plasmalogin-sysuser.conf"
         DESTINATION "lib/sysusers.d"
-        RENAME plasmalogin.conf
+        RENAME FLLM.conf
     )
 endif()
 
@@ -19,6 +19,6 @@ if(DEFINED SYSTEMD_TMPFILES_DIR)
     install(
         FILES "${CMAKE_CURRENT_BINARY_DIR}/plasmalogin-tmpfiles.conf"
         DESTINATION "lib/tmpfiles.d"
-        RENAME plasmalogin.conf
+        RENAME FLLM.conf
     )
 endif()

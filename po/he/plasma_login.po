@@ -105,8 +105,8 @@ msgstr "כיבוי"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "אחר…"
+msgid "Other User…"
+msgstr "משתמש אחר…"
 
 #: qml/Main.qml:315
 #, kde-format
@@ -127,3 +127,30 @@ msgstr "הכניסה נכשלה"
 #, kde-format
 msgid "Desktop Session: %1"
 msgstr "הפעלת שולחן עבודה: %1"
+
+#: qml/Footer.qml
+#, kde-format
+msgid "Power options"
+msgstr "אפשרויות הפעלה"
+
+#: qml/Footer.qml
+#, kde-format
+msgid "Keyboard layout"
+msgstr "פריסת מקלדת"
+
+#: qml/Login.qml
+#, kde-format
+msgid "Active keyboard layout: %1"
+msgstr "פריסת המקלדת הפעילה: %1"
+
+msgid "Show On-Screen Keyboard"
+msgstr "הצגת מקלדת על המסך"
+
+msgid "Hide On-Screen Keyboard"
+msgstr "הסתרת מקלדת המסך"
+
+msgid "Show Password"
+msgstr "הצגת הסיסמה"
+
+msgid "Hide Password"
+msgstr "הסתרת הסיסמה"

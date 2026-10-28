@@ -1,0 +1,139 @@
+/*
+    SPDX-FileCopyrightText: 2024 Aleix Pol i Gonzalez <aleixpol@kde.org>
+    SPDX-FileCopyrightText: 2025 Kristen McWilliam <kristen@kde.org>
+
+    SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted-GPL
+*/
+
+#include "config-plasma-keyboard.h"
+#include "inputpanelintegration.h"
+#include "layoutpathhelper.h"
+#include "logging.h"
+#include "plasmakeyboardsettings.h"
+#include <plasma_keyboard_version.h>
+
+#include <KAboutData>
+#include <KConfigWatcher>
+#include <KCrash>
+#include <KLocalizedQmlContext>
+#include <KLocalizedString>
+
+#include <QCommandLineParser>
+#include <QDir>
+#include <QGuiApplication>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include "greeterlayout.h"
+#include <QQuickWindow>
+#include <QWindow>
+#include <qpa/qwindowsysteminterface.h>
+
+// signal handler for SIGINT & SIGTERM
+#ifdef Q_OS_UNIX
+#include <KSignalHandler>
+#include <signal.h>
+#include <unistd.h>
+#endif
+
+int main(int argc, char **argv)
+{
+    qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard"));
+
+    initLayoutsPath();
+
+    QGuiApplication application(argc, argv);
+
+    KLocalizedString::setApplicationDomain("plasma-keyboard");
+
+    KAboutData aboutData(QStringLiteral("plasma-keyboard"),
+                         i18n("Plasma Keyboard"),
+                         QStringLiteral(PLASMA_KEYBOARD_VERSION_STRING),
+                         i18n("An on-screen keyboard for Plasma"),
+                         KAboutLicense::GPL,
+                         i18n("Copyright 2024, Aleix Pol Gonzalez"));
+
+    aboutData.addAuthor(i18n("Aleix Pol Gonzalez"), i18n("Author"), QStringLiteral("aleixpol@kde.org"));
+    aboutData.setOrganizationDomain("kde.org");
+    aboutData.setDesktopFileName(QStringLiteral("org.kde.plasma.keyboard"));
+    application.setWindowIcon(QIcon::fromTheme(QStringLiteral("input-keyboard-virtual")));
+    aboutData.setProgramLogo(application.windowIcon());
+
+    KAboutData::setApplicationData(aboutData);
+
+    KCrash::initialize();
+
+    {
+        QCommandLineParser parser;
+        aboutData.setupCommandLine(&parser);
+        parser.process(application);
+        aboutData.processCommandLine(&parser);
+    }
+
+    if (!PLASMA_KEYBOARD_SOUND_ENABLED) {
+        PlasmaKeyboardSettings::self()->setSoundEnabled(false);
+    }
+
+    if (!PLASMA_KEYBOARD_VIBRATION_ENABLED) {
+        PlasmaKeyboardSettings::self()->setVibrationEnabled(false);
+    }
+
+    // Listen to config updates from kcm, and reparse
+    auto watcher = KConfigWatcher::create(PlasmaKeyboardSettings::self()->sharedConfig());
+    // clang-format off
+    QObject::connect(watcher.get(),
+        &KConfigWatcher::configChanged,
+        &application,
+        [](const KConfigGroup &, const QByteArrayList &) {
+            PlasmaKeyboardSettings::self()->sharedConfig()->reparseConfiguration();
+            PlasmaKeyboardSettings::self()->load();
+        });
+    // clang-format on
+
+    GreeterLayout greeterLayout(qEnvironmentVariableIntValue("FLLM_GREETER_KEYBOARD") == 1);
+    QQmlApplicationEngine view;
+    view.rootContext()->setContextProperty(QStringLiteral("GreeterLayout"), &greeterLayout);
+    KLocalization::setupLocalizedContext(&view);
+    const auto systemLanguages = KLocalizedString::languages();
+    const auto systemDirection = QGuiApplication::layoutDirection();
+    QObject::connect(&greeterLayout, &GreeterLayout::languageRequested, &view,
+        [&view, systemLanguages, systemDirection](const QStringList &requested) {
+            const auto languages = requested.isEmpty() ? systemLanguages : requested;
+            KLocalizedString::setLanguages(languages);
+            QGuiApplication::setLayoutDirection(requested.isEmpty() ? systemDirection : QLocale(languages.first()).textDirection());
+            view.setUiLanguage(languages.value(0));
+            view.retranslate();
+        });
+
+    QObject::connect(&view, &QQmlApplicationEngine::objectCreated, &application, [](QObject *object) {
+        auto window = qobject_cast<QWindow *>(object);
+        const bool initSuccessful = initInputPanelIntegration(window, InputPanelRole::Keyboard);
+
+        if (!initSuccessful) {
+            qCCritical(PlasmaKeyboard)
+                << "Cannot run plasma-keyboard standalone. You can enable it in Plasma's System Settings app, on the “Virtual Keyboard” page.";
+            exit(1);
+        }
+
+        window->requestActivate();
+        window->setVisible(true);
+    });
+    view.load(QUrl(QStringLiteral("qrc:/qt/qml/org/kde/plasma/keyboard/main.qml")));
+
+#ifdef Q_OS_UNIX
+    /**
+     * Set up signal handler for SIGINT and SIGTERM
+     */
+    KSignalHandler::self()->watchSignal(SIGINT);
+    KSignalHandler::self()->watchSignal(SIGTERM);
+    QObject::connect(KSignalHandler::self(), &KSignalHandler::signalReceived, &application, [](int signal) {
+        if (signal == SIGINT || signal == SIGTERM) {
+            qCDebug(PlasmaKeyboard) << "Received signal" << signal << ", exiting now.";
+            QCoreApplication::quit();
+        }
+    });
+#endif
+
+    qCDebug(PlasmaKeyboard) << "Starting Plasma Keyboard application";
+
+    return application.exec();
+}

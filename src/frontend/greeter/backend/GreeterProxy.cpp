@@ -51,6 +51,11 @@ GreeterProxy::~GreeterProxy()
 {
     delete d;
 }
+bool GreeterProxy::isConnected() const
+{
+    return d->socket->state() == QLocalSocket::ConnectedState;
+}
+
 void GreeterProxy::setSessionModel(SessionModel *model)
 {
     d->sessionModel = model;
@@ -61,6 +66,11 @@ void GreeterProxy::login(const QString &user, const QString &password, const PLA
     SocketWriter(d->socket) << quint32(GreeterMessages::Login) << user << password << static_cast<uint32_t>(sessionType) << sessionFileName;
 }
 
+void GreeterProxy::requestKeyboardConfig(quint32 serial, const QString &username)
+{
+    SocketWriter(d->socket) << quint32(GreeterMessages::KeyboardConfig) << serial << username;
+}
+
 void GreeterProxy::connected()
 {
     // log connection
@@ -68,6 +78,7 @@ void GreeterProxy::connected()
 
     // send connected message
     SocketWriter(d->socket) << quint32(GreeterMessages::Connect);
+    emit daemonConnected();
 }
 
 void GreeterProxy::disconnected()
@@ -91,10 +102,12 @@ void GreeterProxy::readyRead()
     while (input.device()->bytesAvailable()) {
         // read message
         quint32 message;
+        input.startTransaction();
         input >> message;
 
         switch (DaemonMessages(message)) {
         case DaemonMessages::LoginSucceeded: {
+            if (!input.commitTransaction()) return;
             // log message
             qDebug() << "Message received from daemon: LoginSucceeded";
 
@@ -102,6 +115,7 @@ void GreeterProxy::readyRead()
             emit loginSucceeded();
         } break;
         case DaemonMessages::LoginFailed: {
+            if (!input.commitTransaction()) return;
             // log message
             qDebug() << "Message received from daemon: LoginFailed";
 
@@ -111,11 +125,19 @@ void GreeterProxy::readyRead()
         case DaemonMessages::InformationMessage: {
             QString message;
             input >> message;
+            if (!input.commitTransaction()) return;
 
             qDebug() << "Information Message received from daemon: " << message;
             emit informationMessage(message);
         } break;
+        case DaemonMessages::KeyboardConfig: {
+            quint32 serial; QString settings;
+            input >> serial >> settings;
+            if (!input.commitTransaction()) return;
+            emit keyboardConfigReceived(serial, settings);
+        } break;
         default: {
+            input.commitTransaction();
             // log message
             qWarning() << "Unknown message received from daemon.";
         }

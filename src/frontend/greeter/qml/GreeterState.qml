@@ -8,6 +8,7 @@ pragma Singleton
 
 import QtQuick
 
+import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.login as PlasmaLogin
 
 Item {
@@ -89,19 +90,30 @@ Item {
         updateSessionForUser(greeterState.userPromptUsername);
     }
 
+    readonly property string selectedUsername: loginState === GreeterState.LoginState.UserList && !beyondUserLimit
+        ? (PlasmaLogin.UserModel.data(PlasmaLogin.UserModel.index(userListIndex, 0), PlasmaLogin.UserModel.NameRole) ?? "")
+        : userPromptUsername
+    onSelectedUsernameChanged: {
+        clearPasswords();
+        PlasmaLogin.Keyboard.selectUser(selectedUsername);
+    }
+    Component.onCompleted: PlasmaLogin.Keyboard.selectUser(selectedUsername)
+
     property bool showPassword: false
 
     // Shared functionality
 
     property bool greeterHasSessionButtonPopup: false
+    property bool greeterHasFooterPopup: false
     readonly property bool inhibitGreeterTimeout: {
-        if (greeterState.loginState === PlasmaLogin.GreeterState.LoginState.UserList && greeterState.userListPassword.length > 0) {
+        if (Keyboards.KWinVirtualKeyboard.visible) return true;
+        if (greeterState.loginState === GreeterState.LoginState.UserList && greeterState.userListPassword.length > 0) {
             // We're on the user list and a password is entered
             return true;
-        } else if (greeterState.loginState === PlasmaLogin.GreeterState.UserPrompt && greeterState.userPromptPassword.length > 0) {
+        } else if (greeterState.loginState === GreeterState.LoginState.UserPrompt && greeterState.userPromptPassword.length > 0) {
             // We're on the user prompt and a password is entered
             return true;
-        } else if (greeterState.greeterHasSessionButtonPopup) {
+        } else if (greeterState.greeterHasSessionButtonPopup || greeterState.greeterHasFooterPopup) {
             return true;
         }
 

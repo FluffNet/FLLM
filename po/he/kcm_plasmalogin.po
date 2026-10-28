@@ -29,19 +29,19 @@ msgstr "לא ניתן לשמור את ההגדרות כי לא ניתן לפתו
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"לא ניתן לסנכרן את הגדרות פלזמה כי המשתמש ‚plasmalogin’ לא קיים. נא לבדוק "
-"שהתקנת הכניסה עם פלזמה (Plasma Login) תקינה."
+"לא ניתן לסנכרן את הגדרות פלזמה כי המשתמש ‚flufflinuxlogin’ לא קיים. נא לבדוק "
+"שהתקנת Fluff Linux Login Manager תקינה."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"לא ניתן לאפס את הגדרות פלזמה כי המשתמש ‚plasmalogin’ לא קיים. נא לבדוק "
-"שהתקנת הכניסה עם פלזמה (Plasma Login) תקינה."
+"לא ניתן לאפס את הגדרות פלזמה כי המשתמש ‚flufflinuxlogin’ לא קיים. נא לבדוק "
+"שהתקנת Fluff Linux Login Manager תקינה."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -85,10 +85,10 @@ msgstr "החלת הגדרות פלזמה"
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
-"הגדרה זו תגרום למסך הכניסה אל פלזמה לשקף את ההתאמות שלך להגדרות הפלזמה הבאות:"
+"הגדרה זו תגרום למסך הכניסה של Fluff Linux Login Manager לשקף את ההתאמות שלך להגדרות הפלזמה הבאות:"
 
 #: ui/main.qml:66
 #, kde-kuit-format
@@ -110,10 +110,10 @@ msgstr ""
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "נא לשים לב שיש להתקין את קובצי ערכת העיצוב והגופנים באופן מקיף כדי שישפיע על "
-"מסך הכניסה לפלזמה."
+"מסך הכניסה של Fluff Linux Login Manager."
 
 #: ui/main.qml:71
 #, kde-format
@@ -233,3 +233,15 @@ msgstr "ההפעלה האחרונה שנכנסה למערכת"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr "נא לבחור את הפעלת ברירת המחדל שתופיע במסך הכניסה"
+
+msgid "Time format:"
+msgstr "תבנית השעה:"
+
+msgid "Follow user's time locale"
+msgstr "לפי הגדרות הזמן האזוריות של המשתמש"
+
+msgid "24-hour"
+msgstr "24 שעות"
+
+msgid "12-hour"
+msgstr "12 שעות"

@@ -1,5 +1,5 @@
 [Unit]
-Description=Plasma Login Manager
+Description=Fluff Linux Login Manager
 Documentation=man:plasmalogin(1) man:plasmalogin.conf(5)
 Conflicts=getty@tty${PLASMALOGIN_INITIAL_VT}.service kmsconvt@tty${PLASMALOGIN_INITIAL_VT}.service
 After=systemd-user-sessions.service getty@tty${PLASMALOGIN_INITIAL_VT}.service kmsconvt@tty${PLASMALOGIN_INITIAL_VT}.service plymouth-quit.service systemd-logind.service
@@ -9,7 +9,7 @@ StartLimitBurst=2
 
 [Service]
 ExecStartPre=-udevadm settle --timeout=10
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/plasmalogin
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/fllm
 Restart=always
 
 [Install]

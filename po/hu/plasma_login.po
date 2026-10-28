@@ -104,8 +104,8 @@ msgstr "Leállítás"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Egyéb…"
+msgid "Other User…"
+msgstr "Másik felhasználó…"
 
 #: qml/Main.qml:315
 #, kde-format

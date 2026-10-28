@@ -8,6 +8,7 @@ set(DAEMON_SOURCES
     ${CMAKE_SOURCE_DIR}/src/auth/AuthPrompt.cpp
     ${CMAKE_SOURCE_DIR}/src/auth/AuthRequest.cpp
 
+    UserKeyboardConfig.cpp
     DaemonApp.cpp
     Display.cpp
     DisplayManager.cpp
@@ -39,8 +40,8 @@ qt_add_dbus_interface(DAEMON_SOURCES "${CMAKE_SOURCE_DIR}/data/interfaces/org.fr
 qt_add_dbus_interface(DAEMON_SOURCES "${CMAKE_SOURCE_DIR}/data/interfaces/org.freedesktop.login1.Seat.xml"  "Login1Seat")
 qt_add_dbus_interface(DAEMON_SOURCES "${CMAKE_SOURCE_DIR}/data/interfaces/org.freedesktop.login1.Session.xml"  "Login1Session")
 
-add_executable(plasmalogin ${DAEMON_SOURCES} $<TARGET_OBJECTS:plasmalogin-common>)
-target_link_libraries(plasmalogin
+add_executable(fllm ${DAEMON_SOURCES} $<TARGET_OBJECTS:plasmalogin-common>)
+target_link_libraries(fllm
                       plasmalogin-common
                       Qt6::DBus
                       Qt6::Network
@@ -51,4 +52,4 @@ target_link_libraries(plasmalogin
                       KF6::ConfigGui
                       PkgConfig::LIBSYSTEMD)
 
-install(TARGETS plasmalogin DESTINATION "${CMAKE_INSTALL_BINDIR}")
+install(TARGETS fllm DESTINATION "${CMAKE_INSTALL_BINDIR}")

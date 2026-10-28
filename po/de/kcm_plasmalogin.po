@@ -34,21 +34,21 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Die Plasma-Einstellungen können nicht synchronisiert werden, da der Benutzer "
-"„plasmalogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation von "
-"Plasma Login."
+"„flufflinuxlogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation von "
+"Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Die Plasma-Einstellungen können nicht zurückgesetzt werden, da der Benutzer "
-"„plasmalogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation von "
-"Plasma Login."
+"„flufflinuxlogin“ nicht existiert. Bitte überprüfen Sie Ihre Installation von "
+"Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -89,10 +89,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma-Einstellungen anwenden"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Hiermit wird der Plasma-Anmeldebildschirm für die Berücksichtigung folgender "
@@ -115,11 +116,12 @@ msgstr ""
 "Schriftartdarstellung</item><item>Farbschema</item><item>Mauszeigerdesign "
 "und -größe</item><item>Plasma-Design</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Beachten Sie, dass Design- und Schriftartendateien global installiert sein "
 "müssen, damit sie im Plasma-Anmeldebildschirm verwendet werden können."

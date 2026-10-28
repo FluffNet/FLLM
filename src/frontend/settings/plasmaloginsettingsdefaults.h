@@ -28,6 +28,7 @@ public:
     static bool defaultRelogin();
     static QString defaultPreselectedUser();
     static QString defaultPreselectedSession();
+    static QString defaultClockFormat();
     static bool defaultShowClock();
     static QString defaultWallpaperPluginId();
 
@@ -37,6 +38,7 @@ private:
     static bool s_defaultRelogin;
     static QString s_defaultPreselectedUser;
     static QString s_defaultPreselectedSession;
+    static QString s_defaultClockFormat;
     static bool s_defaultShowClock;
     static QString s_defaultWallpaperPluginId;
 };

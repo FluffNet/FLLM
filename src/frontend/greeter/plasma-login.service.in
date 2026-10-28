@@ -1,5 +1,5 @@
 [Unit]
-Description=Plasma Login
+Description=Fluff Linux Login Manager
 PartOf=plasma-login-wayland.target
 After=plasma-login-kwin_wayland.service
 

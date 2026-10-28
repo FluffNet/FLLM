@@ -13,6 +13,7 @@ QString PlasmaLoginSettingsDefaults::s_defaultSession;
 bool PlasmaLoginSettingsDefaults::s_defaultRelogin;
 QString PlasmaLoginSettingsDefaults::s_defaultPreselectedUser;
 QString PlasmaLoginSettingsDefaults::s_defaultPreselectedSession;
+QString PlasmaLoginSettingsDefaults::s_defaultClockFormat;
 bool PlasmaLoginSettingsDefaults::s_defaultShowClock;
 QString PlasmaLoginSettingsDefaults::s_defaultWallpaperPluginId;
 
@@ -25,6 +26,7 @@ PlasmaLoginSettingsDefaults::PlasmaLoginSettingsDefaults(KSharedConfigPtr config
     s_defaultRelogin = defaultConfig->group(QStringLiteral("AutoLogin")).readEntry("Relogin", false);
     s_defaultPreselectedUser = defaultConfig->group(QStringLiteral("Greeter")).readEntry("PreselectedUser", "");
     s_defaultPreselectedSession = defaultConfig->group(QStringLiteral("Greeter")).readEntry("PreselectedSession", "");
+    s_defaultClockFormat = defaultConfig->group(QStringLiteral("Greeter")).readEntry("ClockFormat", "locale");
     s_defaultShowClock = defaultConfig->group(QStringLiteral("Greeter")).readEntry("ShowClock", true);
     s_defaultWallpaperPluginId = defaultConfig->group(QStringLiteral("Greeter")).readEntry("WallpaperPluginId", "org.kde.image");
 }
@@ -52,6 +54,11 @@ QString PlasmaLoginSettingsDefaults::defaultPreselectedUser()
 QString PlasmaLoginSettingsDefaults::defaultPreselectedSession()
 {
     return s_defaultPreselectedSession;
+}
+
+QString PlasmaLoginSettingsDefaults::defaultClockFormat()
+{
+    return s_defaultClockFormat;
 }
 
 bool PlasmaLoginSettingsDefaults::defaultShowClock()

@@ -40,19 +40,19 @@ msgstr "Ezarpenak ezin izan dira gorde, konfigurazioa ezin izan delako ireki."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasmaren ezarpenak ezin izan dira sinkronizatu, «plasmalogin» erabiltzailea "
-"existitzen ez delako. Mesedez, egiaztatu zure Plasma Login instalazioa."
+"Plasmaren ezarpenak ezin izan dira sinkronizatu, «flufflinuxlogin» erabiltzailea "
+"existitzen ez delako. Mesedez, egiaztatu zure Fluff Linux Login Manager instalazioa."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Plasmaren ezarpenak ezin izan dira berrezarri, «plasmalogin» erabiltzailea "
-"existitzen ez delako. Mesedez, egiaztatu zure Plasma Login instalazioa."
+"Plasmaren ezarpenak ezin izan dira berrezarri, «flufflinuxlogin» erabiltzailea "
+"existitzen ez delako. Mesedez, egiaztatu zure Fluff Linux Login Manager instalazioa."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -93,10 +93,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasmaren ezarpenak aplikatu"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Honen bidez, Plasmaren saioa hasteko pantailak Plasmaren ondoko ezarpenetan "
@@ -119,11 +120,12 @@ msgstr ""
 "item><item>Kurtsorearen gaia eta neurria</item><item>Plasma gaia</item></"
 "list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Kontuan izan Plasmaren saioa hasteko pantailan islatu daitezen, gaien eta "
 "letra-tipoen fitxategiak sistema osorako instalatu behar direla."

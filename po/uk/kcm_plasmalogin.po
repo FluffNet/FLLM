@@ -32,21 +32,21 @@ msgstr ""
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Не вдалося синхронізувати параметри Плазми, оскільки запису користувач "
-"«plasmalogin» не існує. Будь ласка, перевірте встановлені компоненти Plasma "
+"«flufflinuxlogin» не існує. Будь ласка, перевірте встановлені компоненти Plasma "
 "Login."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "Не вдалося відновити початкові значення параметрів Плазми, оскільки запису "
-"користувач «plasmalogin» не існує. Будь ласка, перевірте встановлені "
-"компоненти Plasma Login."
+"користувач «flufflinuxlogin» не існує. Будь ласка, перевірте встановлені "
+"компоненти Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -87,10 +87,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Застосування параметрів Плазми"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Позначення цього пункту призведе до показу на екрані входу до системи Плазми "
@@ -112,11 +113,12 @@ msgstr ""
 "шрифтів</item><item>схему кольорів</item><item>тему та розмір вказівника</"
 "item><item>тему Плазми</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Будь ласка, зауважте, що файли теми і шрифтів має бути встановлено на "
 "загальносистемному рівні для відтворення на сторінці входу до системи Плазми."

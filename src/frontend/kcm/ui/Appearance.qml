@@ -46,6 +46,23 @@ Kirigami.Page {
                 }
             }
 
+            QQC2.ComboBox {
+                Kirigami.FormData.label: i18n("Time format:")
+                model: [
+                    { label: i18n("Follow user's time locale"), value: "locale" },
+                    { label: i18n("24-hour"), value: "24h" },
+                    { label: i18n("12-hour"), value: "12h" }
+                ]
+                textRole: "label"
+                valueRole: "value"
+                currentIndex: Math.max(0, model.findIndex(option => option.value === kcm.settings.clockFormat))
+                onActivated: kcm.settings.clockFormat = currentValue
+                KCM.SettingStateBinding {
+                    configObject: kcm.settings
+                    settingName: "ClockFormat"
+                }
+            }
+
             Item {
                 Kirigami.FormData.isSection: true
             }

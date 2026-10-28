@@ -104,8 +104,8 @@ msgstr "关机"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "其他…"
+msgid "Other User…"
+msgstr "其他用户…"
 
 #: qml/Main.qml:315
 #, kde-format

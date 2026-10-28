@@ -27,18 +27,20 @@ msgstr "无法保存设置，因为无法创建临时目录。"
 msgid "Unable to save settings because the config could not be opened."
 msgstr "无法保存设置，因为无法打开配置文件。"
 
+#, fuzzy
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "无法同步 Plasma 设置，因为用户“plasmalogin”不存在。请检查您的 Plasma 登录程序"
 "是否正确安装。"
 
+#, fuzzy
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "无法重置 Plasma 设置，因为不存在“plasmalogin”用户。请检查您的 Plasma 登录程序"
 "是否正确安装。"
@@ -82,10 +84,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "应用 Plasma 设置"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr "这将让 Plasma 登录屏幕使用您对下列 Plasma 设置的自定义选项："
 
@@ -104,11 +107,12 @@ msgstr ""
 "item><item>配色方案</item><item>光标主题和大小</item><item>Plasma 主题</"
 "item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr "提示：主题和字体文件必须安装到系统全局才能被在 Plasma 登录屏幕上生效。"
 
 #: ui/main.qml:71

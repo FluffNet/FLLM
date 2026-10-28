@@ -104,8 +104,8 @@ msgstr "Угаси"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Други…"
+msgid "Other User…"
+msgstr "Други корисник…"
 
 #: qml/Main.qml:315
 #, kde-format

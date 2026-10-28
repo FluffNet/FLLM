@@ -1,2 +1,2 @@
 #Type Name ID GECOS                  Home directory Shell
-u     plasmalogin -  "PLASMALOGIN Greeter Account" ${STATE_DIR}   -
+u     flufflinuxlogin -  "FLLM Greeter Account" ${STATE_DIR}   -

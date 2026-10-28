@@ -3,8 +3,10 @@ Description=KDE Window Manager (Login Manager Version)
 PartOf=graphical-session.target
 
 [Service]
-Environment="KWIN_USE_OVERLAYS=0"
-ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/kwin_wayland --no-lockscreen --no-global-shortcuts --no-kactivities --inputmethod plasma-keyboard --locale1
+Environment="KWIN_USE_OVERLAYS=0" "FLLM_GREETER_KEYBOARD=1"
+Environment="XDG_CONFIG_HOME=%t/fllm-kwin" "XDG_CONFIG_DIRS=%h/.config:/etc/xdg"
+ExecStartPre=/usr/bin/mkdir -p %t/fllm-kwin
+ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/kwin_wayland --no-lockscreen --no-global-shortcuts --no-kactivities --inputmethod plasma-keyboard
 SuccessExitStatus=15
 BusName=org.kde.KWin
 Slice=session.slice

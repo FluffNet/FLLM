@@ -30,19 +30,19 @@ msgstr "Nie można zapisać ustawień, bo nie można otworzyć pliku ustawień."
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nie można zsynchronizować ustawień Plazmy, bo użytkownik 'plasmalogin' nie "
-"istnieje. Upewnij się, że masz poprawnie wgrane Plasma Login."
+"Nie można zsynchronizować ustawień Plazmy, bo użytkownik 'flufflinuxlogin' nie "
+"istnieje. Upewnij się, że masz poprawnie wgrane Fluff Linux Login Manager."
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
-"Nie można wyzerować ustawień Plazmy, bo użytkownik 'plasmalogin' nie "
-"istnieje. Upewnij się, że masz poprawnie wgrane Plasma Login."
+"Nie można wyzerować ustawień Plazmy, bo użytkownik 'flufflinuxlogin' nie "
+"istnieje. Upewnij się, że masz poprawnie wgrane Fluff Linux Login Manager."
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -83,10 +83,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Zastosuj ustawienia Plazmy"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Sprawi to, że twój ekran logowania Plazmy odzwierciedli to, co dostosowałeś "
@@ -108,11 +109,12 @@ msgstr ""
 "wyświetlania</item><item>Zestaw barw</item><item>Zestaw wskaźników i ich "
 "rozmiar</item><item>Wygląd Plazmy</item></list></para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "Pamiętaj, że pliki wyglądu i czcionki muszą być wgrane globalnie, aby mogły "
 "być zastosowane na ekranie logowania Plazmy."

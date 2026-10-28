@@ -37,9 +37,11 @@ public:
     explicit GreeterProxy(QObject *parent = 0);
     ~GreeterProxy();
 
+    bool isConnected() const;
     void setSessionModel(SessionModel *model);
 
 public slots:
+    void requestKeyboardConfig(quint32 serial, const QString &username);
     void login(const QString &user, const QString &password, const PLASMALOGIN::SessionType sessionType, const QString &sessionFileName) const;
 
 private slots:
@@ -49,6 +51,8 @@ private slots:
     void error();
 
 signals:
+    void keyboardConfigReceived(quint32 serial, const QString &settings);
+    void daemonConnected();
     void informationMessage(const QString &message);
 
     void socketDisconnected();

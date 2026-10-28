@@ -11,3 +11,7 @@
 build*/
 
 compile_commands.json
+
+fakeroot/
+.fakeroot-stage-*/
+.fakeroot-previous-*/

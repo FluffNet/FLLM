@@ -28,19 +28,19 @@ msgstr "設定ファイルを開けなかったため、設定を保存できま
 
 #: kcm.cpp:214
 msgid ""
-"Unable to synchronise Plasma settings because the 'plasmalogin' user does "
-"not exist. Please check your Plasma Login install."
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user does "
+"not exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "「plasmalogin」 ユーザが存在しないため、Plasma 設定を同期できませんでした。"
-"Plasma Login のインストール状態を確認してください。"
+"Fluff Linux Login Manager のインストール状態を確認してください。"
 
 #: kcm.cpp:269
 msgid ""
-"Unable to reset Plasma settings because the 'plasmalogin' user does not "
-"exist. Please check your Plasma Login install."
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
 msgstr ""
 "「plasmalogin」 ユーザが存在しないため、Plasma 設定をリセットできませんでし"
-"た。Plasma Login のインストール状態を確認してください。"
+"た。Fluff Linux Login Manager のインストール状態を確認してください。"
 
 #: ui/Appearance.qml:25
 #, kde-format
@@ -81,10 +81,11 @@ msgctxt "@title:window"
 msgid "Apply Plasma Settings"
 msgstr "Plasma 設定を適用する"
 
+#, fuzzy
 #: ui/main.qml:65
 #, kde-format
 msgid ""
-"This will make the Plasma login screen reflect your customizations to the "
+"This will make the Fluff Linux Login Manager screen reflect your customizations to the "
 "following Plasma settings:"
 msgstr ""
 "Plasma 設定に適用された以下の変更を、Plasma ログイン画面にも反映します。"
@@ -105,11 +106,12 @@ msgstr ""
 "item><item>カーソルのテーマとサイズ</item><item>Plasma テーマ</item></list></"
 "para>"
 
+#, fuzzy
 #: ui/main.qml:67
 #, kde-format
 msgid ""
 "Please note that theme and font files must be installed globally to be "
-"reflected on the Plasma login screen."
+"reflected on the Fluff Linux Login Manager screen."
 msgstr ""
 "テーマを Plasma ログイン画面に反映させるには、テーマとフォントのファイルがシ"
 "ステム全体にインストールされている必要があります。"

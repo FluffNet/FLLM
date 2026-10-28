@@ -23,6 +23,7 @@
 #include "mockbackend/MockGreeterProxy.h"
 
 #include "blurscreenbridge.h"
+#include "KeyboardController.h"
 #include "greetereventfilter.h"
 #include "models/sessionmodel.h"
 #include "models/usermodel.h"
@@ -33,11 +34,21 @@ class LoginGreeter : public QObject
 {
     Q_OBJECT
 public:
-    explicit LoginGreeter(QObject *parent = nullptr)
+    explicit LoginGreeter(KeyboardController *keyboard, QObject *parent = nullptr)
         : QObject(parent)
         , m_engine(PlasmaQuick::globalEngine())
     {
         KLocalization::setupLocalizedContext(m_engine.get());
+        const auto systemLanguages = KLocalizedString::languages();
+        const auto systemDirection = QGuiApplication::layoutDirection();
+        connect(keyboard, &KeyboardController::languageRequested, this,
+                [this, systemLanguages, systemDirection](const QStringList &requested) {
+            const auto languages = requested.isEmpty() ? systemLanguages : requested;
+            KLocalizedString::setLanguages(languages);
+            QGuiApplication::setLayoutDirection(requested.isEmpty() ? systemDirection : QLocale(languages.first()).textDirection());
+            m_engine->setUiLanguage(languages.value(0));
+            m_engine->retranslate();
+        });
 
         connect(qApp, &QGuiApplication::screenAdded, this, [this](QScreen *screen) {
             createWindowForScreen(screen);
@@ -120,11 +131,14 @@ int main(int argc, char *argv[])
     QSurfaceFormat::setDefaultFormat(format);
 
     QQuickWindow::setDefaultAlphaBuffer(true);
+    PLASMALOGIN::GreeterProxy *authenticator = nullptr;
     if (LoginGreeter::testModeEnabled()) {
         qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", new MockGreeterProxy);
     } else {
-        qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", new PLASMALOGIN::GreeterProxy);
+        qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", authenticator = new PLASMALOGIN::GreeterProxy);
     }
+    auto *keyboard = new KeyboardController(authenticator);
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Keyboard", keyboard);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionModel", new SessionModel);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "UserModel", new UserModel);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionManagement", new SessionManagement());
@@ -133,7 +147,7 @@ int main(int argc, char *argv[])
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "BlurScreenBridge", new BlurScreenBridge);
     qmlRegisterType<GreeterEventFilter>("org.kde.plasma.login", 0, 1, "GreeterEventFilter");
 
-    LoginGreeter greeter;
+    LoginGreeter greeter(keyboard);
     return app.exec();
 }
 

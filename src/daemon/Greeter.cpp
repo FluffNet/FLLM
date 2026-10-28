@@ -114,7 +114,7 @@ bool Greeter::start()
         qDebug() << "Greeter starting...";
 
         // start greeter
-        m_auth->setUser(QStringLiteral("plasmalogin"));
+        m_auth->setUser(QStringLiteral("flufflinuxlogin"));
         m_auth->setGreeter(true);
         m_auth->setSession(greeterCommand);
         m_auth->start();

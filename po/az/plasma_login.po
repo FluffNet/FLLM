@@ -104,8 +104,8 @@ msgstr "Söndür"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Digər..."
+msgid "Other User…"
+msgstr "Başqa istifadəçi…"
 
 #: qml/Main.qml:315
 #, kde-format

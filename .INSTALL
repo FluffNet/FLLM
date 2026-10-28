@@ -1,0 +1,268 @@
+# Pacman sources this file. Keep legacy files as recovery copies.
+fllm_copy_config() {
+    local source="$1" destination="$2" temporary
+    if [ -L "$source" ]; then
+        printf 'FLLM: skipping symlink %s; migrate it manually.\n' "$source" >&2
+        return 0
+    fi
+    [ -f "$source" ] || return 0
+    if [ -e "$destination" ] || [ -L "$destination" ]; then
+        if [ -L "$destination" ] || ! cmp -s -- "$source" "$destination"; then
+            printf 'FLLM: keeping %s; review legacy settings in %s.\n' "$destination" "$source" >&2
+        fi
+        return 0
+    fi
+    temporary=$(mktemp "${destination}.migrate.XXXXXX") || return 1
+    if cp -p -- "$source" "$temporary" &&
+        sed 's|/var/lib/plasmalogin/|/var/lib/FLLM/|g' "$source" > "$temporary" &&
+        mv -n -- "$temporary" "$destination"; then
+        if [ -e "$temporary" ]; then
+            rm -f -- "$temporary"
+            printf 'FLLM: keeping concurrently created %s; original retained.\n' "$destination" >&2
+            return 0
+        fi
+        printf 'FLLM: migrated %s to %s (original retained).\n' "$source" "$destination"
+    else
+        rm -f -- "$temporary"
+        printf 'FLLM: could not migrate %s; original retained.\n' "$source" >&2
+        return 1
+    fi
+}
+
+fllm_migrate_configs() {
+    # An explicit directory argument allows isolated regression tests.
+    local etc="$1" directory source name status=0
+    fllm_copy_config "$etc/plasmalogin.conf" "$etc/FLLM.conf" || status=1
+    # A replaced PLM package may have left its customized file as .pacsave.
+    if [ ! -e "$etc/plasmalogin.conf" ] && [ ! -L "$etc/plasmalogin.conf" ]; then
+        fllm_copy_config "$etc/plasmalogin.conf.pacsave" "$etc/FLLM.conf" || status=1
+    fi
+    for directory in "$etc/plasmalogin.conf.d" "$etc/plasmalogin.d"; do
+        if [ -L "$directory" ]; then
+            printf 'FLLM: skipping symlink directory %s; migrate it manually.\n' "$directory" >&2
+            continue
+        fi
+        [ -d "$directory" ] || continue
+        if [ -L "$etc/FLLM" ] || { [ -e "$etc/FLLM" ] && [ ! -d "$etc/FLLM" ]; }; then
+            printf 'FLLM: %s is not a regular directory; legacy snippets retained.\n' "$etc/FLLM" >&2
+            status=1
+            continue
+        fi
+        mkdir -p -- "$etc/FLLM" || { status=1; continue; }
+        # Only top-level files are read by the existing configuration loaders.
+        for source in "$directory"/* "$directory"/.[!.]* "$directory"/..?*; do
+            [ -e "$source" ] || [ -L "$source" ] || continue
+            name=${source##*/}
+            case "$name" in
+                *.pacnew|*.pacorig) continue ;;
+                *.pacsave)
+                    name=${name%.pacsave}
+                    [ -e "$directory/$name" ] && continue
+                    ;;
+            esac
+            fllm_copy_config "$source" "$etc/FLLM/$name" || status=1
+        done
+    done
+    return "$status"
+}
+
+# Publish a missing state entry only after its archive copy succeeds.
+fllm_copy_state_entry() {
+    local source="$1" destination="$2" temporary
+    temporary=$(mktemp -d "${destination%/*}/.fllm-migrate.XXXXXX") || return 1
+    if cp -a -- "$source" "$temporary/payload" && mv -n -- "$temporary/payload" "$destination"; then
+        rm -rf -- "$temporary"
+    else
+        rm -rf -- "$temporary"
+        printf 'FLLM: state copy failed for %s; original retained.\n' "$source" >&2
+        return 1
+    fi
+}
+
+# Merge without following directory symlinks or overwriting existing entries.
+# Old state remains a complete recovery copy, including conflicting files.
+fllm_merge_state() {
+    local source="$1" destination="$2" entry name status=0
+    if [ -L "$source" ] || [ ! -d "$source" ]; then
+        printf 'FLLM: refusing non-directory state source %s.\n' "$source" >&2
+        return 1
+    fi
+    if [ -L "$destination" ] || { [ -e "$destination" ] && [ ! -d "$destination" ]; }; then
+        printf 'FLLM: state destination %s is not a regular directory.\n' "$destination" >&2
+        return 1
+    fi
+    if [ ! -e "$destination" ]; then
+        fllm_copy_state_entry "$source" "$destination"
+        return $?
+    fi
+    for entry in "$source"/* "$source"/.[!.]* "$source"/..?*; do
+        [ -e "$entry" ] || [ -L "$entry" ] || continue
+        name=${entry##*/}
+        if [ -d "$entry" ] && [ ! -L "$entry" ] && [ -d "$destination/$name" ] && [ ! -L "$destination/$name" ]; then
+            fllm_merge_state "$entry" "$destination/$name" || status=1
+        elif [ -e "$destination/$name" ] || [ -L "$destination/$name" ]; then
+            printf 'FLLM: preserving existing %s; legacy copy retained at %s.\n' "$destination/$name" "$entry" >&2
+        else
+            fllm_copy_state_entry "$entry" "$destination/$name" || status=1
+        fi
+    done
+    return "$status"
+}
+
+fllm_migrate_state() {
+    local state_parent="$1"
+    if [ -e "$state_parent/plasmalogin" ] || [ -L "$state_parent/plasmalogin" ]; then
+        fllm_merge_state "$state_parent/plasmalogin" "$state_parent/FLLM" || return 1
+    fi
+}
+
+fllm_migrate_account() {
+    local old_account new_account old_group new_group account home
+    old_account=$(getent passwd plasmalogin) || old_account=
+    new_account=$(getent passwd flufflinuxlogin) || new_account=
+    old_group=$(getent group plasmalogin) || old_group=
+    new_group=$(getent group flufflinuxlogin) || new_group=
+    if [ -n "$old_account" ] && [ -n "$new_account" ]; then
+        printf 'FLLM: both greeter accounts exist; refusing to merge identities. Resolve this in a maintenance session.\n' >&2
+        return 1
+    fi
+    if [ -n "$old_group" ] && [ -n "$new_group" ]; then
+        printf 'FLLM: both greeter groups exist; refusing to merge identities.\n' >&2
+        return 1
+    fi
+    account=${old_account:-$new_account}
+    if [ -n "$account" ]; then
+        home=$(printf '%s\n' "$account" | cut -d: -f6)
+        case "$home" in
+            /var/lib/plasmalogin|/var/lib/FLLM) ;;
+            *) printf 'FLLM: custom greeter home %s needs manual migration.\n' "$home" >&2; return 1 ;;
+        esac
+    fi
+    if [ -n "$old_account" ]; then
+        # Preserve numeric UID, primary GID, password/lock state and memberships.
+        # No -m: the complete original state tree remains a recovery copy.
+        usermod -l flufflinuxlogin -d /var/lib/FLLM plasmalogin || {
+            printf 'FLLM: account rename failed (the greeter may be running). Retry the package upgrade from a maintenance session with the display manager stopped.\n' >&2
+            return 1
+        }
+    elif [ -n "$new_account" ] && [ "$home" != /var/lib/FLLM ]; then
+        usermod -d /var/lib/FLLM flufflinuxlogin || return 1
+    fi
+    # Also completes a previous run interrupted after the login rename.
+    if [ -n "$old_group" ]; then
+        groupmod -n flufflinuxlogin plasmalogin || return 1
+    fi
+    systemd-sysusers /usr/lib/sysusers.d/FLLM.conf || return 1
+}
+
+fllm_enable_service() {
+    local root="${1:-/}" link target
+    # Offline enable/disable also works inside an archiso/package chroot.
+    # Enable first so a failure cannot deliberately remove the old boot choice.
+    systemctl --root="$root" enable --force fllm.service || return 1
+    if ! systemctl --root="$root" disable plasmalogin.service; then
+        printf 'FLLM: old service unit absent or disable failed; removing remaining legacy enablement links.\n' >&2
+    fi
+    # The old unit may already have been removed by the package transaction.
+    # Remove only links pointing to that exact service, including dangling ones.
+    if [ -d "$root/etc/systemd/system" ]; then
+        while IFS= read -r -d '' link; do
+            target=$(readlink -- "$link") || continue
+            case "$target" in
+                plasmalogin.service|*/plasmalogin.service)
+                    rm -- "$link" || return 1 ;;
+            esac
+        done < <(find "$root/etc/systemd/system" -type l -print0)
+    fi
+    # Reassert the display-manager alias after disabling the old unit.
+    systemctl --root="$root" enable --force fllm.service || return 1
+    systemctl --root="$root" is-enabled --quiet fllm.service || return 1
+}
+
+# Run before package replacement too, while legacy vendor files still exist.
+fllm_migrate_vendor_configs() {
+    local lib="$1" source name
+    [ ! -L "$lib/plasmalogin" ] || return 0
+    [ -d "$lib/plasmalogin" ] || return 0
+    [ ! -L "$lib/FLLM" ] || return 1
+    mkdir -p "$lib/FLLM" || return 1
+    fllm_copy_config "$lib/plasmalogin/defaults.conf" "$lib/FLLM/defaults.conf" || return 1
+    if [ ! -e "$lib/plasmalogin/defaults.conf" ] && [ ! -L "$lib/plasmalogin/defaults.conf" ]; then
+        fllm_copy_config "$lib/plasmalogin/defaults.conf.pacsave" "$lib/FLLM/defaults.conf" || return 1
+    fi
+    [ ! -L "$lib/plasmalogin/plasmalogin.conf.d" ] || return 0
+    [ -d "$lib/plasmalogin/plasmalogin.conf.d" ] || return 0
+    [ ! -L "$lib/FLLM/FLLM.conf.d" ] || return 1
+    mkdir -p "$lib/FLLM/FLLM.conf.d" || return 1
+    for source in "$lib/plasmalogin/plasmalogin.conf.d"/* "$lib/plasmalogin/plasmalogin.conf.d"/.[!.]* "$lib/plasmalogin/plasmalogin.conf.d"/..?*; do
+        [ -e "$source" ] || [ -L "$source" ] || continue
+        name=${source##*/}
+        case "$name" in
+            *.pacnew|*.pacorig) continue ;;
+            *.pacsave)
+                name=${name%.pacsave}
+                [ -e "${source%.pacsave}" ] && continue
+                ;;
+        esac
+        fllm_copy_config "$source" "$lib/FLLM/FLLM.conf.d/$name" || return 1
+    done
+}
+
+fllm_prepare_legacy_greeter() {
+    local marker="${1:-/run/fllm-package-restart}" account uid unit running=0
+    account=$(getent passwd plasmalogin) || return 0
+    uid=$(printf '%s\n' "$account" | cut -d: -f3)
+    case "$uid" in ''|*[!0-9]*|0) return 1 ;; esac
+    for unit in plasmalogin.service fllm.service "user@$uid.service"; do
+        if systemctl is-active --quiet "$unit"; then running=1; fi
+    done
+    [ "$running" = 1 ] || return 0
+    [ ! -L "$marker" ] || return 1
+    printf 'FLLM: stopping the legacy login manager and greeter for account migration; FLLM will start after installation.\n'
+    (umask 077; printf 'restart\n' > "$marker") || return 1
+    for unit in plasmalogin.service fllm.service; do
+        if systemctl is-active --quiet "$unit"; then
+            systemctl stop "$unit" || return 1
+        fi
+    done
+    # Terminate only the service account, never the logged-in desktop users.
+    if systemctl is-active --quiet "user@$uid.service"; then
+        loginctl terminate-user "$uid" || return 1
+        systemctl stop "user@$uid.service" || return 1
+    fi
+}
+
+fllm_start_after_migration() {
+    local marker="${1:-/run/fllm-package-restart}"
+    [ -f "$marker" ] && [ ! -L "$marker" ] || return 0
+    systemctl daemon-reload || return 1
+    systemctl start fllm.service || return 1
+    rm -- "$marker"
+}
+
+pre_install() {
+    fllm_migrate_configs /etc || return 1
+    fllm_migrate_vendor_configs /usr/lib || return 1
+    fllm_prepare_legacy_greeter
+}
+pre_upgrade() { pre_install; }
+
+fllm_finish_install() {
+    fllm_migrate_vendor_configs /usr/lib || return 1
+    fllm_migrate_configs /etc || return 1
+    fllm_migrate_state /var/lib || return 1
+    fllm_migrate_account || return 1
+    systemd-tmpfiles --create /usr/lib/tmpfiles.d/FLLM.conf || return 1
+    fllm_enable_service / || return 1
+    # Runtime sockets/authentication files must be recreated, never copied.
+    # Only start when pre-install deliberately stopped the legacy greeter.
+    fllm_start_after_migration
+}
+
+post_install() {
+    fllm_finish_install
+}
+
+post_upgrade() {
+    fllm_finish_install
+}

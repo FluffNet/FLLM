@@ -102,8 +102,8 @@ msgstr "Izklop sistema"
 #: qml/Main.qml:217
 #, kde-format
 msgctxt "For switching to a username and password prompt"
-msgid "Other…"
-msgstr "Ostalo…"
+msgid "Other User…"
+msgstr "Drug uporabnik…"
 
 #: qml/Main.qml:315
 #, kde-format
