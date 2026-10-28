@@ -17,6 +17,10 @@
 #include "overlay/textexpansiontrigger.h"
 
 #include <QLoggingCategory>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusPendingCall>
+#include <QDBusVariant>
 #include <QTextFormat>
 
 #include <set>
@@ -103,7 +107,20 @@ InputListenerItem::InputListenerItem()
         QGuiApplication::inputMethod()->reset();
     });
     connect(QGuiApplication::inputMethod(), &QInputMethod::visibleChanged, this, [this] {
-        window()->setVisible(QGuiApplication::inputMethod()->isVisible());
+        const bool visible = QGuiApplication::inputMethod()->isVisible();
+        window()->setVisible(visible);
+        // An explicit hide leaves the text input focused. Tell KWin too, so a
+        // later surrounding-text/focus update cannot briefly reopen the panel.
+        // Context loss already deactivates it and must not affect a new context.
+        if (!visible && m_input.hasContext() && qEnvironmentVariableIntValue("FLLM_GREETER_KEYBOARD") == 1) {
+            auto message = QDBusMessage::createMethodCall(QStringLiteral("org.kde.KWin"),
+                                                        QStringLiteral("/VirtualKeyboard"),
+                                                        QStringLiteral("org.freedesktop.DBus.Properties"),
+                                                        QStringLiteral("Set"));
+            message << QStringLiteral("org.kde.kwin.VirtualKeyboard") << QStringLiteral("active")
+                    << QVariant::fromValue(QDBusVariant(false));
+            QDBusConnection::sessionBus().asyncCall(message);
+        }
     });
 
     connect(&m_input, &InputPlugin::keyPressed, this, [this](QKeyEvent *keyEvent) {
