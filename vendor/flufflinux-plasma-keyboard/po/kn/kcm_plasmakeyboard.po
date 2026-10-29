@@ -1,0 +1,113 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: kn\n"
+"Language: kn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:70 vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorSidebar.qml:25
+msgid "Languages"
+msgstr "ಭಾಷೆಗಳು"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:47
+msgid "Key press feedback"
+msgstr "ಕೀಲಿಯನ್ನು ಒತ್ತಿದಾಗ ಪ್ರತಿಕ್ರಿಯೆ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:82
+msgid "General"
+msgstr "ಸಾಮಾನ್ಯ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:91 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:104 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:68
+msgid "Auto-capitalization"
+msgstr "ಸ್ವಯಂಚಾಲಿತ ದೊಡ್ಡಕ್ಷರ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:29
+msgid "Test the virtual keyboard…"
+msgstr "ವಾಸ್ತವಿಕ ಕೀಲಿಮಣೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "ಪ್ರತಿಕ್ರಿಯೆ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:34
+msgid "Sound"
+msgstr "ಧ್ವನಿ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:41
+msgid "Whether to emit a sound on key press"
+msgstr "ಕೀಲಿಯನ್ನು ಒತ್ತಿದಾಗ ಧ್ವನಿ ಹೊರಡಿಸಬೇಕೇ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:54 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:45
+msgid "Vibration"
+msgstr "ಕಂಪನ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:55
+msgid "Whether to vibrate on key press"
+msgstr "ಕೀಲಿಯನ್ನು ಒತ್ತಿದಾಗ ಕಂಪಿಸಬೇಕೇ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:76
+msgid "Keyboard Languages"
+msgstr "ಕೀಲಿಮಣೆಯ ಭಾಷೆಗಳು"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:84
+msgctxt "@title:group"
+msgid "General"
+msgstr "ಸಾಮಾನ್ಯ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:90 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:57
+msgid "Keyboard navigation"
+msgstr "ಕೀಲಿಮಣೆ ಸಂಚರಣೆ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:91
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "ಕೀಲಿಮಣೆಯಲ್ಲಿ ಸಂಚರಿಸಲು ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಬಳಸಬೇಕೇ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:105
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "ವಾಕ್ಯಗಳ ಮೊದಲ ಅಕ್ಷರವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ದೊಡ್ಡಕ್ಷರವಾಗಿಸಿ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:33
+msgid "Key press feedback:"
+msgstr "ಕೀಲಿಯನ್ನು ಒತ್ತಿದಾಗ ಪ್ರತಿಕ್ರಿಯೆ:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:56
+msgid "General:"
+msgstr "ಸಾಮಾನ್ಯ:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:79
+msgid "Alternate characters:"
+msgstr "ಪರ್ಯಾಯ ಅಕ್ಷರಗಳು:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:80
+msgid "Show popup when holding a key"
+msgstr "ಕೀಲಿಯನ್ನು ಹಿಡಿದಿಟ್ಟಾಗ ಪುಟಿಕೆ ತೋರಿಸಿ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:91
+msgid "Hold delay:"
+msgstr "ಹಿಡಿದಿಡುವ ವಿಳಂಬ:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:101
+msgid "milliseconds"
+msgstr "ಮಿಲಿಸೆಕೆಂಡುಗಳು"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:68
+msgid "Filter languages…"
+msgstr "ಭಾಷೆಗಳನ್ನು ಸೋಸಿ…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:69
+msgid "Filter languages"
+msgstr "ಭಾಷೆಗಳನ್ನು ಸೋಸಿ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:82
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "ಯಾವ ಭಾಷೆಯನ್ನೂ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ. ವ್ಯವಸ್ಥೆಯ ಪೂರ್ವನಿಯೋಜಿತ ಕೀಲಿಮಣೆ ವಿನ್ಯಾಸವನ್ನು ಬಳಸಲಾಗುತ್ತದೆ."

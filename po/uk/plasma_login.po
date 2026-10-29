@@ -1,0 +1,195 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# Copyright (C) YEAR This file is copyright:
+# This file is distributed under the same license as the plasma-login-manager package.
+#
+# Yuri Chornoivan <yurchor@ukr.net>, 2025.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-login-manager\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-01 00:47+0000\n"
+"PO-Revision-Date: 2025-12-01 15:06+0200\n"
+"Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
+"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 23.04.3\n"
+
+#: ../settings/models/sessionmodel.cpp:77
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:82
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:89
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: ../settings/models/sessionmodel.cpp:91
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: ../settings/models/sessionmodel.cpp:94
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: qml/KeyboardButton.qml:15
+#, kde-format
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Змінити розкладку"
+
+#: qml/Login.qml:88
+#, kde-format
+msgid "Username"
+msgstr "Користувач"
+
+#: qml/Login.qml:105
+#, kde-format
+msgid "Password"
+msgstr "Пароль"
+
+#: qml/Login.qml:145 qml/Login.qml:151
+#, kde-format
+msgid "Log In"
+msgstr "Увійти"
+
+#: qml/Main.qml:175 qml/Main.qml:299
+#, kde-format
+msgid "Caps Lock is on"
+msgstr "Caps Lock увімкнено"
+
+#: qml/Main.qml:187 qml/Main.qml:326
+#, kde-format
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Приспати"
+
+#: qml/Main.qml:196 qml/Main.qml:335
+#, kde-format
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Призупинити"
+
+#: qml/Main.qml:205 qml/Main.qml:344
+#, kde-format
+msgid "Restart"
+msgstr "Перезапустити"
+
+#: qml/Main.qml:211 qml/Main.qml:350
+#, kde-format
+msgid "Shut Down"
+msgstr "Вимкнути"
+
+#: qml/Main.qml:217
+#, kde-format
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "Інший користувач…"
+
+#: qml/Main.qml:315
+#, kde-format
+msgid "Type in Username and Password"
+msgstr "Введіть ім'я користувача і пароль"
+
+#: qml/Main.qml:356
+#, kde-format
+msgid "List Users"
+msgstr "Список користувачів"
+
+#: qml/Main.qml:390
+#, kde-format
+msgid "Login Failed"
+msgstr "Невдала спроба увійти"
+
+#: qml/SessionButton.qml:23
+#, kde-format
+msgid "Desktop Session: %1"
+msgstr "Сеанс стільниці: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Не вдалося застосувати розкладки клавіатури. Виберіть користувача ще раз, "
+"щоб повторити спробу."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Служба налаштування клавіатури від'єдналася."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Системні налаштування клавіатури недоступні."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Не вдалося підготувати налаштування клавіатури."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Не вдалося записати тимчасові налаштування клавіатури."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Не вдалося зберегти тимчасові налаштування клавіатури."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Не вдалося повідомити KWin про зміни клавіатури."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin не вдалося вибрати типову розкладку клавіатури."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Не вдалося перемкнути розкладку клавіатури."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Приховати екранну клавіатуру"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Показати екранну клавіатуру"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Приховати пароль"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Показати пароль"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Поточна розкладка клавіатури: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Розкладка клавіатури"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Параметри живлення"

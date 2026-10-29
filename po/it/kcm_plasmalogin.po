@@ -1,0 +1,261 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# Copyright (C) 2025 This file is copyright:
+# This file is distributed under the same license as the plasma-login-manager package.
+# SPDX-FileCopyrightText: 2025-2026 Valter Mura <valtermura@gmail.com>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-login-manager\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-09-17 00:46+0000\n"
+"PO-Revision-Date: 2026-09-22 21:18+0200\n"
+"Last-Translator: Valter Mura <valtermura@gmail.com>\n"
+"Language-Team: Italian <kde-i18n-it@kde.org>\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.1\n"
+
+#: kcm.cpp:78
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"Impossibile salvare le impostazioni perché non è stato possibile creare la "
+"cartella temporanea."
+
+#: kcm.cpp:139
+msgid "Unable to save settings because the config could not be opened."
+msgstr ""
+"Impossibile salvare le impostazioni perché non è stato possibile aprire il "
+"file di configurazione."
+
+#: kcm.cpp:214
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Impossibile sincronizzare le impostazioni di Plasma perché l'utente "
+"«flufflinuxlogin» non esiste. Verifica l'installazione di Accesso a Plasma."
+
+#: kcm.cpp:269
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Impossibile ripristinare le impostazioni di Plasma perché l'utente "
+"«flufflinuxlogin» non esiste. Verifica l'installazione di Accesso a Plasma."
+
+#: ui/Appearance.qml:25
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Aspetto"
+
+#: ui/Appearance.qml:37
+#, kde-format
+msgid "Clock"
+msgstr "Orologio"
+
+#: ui/Appearance.qml:38
+#, kde-format
+msgid "Show clock"
+msgstr "Mostra l'orologio"
+
+#: ui/Appearance.qml:54
+#, kde-format
+msgid "Wallpaper type:"
+msgstr "Tipo di sfondo:"
+
+#: ui/main.qml:28
+#, kde-format
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Applica le impostazioni Plasma…"
+
+#: ui/main.qml:33
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Configura l'aspetto…"
+
+#: ui/main.qml:64
+#, kde-format
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Applica le impostazioni Plasma"
+
+#: ui/main.qml:65
+#, kde-format
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"In questo modo la schermata di accesso a Fluff Linux Login rifletterà le tue"
+" personalizzazioni alle seguenti impostazioni di Plasma:"
+
+#: ui/main.qml:66
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Lingua e impostazioni locali</item><item>Disposizioni "
+"tastiera</item><item>Impostazioni di disposizione, scala e orientazione "
+"schermo</item><item>Preferenza BlocNum</item><item>Impostazioni dei "
+"caratteri e resa caratteri</item><item>Schema di colori</item><item>Tema e "
+"dimensione cursore</item><item>Tema di Plasma</item></list></para>"
+
+#: ui/main.qml:67
+#, kde-format
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"Nota che, affinché siano riproposti nella schermata di accesso a Fluff Linux"
+" Login, i file del tema e del tipo di carattere devono essere installati a "
+"livello globale."
+
+#: ui/main.qml:71
+#, kde-format
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Applica"
+
+#: ui/main.qml:76
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Ripristina alle impostazioni predefinite"
+
+#: ui/main.qml:86
+#, kde-format
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Accesso automatico"
+
+#: ui/main.qml:89
+#, kde-format
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Accedi automaticamente:"
+
+#: ui/main.qml:103
+#, kde-format
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "come utente:"
+
+#: ui/main.qml:127
+#, kde-format
+msgid "Automatically log in with a specific user and session"
+msgstr "Accedi automaticamente con un utente e una sessione specifica"
+
+#: ui/main.qml:149
+#, kde-format
+msgid "Select a user for automatic log in"
+msgstr "Seleziona un utente per l'accesso automatico"
+
+#: ui/main.qml:161
+#, kde-format
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "con sessione:"
+
+#: ui/main.qml:183
+#, kde-format
+msgid "Select a session for automatic log in"
+msgstr "Seleziona una sessione per l'accesso automatico"
+
+#: ui/main.qml:195
+#, kde-kuit-format
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"L'accesso automatico non supporta lo sblocco automatico del tuo Portafoglio "
+"KDE, pertanto ti verrà chiesto di sbloccarlo ogni volta che "
+"accedi.<nl/><nl/>Per evitare questo comportamento, puoi modificare il "
+"portafoglio in modo da avere una password vuota. Nota che questa operazione "
+"non è sicura e deve essere eseguita soltanto all'interno di un ambiente "
+"affidabile."
+
+#: ui/main.qml:200
+#, kde-format
+msgid "Open KDE Wallet Settings"
+msgstr "Apri le impostazioni di KDE Wallet"
+
+#: ui/main.qml:210
+#, kde-format
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Accedi di nuovo immediatamente dopo essere uscito"
+
+#: ui/main.qml:224
+#, kde-format
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Predefinite"
+
+#: ui/main.qml:227
+#, kde-format
+msgid "Default user:"
+msgstr "Utente predefinito:"
+
+#: ui/main.qml:235
+#, kde-format
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Ultimo utente di accesso"
+
+#: ui/main.qml:295
+#, kde-format
+msgid "Select the default user to be shown at the login screen"
+msgstr "Seleziona l'utente predefinito da mostrare nella schermata di accesso"
+
+#: ui/main.qml:303
+#, kde-format
+msgid "Default session:"
+msgstr "Sessione predefinita:"
+
+#: ui/main.qml:311
+#, kde-format
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Ultima sessione di accesso"
+
+#: ui/main.qml:369
+#, kde-format
+msgid "Select the default session to be shown at the login screen"
+msgstr ""
+"Seleziona la sessione predefinita da mostrare nella schermata di accesso"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Formato dell'ora:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Segui le impostazioni locali dell'ora dell'utente"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 ore"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 ore"

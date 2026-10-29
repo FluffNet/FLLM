@@ -1,0 +1,218 @@
+# Modified by FluffNet LLC, 2026-10-29.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: so\n"
+"Language: so\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Dabaq dejimaha Plasma…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Habee muuqaalka…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Dabaq dejimaha Plasma"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Tani waxay habayntaada dejimaha Plasma ee soo socda ku dabaqi doontaa "
+"shaashadda Fluff Linux Login Manager:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Dejimaha luqadda iyo gobolka</item><item>Qaababka "
+"kiiboodhka</item><item>Habaynta, cabbirka iyo jihada "
+"shaashadaha</item><item>Doorashada NumLock</item><item>Dejimaha farta iyo "
+"soo bandhigideeda</item><item>Qorshaha midabada</item><item>Mawduuca iyo "
+"cabbirka tilmaamaha</item><item>Mawduuca Plasma</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"Faylasha mawduucyada iyo faraha waa in nidaamka oo dhan lagu rakibaa si ay "
+"uga muuqdaan shaashadda Fluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Dabaq"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Soo celi dejimaha caadiga ah"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Gelitaan otomaatig ah"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Si otomaatig ah u gal:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "isticmaale ahaan:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "Si otomaatig ah ugu gal isticmaale iyo fadhi gaar ah"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "Dooro isticmaale gelitaanka otomaatiga ah"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "fadhigan:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "Dooro fadhi gelitaanka otomaatiga ah"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"Gelitaanka otomaatiga ahi si toos ah uma furo KDE Wallet, sidaas darteed mar"
+" kasta oo aad gasho waxaa lagaa codsanayaa inaad furto.<nl/><nl/>Si taas "
+"looga fogaado, waxaad boorsada u dejin kartaa eray-sireed madhan. Tani "
+"ammaan ma aha, waana in kaliya lagu sameeyo deegaan lagu kalsoon yahay."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "Fur dejimaha KDE Wallet"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Isla markiiba dib u gal markaad ka baxdo"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Dejimaha caadiga ah"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "Isticmaalaha caadiga ah:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Isticmaalihii ugu dambeeyay ee galay"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "Dooro isticmaalaha caadiga ah ee shaashadda gelitaanka"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "Fadhiga caadiga ah:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Fadhigii ugu dambeeyay"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "Dooro fadhiga caadiga ah ee shaashadda gelitaanka"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Muuqaal"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "Saacad"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "Muuji saacadda"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Qaabka waqtiga:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Raac dejimaha gobolka ee waqtiga isticmaalaha"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24-saac"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12-saac"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "Nooca gidaarka:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"Dejimaha lama kaydin karo sababtoo ah gal ku meel gaar ah lama abuuri karin."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr "Dejimaha lama kaydin karo sababtoo ah habaynta lama furi karin."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Dejimaha Plasma lama waafajin karo: isticmaalaha 'flufflinuxlogin' ma jiro. "
+"Hubi rakibidda Fluff Linux Login Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Dejimaha Plasma dib looma dejin karo: isticmaalaha 'flufflinuxlogin' ma "
+"jiro. Hubi rakibidda Fluff Linux Login Manager."

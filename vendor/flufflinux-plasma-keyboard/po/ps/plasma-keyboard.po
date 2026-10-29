@@ -1,0 +1,114 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: ps\n"
+"Language: ps\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:49
+msgid "Fluff Linux Keyboard"
+msgstr "د Fluff Linux کیبورډ"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:51
+msgid "An on-screen keyboard for Plasma"
+msgstr "د Plasma لپاره پر پرده کیبورډ"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:53
+msgid "Copyright 2024, Aleix Pol Gonzalez"
+msgstr "Copyright 2024, Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Author"
+msgstr "لیکوال"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/textexpansiontrigger.cpp:27
+msgctxt "@label Name of the text expansion overlay trigger"
+msgid "Text Expansion"
+msgstr "د متن پراخول"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/longpresstrigger.cpp:40
+msgctxt "@label Name of the diacritics overlay trigger"
+msgid "Diacritics (Long Press)"
+msgstr "د تلفظ نښې (اوږد فشار)"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/prefixquerytrigger.cpp:25
+msgctxt "@label Name of the emoji overlay trigger"
+msgid "Emoji (Prefix Search)"
+msgstr "ایموجي (د مخکینۍ برخې لټون)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/LanguagePopup.qml:116
+msgid "Settings"
+msgstr "امستنې"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "موسکاوې او خلک"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "خلک او اشارې"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "ژوي او طبیعت"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "خواړه او څښاک"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "فعالیتونه"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "سفر او ځایونه"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "څیزونه"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "نښې"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "بیرغونه"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "په دې وروستیو کې کارول شوي"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "تشه"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "شاته ړنګول"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "کیبورډ پټول"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "د ایموجي ټاکونکی (لا نه دی پلي شوی)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "د متن پراخولو مخکتنه"

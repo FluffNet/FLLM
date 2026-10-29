@@ -1,0 +1,113 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: bn\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:70 vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorSidebar.qml:25
+msgid "Languages"
+msgstr "ভাষা"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:47
+msgid "Key press feedback"
+msgstr "কী চাপার প্রতিক্রিয়া"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:82
+msgid "General"
+msgstr "সাধারণ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_mediacenter.qml:91 vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:104 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:68
+msgid "Auto-capitalization"
+msgstr "স্বয়ংক্রিয় বড় হাতের অক্ষর"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:29
+msgid "Test the virtual keyboard…"
+msgstr "ভার্চুয়াল কীবোর্ড পরীক্ষা করুন…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:34
+msgctxt "@title:group"
+msgid "Feedback"
+msgstr "প্রতিক্রিয়া"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:40 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:34
+msgid "Sound"
+msgstr "শব্দ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:41
+msgid "Whether to emit a sound on key press"
+msgstr "কী চাপলে শব্দ হবে কি না"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:54 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:45
+msgid "Vibration"
+msgstr "কম্পন"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:55
+msgid "Whether to vibrate on key press"
+msgstr "কী চাপলে কম্পন হবে কি না"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:76
+msgid "Keyboard Languages"
+msgstr "কীবোর্ডের ভাষা"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:84
+msgctxt "@title:group"
+msgid "General"
+msgstr "সাধারণ"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:90 vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:57
+msgid "Keyboard navigation"
+msgstr "কীবোর্ড নেভিগেশন"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:91
+msgid "Whether to use the arrow keys to navigate the keyboard"
+msgstr "কীবোর্ডে চলাচলের জন্য তীরচিহ্নের কী ব্যবহার করা হবে কি না"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main_handset.qml:105
+msgid "Automatically capitalize the first letter of sentences"
+msgstr "বাক্যের প্রথম অক্ষর স্বয়ংক্রিয়ভাবে বড় হাতের করুন"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:33
+msgid "Key press feedback:"
+msgstr "কী চাপার প্রতিক্রিয়া:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:56
+msgid "General:"
+msgstr "সাধারণ:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:79
+msgid "Alternate characters:"
+msgstr "বিকল্প অক্ষর:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:80
+msgid "Show popup when holding a key"
+msgstr "কী ধরে রাখলে পপআপ দেখান"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:91
+msgid "Hold delay:"
+msgstr "ধরে রাখার বিলম্ব:"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/main.qml:101
+msgid "milliseconds"
+msgstr "মিলিসেকেন্ড"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:68
+msgid "Filter languages…"
+msgstr "ভাষা ছাঁকুন…"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:69
+msgid "Filter languages"
+msgstr "ভাষা ছাঁকুন"
+
+#: vendor/flufflinux-plasma-keyboard/kcm/ui/LocaleSelectorListView.qml:82
+msgid "No languages selected. The default keyboard layout for the system will be used."
+msgstr "কোনো ভাষা নির্বাচন করা হয়নি। সিস্টেমের পূর্বনির্ধারিত কীবোর্ড বিন্যাস ব্যবহার করা হবে।"

@@ -1,0 +1,172 @@
+# Modified by FluffNet LLC, 2026-10-29.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 10:10+0200\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: si\n"
+"Language: si\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"යතුරුපුවරු පිරිසැලසුම් යෙදිය නොහැකි විය. නැවත උත්සාහ කිරීමට පරිශීලකයා යළි "
+"තෝරන්න."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "යතුරුපුවරු වින්‍යාස සේවාවේ සම්බන්ධතාව විසන්ධි විය."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "පද්ධතියේ යතුරුපුවරු වින්‍යාසය නොමැත."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "යතුරුපුවරු වින්‍යාසය සූදානම් කළ නොහැකි විය."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "තාවකාලික යතුරුපුවරු වින්‍යාසය ලිවිය නොහැකි විය."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "තාවකාලික යතුරුපුවරු වින්‍යාසය සුරැකිය නොහැකි විය."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "යතුරුපුවරු වෙනස්කම් KWin වෙත දැනුම් දිය නොහැකි විය."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin හට පෙරනිමි යතුරුපුවරු පිරිසැලසුම තෝරාගත නොහැකි විය."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "යතුරුපුවරු පිරිසැලසුම මාරු කළ නොහැකි විය."
+
+#: src/frontend/settings/models/sessionmodel.cpp:77
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:82
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:89
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:91
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:94
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: src/frontend/greeter/qml/KeyboardButton.qml:15
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "පිරිසැලසුම මාරු කරන්න"
+
+#: src/frontend/greeter/qml/Login.qml:98
+msgid "Username"
+msgstr "පරිශීලක නාමය"
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "තිර යතුරුපුවරුව සඟවන්න"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "තිර යතුරුපුවරුව පෙන්වන්න"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "මුරපදය සඟවන්න"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "මුරපදය පෙන්වන්න"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "සක්‍රිය යතුරුපුවරු පිරිසැලසුම: %1"
+
+#: src/frontend/greeter/qml/Login.qml:169
+msgid "Password"
+msgstr "මුරපදය"
+
+#: src/frontend/greeter/qml/Login.qml:210
+#: src/frontend/greeter/qml/Login.qml:216
+msgid "Log In"
+msgstr "පිවිසෙන්න"
+
+#: src/frontend/greeter/qml/SessionButton.qml:23
+msgid "Desktop Session: %1"
+msgstr "වැඩතල සැසිය: %1"
+
+#: src/frontend/greeter/qml/Main.qml:175 src/frontend/greeter/qml/Main.qml:267
+msgid "Caps Lock is on"
+msgstr "Caps Lock සක්‍රියයි"
+
+#: src/frontend/greeter/qml/Main.qml:286
+msgid "Type in Username and Password"
+msgstr "පරිශීලක නාමය සහ මුරපදය ඇතුළත් කරන්න"
+
+#: src/frontend/greeter/qml/Main.qml:328
+msgid "Login Failed"
+msgstr "පිවිසීම අසාර්ථකයි"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "යතුරුපුවරු පිරිසැලසුම"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "බල විකල්ප"
+
+#: src/frontend/greeter/qml/Footer.qml:122
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "නිද්‍රාව"
+
+#: src/frontend/greeter/qml/Footer.qml:132
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "ශිශිර නිද්‍රාව"
+
+#: src/frontend/greeter/qml/Footer.qml:142
+msgid "Restart"
+msgstr "නැවත අරඹන්න"
+
+#: src/frontend/greeter/qml/Footer.qml:149
+msgid "Shut Down"
+msgstr "වසා දමන්න"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgid "List Users"
+msgstr "පරිශීලක ලැයිස්තුව"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "වෙනත් පරිශීලකයෙක්…"

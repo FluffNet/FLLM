@@ -1,0 +1,196 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the plasma-login-manager package.
+#
+# SPDX-FileCopyrightText: 2026 Kristof Kiszel <ulysses@fsf.hu>
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-login-manager\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-01 00:47+0000\n"
+"PO-Revision-Date: 2026-06-17 22:34+0200\n"
+"Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
+"Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.04.2\n"
+
+#: ../settings/models/sessionmodel.cpp:77
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:82
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:89
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: ../settings/models/sessionmodel.cpp:91
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: ../settings/models/sessionmodel.cpp:94
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: qml/KeyboardButton.qml:15
+#, kde-format
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Kiosztásváltás"
+
+#: qml/Login.qml:88
+#, kde-format
+msgid "Username"
+msgstr "Felhasználónév"
+
+#: qml/Login.qml:105
+#, kde-format
+msgid "Password"
+msgstr "Jelszó"
+
+#: qml/Login.qml:145 qml/Login.qml:151
+#, kde-format
+msgid "Log In"
+msgstr "Bejelentkezés"
+
+#: qml/Main.qml:175 qml/Main.qml:299
+#, kde-format
+msgid "Caps Lock is on"
+msgstr "A Caps Lock be van kapcsolva"
+
+#: qml/Main.qml:187 qml/Main.qml:326
+#, kde-format
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Hibernálás"
+
+#: qml/Main.qml:196 qml/Main.qml:335
+#, kde-format
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Alvó állapot"
+
+#: qml/Main.qml:205 qml/Main.qml:344
+#, kde-format
+msgid "Restart"
+msgstr "Újraindítás"
+
+#: qml/Main.qml:211 qml/Main.qml:350
+#, kde-format
+msgid "Shut Down"
+msgstr "Leállítás"
+
+#: qml/Main.qml:217
+#, kde-format
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "Másik felhasználó…"
+
+#: qml/Main.qml:315
+#, kde-format
+msgid "Type in Username and Password"
+msgstr "Adja meg a felhasználónevet és a jelszót"
+
+#: qml/Main.qml:356
+#, kde-format
+msgid "List Users"
+msgstr "Felhasználólista"
+
+#: qml/Main.qml:390
+#, kde-format
+msgid "Login Failed"
+msgstr "Sikertelen bejelentkezés"
+
+#: qml/SessionButton.qml:23
+#, kde-format
+msgid "Desktop Session: %1"
+msgstr "Asztali munkamenet: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Nem sikerült alkalmazni a billentyűzetkiosztásokat. Az újrapróbálkozáshoz "
+"válassza ki ismét a felhasználót."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "A billentyűzetbeállító szolgáltatás kapcsolata megszakadt."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "A rendszer billentyűzetbeállítása nem érhető el."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Nem sikerült előkészíteni a billentyűzetbeállítást."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Nem sikerült kiírni az ideiglenes billentyűzetbeállítást."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Nem sikerült menteni az ideiglenes billentyűzetbeállítást."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Nem sikerült értesíteni a KWint a billentyűzet változásairól."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr ""
+"A KWin nem tudta kiválasztani az alapértelmezett billentyűzetkiosztást."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Nem sikerült váltani a billentyűzetkiosztást."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Képernyő-billentyűzet elrejtése"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Képernyő-billentyűzet megjelenítése"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Jelszó elrejtése"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Jelszó megjelenítése"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Aktív billentyűzetkiosztás: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Billentyűzetkiosztás"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Energiabeállítások"

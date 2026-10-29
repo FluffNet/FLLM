@@ -1,0 +1,114 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Translation for Fluff Linux.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluff Linux Plasma Keyboard 2026.11-1\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 12:00+0200\n"
+"Last-Translator: Fluff Linux contributors\n"
+"Language-Team: km\n"
+"Language: km\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:49
+msgid "Fluff Linux Keyboard"
+msgstr "ក្ដារចុច Fluff Linux"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:51
+msgid "An on-screen keyboard for Plasma"
+msgstr "ក្ដារចុចលើអេក្រង់សម្រាប់ Plasma"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:53
+msgid "Copyright 2024, Aleix Pol Gonzalez"
+msgstr "Copyright 2024, Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Aleix Pol Gonzalez"
+msgstr "Aleix Pol Gonzalez"
+
+#: vendor/flufflinux-plasma-keyboard/src/main.cpp:55
+msgid "Author"
+msgstr "អ្នកនិពន្ធ"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/textexpansiontrigger.cpp:27
+msgctxt "@label Name of the text expansion overlay trigger"
+msgid "Text Expansion"
+msgstr "ការពង្រីកអត្ថបទ"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/longpresstrigger.cpp:40
+msgctxt "@label Name of the diacritics overlay trigger"
+msgid "Diacritics (Long Press)"
+msgstr "សញ្ញាសម្គាល់សំឡេង (ចុចឱ្យជាប់)"
+
+#: vendor/flufflinux-plasma-keyboard/src/overlay/prefixquerytrigger.cpp:25
+msgctxt "@label Name of the emoji overlay trigger"
+msgid "Emoji (Prefix Search)"
+msgstr "អ៊ីម៉ូជី (ស្វែងរកតាមបុព្វបទ)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/LanguagePopup.qml:116
+msgid "Settings"
+msgstr "ការកំណត់"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Smileys & People"
+msgstr "មុខញញឹម និងមនុស្ស"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "People & Gestures"
+msgstr "មនុស្ស និងកាយវិការ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Animals & Nature"
+msgstr "សត្វ និងធម្មជាតិ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Food & Drink"
+msgstr "អាហារ និងភេសជ្ជៈ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Activities"
+msgstr "សកម្មភាព"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Travel & Places"
+msgstr "ការធ្វើដំណើរ និងទីកន្លែង"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Objects"
+msgstr "វត្ថុ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Symbols"
+msgstr "និមិត្តសញ្ញា"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:43
+msgid "Flags"
+msgstr "ទង់ជាតិ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:48
+msgid "Recently Used"
+msgstr "បានប្រើថ្មីៗ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:459
+msgid "Space"
+msgstr "ចន្លោះ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:477
+msgid "Backspace"
+msgstr "លុបថយក្រោយ"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/KeyboardTools.qml:495
+msgid "Hide Keyboard"
+msgstr "លាក់ក្ដារចុច"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:148
+msgid "Emoji picker (not implemented)"
+msgstr "ឧបករណ៍ជ្រើសអ៊ីម៉ូជី (មិនទាន់អនុវត្ត)"
+
+#: vendor/flufflinux-plasma-keyboard/src/qml/OverlayWindow.qml:163
+msgid "Text expansion preview"
+msgstr "ការមើលការពង្រីកអត្ថបទជាមុន"

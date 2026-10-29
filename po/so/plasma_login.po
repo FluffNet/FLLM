@@ -1,0 +1,172 @@
+# Modified by FluffNet LLC, 2026-10-29.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"Report-Msgid-Bugs-To: https://github.com/FluffNet/FLLM/issues\n"
+"POT-Creation-Date: 2026-10-28 10:10+0200\n"
+"PO-Revision-Date: 2026-10-28 10:10+0200\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: so\n"
+"Language: so\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Qaababka kiiboodhka lama dabaqi karin. Mar kale dooro isticmaalaha si aad "
+"dib ugu tijaabiso."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Adeegga habaynta kiiboodhka ayaa go'ay."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Habaynta kiiboodhka nidaamka lama heli karo."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Habaynta kiiboodhka lama diyaarin karin."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Habaynta ku meel gaarka ah ee kiiboodhka lama qori karin."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Habaynta ku meel gaarka ah ee kiiboodhka lama kaydin karin."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "KWin laguma wargelin karin isbeddellada kiiboodhka."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin ma dooran karin qaabka kiiboodhka ee asalka ah."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Qaabka kiiboodhka lama beddeli karin."
+
+#: src/frontend/settings/models/sessionmodel.cpp:77
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:82
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:89
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:91
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: src/frontend/settings/models/sessionmodel.cpp:94
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: src/frontend/greeter/qml/KeyboardButton.qml:15
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Beddel qaabka"
+
+#: src/frontend/greeter/qml/Login.qml:98
+msgid "Username"
+msgstr "Magaca isticmaalaha"
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Qari kiiboodhka shaashadda"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Muuji kiiboodhka shaashadda"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Qari erayga sirta ah"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Muuji erayga sirta ah"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Qaabka kiiboodhka firfircoon: %1"
+
+#: src/frontend/greeter/qml/Login.qml:169
+msgid "Password"
+msgstr "Erayga sirta ah"
+
+#: src/frontend/greeter/qml/Login.qml:210
+#: src/frontend/greeter/qml/Login.qml:216
+msgid "Log In"
+msgstr "Soo gal"
+
+#: src/frontend/greeter/qml/SessionButton.qml:23
+msgid "Desktop Session: %1"
+msgstr "Fadhiga desktop-ka: %1"
+
+#: src/frontend/greeter/qml/Main.qml:175 src/frontend/greeter/qml/Main.qml:267
+msgid "Caps Lock is on"
+msgstr "Caps Lock waa shidan yahay"
+
+#: src/frontend/greeter/qml/Main.qml:286
+msgid "Type in Username and Password"
+msgstr "Geli magaca isticmaalaha iyo erayga sirta ah"
+
+#: src/frontend/greeter/qml/Main.qml:328
+msgid "Login Failed"
+msgstr "Soo geliddu way fashilantay"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Qaabka kiiboodhka"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Ikhtiyaarrada korontada"
+
+#: src/frontend/greeter/qml/Footer.qml:122
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Seexi"
+
+#: src/frontend/greeter/qml/Footer.qml:132
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Hurdo dheer"
+
+#: src/frontend/greeter/qml/Footer.qml:142
+msgid "Restart"
+msgstr "Dib u bilow"
+
+#: src/frontend/greeter/qml/Footer.qml:149
+msgid "Shut Down"
+msgstr "Dami"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgid "List Users"
+msgstr "Liiska isticmaalayaasha"
+
+#: src/frontend/greeter/qml/Footer.qml:158
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "Isticmaale kale…"

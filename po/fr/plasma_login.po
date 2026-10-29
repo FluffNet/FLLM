@@ -1,0 +1,192 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# SPDX-FileCopyrightText: 2025 Xavier Besnard <xavier.besnard@kde.org>
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-login-manager\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-01 00:47+0000\n"
+"PO-Revision-Date: 2025-12-02 08:37+0100\n"
+"Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
+"Language-Team: French <French <kde-francophone@kde.org>>\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Generator: Lokalize 25.11.90\n"
+
+#: ../settings/models/sessionmodel.cpp:77
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:82
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:89
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: ../settings/models/sessionmodel.cpp:91
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: ../settings/models/sessionmodel.cpp:94
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: qml/KeyboardButton.qml:15
+#, kde-format
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Modifier la disposition"
+
+#: qml/Login.qml:88
+#, kde-format
+msgid "Username"
+msgstr "Nom d'utilisateur"
+
+#: qml/Login.qml:105
+#, kde-format
+msgid "Password"
+msgstr "Mot de passe"
+
+#: qml/Login.qml:145 qml/Login.qml:151
+#, kde-format
+msgid "Log In"
+msgstr "Se connecter"
+
+#: qml/Main.qml:175 qml/Main.qml:299
+#, kde-format
+msgid "Caps Lock is on"
+msgstr "La touche de verrouillage des majuscules est activée."
+
+#: qml/Main.qml:187 qml/Main.qml:326
+#, kde-format
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Hiberner"
+
+#: qml/Main.qml:196 qml/Main.qml:335
+#, kde-format
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Veille"
+
+#: qml/Main.qml:205 qml/Main.qml:344
+#, kde-format
+msgid "Restart"
+msgstr "Redémarrer"
+
+#: qml/Main.qml:211 qml/Main.qml:350
+#, kde-format
+msgid "Shut Down"
+msgstr "Éteindre"
+
+#: qml/Main.qml:217
+#, kde-format
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "Autre utilisateur…"
+
+#: qml/Main.qml:315
+#, kde-format
+msgid "Type in Username and Password"
+msgstr "Veuillez saisir votre nom d'utilisateur et votre mot de passe."
+
+#: qml/Main.qml:356
+#, kde-format
+msgid "List Users"
+msgstr "Liste d'utilisateurs"
+
+#: qml/Main.qml:390
+#, kde-format
+msgid "Login Failed"
+msgstr "Échec de connexion"
+
+#: qml/SessionButton.qml:23
+#, kde-format
+msgid "Desktop Session: %1"
+msgstr "Session de bureau : %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Impossible d'appliquer les dispositions du clavier. Sélectionnez à nouveau "
+"l'utilisateur pour réessayer."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Le service de configuration du clavier s'est déconnecté."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "La configuration du clavier du système est indisponible."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Impossible de préparer la configuration du clavier."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Impossible d'écrire la configuration temporaire du clavier."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Impossible d'enregistrer la configuration temporaire du clavier."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Impossible d'informer KWin des modifications du clavier."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin n'a pas pu sélectionner la disposition de clavier par défaut."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Impossible de changer la disposition du clavier."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Masquer le clavier virtuel"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Afficher le clavier virtuel"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Masquer le mot de passe"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Afficher le mot de passe"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Disposition active du clavier : %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Disposition du clavier"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Options d'alimentation"

@@ -1,0 +1,195 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# Copyright (C) 2026 This file is copyright:
+# This file is distributed under the same license as the plasma-login-manager package.
+# SPDX-FileCopyrightText: 2026 Charlotte <altronic25@protonmail.com>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-login-manager\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-01 00:47+0000\n"
+"PO-Revision-Date: 2026-01-05 23:18+0000\n"
+"Last-Translator: Charlotte <altronic25@protonmail.com>\n"
+"Language-Team: Irish\n"
+"Language: ga\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n < 11 ? 3 : 4\n"
+
+#: ../settings/models/sessionmodel.cpp:77
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:82
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:89
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: ../settings/models/sessionmodel.cpp:91
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: ../settings/models/sessionmodel.cpp:94
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: qml/KeyboardButton.qml:15
+#, kde-format
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Athraigh leagan amach"
+
+#: qml/Login.qml:88
+#, kde-format
+msgid "Username"
+msgstr "Ainm Úsáideora"
+
+#: qml/Login.qml:105
+#, kde-format
+msgid "Password"
+msgstr "Focail Faire"
+
+#: qml/Login.qml:145 qml/Login.qml:151
+#, kde-format
+msgid "Log In"
+msgstr "Logáil Isteach"
+
+#: qml/Main.qml:175 qml/Main.qml:299
+#, kde-format
+msgid "Caps Lock is on"
+msgstr "Tá Caps Lock Ar"
+
+#: qml/Main.qml:187 qml/Main.qml:326
+#, kde-format
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Geimhrigh"
+
+#: qml/Main.qml:196 qml/Main.qml:335
+#, kde-format
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Codail"
+
+#: qml/Main.qml:205 qml/Main.qml:344
+#, kde-format
+msgid "Restart"
+msgstr "Atosaigh"
+
+#: qml/Main.qml:211 qml/Main.qml:350
+#, kde-format
+msgid "Shut Down"
+msgstr "Múch"
+
+#: qml/Main.qml:217
+#, kde-format
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "Úsáideoir eile…"
+
+#: qml/Main.qml:315
+#, kde-format
+msgid "Type in Username and Password"
+msgstr "Clóscríobh an Ainm Úsáideora agus Focail Faire"
+
+#: qml/Main.qml:356
+#, kde-format
+msgid "List Users"
+msgstr "Liostáil Úsáideoirí"
+
+#: qml/Main.qml:390
+#, kde-format
+msgid "Login Failed"
+msgstr "Tá Logáil Isteach ag Teipthe"
+
+#: qml/SessionButton.qml:23
+#, kde-format
+msgid "Desktop Session: %1"
+msgstr "Seisiún Deisce: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Níorbh fhéidir leaganacha amach an mhéarchláir a chur i bhfeidhm. Roghnaigh "
+"an t-úsáideoir arís chun triail eile a bhaint as."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Dícheanglaíodh seirbhís chumraíochta an mhéarchláir."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Níl cumraíocht mhéarchlár an chórais ar fáil."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Níorbh fhéidir cumraíocht an mhéarchláir a ullmhú."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Níorbh fhéidir cumraíocht shealadach an mhéarchláir a scríobh."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Níorbh fhéidir cumraíocht shealadach an mhéarchláir a shábháil."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Níorbh fhéidir athruithe an mhéarchláir a chur in iúl do KWin."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr ""
+"Níorbh fhéidir le KWin leagan amach réamhshocraithe an mhéarchláir a roghnú."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Níorbh fhéidir leagan amach an mhéarchláir a athrú."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Folaigh an Méarchlár Scáileáin"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Taispeáin an Méarchlár Scáileáin"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Folaigh an Focal Faire"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Taispeáin an Focal Faire"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Leagan amach gníomhach an mhéarchláir: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Leagan amach an mhéarchláir"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Roghanna cumhachta"

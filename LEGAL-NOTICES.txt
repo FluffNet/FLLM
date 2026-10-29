@@ -1,0 +1,18 @@
+FLLM / Fluff Linux Keyboard - 2026.11-2
+
+Based on KDE Plasma Login Manager (derived from SDDM) and KDE Plasma Keyboard,
+including Qt keyboard code. Original copyright and license notices are
+preserved in the accompanying source. FluffNet LLC modified branding,
+packaging, login behavior, keyboard UI and translations on 2026-10-27 through
+2026-10-29. FluffNet's original contributions are GPL-2.0-or-later; existing
+files retain their licenses. This includes the FluffSetup-derived indicator.
+
+Per-file licenses apply. The keyboard uses the GPL-3.0-only option for
+Qt-derived files and files offering that alternative. Applicable LGPL,
+BSD and other notices remain in force. License texts accompany this file
+and are in fllm/ and plasma-keyboard/.
+
+Complete corresponding source and build/install scripts are included at
+/usr/share/doc/flufflinux-login-manager/source/.
+Recipients may modify and redistribute under the applicable licenses.
+No warranty is provided; see the license texts.

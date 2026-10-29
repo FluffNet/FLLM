@@ -1,0 +1,301 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# Copyright (C) 2025 This file is copyright:
+# This file is distributed under the same license as the plasma-login-manager package.
+#
+# SPDX-FileCopyrightText: 2025 Adrián Chaves (Gallaecio)
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-login-manager\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-09-17 00:46+0000\n"
+"PO-Revision-Date: 2025-06-22 06:22+0200\n"
+"Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.gal>\n"
+"Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
+"Language: gl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 25.04.2\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+#: kcm.cpp:78
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"Non se pode gardar a configuración porque non se puido crear un directorio "
+"temporal."
+
+#. FLLM translation draft; native-speaker review welcome.
+#: kcm.cpp:139
+msgid "Unable to save settings because the config could not be opened."
+msgstr "Non se pode gardar a configuración porque non se puido abrir."
+
+#. FLLM translation draft; native-speaker review welcome.
+#: kcm.cpp:214
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Non se pode sincronizar a configuración de Plasma: o usuario "
+"'flufflinuxlogin' non existe. Comprobe a instalación de Fluff Linux Login "
+"Manager."
+
+#. FLLM translation draft; native-speaker review welcome.
+#: kcm.cpp:269
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Non se pode restabelecer a configuración de Plasma: o usuario "
+"'flufflinuxlogin' non existe. Comprobe a instalación de Fluff Linux Login "
+"Manager."
+
+#: ui/Appearance.qml:25
+#, kde-format
+msgctxt "@title"
+msgid "Appearance"
+msgstr "Aparencia"
+
+#: ui/Appearance.qml:37
+#, kde-format
+msgid "Clock"
+msgstr "Reloxo"
+
+#. FLLM translation draft; native-speaker review welcome.
+#: ui/Appearance.qml:38
+#, kde-format
+msgid "Show clock"
+msgstr "Amosar o reloxo"
+
+#: ui/Appearance.qml:54
+#, kde-format
+msgid "Wallpaper type:"
+msgstr "Tipo de fondo:"
+
+#: ui/main.qml:28
+#, kde-format
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Aplicar a configuración de Plasma…"
+
+#: ui/main.qml:33
+#, kde-format
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "Configurar a aparencia…"
+
+#: ui/main.qml:64
+#, kde-format
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Aplicar a configuración de Plasma…"
+
+#: ui/main.qml:65
+#, kde-format
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"Isto fará que a pantalla de acceso de Fluff Linux Login reflicta as "
+"seguintes personalizacións da configuración de Plasma:"
+
+#: ui/main.qml:66
+#, kde-kuit-format
+#| msgctxt "@info"
+#| msgid ""
+#| "<para><list><item>Color scheme</item><item>Cursor theme and "
+#| "size</item><item>Font and font rendering</item><item>NumLock "
+#| "preference</item><item>Plasma theme</item><item>Scaling "
+#| "DPI</item><item>Screen configuration (Wayland only)</item></list></para>"
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>Configuración do idioma e da "
+"localización</item><item>Disposicións de teclado</item><item>Configuración "
+"da disposición, escala e orientación das pantallas</item><item>Preferencia "
+"do bloqueo numérico</item><item>Configuración dos tipos de letra e da súa "
+"representación</item><item>Esquema de cores</item><item>Tema e tamaño do "
+"cursor</item><item>Tema de Plasma</item></list></para>"
+
+#: ui/main.qml:67
+#, kde-format
+#| msgid ""
+#| "Please note that theme files must be installed globally to be reflected on "
+#| "the Fluff Linux Login Manager screen."
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"Teña en conta que os ficheiros de tema deben instalarse globalmente para "
+"afectar á pantalla de acceso de Fluff Linux Login."
+
+#: ui/main.qml:71
+#, kde-format
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "Aplicar"
+
+#: ui/main.qml:76
+#, kde-format
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "Restabelecer a configuración predeterminada"
+
+#: ui/main.qml:86
+#, kde-format
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "Acceso automático"
+
+#: ui/main.qml:89
+#, kde-format
+#| msgctxt "@option:check"
+#| msgid "Automatically log in:"
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "Acceder automaticamente:"
+
+#: ui/main.qml:103
+#, kde-format
+#| msgctxt ""
+#| "@label:listbox, the following combobox selects the user to log in "
+#| "automatically"
+#| msgid "as user:"
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "como:"
+
+#. FLLM translation draft; native-speaker review welcome.
+#: ui/main.qml:127
+#, kde-format
+msgid "Automatically log in with a specific user and session"
+msgstr ""
+"Acceder automaticamente cunha persoa usuaria e unha sesión específicas"
+
+#. FLLM translation draft; native-speaker review welcome.
+#: ui/main.qml:149
+#, kde-format
+msgid "Select a user for automatic log in"
+msgstr "Seleccionar unha persoa usuaria para o acceso automático"
+
+#: ui/main.qml:161
+#, kde-format
+#| msgctxt ""
+#| "@label:listbox, the following combobox selects the session that is started "
+#| "automatically"
+#| msgid "with session:"
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "coa sesión:"
+
+#. FLLM translation draft; native-speaker review welcome.
+#: ui/main.qml:183
+#, kde-format
+msgid "Select a session for automatic log in"
+msgstr "Seleccionar unha sesión para o acceso automático"
+
+#: ui/main.qml:195
+#, kde-kuit-format
+#| msgctxt "@info"
+#| msgid ""
+#| "Auto-login does not support unlocking your KDE Wallet automatically, so it "
+#| "will ask you to unlock it every time you log in.    <nl/><nl/>    To avoid "
+#| "this, you can change the wallet to have a blank password. Note that this is "
+#| "insecure and should only be done in a trusted environment."
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"O acceso automático non permite desbloquear a carteira de KDE "
+"automaticamente, pediralle desbloqueala cada vez que acceda.<nl/><nl/>Para "
+"evitalo, cambie a carteira para que o contrasinal estea baleiro. Teña en "
+"conta que isto non é seguro e só debería facerse nun ambiente de confianza."
+
+#: ui/main.qml:200
+#, kde-format
+msgid "Open KDE Wallet Settings"
+msgstr "Abrir a configuración da carteira de KDE"
+
+#: ui/main.qml:210
+#, kde-format
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "Acceder de novo inmediatamente tras saír."
+
+#: ui/main.qml:224
+#, kde-format
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "Valores predeterminados"
+
+#: ui/main.qml:227
+#, kde-format
+#| msgctxt "@label"
+#| msgid "Default user:"
+msgid "Default user:"
+msgstr "Conta predeterminada:"
+
+#: ui/main.qml:235
+#, kde-format
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "Última conta en acceder"
+
+#. FLLM translation draft; native-speaker review welcome.
+#: ui/main.qml:295
+#, kde-format
+msgid "Select the default user to be shown at the login screen"
+msgstr ""
+"Seleccionar a persoa usuaria predeterminada que se amosará na pantalla de "
+"acceso"
+
+#: ui/main.qml:303
+#, kde-format
+#| msgctxt "@label"
+#| msgid "Default session:"
+msgid "Default session:"
+msgstr "Sesión predeterminada:"
+
+#: ui/main.qml:311
+#, kde-format
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "Última sesión en acceder"
+
+#. FLLM translation draft; native-speaker review welcome.
+#: ui/main.qml:369
+#, kde-format
+msgid "Select the default session to be shown at the login screen"
+msgstr ""
+"Seleccionar a sesión predeterminada que se amosará na pantalla de acceso"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "Formato da hora:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "Seguir a configuración rexional da hora da persoa usuaria"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "24 horas"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "12 horas"

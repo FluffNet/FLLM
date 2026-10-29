@@ -1,0 +1,196 @@
+# Modified by FluffNet LLC, 2026-10-29.
+# Lithuanian translations for plasma-login-manager package.
+# Copyright (C) 2025 This file is copyright:
+# This file is distributed under the same license as the plasma-login-manager package.
+# Automatically generated, 2025.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-login-manager\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-10-01 00:47+0000\n"
+"PO-Revision-Date: 2025-12-20 18:30+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : n%10==0 || (n%100>10 && n%100<20) ? 2 : 3);\n"
+"X-Generator: Poedit 3.8\n"
+
+#: ../settings/models/sessionmodel.cpp:77
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (X11) (%2)"
+msgstr "%1 (X11) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:82
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (Wayland) (%2)"
+msgstr "%1 (Wayland) (%2)"
+
+#: ../settings/models/sessionmodel.cpp:89
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (X11)"
+msgstr "%1 (X11)"
+
+#: ../settings/models/sessionmodel.cpp:91
+#, kde-format
+msgctxt "@item:inmenu %1 is the localised name of a desktop session"
+msgid "%1 (Wayland)"
+msgstr "%1 (Wayland)"
+
+#: ../settings/models/sessionmodel.cpp:94
+#, kde-format
+msgctxt ""
+"@item:inmenu %1 is the localised name of a desktop session, %2 is the index "
+"of the session"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: qml/KeyboardButton.qml:15
+#, kde-format
+msgctxt "Button to change keyboard layout"
+msgid "Switch layout"
+msgstr "Perjungti išdėstymą"
+
+#: qml/Login.qml:88
+#, kde-format
+msgid "Username"
+msgstr "Naudotojo vardas"
+
+#: qml/Login.qml:105
+#, kde-format
+msgid "Password"
+msgstr "Slaptažodis"
+
+#: qml/Login.qml:145 qml/Login.qml:151
+#, kde-format
+msgid "Log In"
+msgstr "Prisijungti"
+
+#: qml/Main.qml:175 qml/Main.qml:299
+#, kde-format
+msgid "Caps Lock is on"
+msgstr "Įjungtos didžiosios raidės"
+
+#: qml/Main.qml:187 qml/Main.qml:326
+#, kde-format
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "Užmigdyti"
+
+#: qml/Main.qml:196 qml/Main.qml:335
+#, kde-format
+msgctxt "Suspend to RAM"
+msgid "Sleep"
+msgstr "Pristabdyti"
+
+#: qml/Main.qml:205 qml/Main.qml:344
+#, kde-format
+msgid "Restart"
+msgstr "Paleisti iš naujo"
+
+#: qml/Main.qml:211 qml/Main.qml:350
+#, kde-format
+msgid "Shut Down"
+msgstr "Išjungti"
+
+#: qml/Main.qml:217
+#, kde-format
+msgctxt "For switching to a username and password prompt"
+msgid "Other User…"
+msgstr "Kitas naudotojas…"
+
+#: qml/Main.qml:315
+#, kde-format
+msgid "Type in Username and Password"
+msgstr "Įrašykite naudotojo vardą ir slaptažodį"
+
+#: qml/Main.qml:356
+#, kde-format
+msgid "List Users"
+msgstr "Išvardyti naudotojus"
+
+#: qml/Main.qml:390
+#, kde-format
+msgid "Login Failed"
+msgstr "Prisijungti nepavyko"
+
+#: qml/SessionButton.qml:23
+#, kde-format
+msgid "Desktop Session: %1"
+msgstr "Darbalaukio seansas: %1"
+
+#: src/frontend/greeter/KeyboardController.cpp:45
+msgid "Could not apply keyboard layouts. Select the user again to retry."
+msgstr ""
+"Nepavyko pritaikyti klaviatūros išdėstymų. Norėdami bandyti dar kartą, iš "
+"naujo pasirinkite naudotoją."
+
+#: src/frontend/greeter/KeyboardController.cpp:55
+msgid "Keyboard configuration service disconnected."
+msgstr "Klaviatūros konfigūravimo tarnyba atsijungė."
+
+#: src/frontend/greeter/KeyboardController.cpp:168
+msgid "System keyboard configuration is unavailable."
+msgstr "Sistemos klaviatūros konfigūracija neprieinama."
+
+#: src/frontend/greeter/KeyboardController.cpp:178
+msgid "Could not prepare keyboard configuration."
+msgstr "Nepavyko paruošti klaviatūros konfigūracijos."
+
+#: src/frontend/greeter/KeyboardController.cpp:180
+msgid "Could not write temporary keyboard configuration."
+msgstr "Nepavyko įrašyti laikinos klaviatūros konfigūracijos."
+
+#: src/frontend/greeter/KeyboardController.cpp:187
+msgid "Could not save temporary keyboard configuration."
+msgstr "Nepavyko išsaugoti laikinos klaviatūros konfigūracijos."
+
+#: src/frontend/greeter/KeyboardController.cpp:200
+msgid "Could not notify KWin of keyboard changes."
+msgstr "Nepavyko pranešti KWin apie klaviatūros pakeitimus."
+
+#: src/frontend/greeter/KeyboardController.cpp:218
+msgid "KWin could not select the default keyboard layout."
+msgstr "KWin nepavyko pasirinkti numatytojo klaviatūros išdėstymo."
+
+#: src/frontend/greeter/KeyboardController.cpp:251
+msgid "Could not switch keyboard layout."
+msgstr "Nepavyko perjungti klaviatūros išdėstymo."
+
+#: src/frontend/greeter/qml/Login.qml:120
+msgid "Hide On-Screen Keyboard"
+msgstr "Slėpti ekraninę klaviatūrą"
+
+#: src/frontend/greeter/qml/Login.qml:121
+msgid "Show On-Screen Keyboard"
+msgstr "Rodyti ekraninę klaviatūrą"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Hide Password"
+msgstr "Slėpti slaptažodį"
+
+#: src/frontend/greeter/qml/Login.qml:147
+msgid "Show Password"
+msgstr "Rodyti slaptažodį"
+
+#: src/frontend/greeter/qml/Login.qml:161
+msgid "Active keyboard layout: %1"
+msgstr "Aktyvus klaviatūros išdėstymas: %1"
+
+#: src/frontend/greeter/qml/Footer.qml:74
+msgid "Keyboard layout"
+msgstr "Klaviatūros išdėstymas"
+
+#: src/frontend/greeter/qml/Footer.qml:91
+msgid "Power options"
+msgstr "Maitinimo parinktys"

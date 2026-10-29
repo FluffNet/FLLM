@@ -1,0 +1,167 @@
+// Modified by FluffNet LLC, 2026-10-29.
+/*
+ * SPDX-FileCopyrightText: David Edmundson
+ *
+ * SPDX-License-Identifier: LGPL-2.0-or-later
+ */
+
+#include <QCommandLineOption>
+#include <QCommandLineParser>
+#include <QGuiApplication>
+#include <QObject>
+#include <QQmlContext>
+#include <QQuickView>
+#include <QScreen>
+#include <QSurfaceFormat>
+
+#include <KLocalizedQmlContext>
+#include <KLocalizedString>
+#include <LayerShellQt/Window>
+#include <PlasmaQuick/PlasmaQuick>
+#include <kworkspace6/sessionmanagement.h>
+
+#include "backend/GreeterProxy.h"
+#include "mockbackend/MockGreeterProxy.h"
+
+#include "blurscreenbridge.h"
+#include "KeyboardController.h"
+#include "greetereventfilter.h"
+#include "models/sessionmodel.h"
+#include "models/usermodel.h"
+#include "plasmaloginsettings.h"
+#include "stateconfig.h"
+
+class LoginGreeter : public QObject
+{
+    Q_OBJECT
+public:
+    explicit LoginGreeter(KeyboardController *keyboard, QObject *parent = nullptr)
+        : QObject(parent)
+        , m_engine(PlasmaQuick::globalEngine())
+        , m_keyboard(keyboard)
+    {
+        KLocalization::setupLocalizedContext(m_engine.get());
+        const auto systemLanguages = KLocalizedString::languages();
+        const auto systemDirection = QGuiApplication::layoutDirection();
+        connect(keyboard, &KeyboardController::languageRequested, this,
+                [this, systemLanguages, systemDirection](const QStringList &requested) {
+            const auto languages = requested.isEmpty() ? systemLanguages : requested;
+            KLocalizedString::setLanguages(languages);
+            QGuiApplication::setLayoutDirection(requested.isEmpty() ? systemDirection : QLocale(languages.first()).textDirection());
+            m_engine->setUiLanguage(languages.value(0));
+            m_engine->retranslate();
+        });
+
+        connect(qApp, &QGuiApplication::screenAdded, this, [this](QScreen *screen) {
+            createWindowForScreen(screen);
+        });
+        for (QScreen *screen : qApp->screens()) {
+            createWindowForScreen(screen);
+        }
+    }
+    static void setTestModeEnabled(bool testModeEnabled);
+    static bool testModeEnabled();
+
+private:
+    void createWindowForScreen(QScreen *screen)
+    {
+        // Ignore the placeholder screen Qt adds when there are no outputs
+        if (screen->name().isEmpty()) {
+            return;
+        }
+
+        auto *window = new QQuickView(m_engine.get(), nullptr);
+        window->QObject::setParent(this);
+        window->setScreen(screen);
+        window->setColor(s_testMode ? Qt::darkGray : Qt::transparent);
+
+        connect(qApp, &QGuiApplication::screenRemoved, window, [window](QScreen *screenRemoved) {
+            if (screenRemoved == window->screen()) {
+                delete window;
+            }
+        });
+
+        window->setGeometry(screen->geometry());
+
+        if (auto layerShellWindow = LayerShellQt::Window::get(window)) {
+            layerShellWindow->setScope(QStringLiteral("plasma-login-greeter"));
+            layerShellWindow->setLayer(LayerShellQt::Window::LayerTop);
+            layerShellWindow->setExclusiveZone(-1);
+            layerShellWindow->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityExclusive);
+            layerShellWindow->setScreen(screen);
+        }
+
+        window->setResizeMode(QQuickView::SizeRootObjectToView);
+
+        window->setSource(QUrl("qrc:/qt/qml/org/kde/plasma/login/Main.qml"));
+        // Construct QML first so GreeterState selects the initial account, but
+        // do not map a system-language frame before that account is resolved.
+        const auto showWhenLocalized = [this, window] {
+            if (window->isVisible() || !m_keyboard->localeResolved()) return;
+            qInfo() << "Showing localized greeter:" << m_engine->uiLanguage()
+                    << "date locale:" << m_keyboard->dateLocale()
+                    << "direction:" << QGuiApplication::layoutDirection();
+            window->show();
+        };
+        connect(m_keyboard, &KeyboardController::changed, window, showWhenLocalized, Qt::QueuedConnection);
+        QMetaObject::invokeMethod(window, showWhenLocalized, Qt::QueuedConnection);
+    }
+
+    static bool s_testMode;
+    std::shared_ptr<QQmlEngine> m_engine;
+    KeyboardController *m_keyboard;
+};
+
+bool LoginGreeter::s_testMode = false;
+
+void LoginGreeter::setTestModeEnabled(bool testModeEnabled)
+{
+    s_testMode = testModeEnabled;
+}
+
+bool LoginGreeter::testModeEnabled()
+{
+    return s_testMode;
+}
+
+int main(int argc, char *argv[])
+{
+    KLocalizedString::setApplicationDomain(QByteArrayLiteral("plasma_login"));
+
+    QCommandLineParser parser;
+    parser.addOption(QCommandLineOption(QStringLiteral("test"), QStringLiteral("Run in test mode")));
+    parser.addHelpOption();
+
+    QGuiApplication app(argc, argv);
+
+    app.setQuitOnLastWindowClosed(false);
+
+    parser.process(app);
+    LoginGreeter::setTestModeEnabled(parser.isSet(QStringLiteral("test")));
+
+    auto format = QSurfaceFormat::defaultFormat();
+    format.setOption(QSurfaceFormat::ResetNotification);
+    QSurfaceFormat::setDefaultFormat(format);
+
+    QQuickWindow::setDefaultAlphaBuffer(true);
+    PLASMALOGIN::GreeterProxy *authenticator = nullptr;
+    if (LoginGreeter::testModeEnabled()) {
+        qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", new MockGreeterProxy);
+    } else {
+        qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", authenticator = new PLASMALOGIN::GreeterProxy);
+    }
+    auto *keyboard = new KeyboardController(authenticator);
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Keyboard", keyboard);
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionModel", new SessionModel);
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "UserModel", new UserModel);
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionManagement", new SessionManagement());
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Settings", &PlasmaLoginSettings::getInstance());
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "StateConfig", StateConfig::self());
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "BlurScreenBridge", new BlurScreenBridge);
+    qmlRegisterType<GreeterEventFilter>("org.kde.plasma.login", 0, 1, "GreeterEventFilter");
+
+    LoginGreeter greeter(keyboard);
+    return app.exec();
+}
+
+#include "main.moc"

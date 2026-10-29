@@ -1,0 +1,217 @@
+# Modified by FluffNet LLC, 2026-10-29.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: as\n"
+"Language: as\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Plasma সংহতিসমূহ প্ৰয়োগ কৰক…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "চেহেৰা সংৰূপণ কৰক…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Plasma সংহতিসমূহ প্ৰয়োগ কৰক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"ই তলৰ Plasma সংহতিসমূহত কৰা আপোনাৰ পৰিৱৰ্তন Fluff Linux Login Manager পৰ্দাত"
+" প্ৰয়োগ কৰিব:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>ভাষা আৰু আঞ্চলিক সংহতি</item><item>কীব’ৰ্ডৰ "
+"বিন্যাস</item><item>পৰ্দাৰ সজ্জা, মাপ আৰু দিশ</item><item>NumLock "
+"পছন্দ</item><item>ফণ্ট আৰু ফণ্ট প্ৰদৰ্শনৰ সংহতি</item><item>ৰঙৰ "
+"আঁচনি</item><item>কাৰ্ছৰৰ থীম আৰু আকাৰ</item><item>Plasma "
+"থীম</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"থীম আৰু ফণ্ট ফাইলসমূহ সমগ্ৰ প্ৰণালীত ইনষ্টল থাকিলেহে Fluff Linux Login "
+"Manager পৰ্দাত দেখা যাব।"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "প্ৰয়োগ কৰক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "অবিকল্পিত সংহতি পুনৰুদ্ধাৰ কৰক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "স্বয়ংক্ৰিয় লগইন"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "স্বয়ংক্ৰিয়ভাৱে লগইন কৰক:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "এই ব্যৱহাৰকাৰী হিচাপে:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "নিৰ্দিষ্ট ব্যৱহাৰকাৰী আৰু অধিবেশনেৰে স্বয়ংক্ৰিয় লগইন কৰক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "স্বয়ংক্ৰিয় লগইনৰ বাবে ব্যৱহাৰকাৰী বাছক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "এই অধিবেশনেৰে:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "স্বয়ংক্ৰিয় লগইনৰ বাবে অধিবেশন বাছক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"স্বয়ংক্ৰিয় লগইনে KDE Wallet নিজে নোখোলে, সেয়ে প্ৰতিবাৰ লগইন কৰোঁতে ইয়াক "
+"খুলিবলৈ কোৱা হ’ব।<nl/><nl/>ইয়াক এৰাবলৈ ৱালেটৰ পাছৱৰ্ড খালী ৰাখিব পাৰে। এইটো"
+" অসুৰক্ষিত আৰু কেৱল বিশ্বাসযোগ্য পৰিৱেশতহে কৰা উচিত।"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "KDE Wallet সংহতি খোলক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "লগআউটৰ লগে লগে পুনৰ লগইন কৰক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "অবিকল্পিতসমূহ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "অবিকল্পিত ব্যৱহাৰকাৰী:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "শেষত লগইন কৰা ব্যৱহাৰকাৰী"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "লগইন পৰ্দাত দেখুৱাবলৈ অবিকল্পিত ব্যৱহাৰকাৰী বাছক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "অবিকল্পিত অধিবেশন:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "শেষ লগইন অধিবেশন"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "লগইন পৰ্দাত দেখুৱাবলৈ অবিকল্পিত অধিবেশন বাছক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "চেহেৰা"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "ঘড়ী"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "ঘড়ী দেখুৱাওক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "সময়ৰ বিন্যাস:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "ব্যৱহাৰকাৰীৰ সময়ৰ আঞ্চলিক সংহতি অনুসৰণ কৰক"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "২৪ ঘণ্টা"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "১২ ঘণ্টা"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "ৱালপেপাৰৰ প্ৰকাৰ:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"অস্থায়ী ডাইৰেক্টৰী সৃষ্টি কৰিব নোৱাৰাৰ বাবে সংহতিসমূহ সংৰক্ষণ কৰিব নোৱাৰি।"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr "বিন্যাস খুলিব নোৱাৰাৰ বাবে সংহতিসমূহ সংৰক্ষণ কৰিব নোৱাৰি।"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Plasma সংহতিসমূহ সমলয় কৰিব নোৱাৰি: 'flufflinuxlogin' ব্যৱহাৰকাৰী নাই। Fluff"
+" Linux Login Manager-ৰ স্থাপন পৰীক্ষা কৰক।"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Plasma সংহতিসমূহ পুনৰ স্থাপন কৰিব নোৱাৰি: 'flufflinuxlogin' ব্যৱহাৰকাৰী নাই।"
+" Fluff Linux Login Manager-ৰ স্থাপন পৰীক্ষা কৰক।"

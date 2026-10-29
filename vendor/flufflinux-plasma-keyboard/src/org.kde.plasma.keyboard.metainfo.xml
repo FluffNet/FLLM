@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-License-Identifier: FSFAP
+  SPDX-FileCopyrightText: 2025 Aleix Pol Gonzalez <aleixpol@kde.org>
+ -->
+<component type="inputmethod">
+  <id>org.kde.plasma.keyboard</id>
+  <name>Fluff Linux Keyboard</name>
+  <name xml:lang="ar">لوحة المفاتيح Fluff Linux</name>
+  <name xml:lang="bg">Клавиатура на Fluff Linux</name>
+  <name xml:lang="ca">Teclat del Fluff Linux</name>
+  <name xml:lang="ca-valencia">Teclat de Fluff Linux</name>
+  <name xml:lang="cs">Klávesnice Fluff Linux</name>
+  <name xml:lang="de">Fluff Linux-Tastatur</name>
+  <name xml:lang="es">Teclado de Fluff Linux</name>
+  <name xml:lang="eu">Fluff Linux Teklatua</name>
+  <name xml:lang="fi">Fluff Linux-näppäimistö</name>
+  <name xml:lang="fr">Fluff Linux Keyboard</name>
+  <name xml:lang="he">מקלדת Fluff Linux</name>
+  <name xml:lang="hu">Fluff Linux Billentyűzet</name>
+  <name xml:lang="ia">Claviero de Fluff Linux</name>
+  <name xml:lang="is">Fluff Linux-lyklaborð</name>
+  <name xml:lang="it">Fluff Linux Keyboard</name>
+  <name xml:lang="ka">Fluff Linux Keyboard</name>
+  <name xml:lang="ko">Fluff Linux 키보드</name>
+  <name xml:lang="lt">Fluff Linux klaviatūra</name>
+  <name xml:lang="lv">„Fluff Linux“ tastatūra</name>
+  <name xml:lang="nb">Fluff Linux-tastatur</name>
+  <name xml:lang="nl">Fluff Linux-toetsenbord</name>
+  <name xml:lang="nn">Fluff Linux-tastatur</name>
+  <name xml:lang="pl">Klawiatura Fluff Linux</name>
+  <name xml:lang="pt-BR">Teclado do Fluff Linux</name>
+  <name xml:lang="ro">Tastatură Fluff Linux</name>
+  <name xml:lang="ru">Клавиатура Fluff Linux</name>
+  <name xml:lang="sk">Klávesnica Fluff Linux</name>
+  <name xml:lang="sl">Fluff Linux Keyboard</name>
+  <name xml:lang="sr">Fluff Linux тастатура</name>
+  <name xml:lang="sr-Latn">Fluff Linux tastatura</name>
+  <name xml:lang="sr-ijekavian">Fluff Linux тастатура</name>
+  <name xml:lang="sr-ijekavianlatin">Fluff Linux tastatura</name>
+  <name xml:lang="sv">Fluff Linux tangentbord</name>
+  <name xml:lang="ta">Fluff Linux விசைப்பலகை</name>
+  <name xml:lang="tr">Fluff Linux Klavye</name>
+  <name xml:lang="ug">Fluff Linux ھەرپتاختا</name>
+  <name xml:lang="uk">Клавіатура Fluff Linux</name>
+  <name xml:lang="zh-CN">Fluff Linux 键盘</name>
+  <name xml:lang="zh-TW">Fluff Linux 鍵盤</name>
+  <summary>On-Screen Keyboard for Plasma</summary>
+  <summary xml:lang="ar">لوحة المفاتيح على الشّاشة لبلازما</summary>
+  <summary xml:lang="bg">Екранна клавиатура за Plasma</summary>
+  <summary xml:lang="ca">Teclat en pantalla per al Plasma</summary>
+  <summary xml:lang="ca-valencia">Teclat en pantalla per a Plasma</summary>
+  <summary xml:lang="cs">Klávesnice na obrazovku pro Plasma</summary>
+  <summary xml:lang="de">Bildschirmtastatur für Plasma</summary>
+  <summary xml:lang="es">Teclado en pantalla para Plasma</summary>
+  <summary xml:lang="eu">Plasmarako pantailako teklatu bat</summary>
+  <summary xml:lang="fi">Näyttönäppäimistö Plasmaan</summary>
+  <summary xml:lang="fr">Clavier sur l'écran pour Plasma</summary>
+  <summary xml:lang="he">מקלדת על המסך לפלזמה</summary>
+  <summary xml:lang="hu">Képernyő-billentyűzet a Plasmához</summary>
+  <summary xml:lang="ia">Un Claviero sur schermo per Plasma</summary>
+  <summary xml:lang="is">Skjályklaborð fyrir Plasma</summary>
+  <summary xml:lang="it">Tastiera su schermo per Plasma</summary>
+  <summary xml:lang="ka">ეკრანის კლავიატურა Plasma-სთვის</summary>
+  <summary xml:lang="ko">Plasma용 온스크린 키보드</summary>
+  <summary xml:lang="lt">Ekraninė klaviatūra, skirta Plasma</summary>
+  <summary xml:lang="lv">Ekrānā redzama tastatūra „Plasma“ darbvirsmai</summary>
+  <summary xml:lang="nb">Et skjermtastatur for Plasma</summary>
+  <summary xml:lang="nl">Toetsenbord op scherm voor Plasma</summary>
+  <summary xml:lang="nn">Skjermtastatur for Plasma</summary>
+  <summary xml:lang="pl">Klawiatura ekranowa dla Plazmy</summary>
+  <summary xml:lang="pt-BR">Um teclado na tela para o Plasma</summary>
+  <summary xml:lang="ro">Tastatură pe ecran pentru Plasma</summary>
+  <summary xml:lang="ru">Экранная клавиатура для Plasma</summary>
+  <summary xml:lang="sk">Klávesnica na obrazovke pre Plasma</summary>
+  <summary xml:lang="sl">Zaslonska tipkovnica za Plasmo</summary>
+  <summary xml:lang="sr">Тастатура на екрану за Плазму</summary>
+  <summary xml:lang="sr-Latn">Tastatura na ekranu za Plasmu</summary>
+  <summary xml:lang="sr-ijekavian">Тастатура на екрану за Плазму</summary>
+  <summary xml:lang="sr-ijekavianlatin">Tastatura na ekranu za Plasmu</summary>
+  <summary xml:lang="sv">Skärmtangentbord för Plasma</summary>
+  <summary xml:lang="tr">Plasma için ekran üzeri klavye</summary>
+  <summary xml:lang="ug">Plasma نىڭ ئېكران ھەرپتاختىسى</summary>
+  <summary xml:lang="uk">Екранна клавіатура для Плазми</summary>
+  <summary xml:lang="zh-CN">Plasma 的屏幕键盘</summary>
+  <summary xml:lang="zh-TW">Plasma 的螢幕虛擬鍵盤</summary>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3</project_license>
+  <description>
+    <p>
+      Fluff Linux Keyboard provides a virtual, on-screen keyboard for touchscreens, tablets, convertible devices,
+      phones, and traditional computers without a physical keyboard.
+    </p>
+    <p xml:lang="ar">توفر لوحة مفاتيح Fluff Linux لوحة مفاتيح افتراضية على الشاشة لأجهزة اللمس والأجهزة اللوحية والأجهزة القابلة للتحويل والهواتف وأجهزة الحاسوب التقليدية التي لا تحتوي على لوحة مفاتيح فعلية.</p>
+    <p xml:lang="bg">Клавиатура на Fluff Linux предоставя виртуална екранна клавиатура за сензорни екрани, таблети, конвертируеми устройства, телефони и традиционни компютри без физическа клавиатура.</p>
+    <p xml:lang="ca">El Teclat del Fluff Linux proporciona un teclat virtual en pantalla per a pantalles tàctils, tauletes, dispositius convertibles, telèfons i ordinadors tradicionals sense teclat físic.</p>
+    <p xml:lang="ca-valencia">El Teclat de Fluff Linux proporciona un teclat virtual en pantalla per a pantalles tàctils, tauletes, dispositius convertibles, telèfons i ordinadors tradicionals sense teclat físic.</p>
+    <p xml:lang="cs">Aplikace Klávesnice Fluff Linux poskytuje virtuální klávesnici na obrazovce pro dotykové displeje, tablety, konvertibilní zařízení, telefony a klasické počítače bez fyzické klávesnice.</p>
+    <p xml:lang="de">Fluff Linux-Tastatur bietet eine virtuelle Bildschirmtastatur für Touchscreens, Tablets, 2-in-1-Geräte (Convertibles), Smartphones und herkömmliche Computer ohne physische Tastatur.</p>
+    <p xml:lang="es">El «Teclado de Fluff Linux» proporciona un teclado virtual en pantalla para pantallas táctiles, tabletas, dispositivos convertibles, teléfonos y equipos tradicionales que carecen de teclado físico.</p>
+    <p xml:lang="eu">Fluff Linux Teklatuak pantailan agertzen den alegiazko teklatu bat eskaintzen du, teklaturik gabeko ukimen-pantaila, tableta, gailu bihurgarri, telefono, eta ohiko ordenagailuetarako.</p>
+    <p xml:lang="fi">Fluff Linux-näppäimistö tarjoaa virtuaalisen näyttönäppäimistön kosketusnäytöille, tableteille, muunnettaville laitteille, puhelimille ja näppäimistöttömille perinteisille tietokoneille.</p>
+    <p xml:lang="fr">Fluff Linux Keyboard fournit un clavier virtuel à l'écran pour les écrans tactiles, les tablettes, les ordinateurs convertibles, les téléphones et les ordinateurs traditionnels sans clavier physique.</p>
+    <p xml:lang="he">מקלדת Fluff Linux מספקת מקלדת וירטואלית על גבי המסך למסכי מגע, מחשבי לוח, מכשירים גמישים, טלפונים ומחשבים מסורתיים בלי מקלדת פיזית.</p>
+    <p xml:lang="hu">A Fluff Linux Billentyűzet egy virtuális képernyő-billentyűzet érintőképernyőkhöz, tabletekhez, hibrid eszközökhöz, telefonokhoz és fizikai billentyűzet nélküli, hagyományos számítógépekhez.</p>
+    <p xml:lang="ia">Claviero de Fluff Linux (Fluff Linux Keyboard) forni un claviero virtual, sur chermo, per schermos tactile, tablettas, dispositivos convertibile, telephonos, e computatores traditional sin claviero physic.</p>
+    <p xml:lang="is">Fluff Linux-lyklaborðið birtir sýndarlyklaborð á skjanum fyrir snertiskjái, spjaldtölvur, umbreytanleg tæki, snjallsíma og venjulegar tölvur sem ekki eru með alvöru lyklaborð.</p>
+    <p xml:lang="it">Fluff Linux Keyboard fornisce una tastiera virtuale su schermo per touchscreen, tablet, dispositivi convertibili, telefoni e computer tradizionali privi di tastiera fisica.</p>
+    <p xml:lang="ka">Fluff Linux-ის კლავიატურა მოგაწვდით ვირტუალურ კლავიატურას ეკრანზე სენსორული ეკრანებისთვის, ტაბლეტებისთვის, კონვერტირებადი მოწყობილობებისთვის, ტელეფონებისთვის და ტრადიციული კომპიუტერებისთვის, რომლებსაც ფიზიკური კლავიატურა არ გააჩნიათ.</p>
+    <p xml:lang="ko">Fluff Linux 키보드는 터치스크린, 태블릿, 컨버터블 장치, 휴대폰, 물리 키보드가 없는 컴퓨터용 온스크린 키보드를 제공합니다.</p>
+    <p xml:lang="lt">Fluff Linux klaviatūra pateikia virtualią ekraninę klaviatūrą, skirta jutikliniams ekranams, planšetėms, sulankstomiems įrenginiams, telefonams bei tradiciniams kompiuteriams, neturintiems fizinės klaviatūros.</p>
+    <p xml:lang="lv">„Fluff Linux“ tastatūra ir virtuāla ekrānā redzama tastatūra skārienjutīgiem ekrāniem, planšetdatoriem, pārveidojamām ierīcēm, tālruņiem un tradicionāliem datoriem bez fiziskas tastatūras.</p>
+    <p xml:lang="nb">Fluff Linux-tastatur gir et virtuelt skjermtastatur for trykkskjermer, diverse plater, konvertible enheter, telefoner og tradisjonelle datamaskiner uten et fysisk tastatur.</p>
+    <p xml:lang="nl">Fluff Linux-toetsenbord levert een virtueel toetsenbord op scherm voor aanraakschermen, tablets, om te schakelen apparaten, telefoons en traditionele computers zonder fysiek toetsenbord.</p>
+    <p xml:lang="nn">Fluff Linux-tastaturet gjev deg eit skjerm­tastatur for bruk på trykk­skjermar, nettbrett, 2-i-1-maskiner, telefonar og tradisjonelle datamaskiner utan fysisk tastatur.</p>
+    <p xml:lang="pl">Klawiatura Fluff Linux dostarcza wirtualnej, ekranowej klawiatury dla ekranów dotykowych, tabletów, urządzeń przekształcalnych, telefonów oraz tradycyjnych komputerów bez klawiatury fizycznej.</p>
+    <p xml:lang="pt-BR">O Teclado do Fluff Linux fornece um teclado virtual na tela para telas sensíveis ao toque, tablets, dispositivos conversíveis, telefones e computadores tradicionais sem teclado físico.</p>
+    <p xml:lang="ro">Tastatura Fluff Linux oferă o tastatură virtuală pe ecran, utilă pentru ecrane tactile, tablete, dispozitive convertibile, telefoane și calculatoare tradiționale fără tastatură fizică.</p>
+    <p xml:lang="ru">Клавиатура для Fluff Linux — виртуальная экранная клавиатура для сенсорных экранов, планшетов, трансформируемых устройств, телефонов и обычных компьютеров без физической клавиатуры.</p>
+    <p xml:lang="sk">Klávesnica Fluff Linux poskytuje virtuálnu klávesnicu na obrazovke pre dotykové obrazovky, tablety, konvertibilné zariadenia, telefóny a tradičné počítače bez fyzickej klávesnice.</p>
+    <p xml:lang="sl">Fluff Linux Keyboard ponuja navidezno zaslonsko tipkovnico za zaslone na dotik, tablične računalnike, prenosne naprave, telefone in tradicionalne računalnike brez fizične tipkovnice.</p>
+    <p xml:lang="sr">Fluff Linux тастатура пружа виртуелну тастатуру на екрану за екране осетљиве на додир, таблете, конвертибилне уређаје, телефоне и класичне рачунаре без физичке тастатуре.</p>
+    <p xml:lang="sr-Latn">Fluff Linux tastatura pruža virtuelnu tastaturu na ekranu za ekrane osetljive na dodir, tablete, konvertibilne uređaje, telefone i klasične računare bez fizičke tastature.</p>
+    <p xml:lang="sr-ijekavian">Fluff Linux тастатура пружа виртуелну тастатуру на екрану за екране осјетљиве на додир, таблете, конвертибилне уређаје, телефоне и класичне рачунаре без физичке тастатуре.</p>
+    <p xml:lang="sr-ijekavianlatin">Fluff Linux tastatura pruža virtuelnu tastaturu na ekranu za ekrane osjetljive na dodir, tablete, konvertibilne uređaje, telefone i klasične računare bez fizičke tastature.</p>
+    <p xml:lang="sv">Fluff Linux tangentbord tillhandahåller ett virtuellt tangentbord på skärmen för pekskärmar, surfplattor, konvertibla enheter, telefoner och traditionella datorer utan fysiskt tangentbord.</p>
+    <p xml:lang="tr">Fluff Linux Klavye; dokunmatik ekranlar, tabletler, dönüştürülebilir aygıtlar, telefonlar ve fiziksel bir klavyesi olmayan geleneksel bilgisayarlar için sanal ve ekran üzerinde görüntülenen bir klavye sağlar.</p>
+    <p xml:lang="ug">Fluff Linux ھەرپتاختا سەزگۈر ئېكران، تاختا كومپيۇتېر، ئۆزگىرىشچان ئۈسكۈنە، تېلېفون ۋە ئەنئەنىۋى كومپيۇتېرغا مەۋھۇم ئېكران ھەرپتاختا تەمىنلەيدۇ.</p>
+    <p xml:lang="uk">Клавіатура Fluff Linux — віртуальна екранна клавіатура для сенсорних екранів, планшетів, гібридних пристроїв, телефонів та традиційних комп'ютерів без фізичної клавіатури.</p>
+    <p xml:lang="zh-CN">Fluff Linux 键盘为触摸屏、平板电脑、变形本、手机以及没有实体键盘的传统电脑提供了一个虚拟的屏幕键盘。</p>
+    <p xml:lang="zh-TW">Fluff Linux 鍵盤提供螢幕上的虛擬鍵盤給觸控螢幕、平板電腦、二合一筆電、手機與沒有硬體鍵盤的傳統電腦使用。</p>
+    <ul>
+      <li>Seamless integration with the Plasma workspace and applications</li>
+      <li xml:lang="ar">تكامل سلس مع مساحة عمل بلازما والتطبيقات</li>
+      <li xml:lang="bg">Гладка интеграция с работното пространство и приложенията на Plasma</li>
+      <li xml:lang="ca">Integració perfecta amb l'espai de treball i les aplicacions del Plasma</li>
+      <li xml:lang="ca-valencia">Integració perfecta amb l'espai de treball i les aplicacions de Plasma</li>
+      <li xml:lang="cs">Hladká integrace s pracovním prostředím Plasma a aplikacemi</li>
+      <li xml:lang="de">Nahtlose Integration mit der Plasma-Arbeitsumgebung und deren Anwendungen</li>
+      <li xml:lang="es">Integración perfecta con el espacio de trabajo y las aplicaciones de Plasma</li>
+      <li xml:lang="eu">Plasma langunea eta aplikazioekin bateratze ezin hobea</li>
+      <li xml:lang="fi">Saumaton eheytys Plasma-työtilan ja -sovellusten kanssa</li>
+      <li xml:lang="fr">Intégration transparente avec l'espace de travail et les applications de Plasma</li>
+      <li xml:lang="he">שילוב חלק בסביבת העבודה והיישומים של פלזמה</li>
+      <li xml:lang="hu">Zökkenőmentes integráció a Plasma munkaterülettel és az alkalmazásokkal</li>
+      <li xml:lang="ia">Integration sin solution de continuitate con le spatio de labor e applicationes de Plasma</li>
+      <li xml:lang="is">Hnökralaus samþætting við vinnusvæði og forrit í Plasma</li>
+      <li xml:lang="it">Integrazione perfetta con l'area di lavoro e le applicazioni Plasma</li>
+      <li xml:lang="ka">უწყვეტი ინტეგრაცია Plasma-ის სამუშაო სივრცესთან და აპლიკაციებთან</li>
+      <li xml:lang="ko">Plasma 작업 공간 및 앱과의 완벽한 통합</li>
+      <li xml:lang="lt">Vientisa integracija su Plasma darbalaukio aplinka ir programomis</li>
+      <li xml:lang="lv">Pilnīga integrācija „Plasma“ darbvirsmā un programmās</li>
+      <li xml:lang="nb">Sømløs integrasjon med Plasma-arbeidsområde og programmer</li>
+      <li xml:lang="nl">Naadloze integratie met de Plasma werkruimte en toepassingen</li>
+      <li xml:lang="nn">Saumlaus integrering med Plasma-arbeidsområdet og ulike program</li>
+      <li xml:lang="pl">Dobrze zgrana z przestrzenią Plazmy oraz jej aplikacjami</li>
+      <li xml:lang="pt-BR">Integração perfeita com o espaço de trabalho e aplicativos do Plasma</li>
+      <li xml:lang="ro">Integrare perfectă cu spațiul de lucru și aplicațiile Plasma</li>
+      <li xml:lang="ru">Бесшовная интеграция с рабочей средой Plasma и приложениями</li>
+      <li xml:lang="sk">Bezproblémová integrácia s pracovným priestorom a aplikáciami Plasma</li>
+      <li xml:lang="sl">Neopazna integracija z delovnim prostorom in aplikacijami Plasma</li>
+      <li xml:lang="sr">Беспрекорно уклапање у радни простор Плазме и програме</li>
+      <li xml:lang="sr-Latn">Besprekorno uklapanje u radni prostor Plasme i programe</li>
+      <li xml:lang="sr-ijekavian">Беспрекорно уклапање у радни простор Плазме и програме</li>
+      <li xml:lang="sr-ijekavianlatin">Besprekorno uklapanje u radni prostor Plasme i programe</li>
+      <li xml:lang="sv">Sömlös integration med Plasmas arbetsyta och program</li>
+      <li xml:lang="tr">Plasma çalışma alanı ve uygulamalarıyla sorunsuz tümleşim</li>
+      <li xml:lang="ug">Plasma خىزمەت بوشلۇقى ۋە پىروگرامما بىلەن يوچۇقسىز توپلاشتۇرۇلغان</li>
+      <li xml:lang="uk">Безшовна інтеграція з робочим простором і програмами Плазми</li>
+      <li xml:lang="zh-CN">与 Plasma 工作区和应用程序无缝集成</li>
+      <li xml:lang="zh-TW">與 Plasma 工作空間與應用程式無縫整合</li>
+      <li>Automatic appearance when text input is needed</li>
+      <li xml:lang="ar">الظهور الآلي عند الحاجة إلى إدخال نص</li>
+      <li xml:lang="bg">Автоматично появяване, когато е необходимо въвеждане на текст</li>
+      <li xml:lang="ca">Apareix automàticament quan es necessita l'entrada de text</li>
+      <li xml:lang="ca-valencia">Apareix automàticament quan es necessita l'entrada de text</li>
+      <li xml:lang="cs">Automatické zobrazení při potřebě zadání textu</li>
+      <li xml:lang="de">Automatisches Erscheinen, wenn Texteingabe erforderlich ist</li>
+      <li xml:lang="es">Aparece automáticamente cuando se necesita entrada de texto</li>
+      <li xml:lang="eu">Testua sartu behar denean automatikoki agertzea</li>
+      <li xml:lang="fi">Automaattinen näyttäminen tekstisyötettä tarvittaessa</li>
+      <li xml:lang="fr">Apparence automatique lorsque la saisie de texte est nécessaire</li>
+      <li xml:lang="he">הופעה אוטומטית כשצריך להקליד טקסט</li>
+      <li xml:lang="hu">Automatikus megjelenés, amikor szövegbevitelre van szükség</li>
+      <li xml:lang="ia">Apparentia automatic quando le ingresso de testo es necessari</li>
+      <li xml:lang="is">Sjálfvirk birting þegar þörf er á að setja inn texta</li>
+      <li xml:lang="it">Aspetto automatico quando è necessario l'inserimento di testo</li>
+      <li xml:lang="ka">ავტომატური გამოჩენა, როცა ტექსტის შეყვანაა საჭირო</li>
+      <li xml:lang="ko">텍스트 입력이 필요할 때 자동으로 표시</li>
+      <li xml:lang="lt">Automatinis atsiradimas, kai prireikia teksto įvesties</li>
+      <li xml:lang="lv">Automātiski atveras, kad jāieraksta teksts</li>
+      <li xml:lang="nb">Automatisk visning når det trengs tastetrykk</li>
+      <li xml:lang="nl">Automatische verschijning wanneer tekstinvoer nodig is</li>
+      <li xml:lang="nn">Dukkar automatisk opp når du kan skriva inn tekst</li>
+      <li xml:lang="pl">Pojawia się sama, gdy potrzebne jest wprowadzenie tekstu</li>
+      <li xml:lang="pt-BR">Aparecimento automático quando a entrada de texto é necessária</li>
+      <li xml:lang="ro">Apariție automată când se cere introducerea textului</li>
+      <li xml:lang="ru">Автоматически появляется на экране при необходимости ввести текст</li>
+      <li xml:lang="sk">Automatické zobrazenie, keď je potrebný textový vstup</li>
+      <li xml:lang="sl">Samodejni prikaz, ko je potreben vnos besedila</li>
+      <li xml:lang="sr">Аутоматско појављивање када је потребан унос текста</li>
+      <li xml:lang="sr-Latn">Automatsko pojavljivanje kada je potreban unos teksta</li>
+      <li xml:lang="sr-ijekavian">Аутоматско појављивање када је потребан унос текста</li>
+      <li xml:lang="sr-ijekavianlatin">Automatsko pojavljivanje kada je potreban unos teksta</li>
+      <li xml:lang="sv">Visas automatisk när textinmatning behövs</li>
+      <li xml:lang="tr">Metin girişine gerek olduğunda kendiliğinden ortaya çıkar</li>
+      <li xml:lang="ug">تېكىست كىرگۈزۈش كېرەك بولغاندا ئۆزلۈكىدىن كۆرۈنىدۇ</li>
+      <li xml:lang="uk">Автоматична поява, коли потрібно вводити текст</li>
+      <li xml:lang="zh-CN">在需要输入文本时自动显示</li>
+      <li xml:lang="zh-TW">需要能夠輸入文字時自動出現</li>
+      <li>Support for multiple layouts and languages</li>
+      <li xml:lang="ar">توفير تخطيطات ولغات متعددة</li>
+      <li xml:lang="bg">Поддръжка на множество подредби и езици</li>
+      <li xml:lang="ca">Permet múltiples disposicions i llengües</li>
+      <li xml:lang="ca-valencia">Permet múltiples disposicions i llengües</li>
+      <li xml:lang="cs">Podpora mnoha rozvržení a jazyků</li>
+      <li xml:lang="de">Unterstützung mehrerer Layouts und Sprachen</li>
+      <li xml:lang="es">Compatible con muchas distribuciones de teclado e idiomas</li>
+      <li xml:lang="eu">Antolaera eta hizkuntza anitzetarako euskarria</li>
+      <li xml:lang="fi">Useiden asettelujen ja kielten tuki</li>
+      <li xml:lang="fr">Prise en charge de plusieurs dispositions et langues</li>
+      <li xml:lang="he">תמיכה במגוון פריסות ושפות</li>
+      <li xml:lang="hu">Többféle kiosztás és nyelv támogatása</li>
+      <li xml:lang="ia">Supporto per linguages e dispositiones multiple</li>
+      <li xml:lang="is">Stuðningur við mörg tungumál og framsetningar</li>
+      <li xml:lang="it">Supporto per più mappature e lingue</li>
+      <li xml:lang="ka">მრავალი განლაგებისა და ენის მხარდაჭერა</li>
+      <li xml:lang="ko">다중 레이아웃과 언어 지원</li>
+      <li xml:lang="lt">Daugelio išdėstymų ir kalbų palaikymas</li>
+      <li xml:lang="lv">Daudzu izkārtojumu un valodu atbalsts</li>
+      <li xml:lang="nb">Støtte for flere oppsett og språk</li>
+      <li xml:lang="nl">Ondersteuning voor meerdere indelingen en talen</li>
+      <li xml:lang="nn">Støtte for fleire tastaturoppsett og språk</li>
+      <li xml:lang="pl">Obsługa wielu układów i języków</li>
+      <li xml:lang="pt-BR">Suporte para vários layouts e idiomas</li>
+      <li xml:lang="ro">Suport pentru aranjamente și limbi multiple</li>
+      <li xml:lang="ru">Поддержка множества раскладок и языков</li>
+      <li xml:lang="sk">Podpora viacerých rozložení a jazykov</li>
+      <li xml:lang="sl">Podpora za več postavitev in jezikov</li>
+      <li xml:lang="sr">Подршка за више распореда и језика</li>
+      <li xml:lang="sr-Latn">Podrška za više rasporeda i jezika</li>
+      <li xml:lang="sr-ijekavian">Подршка за више распореда и језика</li>
+      <li xml:lang="sr-ijekavianlatin">Podrška za više rasporeda i jezika</li>
+      <li xml:lang="sv">Stöd för flera layouter och språk</li>
+      <li xml:lang="tr">Birden çok yerleşim ve dil desteği</li>
+      <li xml:lang="ug">كۆپ خىل جايلاشتۇرۇش ۋە تىلنى قوللايدۇ</li>
+      <li xml:lang="uk">Підтримка декількох розкладок і мов</li>
+      <li xml:lang="zh-CN">支持多种布局和语言</li>
+      <li xml:lang="zh-TW">支援多個鍵盤配置與語言</li>
+      <li>Configurable size and behavior for different form factors</li>
+      <li xml:lang="ar">حجم وسلوك قابل للضبط لمختلف عوامل الشكل</li>
+      <li xml:lang="bg">Адаптиращ се размер и поведение за различни по размери устройства</li>
+      <li xml:lang="ca">Mida i comportament configurables per a factors de forma diferents</li>
+      <li xml:lang="ca-valencia">Mida i comportament configurables per a factors de forma diferents</li>
+      <li xml:lang="cs">Nastavitelná velikost a chování pro různé formáty</li>
+      <li xml:lang="de">An verschiedene Einsatzbereiche anpassbare Größe und Verhalten</li>
+      <li xml:lang="es">Se puede modificar su tamaño y su comportamiento para distintos factores de forma</li>
+      <li xml:lang="eu">Forma-faktore ezberdinetarako neurri eta jokabide konfiguragarria</li>
+      <li xml:lang="fi">Mukautettava koko ja toiminta eri alustoilla</li>
+      <li xml:lang="fr">Taille et comportement configurables pour différents facteurs de forme</li>
+      <li xml:lang="he">גודל והתנהגות מתכוונים למגוון גודלי תצוגה</li>
+      <li xml:lang="hu">Konfigurálható méret és működés különböző eszköztípusokhoz</li>
+      <li xml:lang="ia">Grandor configurabile e comportamento per factores de forma differente</li>
+      <li xml:lang="is">Stillanleg stærð og hegðun fyrir mismunandi skjástærðir</li>
+      <li xml:lang="it">Dimensioni e comportamento configurabili per diversi fattori di forma</li>
+      <li xml:lang="ka">მორგებადი ზომა და ქცევა სხვადასხვა ფორმფაქტორებისთვის</li>
+      <li xml:lang="ko">다양한 폼 팩터용 크기와 행동 설정 가능</li>
+      <li xml:lang="lt">Konfigūruojamas dydis ir elgsena skirtingiems formos koeficientams</li>
+      <li xml:lang="lv">Konfigurējams izmērs un uzvedība dažāda lieluma ekrāniem</li>
+      <li xml:lang="nb">Sett opp størrelse og atferd for forskjellige utforminger</li>
+      <li xml:lang="nl">Aanpasbare grootte en gedrag voor verschillende vormfactoren</li>
+      <li xml:lang="nn">Storleik og funksjonalitet kan tilpassast ulike utformingar</li>
+      <li xml:lang="pl">Rozmiar i zachowanie jest do ustawienia w zależności od rodzaju urządzenia</li>
+      <li xml:lang="pt-BR">Tamanho e comportamento configuráveis ​​para diferentes formatos</li>
+      <li xml:lang="ro">Dimensiune și comportament configurabile pentru diferite tipuri de dispozitive</li>
+      <li xml:lang="ru">Настраиваемый размер и поведение для разных типов устройств</li>
+      <li xml:lang="sk">Konfigurovateľná veľkosť a správanie pre rôzne formáty zariadení</li>
+      <li xml:lang="sl">Nastavljiva velikost in delovanje za različne oblike</li>
+      <li xml:lang="sr">Подесива величина и понашање за различите облике уређаја</li>
+      <li xml:lang="sr-Latn">Podesiva veličina i ponašanje za različite oblike uređaja</li>
+      <li xml:lang="sr-ijekavian">Подесива величина и понашање за различите облике уређаја</li>
+      <li xml:lang="sr-ijekavianlatin">Podesiva veličina i ponašanje za različite oblike uređaja</li>
+      <li xml:lang="sv">Inställningsbar storlek och beteende för olika formfaktorer</li>
+      <li xml:lang="tr">Değişik aygıt biçimleri için yapılandırılabilir boyut ve davranış</li>
+      <li xml:lang="ug">ئوخشاش بولمىغان كۆزنەك ئۆلچىمىدە پەرقلىق چوڭلۇق ۋە قىلمىشنى سەپلىگىلى بولىدۇ</li>
+      <li xml:lang="uk">Придатний до налаштовування розмір і поведінка для різних форм-факторів</li>
+      <li xml:lang="zh-CN">可针对不同外形规格配置不同的尺寸和行为</li>
+      <li xml:lang="zh-TW">可調整大小與行為來符合不同的裝置類型</li>
+    </ul>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://cdn.kde.org/screenshots/plasma-keyboard/plasma-keyboard.png</image>
+    </screenshot>
+  </screenshots>
+  <developer id="kde.org">
+    <name>The KDE Community</name>
+    <url>https://kde.org</url>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <project_group>KDE</project_group>
+  <url type="homepage">https://kde.org/plasma-desktop/</url>
+  <provides>
+    <binary>plasma-keyboard</binary>
+  </provides>
+  <releases>
+    <release version="6.8.1" date="2026-10-20"/>
+    <release version="6.8.0" date="2026-10-14"/>
+  </releases>
+</component>

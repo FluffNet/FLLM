@@ -1,0 +1,40 @@
+// Modified by FluffNet LLC, 2026-10-29.
+// SPDX-License-Identifier: GPL-2.0-or-later
+#include <QtTest>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include "../../vendor/flufflinux-plasma-keyboard/src/greeterlayout.h"
+class VirtualKeyboardTest : public QObject {
+    Q_OBJECT
+private slots:
+    void profiles() {
+        GreeterLayout keyboard(true);
+        auto profile = [](QString layouts, QString variants) {
+            return QString::fromUtf8(QJsonDocument(QJsonObject{{"LayoutList", layouts}, {"VariantList", variants},
+                {"Model", "pc105"}, {"Options", "grp:alt_shift_toggle"}}).toJson());
+        };
+        const auto hebrew = profile("il,us", ",intl");
+        QVERIFY(keyboard.SetProfile(1, hebrew, 0, true));
+        QCOMPARE(keyboard.typeKey(keyboard.keycode("AC01"), false), QString::fromUtf8("ש"));
+        QVERIFY(keyboard.SetProfile(1, hebrew, 1, true));
+        QCOMPARE(keyboard.typeKey(keyboard.keycode("AC11"), false), QString());
+        QCOMPARE(keyboard.typeKey(keyboard.keycode("AD03"), false), QString::fromUtf8("é"));
+        QVERIFY(keyboard.SetProfile(2, "{}", 0, false));
+        QCOMPARE(keyboard.typeKey(keyboard.keycode("AD01"), false), QString());
+        QVERIFY(!keyboard.SetProfile(1, hebrew, 0, true));
+        const auto russian = profile("ru,us", "phonetic,");
+        QVERIFY(keyboard.SetProfile(2, russian, 0, true));
+        QCOMPARE(keyboard.typeKey(keyboard.keycode("AD10"), false), QString::fromUtf8("п"));
+        QCOMPARE(keyboard.typeKey(keyboard.keycode("AD10"), true), QString::fromUtf8("П"));
+        QVERIFY(!keyboard.SetProfile(3, profile("../bad", ""), 0, true));
+        QVERIFY(!keyboard.ready());
+        QVERIFY(keyboard.SetProfile(4, hebrew, 1, true));
+        keyboard.typeKey(keyboard.keycode("AC11"), false);
+        QVERIFY(keyboard.SetProfile(5, russian, 0, true));
+        QCOMPARE(keyboard.typeKey(keyboard.keycode("AD10"), false), QString::fromUtf8("п"));
+        QVERIFY(!keyboard.SetProfile(5, russian, 99, true));
+        QVERIFY(!keyboard.ready());
+    }
+};
+QTEST_GUILESS_MAIN(VirtualKeyboardTest)
+#include "virtualkeyboardtest.moc"

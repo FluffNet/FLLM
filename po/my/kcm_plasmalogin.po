@@ -1,0 +1,219 @@
+# Modified by FluffNet LLC, 2026-10-29.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: FLLM 2026.11\n"
+"PO-Revision-Date: 2026-10-28 00:00+0000\n"
+"Last-Translator: Fluff Linux translation contributors\n"
+"Language-Team: my\n"
+"Language: my\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply Plasma Settings…"
+msgstr "Plasma ဆက်တင်များ အသုံးပြုမည်…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Configure Appearance…"
+msgstr "အသွင်အပြင် ပြင်ဆင်မည်…"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:window"
+msgid "Apply Plasma Settings"
+msgstr "Plasma ဆက်တင်များ အသုံးပြုမည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"This will make the Fluff Linux Login Manager screen reflect your "
+"customizations to the following Plasma settings:"
+msgstr ""
+"အောက်ပါ Plasma ဆက်တင်များတွင် သင်ပြင်ဆင်ထားသည့်အတိုင်း Fluff Linux Login "
+"Manager မျက်နှာပြင်တွင် အသုံးပြုမည်:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"<para><list><item>Language and locale settings</item><item>Keyboard "
+"layouts</item><item>Screen arrangement, scale, and orientation "
+"settings</item><item>NumLock preference</item><item>Font and font rendering "
+"settings</item><item>Color scheme</item><item>Cursor theme and "
+"size</item><item>Plasma theme</item></list></para>"
+msgstr ""
+"<para><list><item>ဘာသာစကားနှင့် "
+"ဒေသဆက်တင်များ</item><item>ကီးဘုတ်လက်ကွက်များ</item><item>မျက်နှာပြင်နေရာ၊ "
+"အရွယ်နှင့် ဦးတည်ချက်</item><item>NumLock ရွေးချယ်မှု</item><item>ဖောင့်နှင့်"
+" "
+"ဖောင့်ဖော်ပြမှုဆက်တင်များ</item><item>အရောင်အစီအစဉ်</item><item>ကာဆာအပြင်အဆင်နှင့်"
+" အရွယ်</item><item>Plasma အပြင်အဆင်</item></list></para>"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Please note that theme and font files must be installed globally to be "
+"reflected on the Fluff Linux Login Manager screen."
+msgstr ""
+"အပြင်အဆင်နှင့် ဖောင့်ဖိုင်များကို စနစ်တစ်ခုလုံးအတွက် ထည့်သွင်းထားမှ Fluff "
+"Linux Login Manager မျက်နှာပြင်တွင် ပြသနိုင်မည်။"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Apply"
+msgstr "အသုံးပြုမည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@action:button"
+msgid "Reset to Default Settings"
+msgstr "မူလဆက်တင်များ ပြန်ထားမည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Auto-login"
+msgstr "အလိုအလျောက် ဝင်ရောက်ခြင်း"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"part of a sentence: 'Automatically log in [as user: foo / with session: "
+"bar]'"
+msgid "Automatically log in:"
+msgstr "အလိုအလျောက် ဝင်ရောက်မည်:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in] as user: [foo / "
+"with session: bar]'"
+msgid "as user:"
+msgstr "အသုံးပြုသူအဖြစ်:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Automatically log in with a specific user and session"
+msgstr "သတ်မှတ်အသုံးပြုသူနှင့် ဆက်ရှင်ဖြင့် အလိုအလျောက် ဝင်ရောက်မည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a user for automatic log in"
+msgstr "အလိုအလျောက်ဝင်ရန် အသုံးပြုသူရွေးပါ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt ""
+"@label:listbox part of a sentence: '[Automatically log in as user: foo / ] "
+"with session: [bar]'"
+msgid "with session:"
+msgstr "ဆက်ရှင်ဖြင့်:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select a session for automatic log in"
+msgstr "အလိုအလျောက်ဝင်ရန် ဆက်ရှင်ရွေးပါ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@info"
+msgid ""
+"Auto-login does not support unlocking your KDE Wallet automatically, so it "
+"will ask you to unlock it every time you log in.<nl/><nl/>To avoid this, you"
+" can change the wallet to have a blank password. Note that this is insecure "
+"and should only be done in a trusted environment."
+msgstr ""
+"အလိုအလျောက်ဝင်ခြင်းသည် KDE Wallet ကို အလိုအလျောက်မဖွင့်ပါ။ ဝင်တိုင်း "
+"ဖွင့်ရန် တောင်းဆိုမည်။<nl/><nl/>ရှောင်ရန် ဝေါလက်စကားဝှက်ကို ဗလာထားနိုင်သည်။ "
+"ယင်းသည် မလုံခြုံသောကြောင့် ယုံကြည်ရသော ပတ်ဝန်းကျင်တွင်သာ ပြုလုပ်သင့်သည်။"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Open KDE Wallet Settings"
+msgstr "KDE Wallet ဆက်တင်များ ဖွင့်မည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:check"
+msgid "Log in again immediately after logging off"
+msgstr "ထွက်ပြီးသည်နှင့် ချက်ချင်း ပြန်ဝင်မည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title:group"
+msgid "Defaults"
+msgstr "မူလသတ်မှတ်ချက်များ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default user:"
+msgstr "မူလအသုံးပြုသူ:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in user"
+msgstr "နောက်ဆုံးဝင်ခဲ့သော အသုံးပြုသူ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default user to be shown at the login screen"
+msgstr "ဝင်ရောက်မျက်နှာပြင်တွင် ပြမည့် မူလအသုံးပြုသူကို ရွေးပါ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Default session:"
+msgstr "မူလဆက်ရှင်:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@option:radio"
+msgid "Last logged-in session"
+msgstr "နောက်ဆုံးဝင်ခဲ့သော ဆက်ရှင်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Select the default session to be shown at the login screen"
+msgstr "ဝင်ရောက်မျက်နှာပြင်တွင် ပြမည့် မူလဆက်ရှင်ကို ရွေးပါ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgctxt "@title"
+msgid "Appearance"
+msgstr "အသွင်အပြင်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Clock"
+msgstr "နာရီ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Show clock"
+msgstr "နာရီပြမည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Time format:"
+msgstr "အချိန်ပုံစံ:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Follow user's time locale"
+msgstr "အသုံးပြုသူ၏ ဒေသဆိုင်ရာအချိန်ဆက်တင်ကို လိုက်နာမည်"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "24-hour"
+msgstr "၂၄ နာရီ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "12-hour"
+msgstr "၁၂ နာရီ"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Wallpaper type:"
+msgstr "နောက်ခံပုံ အမျိုးအစား:"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to save settings because a temporary directory could not be created."
+msgstr ""
+"ယာယီဖိုင်တွဲကို မဖန်တီးနိုင်သောကြောင့် ဆက်တင်များကို မသိမ်းဆည်းနိုင်ပါ။"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid "Unable to save settings because the config could not be opened."
+msgstr ""
+"စီစဉ်သတ်မှတ်မှုကို မဖွင့်နိုင်သောကြောင့် ဆက်တင်များကို မသိမ်းဆည်းနိုင်ပါ။"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to synchronise Plasma settings because the 'flufflinuxlogin' user "
+"does not exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Plasma ဆက်တင်များကို ထပ်တူမပြုနိုင်ပါ: 'flufflinuxlogin' အသုံးပြုသူ မရှိပါ။ "
+"Fluff Linux Login Manager တပ်ဆင်မှုကို စစ်ဆေးပါ။"
+
+#. FLLM translation draft; native-speaker review welcome.
+msgid ""
+"Unable to reset Plasma settings because the 'flufflinuxlogin' user does not "
+"exist. Please check your Fluff Linux Login Manager install."
+msgstr ""
+"Plasma ဆက်တင်များကို ပြန်မသတ်မှတ်နိုင်ပါ: 'flufflinuxlogin' အသုံးပြုသူ "
+"မရှိပါ။ Fluff Linux Login Manager တပ်ဆင်မှုကို စစ်ဆေးပါ။"

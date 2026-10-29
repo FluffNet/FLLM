@@ -1,0 +1,352 @@
+// Modified by FluffNet LLC, 2026-10-29.
+/*
+ * SPDX-FileCopyrightText: Oliver Beard
+ * SPDX-FileCopyrightText: David Edmundson
+ *
+ * SPDX-License-Identifier: LGPL-2.0-or-later
+ */
+
+import QtQuick
+import QtQuick.Layouts
+import QtQuick.Controls as QQC2
+import Qt5Compat.GraphicalEffects
+
+import org.kde.kirigami as Kirigami
+import org.kde.breeze.components as BreezeComponents
+import org.kde.plasma.private.keyboardindicator as KeyboardIndicator
+import org.kde.plasma.workspace.loginlockscreen as LoginLockScreen
+
+import org.kde.plasma.workspace.keyboardlayout as Keyboards
+import org.kde.plasma.login as PlasmaLogin
+
+Item {
+    id: root
+    anchors.fill: parent
+
+    // If we're using software rendering, draw outlines instead of shadows
+    // See https://bugs.kde.org/show_bug.cgi?id=398317
+    readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
+
+    Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
+    Kirigami.Theme.inherit: false
+
+    property string notificationMessage
+
+    LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+    LayoutMirroring.childrenInherit: true
+
+    KeyboardIndicator.KeyState {
+        id: capsLockState
+        key: Qt.Key_CapsLock
+    }
+
+    BreezeComponents.RejectPasswordAnimation {
+        id: rejectPasswordAnimation
+        target: mainStack
+    }
+
+    PlasmaLogin.GreeterEventFilter {
+        id: greeterEventFilter
+        window: root.Window.window
+
+        onKeyPressed: {
+            // callLater, as otherwise 'enter' key press would arrive after waking
+            // and the uiVisible check would pass and a login attempt would be made
+            Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(loginScreenRoot.Window.window));
+        }
+
+        onEscapeKeyPressed: {
+            PlasmaLogin.GreeterState.timeoutWindow(loginScreenRoot.Window.window);
+            if (Keyboards.KWinVirtualKeyboard.visible) {
+                Keyboards.KWinVirtualKeyboard.active = false;
+            }
+            PlasmaLogin.GreeterState.clearPasswords();
+        }
+    }
+
+    Connections {
+        target: PlasmaLogin.GreeterState
+
+        function onScreenOffRequested(): void {
+            greeterEventFilter.turnOffScreens();
+        }
+    }
+
+    MouseArea {
+        id: loginScreenRoot
+        anchors.fill: parent
+
+        hoverEnabled: true
+
+        property bool uiVisible: PlasmaLogin.GreeterState.activeWindow === Window.window
+
+        cursorShape: uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
+
+        onPressed: PlasmaLogin.GreeterState.activateWindow(Window.window);
+        onPositionChanged: PlasmaLogin.GreeterState.activateWindow(Window.window);
+
+        DropShadow {
+            id: clockShadow
+            anchors.fill: clock
+            source: clock
+            visible: !softwareRendering && clock.visible
+            radius: 7
+            verticalOffset: 0.8
+            samples: 15
+            spread: 0.2
+            color: Qt.rgba(0, 0, 0, 0.7)
+            opacity: loginScreenRoot.uiVisible ? 0 : 1
+            Behavior on opacity {
+                OpacityAnimator {
+                    duration: Kirigami.Units.veryLongDuration * 2
+                    easing.type: Easing.InOutQuad
+                }
+            }
+        }
+
+        UserClock {
+            id: clock
+            property Item shadow: clockShadow
+            visible: y > 0 && Settings.showClock
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: (userListComponent.userList.y + mainStack.y)/2 - height/2
+            Layout.alignment: Qt.AlignBaseline
+        }
+
+        QQC2.StackView {
+            id: mainStack
+            anchors.left: parent.left
+            anchors.right: parent.right
+
+            height: root.height + Kirigami.Units.gridUnit * 3
+
+            hoverEnabled: true
+
+            focus: true
+
+            opacity: loginScreenRoot.uiVisible ? 1 : 0
+            Behavior on opacity {
+                OpacityAnimator {
+                    duration: Kirigami.Units.longDuration
+                }
+            }
+
+            Connections {
+                target: PlasmaLogin.GreeterState
+
+                function onLoginStateChanged() {
+                    switch (PlasmaLogin.GreeterState.loginState) {
+                        case PlasmaLogin.GreeterState.LoginState.UserList:
+                            if (mainStack.depth !== 2) { return; /* already showing user list */ }
+                            mainStack.pop();
+                            return;
+                        case PlasmaLogin.GreeterState.LoginState.UserPrompt:
+                            if (mainStack.depth !== 1) { return; /* already showing user prompt */ }
+                            mainStack.push(userPromptComponent);
+                            return;
+                        default:
+                            console.warn("Cannot synchronize login state:", PlasmaLogin.GreeterState.loginState);
+                    }
+                }
+            }
+
+            initialItem: Login {
+                id: userListComponent
+                userListModel: PlasmaLogin.UserModel
+                loginScreenUiVisible: loginScreenRoot.uiVisible
+                userListCurrentIndex: {
+                    // indexOfData will return -1 if passed an empty string, which these are by default
+                    let preselectedUserIndex = PlasmaLogin.UserModel.indexOfData(PlasmaLogin.Settings.preselectedUser, PlasmaLogin.UserModel.NameRole);
+                    let lastLoggedInUserIndex = PlasmaLogin.UserModel.indexOfData(PlasmaLogin.StateConfig.lastLoggedInUser, PlasmaLogin.UserModel.NameRole);
+
+                    if (preselectedUserIndex != -1) {
+                        return preselectedUserIndex;
+                    } else if (lastLoggedInUserIndex != -1) {
+                        return lastLoggedInUserIndex;
+                    } else {
+                        return 0;
+                    }
+                }
+
+                showUserList: !PlasmaLogin.GreeterState.beyondUserLimit
+
+                notificationMessage: {
+                    const parts = [];
+                    if (capsLockState.locked) {
+                        parts.push(i18nd("plasma_login", "Caps Lock is on"));
+                    }
+                    if (PlasmaLogin.Keyboard.error) {
+                        parts.push(PlasmaLogin.Keyboard.error);
+                    }
+                    if (root.notificationMessage) {
+                        parts.push(root.notificationMessage);
+                    }
+                    return parts.join(" • ");
+                }
+
+                // The shared screen measures its first action even when none are visible.
+                actionItems: [Item { visible: false; implicitWidth: 0; implicitHeight: 0 }]
+
+
+                onLoginRequest: (username, password) => root.handleLoginRequest(username, password)
+            }
+
+            readonly property real zoomFactor: 1.5
+
+            popEnter: Transition {
+                ScaleAnimator {
+                    from: mainStack.zoomFactor
+                    to: 1
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+                OpacityAnimator {
+                    from: 0
+                    to: 1
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            popExit: Transition {
+                ScaleAnimator {
+                    from: 1
+                    to: 1 / mainStack.zoomFactor
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+                OpacityAnimator {
+                    from: 1
+                    to: 0
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            pushEnter: Transition {
+                ScaleAnimator {
+                    from: 1 / mainStack.zoomFactor
+                    to: 1
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+                OpacityAnimator {
+                    from: 0
+                    to: 1
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+            }
+
+            pushExit: Transition {
+                ScaleAnimator {
+                    from: 1
+                    to: mainStack.zoomFactor
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+                OpacityAnimator {
+                    from: 1
+                    to: 0
+                    duration: Kirigami.Units.veryLongDuration
+                    easing.type: Easing.OutCubic
+                }
+            }
+        }
+
+        Component {
+            id: userPromptComponent
+
+            Login {
+                showUsernamePrompt: true
+                loginScreenUiVisible: loginScreenRoot.uiVisible
+                fontSize: Kirigami.Theme.defaultFont.pointSize + 2
+
+                notificationMessage: {
+                    const parts = [];
+                    if (capsLockState.locked) {
+                        parts.push(i18nd("plasma_login", "Caps Lock is on"));
+                    }
+                    if (PlasmaLogin.Keyboard.error) {
+                        parts.push(PlasmaLogin.Keyboard.error);
+                    }
+                    if (root.notificationMessage) {
+                        parts.push(root.notificationMessage);
+                    }
+                    return parts.join(" • ");
+                }
+
+                // using a model rather than a QObject list to avoid QTBUG-75900
+                userListModel: ListModel {
+                    ListElement {
+                        realName: ""
+                        icon: ""
+                    }
+                    Component.onCompleted: {
+                        // as we can't bind inside ListElement
+                        setProperty(0, "realName", i18nd("plasma_login", "Type in Username and Password"));
+                        setProperty(0, "icon", Qt.resolvedUrl(".face.icon").toString());
+                    }
+                }
+
+                onLoginRequest: (username, password) => root.handleLoginRequest(username, password)
+
+                // The shared screen measures its first action even when none are visible.
+                actionItems: [Item { visible: false; implicitWidth: 0; implicitHeight: 0 }]
+
+            }
+        }
+
+        Footer {
+            id: footer
+            visible: loginScreenRoot.uiVisible
+
+            onOskActivated: {
+                if (mainStack.currentItem && mainStack.currentItem.mainPasswordBox)
+                    mainStack.currentItem.mainPasswordBox.forceActiveFocus();
+            }
+        }
+
+    }
+
+    function handleLoginRequest(username, password) {
+        root.notificationMessage = "";
+        // GreeterState handles updating stateconfig with user/session of successful login
+        PlasmaLogin.GreeterState.handleLoginRequest(username, password);
+    }
+
+    Connections {
+        target: PlasmaLogin.Authenticator
+
+        // e.g. pam_u2f's "cue" asking the user to touch their key. Not auto-cleared
+        // like "Login Failed" is: handleLoginRequest() clears it on the next attempt.
+        function onInformationMessage(message) {
+            // A reset pending from an earlier failure would clear this one early.
+            notificationResetTimer.stop();
+            notificationMessage = message;
+        }
+
+        function onLoginFailed() {
+            notificationMessage = i18nd("plasma_login", "Login Failed");
+            // Only failures time out; started here rather than on every change.
+            notificationResetTimer.start();
+
+            footer.enabled = true;
+            mainStack.enabled = true;
+            userListComponent.userList.opacity = 1;
+
+            rejectPasswordAnimation.start();
+        }
+
+        function onLoginSucceeded() {
+            mainStack.opacity = 0;
+            footer.opacity = 0;
+        }
+    }
+
+    Timer {
+        id: notificationResetTimer
+        interval: 3000
+        onTriggered: notificationMessage = ""
+    }
+}
