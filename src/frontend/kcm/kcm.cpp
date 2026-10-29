@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
+// Modified by FluffNet, 2026-10-29.
 /*
  *  SPDX-FileCopyrightText: 2014 Martin Gräßlin <mgraesslin@kde.org>
  *  SPDX-FileCopyrightText: 2019 Kevin Ottens <kevin.ottens@enioka.com>

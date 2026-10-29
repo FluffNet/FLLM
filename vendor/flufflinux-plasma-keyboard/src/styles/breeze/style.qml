@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
+// Modified by FluffNet, 2026-10-29.
 // SPDX-FileCopyrightText: 2016 The Qt Company Ltd.
 // SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only

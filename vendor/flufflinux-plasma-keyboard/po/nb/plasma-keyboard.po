@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
+# Modified by FluffNet, 2026-10-29.
 # Translation of plasma-keyboard to Norwegian Bokmål
 #
 # Martin Hansen <mh306602@gmail.com>, 2026.

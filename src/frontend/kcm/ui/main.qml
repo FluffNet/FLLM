@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
+// Modified by FluffNet, 2026-10-29.
 /*
 SPDX-FileCopyrightText: 2020 David Redondo <kde@david-redondo.de>
 SPDX-FileCopyrightText: 2024 Kristen McWilliam <kmcwilliampublic@gmail.com>

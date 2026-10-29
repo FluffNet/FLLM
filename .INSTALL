@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
+# Modified by FluffNet, 2026-10-29.
 # Pacman sources this file. Keep legacy files as recovery copies.
 fllm_copy_config() {
     local source="$1" destination="$2" temporary
