@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 # Package metadata is the single source of truth for the FLLM release.
 file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/../.PKGINFO" version_lines
     REGEX "^pkgver = ")

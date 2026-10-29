@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 cmake_minimum_required(VERSION 3.22)
 project(FllmKeyboardTests LANGUAGES CXX)
 set(CMAKE_AUTOMOC ON)

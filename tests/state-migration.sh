@@ -1,5 +1,5 @@
 #!/bin/bash
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 set -eu
 cd "$(dirname "$0")/.."
 source .INSTALL

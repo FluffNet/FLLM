@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 /*
     SPDX-FileCopyrightText: 2019 Filip Fila <filipfila.kde@gmail.com>
     SPDX-FileCopyrightText: 2013 Reza Fatahilah Shah <rshah0385@kireihana.com>

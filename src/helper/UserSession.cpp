@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 /*
  * Session process wrapper
  * SPDX-FileCopyrightText: 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>

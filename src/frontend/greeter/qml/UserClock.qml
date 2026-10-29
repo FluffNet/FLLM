@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 /*
     SPDX-FileCopyrightText: 2016 David Edmundson <davidedmundson@kde.org>
     SPDX-FileCopyrightText: 2025 Thomas Duckworth <tduck@filotimoproject.org>

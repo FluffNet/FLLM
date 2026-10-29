@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 # Home dir of the flufflinuxlogin user, also contains state.conf
 d	${STATE_DIR}	0750	flufflinuxlogin	flufflinuxlogin
 # This contains X11 auth files passed to Xorg and the greeter

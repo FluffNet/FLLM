@@ -1,11 +1,11 @@
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 # SPDX-License-Identifier: GPL-2.0-or-later
 # SPDX-FileCopyrightText: 2026 FluffNet LLC
 cmake_minimum_required(VERSION 3.24)
 file(REAL_PATH "${FLLM_SOURCE_DIR}" FLLM_SOURCE_DIR)
 include("${FLLM_SOURCE_DIR}/cmake/FLLMVersion.cmake")
 set(inputs .INSTALL .PKGINFO .gitattributes .gitignore .gitlab-ci.yml .kde-ci.yml
-    CMakeLists.txt Makefile README.md LICENSE LICENSE.CC-BY-3.0 LEGAL-NOTICES.txt MODIFICATIONS.txt)
+    CMakeLists.txt Makefile README.md LICENSE LICENSE.CC-BY-3.0 LEGAL-NOTICES.txt)
 foreach(directory autotests cmake data po services src tests translations vendor LICENSES)
     file(GLOB_RECURSE children RELATIVE "${FLLM_SOURCE_DIR}" LIST_DIRECTORIES FALSE "${FLLM_SOURCE_DIR}/${directory}/*")
     foreach(child IN LISTS children)
@@ -71,4 +71,4 @@ set(destination "${FLLM_STAGING_DIR}/usr/share/doc/flufflinux-login-manager/sour
 file(MAKE_DIRECTORY "${destination}")
 configure_file("${archive}" "${destination}/${name}.tar.gz" COPYONLY)
 configure_file("${FLLM_SOURCE_DIR}/release-sources/${name}.tar.gz.sha256" "${destination}/${name}.tar.gz.sha256" COPYONLY)
-file(WRITE "${destination}/README.txt" "This is the corresponding source used to build FLLM ${FLLM_VERSION}, including its bundled keyboard.\nExtract it and run make fakeroot on Fluff Linux/Arch Linux with the dependencies in .PKGINFO.\nVerify the extracted files with sha256sum -c SOURCE-MANIFEST.sha256.\nWhen redistributing the binary, keep this source archive included and offer the same archive beside the package download.\n")
+file(WRITE "${destination}/README.txt" "This is the corresponding source used to build FLLM ${FLLM_VERSION}, including its bundled keyboard.\nExtract it and run make fakeroot on Fluff Linux/Arch Linux with the dependencies in .PKGINFO.\nVerify the extracted files with sha256sum -c SOURCE-MANIFEST.sha256.\nWhen redistributing the binary, keep this source archive included. A separate download copy is optional.\n")

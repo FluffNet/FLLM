@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 # SPDX-FileCopyrightText: 2026 FluffNet LLC
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Modified by FluffNet LLC, 2026-10-29; see MODIFICATIONS.txt.
+# Modified by FluffNet LLC, 2026-10-29.
 """Check source completeness, license payload and stale-source rejection."""
 import hashlib
 from pathlib import Path
@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory(prefix='fllm-legal-') as temp:
         for line in manifest.splitlines():
             digest, name = line.split('  ', 1)
             assert hashlib.sha256(bundle.extractfile(prefix + name).read()).hexdigest() == digest, name
-        for name in ['.PKGINFO', '.INSTALL', 'Makefile', 'LEGAL-NOTICES.txt', 'MODIFICATIONS.txt',
+        for name in ['.PKGINFO', '.INSTALL', 'Makefile', 'LEGAL-NOTICES.txt',
                      'LICENSE', 'LICENSE.CC-BY-3.0', 'vendor/flufflinux-plasma-keyboard/LICENSES/GPL-3.0-only.txt']:
             assert prefix + name in bundle.getnames(), name
         bundle.extractall(temp, filter='data')
@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory(prefix='fllm-legal-') as temp:
 if len(sys.argv) > 1:
     stage = Path(sys.argv[1])
     licenses = stage / 'usr/share/licenses/flufflinux-login-manager'
-    for name in ['LEGAL-NOTICES.txt', 'MODIFICATIONS.txt', 'LICENSE', 'LICENSE.CC-BY-3.0',
+    for name in ['LEGAL-NOTICES.txt', 'LICENSE', 'LICENSE.CC-BY-3.0',
                  'fllm/LGPL-2.0-or-later.txt', 'fllm/LGPL-2.1-or-later.txt', 'plasma-keyboard/GPL-3.0-only.txt']:
         assert (licenses / name).is_file(), name
     packaged = stage / 'usr/share/doc/flufflinux-login-manager/source' / archive.name

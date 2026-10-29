@@ -170,11 +170,11 @@ next login. Internal desktop IDs and executable names remain compatible.
 
 ### Licensing and corresponding source
 
-See `LEGAL-NOTICES.txt`, `MODIFICATIONS.txt`, the per-file notices and license
+See `LEGAL-NOTICES.txt`, the per-file notices and license
 texts. `make fakeroot` now includes the complete corresponding source archive
 inside the package at `/usr/share/doc/flufflinux-login-manager/source/` and
 writes the same archive plus a SHA-256 checksum to `release-sources/`.
-Publish that archive beside the binary update and retain the in-package copy.
+Retain the in-package source copy. Publishing a separate download is optional.
 The pre-build source manifest is checked again when staging; if inputs changed
 during compilation, staging fails rather than associating different source
 with the binaries. Extracted source builds with the same `make fakeroot` command.

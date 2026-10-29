@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29.
 """Validate all supported catalogs against freshly extracted FLLM strings.
 Requires Python's standard library and gettext (xgettext/msgfmt), no pip modules.
 """
