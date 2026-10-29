@@ -1,4 +1,4 @@
-// Modified by FluffNet, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-29.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2014-2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
  * SPDX-FileCopyrightText: 2014 Martin Bříza <mbriza@redhat.com>

@@ -1,4 +1,4 @@
-// Modified by FluffNet, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-29.
 /*
  * Copyright (c) 2017 Jan Arne Petersen
  * SPDX-License-Identifier: LGPL-2.1-only

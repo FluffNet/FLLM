@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 set -eu
 source "$(dirname "$0")/../.INSTALL"
 work=$(mktemp -d)

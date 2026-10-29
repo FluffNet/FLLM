@@ -1,4 +1,4 @@
-// Modified by FluffNet, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-29.
 /*
  * PAM authentication backend
  * SPDX-FileCopyrightText: 2013 Martin Bříza <mbriza@redhat.com>

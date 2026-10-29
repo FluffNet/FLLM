@@ -1,4 +1,4 @@
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 # Translation of plasma_login.po to Catalan (Valencian)
 # Copyright (C) 2025 This_file_is_part_of_KDE
 # This file is distributed under the license LGPL version 2.1 or

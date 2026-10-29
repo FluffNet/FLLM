@@ -1,4 +1,4 @@
-// Modified by FluffNet, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-29.
 /*
  *  SPDX-FileCopyrightText: 2020 Cyril Rossi <cyril.rossi@enioka.com>
  *  SPDX-FileCopyrightText: 2025 Oliver Beard <olib141@outlook.com>

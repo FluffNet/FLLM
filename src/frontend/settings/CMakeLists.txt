@@ -1,4 +1,4 @@
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 set(PLASMALOGIN_SYSTEM_CONFIG_FILE  "${CMAKE_INSTALL_PREFIX}/lib/FLLM/defaults.conf"      CACHE PATH  "Path of the system plasma-login config file")
 set(PLASMALOGIN_SYSTEM_CONFIG_DIR   "${CMAKE_INSTALL_PREFIX}/lib/FLLM/FLLM.conf.d" CACHE PATH  "Path of the system plasma-login config directory")
 set(PLASMALOGIN_CONFIG_FILE         "${CONFIG_FILE}"          CACHE PATH  "Path of the plasma-login config file")

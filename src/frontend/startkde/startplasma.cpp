@@ -1,4 +1,4 @@
-// Modified by FluffNet, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-29.
 /*
     SPDX-FileCopyrightText: 2019 Aleix Pol Gonzalez <aleixpol@kde.org>
     SPDX-FileCopyrightText: 2014-2015 Martin Klapetek <mklapetek@kde.org>

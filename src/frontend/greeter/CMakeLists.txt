@@ -1,4 +1,4 @@
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 # Due to copy pasted code from QtGreet
 remove_definitions(-DQT_NO_CAST_FROM_ASCII)
 remove_definitions(-DQT_NO_CAST_FROM_BYTEARRAY=0)

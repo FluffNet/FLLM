@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 # SPDX-FileCopyrightText: 2026 FluffNet LLC
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 """Check source completeness, license payload and stale-source rejection."""
 import hashlib
 from pathlib import Path

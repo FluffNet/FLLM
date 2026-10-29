@@ -1,5 +1,5 @@
 #!/bin/sh
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 # SPDX-License-Identifier: BSD-2-Clause
 # SPDX-FileCopyrightText: 2020-2022 Harald Sitter <sitter@kde.org>
 

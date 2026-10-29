@@ -1,4 +1,4 @@
-# Modified by FluffNet, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-29.
 # Translation of plasma_login to Norwegian Nynorsk
 #
 # Karl Ove Hufthammer <karl@huftis.org>, 2026.
