@@ -1,3 +1,4 @@
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 cmake_minimum_required(VERSION 3.22)
 
 include(cmake/FLLMVersion.cmake)
@@ -94,6 +95,11 @@ set(PLASMALOGIN_INITIAL_VT             "1"                                      
 if(NOT DEFINED LOGIN_DEFS_PATH)
     set(LOGIN_DEFS_PATH "/etc/login.defs" CACHE PATH "Path to login.defs")
 endif()
+
+# Ship both inherited and bundled component license texts and attribution.
+install(FILES LICENSE LICENSE.CC-BY-3.0 LEGAL-NOTICES.txt MODIFICATIONS.txt
+    DESTINATION ${KDE_INSTALL_DATADIR}/licenses/flufflinux-login-manager)
+install(DIRECTORY LICENSES/ DESTINATION ${KDE_INSTALL_DATADIR}/licenses/flufflinux-login-manager/fllm)
 
 # Add subdirectories
 add_subdirectory(data)

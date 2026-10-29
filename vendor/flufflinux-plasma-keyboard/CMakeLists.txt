@@ -1,3 +1,4 @@
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 # SPDX-FileCopyrightText: 2024 Aleix Pol <aleixpol@kde.org>
 # SPDX-License-Identifier: BSD-2-Clause
 

@@ -1,0 +1,59 @@
+FLLM and Fluff Linux Keyboard - legal and source information
+Release 2026.11-2, 2026-10-29
+
+FLLM is a modified distribution of KDE Plasma Login Manager, derived from
+SDDM. Fluff Linux Keyboard is a modified distribution of KDE Plasma Keyboard,
+including Qt virtual keyboard layouts and styles. The original authors retain
+their copyrights; Fluff branding does not imply authorship of their work or
+endorsement by KDE, SDDM or The Qt Company.
+
+Upstream projects:
+https://invent.kde.org/plasma/plasma-login-manager
+https://github.com/sddm/sddm
+https://invent.kde.org/plasma/plasma-keyboard
+https://code.qt.io/cgit/qt/qtvirtualkeyboard.git/
+Fluff modifications and build instructions:
+https://github.com/FluffNet/FLLM
+
+LICENSE SELECTION
+Each file's license and copyright notices remain authoritative. This package
+contains multiple works, not a blanket relicensing of all files.
+FLLM includes GPL-2.0-or-later, GPL-3.0 and LGPL-covered components.
+The keyboard's Qt-derived files offer LicenseRef-Qt-Commercial OR
+GPL-3.0-only. This distribution uses the GPL-3.0-only option, not a commercial
+Qt license. Where the keyboard's GPL source offers a GPL-3.0-only alternative,
+this distribution selects it. Applicable LGPL and permissive notices are
+preserved. No unrestricted "GPL-3.0-or-later" permission is asserted for
+GPL-3.0-only files. New Fluff-authored code with GPL-2.0-or-later headers may
+be combined under GPLv3 with these components.
+
+License texts for FLLM are installed alongside this notice and in fllm/;
+license texts for the bundled keyboard are in plasma-keyboard/. The inherited
+CC-BY-3.0 text is retained; it does not license the application code.
+Original per-file copyright, attribution and warranty notices are available
+in the accompanying complete source, including for BSD/LGPL components.
+
+MODIFICATIONS
+See MODIFICATIONS.txt and dated notices in modified source files. FluffNet
+LLC's original contributions are supplied under GPL-2.0-or-later unless an
+existing file's terms require otherwise. Changes to existing files remain
+under their applicable licenses. The keyboard indicator was adapted from
+FluffNet/fluffsetup; FluffNet explicitly authorized GPL-2.0-or-later inclusion
+on 2026-10-29. That component was developed with Codex assistance.
+
+CORRESPONDING SOURCE
+Every make fakeroot package includes its corresponding source archive at:
+/usr/share/doc/flufflinux-login-manager/source/
+This includes modified code, translations, license/attribution notices,
+interface definitions, build scripts and installation scripts. System
+libraries and build tools are listed in .PKGINFO and are not copied into the
+source archive. Source for other packages distributed in a Fluff Linux ISO
+must be provided separately as required by their respective licenses.
+A matching copy and checksum are produced in release-sources/ for publishing
+beside the binary download. Keep the archive included when repackaging.
+Do not substitute a link to the moving main branch for corresponding source.
+
+Recipients may copy, modify and redistribute covered works under their
+applicable licenses. These works are provided WITHOUT ANY WARRANTY, including
+merchantability or fitness for a particular purpose, to the extent allowed
+by applicable law. See the complete license texts for their precise terms.

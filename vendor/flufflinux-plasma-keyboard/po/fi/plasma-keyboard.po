@@ -1,3 +1,4 @@
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-keyboard package.
 # SPDX-FileCopyrightText: 2025, 2026 Tommi Nieminen <translator@legisign.org>

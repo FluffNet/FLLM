@@ -1,3 +1,4 @@
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 # Preserve the language/script choices used by FluffSetup and KDE locale files.
 # The catalogs themselves remain canonical KDE PO catalogs.
 file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/translations/languages.tsv" _fllm_languages)

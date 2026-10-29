@@ -23,7 +23,7 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
 
 ### Build and stage for Fluff Linux packaging
 
-Version: **2026.11-1** (`2026.11` application version, package release `1`).
+Version: **2026.11-2** (`2026.11` application version, package release `2`).
 
 On Fluff Linux or Arch Linux, run as your normal user:
 
@@ -167,3 +167,14 @@ accounts and sets the KDE system default for new accounts. Existing user KWin
 configuration is backed up as `kwinrc.pre-fllm-keyboard`. Subsequent upgrades
 preserve user choices. Existing desktop sessions pick up the default at their
 next login. Internal desktop IDs and executable names remain compatible.
+
+### Licensing and corresponding source
+
+See `LEGAL-NOTICES.txt`, `MODIFICATIONS.txt`, the per-file notices and license
+texts. `make fakeroot` now includes the complete corresponding source archive
+inside the package at `/usr/share/doc/flufflinux-login-manager/source/` and
+writes the same archive plus a SHA-256 checksum to `release-sources/`.
+Publish that archive beside the binary update and retain the in-package copy.
+The pre-build source manifest is checked again when staging; if inputs changed
+during compilation, staging fails rather than associating different source
+with the binaries. Extracted source builds with the same `make fakeroot` command.

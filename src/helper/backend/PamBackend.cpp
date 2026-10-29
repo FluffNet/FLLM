@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 /*
  * PAM authentication backend
  * SPDX-FileCopyrightText: 2013 Martin Bříza <mbriza@redhat.com>

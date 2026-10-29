@@ -1,3 +1,9 @@
+// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
+// SPDX-FileCopyrightText: 2026 FluffNet LLC
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Adapted from FluffNet/fluffsetup qml/KeyboardIndicator.qml.
+// FluffNet authorized this contribution under GPL-2.0-or-later on 2026-10-29.
+
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts

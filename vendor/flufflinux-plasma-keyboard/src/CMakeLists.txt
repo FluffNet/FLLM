@@ -1,3 +1,4 @@
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 # SPDX-FileCopyrightText: 2024 Aleix Pol <aleixpol@kde.org>
 # SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
 # SPDX-FileCopyrightText: 2025 Kristen McWilliam <kristen@kde.org>
@@ -7,6 +8,11 @@
 configure_file(config-plasma-keyboard.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-plasma-keyboard.h)
 
 add_executable(plasma-keyboard)
+if(DEFINED FLLM_VERSION)
+    target_compile_definitions(plasma-keyboard PRIVATE FLLM_KEYBOARD_RELEASE="${FLLM_VERSION}")
+else()
+    target_compile_definitions(plasma-keyboard PRIVATE FLLM_KEYBOARD_RELEASE="${PROJECT_VERSION}")
+endif()
 
 ecm_add_qtwayland_client_protocol(plasma-keyboard PROTOCOL ${WaylandProtocols_DATADIR}/unstable/input-method/input-method-unstable-v1.xml BASENAME input-method-unstable-v1)
 ecm_add_qtwayland_client_protocol(plasma-keyboard PROTOCOL ${WaylandProtocols_DATADIR}/unstable/text-input/text-input-unstable-v1.xml BASENAME text-input-unstable-v1)

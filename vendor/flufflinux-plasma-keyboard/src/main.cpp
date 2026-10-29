@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 /*
     SPDX-FileCopyrightText: 2024 Aleix Pol i Gonzalez <aleixpol@kde.org>
     SPDX-FileCopyrightText: 2025 Kristen McWilliam <kristen@kde.org>
@@ -47,7 +48,7 @@ int main(int argc, char **argv)
 
     KAboutData aboutData(QStringLiteral("plasma-keyboard"),
                          i18n("Fluff Linux Keyboard"),
-                         QStringLiteral(PLASMA_KEYBOARD_VERSION_STRING),
+                         QStringLiteral(FLLM_KEYBOARD_RELEASE),
                          i18n("An on-screen keyboard for Plasma"),
                          KAboutLicense::GPL,
                          i18n("Copyright 2024, Aleix Pol Gonzalez"));

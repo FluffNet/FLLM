@@ -1,3 +1,4 @@
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 cmake_minimum_required(VERSION 3.24)
 
 if(NOT DEFINED FLLM_SOURCE_DIR OR NOT DEFINED FLLM_BUILD_DIR)
@@ -66,6 +67,16 @@ execute_process(
 if(NOT installed STREQUAL "0")
     file(REMOVE_RECURSE "${staging}")
     message(FATAL_ERROR "Staging failed; the previous fakeroot was left unchanged.")
+endif()
+
+# Verify the compiled inputs and include their complete corresponding source.
+execute_process(COMMAND "${CMAKE_COMMAND}"
+    "-DFLLM_SOURCE_DIR=${source}" "-DFLLM_BUILD_DIR=${build}"
+    "-DFLLM_STAGING_DIR=${staging}" -P "${source}/cmake/SourcePackage.cmake"
+    RESULT_VARIABLE source_result)
+if(NOT source_result STREQUAL "0")
+    file(REMOVE_RECURSE "${staging}")
+    message(FATAL_ERROR "Could not package corresponding source; previous fakeroot preserved.")
 endif()
 
 # Copy the maintained package identity, version and dependencies. Only generated

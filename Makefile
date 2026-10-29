@@ -1,3 +1,4 @@
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 CMAKE ?= cmake
 BUILD_DIR ?= build
 JOBS ?= 2
@@ -20,6 +21,8 @@ configure:
 		-DPLASMALOGIN_SYSTEM_CONFIG_FILE=/usr/lib/FLLM/defaults.conf \
 		-DSTATE_DIR=/var/lib/FLLM -DRUNTIME_DIR=/run/FLLM \
 		-DPAM_OS_CONFIGURATION=arch -DBUILD_TESTING=OFF
+
+	"$(CMAKE)" "-DFLLM_SOURCE_DIR=$(CURDIR)" "-DFLLM_BUILD_DIR=$(abspath $(BUILD_DIR))" -DFLLM_PREPARE_SOURCE=ON -P cmake/SourcePackage.cmake
 
 build: configure
 	"$(CMAKE)" --build "$(BUILD_DIR)" --parallel "$(JOBS)"

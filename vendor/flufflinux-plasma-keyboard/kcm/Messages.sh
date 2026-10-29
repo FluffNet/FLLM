@@ -1,4 +1,5 @@
 #!/bin/sh
+# Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 # SPDX-License-Identifier: BSD-2-Clause
 # SPDX-FileCopyrightText: 2020-2022 Harald Sitter <sitter@kde.org>
 

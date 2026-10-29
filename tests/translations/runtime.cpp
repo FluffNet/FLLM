@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-10-27 through 2026-10-29; see MODIFICATIONS.txt in the FLLM source root.
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Run with XDG_DATA_DIRS pointing at the staged usr/share directory.
 #include <QCoreApplication>
