@@ -22,9 +22,6 @@ ColumnLayout {
 
     readonly property var dateLocale: PlasmaLogin.Keyboard.dateLocale.length
         ? Qt.locale(PlasmaLogin.Keyboard.dateLocale) : Qt.locale()
-    // Weekday words follow the live interface language, independently of
-    // the selected regional date and time formats.
-    readonly property var weekdayLocale: Qt.uiLanguage.length ? Qt.locale(Qt.uiLanguage) : Qt.locale()
     readonly property string clockFormat: PlasmaLogin.Settings.clockFormat === "24h" ? "HH:mm"
         : PlasmaLogin.Settings.clockFormat === "12h" ? "h:mm AP" : dateLocale.timeFormat(Locale.ShortFormat)
     readonly property string numericDateFormat: dateLocale.name.startsWith("he_")
@@ -32,14 +29,14 @@ ColumnLayout {
     function dateText(date) {
         // Preserve native date markers, with the weekday first and separated.
         if (/^(ja|zh|ko)(_|$)/.test(dateLocale.name)) {
-            const weekday = date.toLocaleDateString(weekdayLocale, "dddd");
+            const weekday = date.toLocaleDateString(dateLocale, "dddd");
             const format = dateLocale.dateFormat(Locale.LongFormat)
                 .replace(/dddd|ddd/g, "").trim();
             return String.fromCharCode(0x2068) + weekday + "  "
                 + date.toLocaleDateString(dateLocale, format) + String.fromCharCode(0x2069);
         }
-        return (weekdayLocale.textDirection === Qt.RightToLeft ? String.fromCharCode(0x200f) : String.fromCharCode(0x200e))
-            + String.fromCharCode(0x2068) + date.toLocaleDateString(weekdayLocale, "dddd") + "\u2069 "
+        return (dateLocale.textDirection === Qt.RightToLeft ? String.fromCharCode(0x200f) : String.fromCharCode(0x200e))
+            + String.fromCharCode(0x2068) + date.toLocaleDateString(dateLocale, "dddd") + "\u2069 "
             + String.fromCharCode(0x2068) + date.toLocaleDateString(dateLocale, numericDateFormat) + String.fromCharCode(0x2069);
     }
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
