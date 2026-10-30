@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-FileCopyrightText: 2016 The Qt Company Ltd.
 // SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
@@ -52,12 +52,16 @@ KeyboardStyle {
     }
 
     // Always have the keyboard panel be 30% of the screen height, or 150px (whichever is larger)
-    readonly property real targetKeyboardHeight: Math.max(Screen.height * 0.3, 196)
+    // KeyboardStyle is not the panel window. Its Screen attachment can refer
+    // to a different output after wake or hotplug; use the greeter window size.
+    readonly property real viewportWidth: theme.greeterViewportWidth > 0 ? theme.greeterViewportWidth : Screen.width
+    readonly property real viewportHeight: theme.greeterViewportHeight > 0 ? theme.greeterViewportHeight : Screen.height
+    readonly property real targetKeyboardHeight: Math.min(viewportHeight, Math.max(viewportHeight * 0.3, 196))
 
     // The value to multiply the height by to get the width
     readonly property real aspectRatio: {
         // Ratio to just fill the screen width
-        const fillScreenWidth = Screen.width / targetKeyboardHeight;
+        const fillScreenWidth = viewportWidth / targetKeyboardHeight;
         if (PlasmaKeyboardSettings.panelFillScreenWidth) {
             return fillScreenWidth;
         }
@@ -69,10 +73,10 @@ KeyboardStyle {
     // Calculate width based on the height so that the keyboard height is always targetKeyboardHeight
     keyboardDesignWidth: aspectRatio * keyboardDesignHeight;
     keyboardDesignHeight: {
-        if (Screen.width < 500) {
+        if (viewportWidth < 500) {
             // Phone mode
             return 800;
-        } else if (Screen.width < 1200) {
+        } else if (viewportWidth < 1200) {
             // Wider
             return 600;
         }

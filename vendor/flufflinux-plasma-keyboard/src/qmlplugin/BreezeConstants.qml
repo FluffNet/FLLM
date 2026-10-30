@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
 // SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
 
@@ -9,6 +9,9 @@ import org.kde.kirigami as Kirigami
 pragma Singleton
 
 QtObject {
+    property real greeterViewportWidth: 0
+    property real greeterViewportHeight: 0
+
     // Filled in by the style
     property real scaleHint
 

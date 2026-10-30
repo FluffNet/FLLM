@@ -21,6 +21,16 @@ InputPanelWindow {
     width: Screen.width
     color: 'transparent'
     greeterDisplay: GreeterLayout.enabled ? GreeterLayout.displayName : ""
+    Binding {
+        target: PlasmaKeyboard.BreezeConstants
+        property: "greeterViewportWidth"
+        value: GreeterLayout.enabled ? root.width : 0
+    }
+    Binding {
+        target: PlasmaKeyboard.BreezeConstants
+        property: "greeterViewportHeight"
+        value: GreeterLayout.enabled ? root.height : 0
+    }
 
     onVisibleChanged: {
         if (!visible) {
@@ -124,7 +134,9 @@ InputPanelWindow {
             }
 
             // height is calculated by InputPanel
-            width: inputPanel.keyboard.style ? inputPanel.keyboard.style.aspectRatio * inputPanel.keyboard.style.targetKeyboardHeight : 0
+            width: inputPanel.keyboard.style
+                ? Math.min(inputPanel.keyboard.style.aspectRatio * inputPanel.keyboard.style.targetKeyboardHeight,
+                           Math.max(1, root.width - parent.padding * 2)) : 0
 
             enabled: !GreeterLayout.enabled || GreeterLayout.ready
             focusPolicy: Qt.NoFocus

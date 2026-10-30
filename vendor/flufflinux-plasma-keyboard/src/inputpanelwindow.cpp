@@ -24,14 +24,24 @@ InputPanelWindow::InputPanelWindow(QWindow *parent)
     if (qEnvironmentVariableIntValue("FLLM_GREETER_KEYBOARD") == 1) {
         setMask(QRegion(-2, -2, 1, 1));
         connect(this, &QWindow::screenChanged, this, &InputPanelWindow::updateGreeterDisplay);
-        connect(qGuiApp, &QGuiApplication::screenAdded, this, &InputPanelWindow::updateGreeterDisplay);
+        const auto watchScreen = [this](QScreen *output) {
+            connect(output, &QScreen::geometryChanged, this, &InputPanelWindow::updateGreeterDisplay, Qt::QueuedConnection);
+        };
+        for (auto *output : qGuiApp->screens()) watchScreen(output);
+        connect(qGuiApp, &QGuiApplication::screenAdded, this, [this, watchScreen](QScreen *output) {
+            watchScreen(output);
+            updateGreeterDisplay();
+        });
+        connect(this, &QWindow::visibleChanged, this, &InputPanelWindow::updateGreeterDisplay, Qt::QueuedConnection);
+        connect(this, &QWindow::widthChanged, this, &InputPanelWindow::updateGreeterDisplay, Qt::QueuedConnection);
+        connect(this, &QWindow::heightChanged, this, &InputPanelWindow::updateGreeterDisplay, Qt::QueuedConnection);
         connect(qGuiApp, &QGuiApplication::screenRemoved, this, &InputPanelWindow::updateGreeterDisplay);
     }
 }
 
 void InputPanelWindow::setGreeterDisplay(const QString &name)
 {
-    if (m_greeterDisplay == name) return;
+    if (m_greeterDisplay == name) { updateGreeterDisplay(); return; }
     m_greeterDisplay = name;
     updateGreeterDisplay();
     emit greeterDisplayChanged();
