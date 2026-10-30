@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
  * SPDX-FileCopyrightText: David Edmundson
  *
@@ -12,6 +12,9 @@
 #include <QQmlContext>
 #include <QQuickView>
 #include <QScreen>
+#include <QQuickItem>
+#include <QPointer>
+#include <QSet>
 #include <QSurfaceFormat>
 
 #include <KLocalizedQmlContext>
@@ -25,6 +28,7 @@
 
 #include "blurscreenbridge.h"
 #include "KeyboardController.h"
+#include "LoginDisplay.h"
 #include "greetereventfilter.h"
 #include "models/sessionmodel.h"
 #include "models/usermodel.h"
@@ -55,6 +59,9 @@ public:
         connect(qApp, &QGuiApplication::screenAdded, this, [this](QScreen *screen) {
             createWindowForScreen(screen);
         });
+        connect(keyboard, &KeyboardController::changed, this, &LoginGreeter::updateLoginDisplay, Qt::QueuedConnection);
+        connect(qApp, &QGuiApplication::primaryScreenChanged, this, &LoginGreeter::updateLoginDisplay, Qt::QueuedConnection);
+        connect(qApp, &QGuiApplication::screenRemoved, this, &LoginGreeter::updateLoginDisplay, Qt::QueuedConnection);
         for (QScreen *screen : qApp->screens()) {
             createWindowForScreen(screen);
         }
@@ -63,6 +70,35 @@ public:
     static bool testModeEnabled();
 
 private:
+    void updateLoginDisplay()
+    {
+        if (!m_keyboard->localeResolved()) return;
+        QStringList connected;
+        QQuickView *chosen = nullptr;
+        for (const auto &window : m_windows) {
+            if (!window || !window->isVisible()) continue;
+            connected.append(window->screen()->name());
+            if (!chosen || window->screen() == qApp->primaryScreen()) chosen = window;
+        }
+        const auto selected = loginDisplayName(connected, chosen ? chosen->screen()->name() : QString(), m_keyboard->displaySetups());
+        for (const auto &window : m_windows) {
+            if (window && window->isVisible() && window->screen()->name() == selected) chosen = window;
+        }
+        // Only the login display may claim the Wayland keyboard seat. Mapping
+        // decorative windows must not steal focus from the password field.
+        for (const auto &window : m_windows) {
+            if (!window || window == chosen) continue;
+            if (auto layer = LayerShellQt::Window::get(window)) layer->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
+            if (window->rootObject()) window->rootObject()->setProperty("loginDisplay", false);
+        }
+        if (chosen && chosen->rootObject()) {
+            if (auto layer = LayerShellQt::Window::get(chosen)) layer->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityExclusive);
+            if (!chosen->rootObject()->property("loginDisplay").toBool())
+                qInfo() << "Login controls assigned to" << chosen->screen()->name();
+            chosen->rootObject()->setProperty("loginDisplay", true);
+        }
+    }
+
     void createWindowForScreen(QScreen *screen)
     {
         // Ignore the placeholder screen Qt adds when there are no outputs
@@ -72,6 +108,7 @@ private:
 
         auto *window = new QQuickView(m_engine.get(), nullptr);
         window->QObject::setParent(this);
+        m_windows.append(window);
         window->setScreen(screen);
         window->setColor(s_testMode ? Qt::darkGray : Qt::transparent);
 
@@ -87,13 +124,14 @@ private:
             layerShellWindow->setScope(QStringLiteral("plasma-login-greeter"));
             layerShellWindow->setLayer(LayerShellQt::Window::LayerTop);
             layerShellWindow->setExclusiveZone(-1);
-            layerShellWindow->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityExclusive);
+            layerShellWindow->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
             layerShellWindow->setScreen(screen);
         }
 
         window->setResizeMode(QQuickView::SizeRootObjectToView);
 
         window->setSource(QUrl("qrc:/qt/qml/org/kde/plasma/login/Main.qml"));
+        qInfo() << "Created greeter for" << screen->name() << "QML status:" << window->status();
         // Construct QML first so GreeterState selects the initial account, but
         // do not map a system-language frame before that account is resolved.
         const auto showWhenLocalized = [this, window] {
@@ -102,6 +140,7 @@ private:
                     << "date locale:" << m_keyboard->dateLocale()
                     << "direction:" << QGuiApplication::layoutDirection();
             window->show();
+            QMetaObject::invokeMethod(this, &LoginGreeter::updateLoginDisplay, Qt::QueuedConnection);
         };
         connect(m_keyboard, &KeyboardController::changed, window, showWhenLocalized, Qt::QueuedConnection);
         QMetaObject::invokeMethod(window, showWhenLocalized, Qt::QueuedConnection);
@@ -110,6 +149,7 @@ private:
     static bool s_testMode;
     std::shared_ptr<QQmlEngine> m_engine;
     KeyboardController *m_keyboard;
+    QList<QPointer<QQuickView>> m_windows;
 };
 
 bool LoginGreeter::s_testMode = false;

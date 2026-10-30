@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "KeyboardController.h"
 #include "KeyboardShortcuts.h"
@@ -91,6 +91,7 @@ void KeyboardController::receive(quint32 serial, const QString &json)
 {
     if (serial != m_serial) return;
     m_profile = QJsonDocument::fromJson(json.toUtf8()).object();
+    m_displaySetups = m_profile.take("DisplaySetups").toArray().toVariantList();
     m_languages.clear();
     for (const auto &language : m_profile.take("Languages").toArray()) m_languages.append(language.toString());
     emit languageRequested(m_languages);

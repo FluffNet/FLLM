@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "UserKeyboardConfig.h"
 #include <KConfig>
@@ -6,6 +6,9 @@
 #include <QFile>
 #include <QLocale>
 #include <QJsonArray>
+#include <QJsonDocument>
+#include <QSet>
+#include <limits>
 #include <QRegularExpression>
 #include <QTemporaryFile>
 #include <fcntl.h>
@@ -58,6 +61,43 @@ QJsonObject parse(const QByteArray &contents)
     return result;
 }
 
+QJsonArray parseDisplaySetups(const QByteArray &contents)
+{
+    if (contents.size() > 262144) return {};
+    const auto document = QJsonDocument::fromJson(contents);
+    if (!document.isArray()) return {};
+    QJsonArray outputs, setups, result;
+    for (const auto &entry : document.array()) {
+        const auto object = entry.toObject();
+        if (object["name"] == "outputs") outputs = object["data"].toArray();
+        if (object["name"] == "setups") setups = object["data"].toArray();
+    }
+    if (outputs.size() > 64 || setups.size() > 128) return {};
+    for (const auto &entry : setups) {
+        const auto setup = entry.toObject();
+        QJsonArray names;
+        QSet<QString> seen;
+        QString primary;
+        int priority = std::numeric_limits<int>::max();
+        bool valid = true;
+        for (const auto &value : setup["outputs"].toArray()) {
+            const auto output = value.toObject();
+            if (!output["enabled"].isBool()) { valid = false; break; }
+            if (!output["enabled"].toBool()) continue;
+            const int index = output["outputIndex"].toInt(-1);
+            const int rank = output["priority"].toInt(-1);
+            if (index < 0 || index >= outputs.size() || rank < 0) { valid = false; break; }
+            const auto name = outputs[index].toObject()["connectorName"].toString();
+            if (name.isEmpty() || name.size() > 128 || name.contains(QChar::Null) || seen.contains(name)) { valid = false; break; }
+            seen.insert(name);
+            names.append(name);
+            if (rank < priority) { primary = name; priority = rank; }
+        }
+        if (valid && !primary.isEmpty()) result.append(QJsonObject{{"outputs", names}, {"primary", primary}});
+    }
+    return result;
+}
+
 QJsonObject readUser(const QString &username)
 {
     if (username.isEmpty() || username.size() > 256 || username.contains(QChar::Null)) return {};
@@ -76,7 +116,9 @@ QJsonObject readUser(const QString &username)
     // KDE stores custom layout actions separately from XKB group-switch options.
     const auto shortcuts = profile.isEmpty() ? QByteArray{} : readOwnedFile(directory, "kglobalshortcutsrc", entry.pw_uid, 262144);
     const auto localeContents = readOwnedFile(directory, "plasma-localerc", entry.pw_uid, 65536);
+    const auto displaySetups = parseDisplaySetups(readOwnedFile(directory, "kwinoutputconfig.json", entry.pw_uid, 262144));
     close(directory);
+    if (!displaySetups.isEmpty()) profile.insert("DisplaySetups", displaySetups);
     QTemporaryFile localeFile;
     QString dateLocale;
     QJsonArray languages;

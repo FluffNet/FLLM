@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
  * SPDX-FileCopyrightText: Oliver Beard
  * SPDX-FileCopyrightText: David Edmundson
@@ -29,11 +29,55 @@ SessionManagementScreen {
         Binding { target: root.userList; property: "LayoutMirroring.enabled"; value: false }
         Binding { target: root.userList; property: "LayoutMirroring.childrenInherit"; value: true }
         Binding { target: root.userList; property: "layoutDirection"; value: Qt.LeftToRight }
+        Binding { target: root.userList; property: "delegate"; value: monochromeUserDelegate }
+    }
+
+    property Component monochromeUserDelegate: Component {
+        UserDelegate {
+            id: avatar
+            required property int index
+            required property string icon
+            required property string realName
+            required property var model
+            avatarPath: icon || ""
+            iconSource: model.iconName || "user-identity"
+            name: realName || model.name
+            userName: model.name
+            needsPassword: model.needsPassword !== undefined ? model.needsPassword : true
+            fontSize: root.userList.fontSize
+            width: root.userList.userItemWidth
+            height: root.userList.userItemHeight
+            constrainText: root.userList.constrainText
+            isCurrent: ListView.isCurrentItem
+            onClicked: {
+                root.userList.currentIndex = index;
+                root.userList.userSelected();
+            }
+            Rectangle {
+                anchors.top: parent.top
+                anchors.horizontalCenter: parent.horizontalCenter
+                width: avatar.isCurrent ? avatar.faceSize : avatar.faceSize - Kirigami.Units.gridUnit
+                height: width
+                radius: width / 2
+                color: "transparent"
+                border.color: "black"
+                border.width: 3
+                antialiasing: true
+                Behavior on width { NumberAnimation { duration: Kirigami.Units.longDuration } }
+            }
+        }
     }
 
     property bool showUsernamePrompt: !showUserList
 
     property bool loginScreenUiVisible: false
+    onLoginScreenUiVisibleChanged: {
+        if (loginScreenUiVisible) Qt.callLater(focusFirstVisibleFormControl);
+    }
+    readonly property bool keyboardReady: PlasmaLogin.Keyboard.ready
+    onKeyboardReadyChanged: {
+        if (keyboardReady && loginScreenUiVisible) Qt.callLater(focusFirstVisibleFormControl);
+    }
 
     //the y position that should be ensured visible when the on screen keyboard is visible
     property int visibleBoundary: mapFromItem(loginButton, 0, 0).y

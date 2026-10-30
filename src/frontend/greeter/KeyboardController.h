@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 #include <QObject>
@@ -11,6 +11,7 @@ class QShortcut;
 class KeyboardController : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QVariantList displaySetups READ displaySetups NOTIFY changed)
     Q_PROPERTY(bool localeResolved READ localeResolved NOTIFY changed)
     Q_PROPERTY(QString dateLocale READ dateLocale NOTIFY changed)
     Q_PROPERTY(bool ready READ ready NOTIFY changed)
@@ -20,6 +21,7 @@ class KeyboardController : public QObject
     Q_PROPERTY(QString shortCode READ shortCode NOTIFY changed)
 public:
     explicit KeyboardController(PLASMALOGIN::GreeterProxy *proxy, QObject *parent = nullptr);
+    QVariantList displaySetups() const { return m_displaySetups; }
     bool localeResolved() const { return m_localeResolved; }
     QString dateLocale() const { return m_dateLocale; }
     bool ready() const { return m_ready; }
@@ -50,7 +52,7 @@ private:
     bool m_localeResolved = false;
     bool m_connected = false, m_ready = false, m_pending = false, m_applying = false, m_confirming = false;
     QJsonObject m_profile, m_appliedProfile;
-    QVariantList m_layouts;
+    QVariantList m_layouts, m_displaySetups;
     int m_active = 0;
     int m_last = 0;
     QList<QShortcut *> m_shortcuts;

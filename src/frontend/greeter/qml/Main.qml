@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
  * SPDX-FileCopyrightText: Oliver Beard
  * SPDX-FileCopyrightText: David Edmundson
@@ -22,6 +22,14 @@ import org.kde.plasma.login as PlasmaLogin
 Item {
     id: root
     anchors.fill: parent
+    property bool loginDisplay: false
+    onLoginDisplayChanged: {
+        if (loginDisplay) {
+            Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(root.Window.window));
+        } else if (PlasmaLogin.GreeterState.activeWindow === root.Window.window) {
+            PlasmaLogin.GreeterState.timeoutWindow(root.Window.window);
+        }
+    }
 
     // If we're using software rendering, draw outlines instead of shadows
     // See https://bugs.kde.org/show_bug.cgi?id=398317
@@ -50,12 +58,14 @@ Item {
         window: root.Window.window
 
         onKeyPressed: {
+            if (!root.loginDisplay) return;
             // callLater, as otherwise 'enter' key press would arrive after waking
             // and the uiVisible check would pass and a login attempt would be made
             Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(loginScreenRoot.Window.window));
         }
 
         onEscapeKeyPressed: {
+            if (!root.loginDisplay) return;
             PlasmaLogin.GreeterState.timeoutWindow(loginScreenRoot.Window.window);
             if (Keyboards.KWinVirtualKeyboard.visible) {
                 Keyboards.KWinVirtualKeyboard.active = false;
@@ -76,14 +86,15 @@ Item {
         id: loginScreenRoot
         anchors.fill: parent
 
-        hoverEnabled: true
+        acceptedButtons: root.loginDisplay ? Qt.AllButtons : Qt.NoButton
+        hoverEnabled: root.loginDisplay
 
-        property bool uiVisible: PlasmaLogin.GreeterState.activeWindow === Window.window
+        property bool uiVisible: root.loginDisplay && PlasmaLogin.GreeterState.activeWindow === Window.window
 
         cursorShape: uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
 
-        onPressed: PlasmaLogin.GreeterState.activateWindow(Window.window);
-        onPositionChanged: PlasmaLogin.GreeterState.activateWindow(Window.window);
+        onPressed: if (root.loginDisplay) PlasmaLogin.GreeterState.activateWindow(Window.window);
+        onPositionChanged: if (root.loginDisplay) PlasmaLogin.GreeterState.activateWindow(Window.window);
 
         DropShadow {
             id: clockShadow
@@ -115,6 +126,7 @@ Item {
 
         QQC2.StackView {
             id: mainStack
+            visible: root.loginDisplay
             anchors.left: parent.left
             anchors.right: parent.right
 
