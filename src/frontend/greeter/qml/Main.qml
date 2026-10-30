@@ -43,6 +43,11 @@ Item {
 
     Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
     Kirigami.Theme.inherit: false
+    Binding {
+        target: GreeterForeground
+        property: "color"
+        value: root.Kirigami.Theme.textColor
+    }
     readonly property string lockoutMessage: {
         const seconds = PlasmaLogin.Lockout.remaining;
         if (seconds === -1) return i18nd("plasma_login", "Account locked. Contact your administrator to unlock it.");

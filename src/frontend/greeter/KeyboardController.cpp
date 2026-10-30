@@ -70,6 +70,7 @@ QString KeyboardController::shortCode() const
 void KeyboardController::selectUser(const QString &user)
 {
     m_user = user;
+    m_fallbackAttempted = false;
     m_localeResolved = false;
     m_dateLocale.clear();
     ++m_serial;
@@ -276,6 +277,14 @@ void KeyboardController::fail(const QString &reason)
     m_error = reason;
     qWarning() << reason;
     emit changed();
+    if (!m_pending && !m_fallbackAttempted) {
+        m_fallbackAttempted = true;
+        // Invalidate delayed replies from the failed per-user request.
+        m_pendingSerial = ++m_serial;
+        m_profile = systemDefaults();
+        m_pending = true;
+        qInfo() << "FLLM retrying with system keyboard defaults";
+    }
     applyNext();
 }
 

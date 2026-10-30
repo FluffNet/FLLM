@@ -29,6 +29,9 @@ RowLayout {
 
     component PowerMenuItem: PlasmaComponents.MenuItem {
         id: powerItem
+        implicitHeight: Math.max(background ? background.implicitHeight : 0,
+                                 Math.max(contentItem.implicitHeight, indicator ? indicator.implicitHeight : 0)
+                                 + topPadding + bottomPadding) + 6
         readonly property real fittedWidth: Math.ceil(contentItem.implicitWidth) + leftPadding + rightPadding
 
         LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft

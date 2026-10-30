@@ -17,6 +17,7 @@ LockoutController::LockoutController(PLASMALOGIN::GreeterProxy *proxy, QObject *
         m_tick.start();
         emit changed();
     });
+    connect(proxy, &PLASMALOGIN::GreeterProxy::keyboardConfigReceived, this, &LockoutController::refresh);
     connect(proxy, &PLASMALOGIN::GreeterProxy::loginFailed, this, &LockoutController::refresh);
     connect(proxy, &PLASMALOGIN::GreeterProxy::daemonConnected, this, &LockoutController::refresh);
     connect(proxy, &PLASMALOGIN::GreeterProxy::socketDisconnected, this, [this] {

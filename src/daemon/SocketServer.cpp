@@ -161,7 +161,8 @@ void SocketServer::readyRead()
             quint32 serial; QString username;
             input >> serial >> username;
             if (!input.commitTransaction()) return;
-            const auto settings = FllmKeyboard::readUser(username);
+            auto settings = FllmKeyboard::readUser(username);
+            settings.insert(QStringLiteral("LockoutSupported"), true);
             SocketWriter(socket) << quint32(DaemonMessages::KeyboardConfig) << serial
                                  << QString::fromUtf8(QJsonDocument(settings).toJson(QJsonDocument::Compact));
         } break;

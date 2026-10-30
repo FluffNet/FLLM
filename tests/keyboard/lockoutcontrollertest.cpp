@@ -23,6 +23,10 @@ private slots:
         QTRY_VERIFY(socket->bytesAvailable() >= 4);
         socket->readAll();
         controller.selectUser("alice");
+        QTest::qWait(50);
+        QCOMPARE(socket->bytesAvailable(), 0); // Older daemons receive no unknown request.
+        { PLASMALOGIN::SocketWriter(socket) << quint32(PLASMALOGIN::DaemonMessages::KeyboardConfig) << quint32(1) << QStringLiteral("{\"LockoutSupported\":true}"); }
+
         QTRY_VERIFY(socket->bytesAvailable() >= 22);
         QDataStream input(socket);
         quint32 type, alice, bob, retry; QString name;

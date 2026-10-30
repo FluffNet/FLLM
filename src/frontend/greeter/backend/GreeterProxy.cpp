@@ -20,6 +20,8 @@
 #include "SocketWriter.h"
 
 #include <QDebug>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLocalSocket>
 
 namespace PLASMALOGIN
@@ -27,6 +29,7 @@ namespace PLASMALOGIN
 class GreeterProxyPrivate
 {
 public:
+    bool lockoutSupported = false;
     SessionModel *sessionModel{nullptr};
     QLocalSocket *socket{nullptr};
 };
@@ -69,6 +72,7 @@ void GreeterProxy::login(const QString &user, const QString &password, const PLA
 
 void GreeterProxy::requestLockout(quint32 serial, const QString &username)
 {
+    if (!d->lockoutSupported) return;
     SocketWriter(d->socket) << quint32(GreeterMessages::Lockout) << serial << username;
 }
 
@@ -89,6 +93,7 @@ void GreeterProxy::connected()
 
 void GreeterProxy::disconnected()
 {
+    d->lockoutSupported = false;
     // log disconnection
     qDebug() << "Disconnected from the daemon.";
 
@@ -146,6 +151,7 @@ void GreeterProxy::readyRead()
             quint32 serial; QString settings;
             input >> serial >> settings;
             if (!input.commitTransaction()) return;
+            d->lockoutSupported = QJsonDocument::fromJson(settings.toUtf8()).object().value(QStringLiteral("LockoutSupported")).toBool();
             emit keyboardConfigReceived(serial, settings);
         } break;
         default: {

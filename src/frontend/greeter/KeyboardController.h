@@ -58,6 +58,7 @@ private:
     QString m_user, m_error, m_dateLocale;
     QStringList m_languages;
     quint32 m_serial = 0, m_pendingSerial = 0, m_applyingSerial = 0;
+    bool m_fallbackAttempted = false;
     bool m_localeResolved = false;
     bool m_connected = false, m_ready = false, m_pending = false, m_applying = false, m_confirming = false;
     QJsonObject m_profile, m_appliedProfile;
