@@ -113,8 +113,10 @@ private:
         window->setScreen(screen);
         window->setColor(s_testMode ? Qt::darkGray : Qt::transparent);
 
-        connect(qApp, &QGuiApplication::screenRemoved, window, [window](QScreen *screenRemoved) {
-            if (screenRemoved == window->screen()) {
+        // Qt can migrate a window before screenRemoved is delivered. Delete
+        // the window belonging to the removed output, not its temporary host.
+        connect(qApp, &QGuiApplication::screenRemoved, window, [window, screen](QScreen *screenRemoved) {
+            if (screenRemoved == screen) {
                 delete window;
             }
         });
@@ -128,6 +130,19 @@ private:
             layerShellWindow->setKeyboardInteractivity(LayerShellQt::Window::KeyboardInteractivityNone);
             layerShellWindow->setScreen(screen);
         }
+
+        // Keep each view tied to its original output across DPMS wake and
+        // temporary compositor reassignment. Never turn a migrated wallpaper
+        // view into another login view on the fallback display.
+        const auto restoreOutput = [this, window, screen] {
+            if (!qApp->screens().contains(screen)) return;
+            if (window->screen() != screen) window->setScreen(screen);
+            if (auto layer = LayerShellQt::Window::get(window)) layer->setScreen(screen);
+            window->setGeometry(screen->geometry());
+            QMetaObject::invokeMethod(this, &LoginGreeter::updateLoginDisplay, Qt::QueuedConnection);
+        };
+        connect(window, &QQuickWindow::screenChanged, window, restoreOutput, Qt::QueuedConnection);
+        connect(screen, &QScreen::geometryChanged, window, restoreOutput);
 
         window->setResizeMode(QQuickView::SizeRootObjectToView);
 

@@ -18,6 +18,16 @@ private slots:
         QCOMPARE(loginDisplayName({"DP-1"}, "DP-1", preferences), "DP-1");
         QCOMPARE(loginDisplayName({"DP-1", "HDMI-A-1"}, "DP-1", {}), "DP-1");
         QCOMPARE(loginDisplayName({}, "DP-1", preferences), QString());
+        // The secondary may wake first; returning primary must win even if
+        // the compositor still calls the fallback output primary.
+        QCOMPARE(loginDisplayName({"DP-1"}, "DP-1", preferences), "DP-1");
+        QCOMPARE(loginDisplayName({"HDMI-A-1", "DP-1"}, "DP-1", preferences), "HDMI-A-1");
+        QCOMPARE(loginDisplayName({"HDMI-A-1"}, "HDMI-A-1", preferences), "HDMI-A-1");
+        QCOMPARE(loginDisplayName({"DP-1", "HDMI-A-1", "DP-2"}, "DP-2", preferences), "HDMI-A-1");
+        // A precise saved setup still takes precedence over a partial match.
+        auto withSingle = preferences;
+        withSingle.prepend(QVariantMap{{"outputs", QVariantList{"DP-1"}}, {"primary", "DP-1"}});
+        QCOMPARE(loginDisplayName({"DP-1", "HDMI-A-1"}, "DP-1", withSingle), "HDMI-A-1");
         auto disabled = config; disabled.replace("\"enabled\":true,\"priority\":0", "\"enabled\":false,\"priority\":0");
         QCOMPARE(FllmKeyboard::parseDisplaySetups(disabled)[0].toObject()["primary"].toString(), "DP-1");
         QVERIFY(FllmKeyboard::parseDisplaySetups("broken").isEmpty());
