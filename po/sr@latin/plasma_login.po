@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
 msgid ""
 msgstr ""
@@ -192,3 +192,13 @@ msgstr "Raspored tastature"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Opcije napajanja"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Nalog je zaključan. Obratite se administratoru da ga otključa."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Nalog je zaključan. Pokušajte ponovo za %1."

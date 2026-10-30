@@ -5,6 +5,7 @@ remove_definitions(-DQT_NO_CAST_FROM_BYTEARRAY=0)
 remove_definitions(-DQT_USE_QSTRINGBUILDER)
 
 set(LOGIN_GREETER_SRCS
+    LockoutController.cpp
     KeyboardController.cpp
     main.cpp
     stateconfig.cpp
@@ -26,12 +27,14 @@ ecm_qt_declare_logging_category(LOGIN_GREETER_SRCS HEADER debug.h
 
 add_executable(plasma-login-greeter ${LOGIN_GREETER_SRCS})
 
-set_source_files_properties(qml/GreeterState.qml
+set_source_files_properties(qml/GreeterState.qml qml/GreeterForeground.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 ecm_add_qml_module(plasma-login-greeter URI "org.kde.plasma.login" GENERATE_PLUGIN_SOURCE)
 ecm_target_qml_sources(plasma-login-greeter
     SOURCES
+    qml/GreeterForeground.qml
+    qml/LoginScreen.qml
     qml/UserClock.qml
     qml/Main.qml
     qml/Login.qml

@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-FileCopyrightText: 2026 FluffNet LLC
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Adapted from FluffNet/fluffsetup qml/KeyboardIndicator.qml.
@@ -65,7 +65,7 @@ PlasmaComponents.ToolButton {
             Layout.preferredHeight: Math.round(22 * layoutIndicator.uiScale)
             source: "globe-symbolic"
             isMask: true
-            color: Kirigami.Theme.textColor
+            color: GreeterForeground.color
             opacity: layoutIndicator.enabled ? 1 : 0.5
         }
         Text {
@@ -76,7 +76,7 @@ PlasmaComponents.ToolButton {
             Layout.preferredWidth: layoutIndicator.labelWidth
             Layout.alignment: Qt.AlignVCenter
             text: String.fromCharCode(0x2068) + layoutIndicator.buttonLabel + String.fromCharCode(0x2069)
-            color: Kirigami.Theme.textColor
+            color: GreeterForeground.color
             font.pixelSize: Math.round(14 * layoutIndicator.uiScale)
             font.weight: Font.Medium
             wrapMode: Text.NoWrap
@@ -88,7 +88,7 @@ PlasmaComponents.ToolButton {
         Text {
             id: menuArrow
             text: "▾"
-            color: Kirigami.Theme.textColor
+            color: GreeterForeground.color
             font.pixelSize: Math.round(14 * layoutIndicator.uiScale)
         }
     }

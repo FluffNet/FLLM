@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -191,3 +191,13 @@ msgstr "鍵盤配置"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "電源選項"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "帳號已鎖定。請聯絡管理員解鎖。"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "帳號已鎖定。請在 %1 後重試。"

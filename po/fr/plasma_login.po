@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SPDX-FileCopyrightText: 2025 Xavier Besnard <xavier.besnard@kde.org>
 msgid ""
 msgstr ""
@@ -190,3 +190,13 @@ msgstr "Disposition du clavier"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Options d'alimentation"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Compte verrouillé. Contactez votre administrateur pour le déverrouiller."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Compte verrouillé. Réessayez dans %1."

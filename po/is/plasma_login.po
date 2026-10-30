@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -193,3 +193,13 @@ msgstr "Lyklaborðsuppsetning"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Aflvalkostir"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Aðgangurinn er læstur. Hafðu samband við kerfisstjóra til að opna hann."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Aðgangurinn er læstur. Reyndu aftur eftir %1."

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -194,3 +194,13 @@ msgstr "Billentyűzetkiosztás"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Energiabeállítások"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "A fiók zárolva van. A feloldáshoz forduljon a rendszergazdához."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "A fiók zárolva van. Próbálja újra %1 múlva."

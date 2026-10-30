@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -192,3 +192,13 @@ msgstr "键盘布局"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "电源选项"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "账户已锁定。请联系管理员解锁。"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "账户已锁定。请在 %1 后重试。"

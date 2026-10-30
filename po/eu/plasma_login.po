@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Translation for plasma_login.po to Euskara/Basque (eu).
 # Copyright (C) 2025-2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -203,3 +203,13 @@ msgstr "Teklatu-antolamendua"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Energia-aukerak"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Kontua blokeatuta dago. Jarri administratzailearekin harremanetan desblokeatzeko."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Kontua blokeatuta dago. Saiatu berriro %1 barru."

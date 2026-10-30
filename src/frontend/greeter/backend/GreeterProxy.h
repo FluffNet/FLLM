@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
  *
@@ -42,6 +42,7 @@ public:
     void setSessionModel(SessionModel *model);
 
 public slots:
+    void requestLockout(quint32 serial, const QString &username);
     void requestKeyboardConfig(quint32 serial, const QString &username);
     void login(const QString &user, const QString &password, const PLASMALOGIN::SessionType sessionType, const QString &sessionFileName) const;
 
@@ -52,6 +53,7 @@ private slots:
     void error();
 
 signals:
+    void lockoutReceived(quint32 serial, qint64 remaining);
     void keyboardConfigReceived(quint32 serial, const QString &settings);
     void daemonConnected();
     void informationMessage(const QString &message);

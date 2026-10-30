@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -170,3 +170,13 @@ msgstr "Ilista ang mga Gumagamit"
 msgctxt "For switching to a username and password prompt"
 msgid "Other User…"
 msgstr "Ibang Gumagamit…"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Naka-lock ang account. Makipag-ugnayan sa administrator para i-unlock ito."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Naka-lock ang account. Subukan muli pagkalipas ng %1."

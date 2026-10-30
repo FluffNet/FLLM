@@ -99,8 +99,12 @@ Item {
     onSelectedUsernameChanged: {
         clearPasswords();
         PlasmaLogin.Keyboard.selectUser(selectedUsername);
+        PlasmaLogin.Lockout.selectUser(selectedUsername);
     }
-    Component.onCompleted: PlasmaLogin.Keyboard.selectUser(selectedUsername)
+    Component.onCompleted: {
+        PlasmaLogin.Keyboard.selectUser(selectedUsername);
+        PlasmaLogin.Lockout.selectUser(selectedUsername);
+    }
 
     property bool showPassword: false
 

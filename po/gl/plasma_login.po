@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -193,3 +193,13 @@ msgstr "Disposición do teclado"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Opcións de enerxía"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "A conta está bloqueada. Contacte coa administración para desbloqueala."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "A conta está bloqueada. Ténteo de novo dentro de %1."

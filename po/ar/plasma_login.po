@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 # SPDX-FileCopyrightText: 2025 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
@@ -192,3 +192,13 @@ msgstr "تخطيط لوحة المفاتيح"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "خيارات الطاقة"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "الحساب مقفل. اتصل بالمسؤول لفتح القفل."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "الحساب مقفل. أعد المحاولة بعد %1."

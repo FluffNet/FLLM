@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
@@ -37,6 +38,12 @@ SocketWriter &SocketWriter::operator<<(const quint32 &u)
 {
     *output << u;
 
+    return *this;
+}
+
+SocketWriter &SocketWriter::operator<<(const qint64 &value)
+{
+    *output << value;
     return *this;
 }
 

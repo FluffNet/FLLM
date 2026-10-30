@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -169,3 +169,13 @@ msgstr "Jerin masu amfani"
 msgctxt "For switching to a username and password prompt"
 msgid "Other User…"
 msgstr "Wani mai amfani…"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "An kulle asusun. Tuntuɓi mai gudanarwa don buɗe shi."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "An kulle asusun. Sake gwadawa bayan %1."

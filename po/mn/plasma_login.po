@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -170,3 +170,13 @@ msgstr "Хэрэглэгчдийн жагсаалт"
 msgctxt "For switching to a username and password prompt"
 msgid "Other User…"
 msgstr "Өөр хэрэглэгч…"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Бүртгэл түгжигдсэн. Түгжээг тайлахын тулд администратортой холбогдоно уу."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Бүртгэл түгжигдсэн. %1 дараа дахин оролдоно уу."

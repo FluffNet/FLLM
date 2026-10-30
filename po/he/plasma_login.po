@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -190,3 +190,13 @@ msgstr "KWin לא הצליח לבחור את פריסת המקלדת המוגד�
 #: src/frontend/greeter/KeyboardController.cpp:251
 msgid "Could not switch keyboard layout."
 msgstr "לא ניתן להחליף את פריסת המקלדת."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "החשבון נעול. יש לפנות למנהל המערכת כדי לבטל את הנעילה."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "החשבון נעול. אפשר לנסות שוב בעוד %1."

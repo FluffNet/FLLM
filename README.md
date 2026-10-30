@@ -180,3 +180,25 @@ Retain the in-package source copy. Publishing a separate download is optional.
 The pre-build source manifest is checked again when staging; if inputs changed
 during compilation, staging fails rather than associating different source
 with the binaries. Extracted source builds with the same `make fakeroot` command.
+
+### Login lockout countdown
+
+Selecting a user checks the `pam_faillock` policy used by the `plasmalogin` PAM
+service and shows a countdown before another login attempt is needed. The
+privileged daemon reads the policy and tally without authenticating, resetting
+failures or changing system settings. Module arguments override `faillock.conf`;
+`unlock_time = 180`, for example, uses three minutes. Administrator-only locks
+show a message instead of a timer. The display ticks every second and refreshes
+its snapshot every five seconds, including policy changes and administrator
+resets. Old replies are discarded when the selected user changes.
+
+This is advisory; PAM still decides whether login is allowed. Other lockout
+modules, ambiguous PAM stacks, unavailable records and malformed records do not
+produce an estimated timer. The reader supports Linux-PAM's native faillock tally
+format and the normal PAM `auth include`/`substack` chain used by Fluff Linux.
+
+The tests under `tests/keyboard` cover countdowns, expiry, policy changes,
+malformed records and stale replies. Run `sudo build-keyboard-tests/pamlockouttest`
+from a regular account to compare the reader with real PAM using private
+temporary configuration and tally files. It does not change the system PAM
+configuration or the account's actual lockout records.

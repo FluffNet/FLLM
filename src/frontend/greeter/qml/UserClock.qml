@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
     SPDX-FileCopyrightText: 2016 David Edmundson <davidedmundson@kde.org>
     SPDX-FileCopyrightText: 2025 Thomas Duckworth <tduck@filotimoproject.org>
@@ -42,6 +42,7 @@ ColumnLayout {
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
 
     PlasmaComponents3.Label {
+        color: GreeterForeground.color
         text: timeSource.dateTime.toLocaleTimeString(root.dateLocale, root.clockFormat)
         textFormat: Text.PlainText
         style: root.softwareRendering ? Text.Outline : Text.Normal
@@ -55,6 +56,7 @@ ColumnLayout {
         Layout.alignment: Qt.AlignHCenter
     }
     PlasmaComponents3.Label {
+        color: GreeterForeground.color
         text: root.dateText(timeSource.dateTime)
         textFormat: Text.PlainText
         style: root.softwareRendering ? Text.Outline : Text.Normal

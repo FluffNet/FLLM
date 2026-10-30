@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Lithuanian translations for plasma-login-manager package.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -194,3 +194,13 @@ msgstr "Klaviatūros išdėstymas"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Maitinimo parinktys"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Paskyra užrakinta. Norėdami ją atrakinti, susisiekite su administratoriumi."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Paskyra užrakinta. Bandykite dar kartą po %1."

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -194,3 +194,13 @@ msgstr "კლავიატურის განლაგება"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "კვების პარამეტრები"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "ანგარიში დაბლოკილია. განსაბლოკად დაუკავშირდით ადმინისტრატორს."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "ანგარიში დაბლოკილია. სცადეთ ხელახლა %1-ის შემდეგ."

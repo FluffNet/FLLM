@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
@@ -67,6 +67,11 @@ void GreeterProxy::login(const QString &user, const QString &password, const PLA
     SocketWriter(d->socket) << quint32(GreeterMessages::Login) << user << password << static_cast<uint32_t>(sessionType) << sessionFileName;
 }
 
+void GreeterProxy::requestLockout(quint32 serial, const QString &username)
+{
+    SocketWriter(d->socket) << quint32(GreeterMessages::Lockout) << serial << username;
+}
+
 void GreeterProxy::requestKeyboardConfig(quint32 serial, const QString &username)
 {
     SocketWriter(d->socket) << quint32(GreeterMessages::KeyboardConfig) << serial << username;
@@ -130,6 +135,12 @@ void GreeterProxy::readyRead()
 
             qDebug() << "Information Message received from daemon: " << message;
             emit informationMessage(message);
+        } break;
+        case DaemonMessages::Lockout: {
+            quint32 serial; qint64 remaining;
+            input >> serial >> remaining;
+            if (!input.commitTransaction()) return;
+            emit lockoutReceived(serial, remaining);
         } break;
         case DaemonMessages::KeyboardConfig: {
             quint32 serial; QString settings;

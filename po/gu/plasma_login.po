@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -169,3 +169,13 @@ msgstr "વપરાશકર્તાઓની યાદી"
 msgctxt "For switching to a username and password prompt"
 msgid "Other User…"
 msgstr "અન્ય વપરાશકર્તા…"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "ખાતું લૉક છે. તેને અનલૉક કરવા માટે વ્યવસ્થાપકનો સંપર્ક કરો."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "ખાતું લૉક છે. %1 પછી ફરી પ્રયાસ કરો."

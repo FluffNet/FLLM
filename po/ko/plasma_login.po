@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 # SPDX-FileCopyrightText: 2025, 2026 Shinjo Park <kde@peremen.name>
@@ -191,3 +191,13 @@ msgstr "키보드 배열"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "전원 옵션"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "계정이 잠겼습니다. 잠금을 해제하려면 관리자에게 문의하십시오."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "계정이 잠겼습니다. %1 후에 다시 시도하십시오."

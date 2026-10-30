@@ -28,6 +28,7 @@
 
 #include "blurscreenbridge.h"
 #include "KeyboardController.h"
+#include "LockoutController.h"
 #include "LoginDisplay.h"
 #include "greetereventfilter.h"
 #include "models/sessionmodel.h"
@@ -206,6 +207,7 @@ int main(int argc, char *argv[])
     } else {
         qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", authenticator = new PLASMALOGIN::GreeterProxy);
     }
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Lockout", new LockoutController(authenticator));
     auto *keyboard = new KeyboardController(authenticator);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Keyboard", keyboard);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionModel", new SessionModel);

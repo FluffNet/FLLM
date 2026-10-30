@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -193,3 +193,13 @@ msgstr "ਕੀਬੋਰਡ ਲੇਆਉਟ"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "ਪਾਵਰ ਚੋਣਾਂ"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "ਖਾਤਾ ਲੌਕ ਹੈ। ਇਸ ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਪ੍ਰਬੰਧਕ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "ਖਾਤਾ ਲੌਕ ਹੈ। %1 ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"

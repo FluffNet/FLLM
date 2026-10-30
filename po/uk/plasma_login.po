@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) YEAR This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -193,3 +193,13 @@ msgstr "Розкладка клавіатури"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Параметри живлення"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Обліковий запис заблоковано. Зверніться до адміністратора для розблокування."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Обліковий запис заблоковано. Спробуйте ще раз через %1."

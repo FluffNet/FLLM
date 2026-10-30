@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -170,3 +170,13 @@ msgstr "Uluhlu lwabasebenzisi"
 msgctxt "For switching to a username and password prompt"
 msgid "Other User…"
 msgstr "Omnye umsebenzisi…"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Iakhawunti itshixiwe. Qhagamshelana nomlawuli ukuze uyivule."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Iakhawunti itshixiwe. Zama kwakhona emva kwe-%1."

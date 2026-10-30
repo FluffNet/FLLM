@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -170,3 +170,13 @@ msgstr "Bikarhêneran rêz bike"
 msgctxt "For switching to a username and password prompt"
 msgid "Other User…"
 msgstr "Bikarhênerek din…"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Hesab hatiye girtin. Ji bo vekirina wê bi rêveberê xwe re têkilî daynin."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Hesab hatiye girtin. Piştî %1 dîsa biceribînin."

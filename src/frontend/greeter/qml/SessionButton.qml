@@ -24,6 +24,7 @@ PlasmaComponents.ComboBox {
     displayText: i18nd("plasma_login", "Desktop Session: %1", currentText)
 
     contentItem: QQC2.Label {
+        color: GreeterForeground.color
         font: root.font
         horizontalAlignment: Text.AlignLeft
         verticalAlignment: Text.AlignVCenter

@@ -43,6 +43,14 @@ Item {
 
     Kirigami.Theme.colorSet: Kirigami.Theme.Complementary
     Kirigami.Theme.inherit: false
+    readonly property string lockoutMessage: {
+        const seconds = PlasmaLogin.Lockout.remaining;
+        if (seconds === -1) return i18nd("plasma_login", "Account locked. Contact your administrator to unlock it.");
+        if (seconds <= 0) return "";
+        const minutes = Math.floor(seconds / 60);
+        const countdown = minutes.toLocaleString(Qt.locale(), 'f', 0) + ":" + (seconds % 60).toLocaleString(Qt.locale(), 'f', 0).padStart(2, (0).toLocaleString(Qt.locale(), 'f', 0));
+        return i18nd("plasma_login", "Account locked. Try again in %1.", "\u2068" + countdown + "\u2069");
+    }
 
     property string notificationMessage
 
@@ -85,6 +93,11 @@ Item {
 
     Connections {
         target: PlasmaLogin.GreeterState
+
+        function onSelectedUsernameChanged(): void {
+            root.notificationMessage = "";
+            notificationResetTimer.stop();
+        }
 
         function onReturnPointerToLoginDisplay(): void {
             if (root.loginDisplay) greeterEventFilter.centerPointer();
@@ -207,7 +220,8 @@ Item {
                     if (PlasmaLogin.Keyboard.error) {
                         parts.push(PlasmaLogin.Keyboard.error);
                     }
-                    if (root.notificationMessage) {
+                    if (root.lockoutMessage) parts.push(root.lockoutMessage);
+                    if (root.notificationMessage && !root.lockoutMessage) {
                         parts.push(root.notificationMessage);
                     }
                     return parts.join(" • ");
@@ -299,7 +313,8 @@ Item {
                     if (PlasmaLogin.Keyboard.error) {
                         parts.push(PlasmaLogin.Keyboard.error);
                     }
-                    if (root.notificationMessage) {
+                    if (root.lockoutMessage) parts.push(root.lockoutMessage);
+                    if (root.notificationMessage && !root.lockoutMessage) {
                         parts.push(root.notificationMessage);
                     }
                     return parts.join(" • ");

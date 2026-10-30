@@ -19,7 +19,7 @@ import org.kde.kirigami 2.20 as Kirigami
 import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.login as PlasmaLogin
 
-SessionManagementScreen {
+LoginScreen {
     id: root
     property Item mainPasswordBox: passwordBox
 
@@ -184,6 +184,7 @@ SessionManagementScreen {
             }
 
             PlasmaComponents3.Label {
+                color: GreeterForeground.color
                 objectName: "password-layout-code"
                 parent: passwordBox._rightActionsRow
                 text: PlasmaLogin.Keyboard.shortCode

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SPDX-FileCopyrightText: 2025, 2026 Yuma Kakei <yumasansansan@gmail.com>
 msgid ""
 msgstr ""
@@ -190,3 +190,13 @@ msgstr "キーボード配列"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "電源オプション"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "アカウントがロックされています。解除するには管理者に連絡してください。"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "アカウントがロックされています。%1 後にもう一度お試しください。"

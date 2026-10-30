@@ -75,6 +75,7 @@ BreezeComponents.UserDelegate {
             }
         }
         PlasmaComponents.Label {
+            color: GreeterForeground.color
             anchors.top: faceSlot.bottom
             anchors.topMargin: Kirigami.Units.gridUnit
             anchors.horizontalCenter: parent.horizontalCenter

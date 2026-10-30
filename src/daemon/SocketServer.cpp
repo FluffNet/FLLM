@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
@@ -22,6 +22,7 @@
 #include "SocketWriter.h"
 #include "Utils.h"
 #include "UserKeyboardConfig.h"
+#include "UserLockout.h"
 #include <QJsonDocument>
 
 #include <QDebug>
@@ -149,6 +150,12 @@ void SocketServer::readyRead()
 
             // emit signal
             emit login(socket, user, password, session);
+        } break;
+        case GreeterMessages::Lockout: {
+            quint32 serial; QString username;
+            input >> serial >> username;
+            if (!input.commitTransaction()) return;
+            SocketWriter(socket) << quint32(DaemonMessages::Lockout) << serial << FllmLockout::readUser(username);
         } break;
         case GreeterMessages::KeyboardConfig: {
             quint32 serial; QString username;

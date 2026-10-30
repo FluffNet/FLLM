@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 # SPDX-FileCopyrightText: 2026 Charlotte <altronic25@protonmail.com>
@@ -193,3 +193,13 @@ msgstr "Leagan amach an mhéarchláir"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Roghanna cumhachta"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Tá an cuntas faoi ghlas. Déan teagmháil le do riarthóir chun é a dhíghlasáil."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Tá an cuntas faoi ghlas. Bain triail eile as i gceann %1."

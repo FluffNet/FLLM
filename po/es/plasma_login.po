@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Spanish translations for plasma_login.po package.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -195,3 +195,13 @@ msgstr "Distribución del teclado"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Opciones de energía"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Cuenta bloqueada. Contacta con el administrador para desbloquearla."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Cuenta bloqueada. Inténtalo de nuevo dentro de %1."

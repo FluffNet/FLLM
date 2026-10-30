@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Translation of plasma_login.po to Catalan
 # Copyright (C) 2025 This_file_is_part_of_KDE
 # This file is distributed under the license LGPL version 2.1 or
@@ -196,3 +196,13 @@ msgstr "Disposició del teclat"
 #: src/frontend/greeter/qml/Footer.qml:91
 msgid "Power options"
 msgstr "Opcions d'energia"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "El compte està bloquejat. Contacteu amb l'administrador per desbloquejar-lo."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "El compte està bloquejat. Torneu-ho a provar d'aquí a %1."

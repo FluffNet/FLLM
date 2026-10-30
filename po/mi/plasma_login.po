@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -170,3 +170,13 @@ msgstr "Rārangitia ngā kaiwhakamahi"
 msgctxt "For switching to a username and password prompt"
 msgid "Other User…"
 msgstr "Kaiwhakamahi kē…"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Kua maukatia te pūkete. Whakapā atu ki tō kaiwhakahaere kia wetekina."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Kua maukatia te pūkete. Me ngana anō ā %1."

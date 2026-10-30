@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SPDX-FileCopyrightText: 2025 Matjaž Jeran <matjaz.jeran@amis.net>
 msgid ""
 msgstr ""
@@ -193,3 +193,13 @@ msgstr "Možnosti napajanja"
 
 #~ msgid "Other+//3//f/9-"
 #~ msgstr "Drugo+//3//f/9-"
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Contact your administrator to unlock it."
+msgstr "Račun je zaklenjen. Za odklep se obrnite na skrbnika."
+
+#: src/frontend/greeter/qml/Main.qml
+#, kde-format
+msgid "Account locked. Try again in %1."
+msgstr "Račun je zaklenjen. Poskusite znova čez %1."

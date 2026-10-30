@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 cmake_minimum_required(VERSION 3.22)
 project(FllmKeyboardTests LANGUAGES CXX)
 set(CMAKE_AUTOMOC ON)
@@ -23,3 +23,15 @@ target_compile_definitions(toolstest PRIVATE SOURCE_ROOT="${CMAKE_CURRENT_SOURCE
 target_link_libraries(toolstest PRIVATE Qt6::Test Qt6::Quick Qt6::DBus KF6::I18nQml PkgConfig::XKBCommon)
 add_test(NAME keyboard-tools COMMAND toolstest)
 set_tests_properties(keyboard-tools PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
+add_executable(lockouttest lockouttest.cpp ../../src/daemon/UserLockout.cpp)
+target_link_libraries(lockouttest PRIVATE Qt6::Test)
+add_test(NAME user-lockout COMMAND lockouttest)
+find_package(Qt6 REQUIRED COMPONENTS Network)
+add_executable(lockoutcontrollertest lockoutcontrollertest.cpp ../../src/frontend/greeter/LockoutController.cpp ../../src/frontend/greeter/backend/GreeterProxy.cpp ../../src/common/SocketWriter.cpp)
+target_include_directories(lockoutcontrollertest PRIVATE ../../src/common)
+target_link_libraries(lockoutcontrollertest PRIVATE Qt6::Test Qt6::Network KF6::ConfigCore)
+add_test(NAME lockout-controller COMMAND lockoutcontrollertest)
+find_library(PAM_TEST_LIBRARY pam REQUIRED)
+add_executable(pamlockouttest pamlockouttest.cpp ../../src/daemon/UserLockout.cpp)
+target_link_libraries(pamlockouttest PRIVATE Qt6::Test ${PAM_TEST_LIBRARY})
+add_test(NAME pam-lockout COMMAND pamlockouttest)

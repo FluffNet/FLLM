@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 include_directories(
     "${CMAKE_SOURCE_DIR}/src/auth"
 )
@@ -9,6 +9,7 @@ set(DAEMON_SOURCES
     ${CMAKE_SOURCE_DIR}/src/auth/AuthPrompt.cpp
     ${CMAKE_SOURCE_DIR}/src/auth/AuthRequest.cpp
 
+    UserLockout.cpp
     UserKeyboardConfig.cpp
     DaemonApp.cpp
     Display.cpp
