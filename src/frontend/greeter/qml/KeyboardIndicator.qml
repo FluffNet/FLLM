@@ -144,7 +144,7 @@ PlasmaComponents.ToolButton {
                 filterMouseEvents: false
             }
             ScrollBar.vertical: ScrollBar {}
-            delegate: ItemDelegate {
+            delegate: PlasmaComponents.MenuItem {
                 id: choice
                 required property int index
                 required property var modelData
@@ -158,10 +158,6 @@ PlasmaComponents.ToolButton {
                 Accessible.role: Accessible.ListItem
                 Accessible.checkable: true
                 Accessible.checked: checked
-                background: Rectangle {
-                    radius: Math.round(4 * layoutIndicator.uiScale)
-                    color: choice.down ? "#454a50" : choice.highlighted || choice.hovered ? "#353a40" : "transparent"
-                }
                 contentItem: RowLayout {
                     spacing: Math.round(8 * layoutIndicator.uiScale)
                     Text {
