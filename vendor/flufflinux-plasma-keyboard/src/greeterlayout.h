@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 #include <QObject>
+#include <QElapsedTimer>
 #include <QDBusContext>
 #include <QStringList>
 #include <xkbcommon/xkbcommon.h>
@@ -46,6 +47,7 @@ public slots:
 signals:
     void displayChanged();
     void panelRequestedChanged();
+    void userActivity();
     void panelVisibleChanged(bool visible);
     void changed();
     void languageRequested(const QStringList &languages);
@@ -54,7 +56,10 @@ signals:
     void moveChoiceDrag(qreal x, qreal y);
     void endChoiceDrag(bool cancelled);
     void showTools(const QString &mode, const QStringList &alternatives = {});
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
 private:
+    QElapsedTimer m_activityTimer;
     void modifiers(bool shift);
     bool m_enabled, m_ready = false, m_panelVisible = false, m_panelRequested = false;
     uint m_serial = 0, m_active = 0, m_revision = 0;

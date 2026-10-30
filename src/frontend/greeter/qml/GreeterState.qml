@@ -108,28 +108,10 @@ Item {
 
     property bool greeterHasSessionButtonPopup: false
     property bool greeterHasFooterPopup: false
-    readonly property bool inhibitGreeterTimeout: {
-        if (PlasmaLogin.Keyboard.virtualKeyboardVisible) return true;
-        if (greeterState.loginState === GreeterState.LoginState.UserList && greeterState.userListPassword.length > 0) {
-            // We're on the user list and a password is entered
-            return true;
-        } else if (greeterState.loginState === GreeterState.LoginState.UserPrompt && greeterState.userPromptPassword.length > 0) {
-            // We're on the user prompt and a password is entered
-            return true;
-        } else if (greeterState.greeterHasSessionButtonPopup || greeterState.greeterHasFooterPopup) {
-            return true;
-        }
-
-        // inputPanel.keyboardActive
-
-        // No reason to block timeout
-        return false;
-    }
-    onInhibitGreeterTimeoutChanged: {
-        let greeterShouldTimeOut = greeterState.activeWindow !== null && !greeterState.inhibitGreeterTimeout;
-        if (greeterTimeoutTimer.running !== greeterShouldTimeOut) {
-            if (greeterShouldTimeOut) greeterTimeoutTimer.restart();
-            else greeterTimeoutTimer.stop();
+    Connections {
+        target: PlasmaLogin.Keyboard
+        function onVirtualKeyboardActivity(): void {
+            greeterState.activateWindow(greeterState.loginWindow);
         }
     }
 
@@ -151,6 +133,9 @@ Item {
             if (internal.activeWindow) {
                 greeterState.showPassword = false;
                 timeoutWindow(internal.activeWindow);
+                dismissMenus();
+                PlasmaLogin.Keyboard.requestVirtualKeyboard(false);
+                Keyboards.KWinVirtualKeyboard.active = false;
                 if (screenOffTimer.interval > 0) {
                     screenOffTimer.start();
                 }
@@ -162,7 +147,10 @@ Item {
         id: screenOffTimer
         running: false
         interval: PlasmaLogin.Settings.screenOffTimeout * 1000
-        onTriggered: greeterState.screenOffRequested()
+        onTriggered: {
+            greeterState.clearPasswords();
+            greeterState.screenOffRequested();
+        }
     }
 
     function clearPasswords(): void {
@@ -181,9 +169,7 @@ Item {
 
         screenOffTimer.stop();
 
-        if (!inhibitGreeterTimeout) {
-            greeterTimeoutTimer.restart();
-        }
+        greeterTimeoutTimer.restart();
     }
 
     function timeoutWindow(window): void {

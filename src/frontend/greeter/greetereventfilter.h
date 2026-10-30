@@ -25,6 +25,7 @@ public:
 Q_SIGNALS:
     void windowChanged();
 
+    void interaction();
     void keyPressed();
     void escapeKeyPressed();
 

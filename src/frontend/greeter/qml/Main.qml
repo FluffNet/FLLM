@@ -63,6 +63,8 @@ Item {
         id: greeterEventFilter
         window: root.Window.window
 
+        onInteraction: PlasmaLogin.GreeterState.pointerActivity()
+
         onKeyPressed: {
             if (!root.loginDisplay) return;
             // callLater, as otherwise 'enter' key press would arrive after waking
@@ -108,10 +110,8 @@ Item {
             PlasmaLogin.GreeterState.dismissMenus();
             PlasmaLogin.GreeterState.pointerActivity();
         }
-        // Pointer activity on decorative screens wakes the designated login
-        // screen without giving the decorative window keyboard focus.
-        onEntered: PlasmaLogin.GreeterState.pointerActivity();
-        onPositionChanged: PlasmaLogin.GreeterState.pointerActivity();
+        // Real pointer events are handled by GreeterEventFilter. Hover-enter
+        // caused by hiding the keyboard must not wake the greeter again.
 
         DropShadow {
             id: clockShadow

@@ -83,6 +83,19 @@ bool GreeterEventFilter::eventFilter(QObject *obj, QEvent *event)
 {
     Q_UNUSED(obj)
 
+    switch (event->type()) {
+    case QEvent::MouseMove:
+    case QEvent::MouseButtonPress:
+    case QEvent::MouseButtonRelease:
+    case QEvent::TouchBegin:
+    case QEvent::TouchEnd:
+    case QEvent::Wheel:
+        Q_EMIT interaction();
+        break;
+    default:
+        break;
+    }
+
     if (event->type() == QEvent::KeyPress) {
         auto *keyEvent = static_cast<QKeyEvent *>(event);
 

@@ -7,6 +7,28 @@
 class VirtualKeyboardTest : public QObject {
     Q_OBJECT
 private slots:
+    void activityDoesNotInhibitIdle() {
+        GreeterLayout greeter(true);
+        QObject target;
+        QSignalSpy activity(&greeter, &GreeterLayout::userActivity);
+        QEvent press(QEvent::MouseButtonPress);
+        QCoreApplication::sendEvent(&target, &press);
+        QCOMPARE(activity.count(), 0);
+        QVERIFY(greeter.SetPanelRequested(true));
+        QCoreApplication::sendEvent(&target, &press);
+        QCOMPARE(activity.count(), 1);
+        QCoreApplication::sendEvent(&target, &press);
+        QCOMPARE(activity.count(), 2);
+        QTest::qWait(180);
+        QCOMPARE(activity.count(), 2);
+        QEvent touch(QEvent::TouchUpdate);
+        QCoreApplication::sendEvent(&target, &touch);
+        QCOMPARE(activity.count(), 3);
+        QVERIFY(greeter.SetPanelRequested(false));
+        QTest::qWait(180);
+        QCoreApplication::sendEvent(&target, &press);
+        QCOMPARE(activity.count(), 3);
+    }
     void displayPinning() {
         GreeterLayout greeter(true);
         QVERIFY(greeter.SetDisplay("DP-1"));

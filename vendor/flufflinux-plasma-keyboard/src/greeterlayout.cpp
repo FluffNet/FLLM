@@ -10,6 +10,8 @@
 #include <QFile>
 #include <QDataStream>
 #include <QStandardPaths>
+#include <QCoreApplication>
+#include <QEvent>
 #include <QRegularExpression>
 #include <xkbcommon/xkbcommon-keysyms.h>
 
@@ -48,6 +50,7 @@ GreeterLayout::GreeterLayout(bool enabled, QObject *parent) : QObject(parent), m
         }
     }
     if (!enabled) return;
+    QCoreApplication::instance()->installEventFilter(this);
     m_context = xkb_context_new(xkb_context_flags(XKB_CONTEXT_NO_DEFAULT_INCLUDES | XKB_CONTEXT_NO_ENVIRONMENT_NAMES));
     if (!m_context) return;
     xkb_context_include_path_append(m_context, "/usr/share/X11/xkb");
@@ -57,6 +60,35 @@ GreeterLayout::GreeterLayout(bool enabled, QObject *parent) : QObject(parent), m
     bus.registerObject(QStringLiteral("/Keyboard"), this, QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals);
     bus.registerService(QStringLiteral("org.flufflinux.PlasmaKeyboard"));
 }
+bool GreeterLayout::eventFilter(QObject *watched, QEvent *event)
+{
+    if (m_panelRequested) {
+        switch (event->type()) {
+        case QEvent::MouseButtonPress:
+        case QEvent::MouseButtonRelease:
+        case QEvent::TouchBegin:
+        case QEvent::TouchEnd:
+        case QEvent::Wheel:
+        case QEvent::KeyPress:
+            m_activityTimer.start();
+            emit userActivity();
+            break;
+        case QEvent::MouseMove:
+        case QEvent::HoverMove:
+        case QEvent::TouchUpdate:
+            // Coalesce motion only. Every tap/key press resets the idle timer.
+            if (!m_activityTimer.isValid() || m_activityTimer.elapsed() >= 150) {
+                m_activityTimer.start();
+                emit userActivity();
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    return QObject::eventFilter(watched, event);
+}
+
 GreeterLayout::~GreeterLayout()
 {
     xkb_compose_state_unref(m_compose);

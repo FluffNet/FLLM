@@ -38,6 +38,7 @@ public:
 signals:
     void changed();
     void virtualKeyboardVisibilityChanged();
+    void virtualKeyboardActivity();
     void languageRequested(const QStringList &languages);
 private slots:
     void panelVisibilityChanged(bool visible);

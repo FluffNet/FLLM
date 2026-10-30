@@ -39,6 +39,7 @@ KeyboardController::KeyboardController(PLASMALOGIN::GreeterProxy *proxy, QObject
     bus.connect("org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts", "layoutListChanged", this, SLOT(layoutListChanged()));
     bus.connect("org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts", "layoutChanged", this, SLOT(layoutChanged(uint)));
     bus.connect("org.flufflinux.PlasmaKeyboard", "/Keyboard", "org.flufflinux.PlasmaKeyboard1", "panelVisibleChanged", this, SLOT(panelVisibilityChanged(bool)));
+    bus.connect("org.flufflinux.PlasmaKeyboard", "/Keyboard", "org.flufflinux.PlasmaKeyboard1", "userActivity", this, SIGNAL(virtualKeyboardActivity()));
     auto keyboardWatcher = new QDBusServiceWatcher("org.flufflinux.PlasmaKeyboard", bus, QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(keyboardWatcher, &QDBusServiceWatcher::serviceRegistered, this, [this] { syncVirtualKeyboard(); });
     connect(keyboardWatcher, &QDBusServiceWatcher::serviceUnregistered, this, [this] { panelVisibilityChanged(false); });
