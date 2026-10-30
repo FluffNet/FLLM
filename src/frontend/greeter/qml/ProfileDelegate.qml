@@ -10,6 +10,7 @@ import org.kde.kirigami as Kirigami
 
 BreezeComponents.UserDelegate {
     id: avatar
+    readonly property bool defaultAvatar: avatarPath.toString() === "qrc:/qt/qml/org/kde/plasma/login/.face.icon"
     // Retain UserDelegate's account/accessibility contract for Breeze UserList,
     // but replace its visual children so its built-in ring is not rendered.
     Component.onCompleted: {
@@ -34,7 +35,7 @@ BreezeComponents.UserDelegate {
                 Image {
                     id: photo
                     visible: false
-                    source: avatar.avatarPath
+                    source: avatar.defaultAvatar ? "" : avatar.avatarPath
                     onStatusChanged: circle.requestPaint()
                 }
                 // Canvas clipping also works with Qt Quick's software renderer.
@@ -69,7 +70,10 @@ BreezeComponents.UserDelegate {
                 }
                 Kirigami.Icon {
                     anchors.fill: parent
-                    source: avatar.iconSource
+                    // Render the vector at the requested size instead of enlarging
+                    // Canvas's intrinsic-size rasterization of the 22px SVG.
+                    source: avatar.defaultAvatar ? avatar.avatarPath : avatar.iconSource
+                    color: GreeterForeground.color
                     visible: photo.status === Image.Error || photo.status === Image.Null
                 }
             }
