@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -214,3 +214,11 @@ msgid ""
 msgstr ""
 "Plasma સેટિંગ્સ ફરી ગોઠવી શકાઈ નહીં: 'flufflinuxlogin' વપરાશકર્તા "
 "અસ્તિત્વમાં નથી. Fluff Linux Login Manager નું સ્થાપન તપાસો."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "નિયંત્રણો છુપાવવાનો સમય (સેકન્ડ):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "નિયંત્રણો છુપાયા પછી સ્ક્રીનો બંધ કરવાનો સમય (સેકન્ડ, નિષ્ક્રિય કરવા 0):"

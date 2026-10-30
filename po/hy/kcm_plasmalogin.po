@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -217,3 +217,11 @@ msgid ""
 msgstr ""
 "Հնարավոր չէ վերակայել Plasma-ի կարգավորումները: 'flufflinuxlogin' օգտատերը "
 "գոյություն չունի։ Ստուգեք Fluff Linux Login Manager-ի տեղադրումը։"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Թաքցնել կառավարման տարրերը հետո (վայրկյան)՝"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Անջատել էկրանները կառավարման տարրերը թաքցնելուց հետո (վայրկյան, 0՝ անջատելու համար)՝"

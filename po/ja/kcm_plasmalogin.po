@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SPDX-FileCopyrightText: 2026 Yuma Kakei <yumasansansan@gmail.com>
 # SPDX-FileCopyrightText: 2026 Mint <5602mint@gmail.com>
 msgid ""
@@ -246,3 +246,11 @@ msgstr "24時間制"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12時間制"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "操作部を非表示にするまでの時間（秒）:"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "操作部を非表示にしてから画面を消すまでの時間（秒、0で無効）:"

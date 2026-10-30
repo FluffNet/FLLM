@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Methu ailosod gosodiadau Plasma: nid yw'r defnyddiwr 'flufflinuxlogin' yn "
 "bodoli. Gwiriwch osodiad Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Cuddio rheolyddion ar ôl (eiliadau):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Diffodd sgriniau ar ôl cuddio rheolyddion (eiliadau, 0 i analluogi):"

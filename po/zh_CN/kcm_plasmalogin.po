@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -266,3 +266,11 @@ msgstr "24 小时制"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 小时制"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "隐藏控件前的等待时间（秒）："
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "隐藏控件后关闭显示器的等待时间（秒，0 表示禁用）："

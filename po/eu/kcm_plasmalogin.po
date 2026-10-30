@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Translation for kcm_plasmalogin.po to Euskara/Basque (eu).
 # Copyright (C) 2025-2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -268,3 +268,11 @@ msgstr "24 ordukoa"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 ordukoa"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Ezkutatu kontrolak honen ondoren (segundoak):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Itzali pantailak kontrolak ezkutatu ondoren (segundoak, 0 desgaitzeko):"

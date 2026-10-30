@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Due to copy pasted code from QtGreet
 remove_definitions(-DQT_NO_CAST_FROM_ASCII)
 remove_definitions(-DQT_NO_CAST_FROM_BYTEARRAY=0)
@@ -49,7 +49,10 @@ kconfig_add_kcfg_files(plasma-login-greeter GENERATE_MOC stateconfig.kcfgc)
 
 pkg_check_modules(XKBCOMMON REQUIRED IMPORTED_TARGET xkbcommon)
 
+find_package(Qt6WaylandClientPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
+
 target_link_libraries(plasma-login-greeter PRIVATE
+    Qt6::WaylandClientPrivate
     PkgConfig::XKBCOMMON
     settings
     Qt::Quick

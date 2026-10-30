@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 # SPDX-FileCopyrightText: 2025 Wantoyo <wantoyek@gmail.com>
@@ -294,3 +294,11 @@ msgstr "24 jam"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 jam"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Sembunyikan kontrol setelah (detik):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Matikan layar setelah kontrol disembunyikan (detik, 0 untuk menonaktifkan):"

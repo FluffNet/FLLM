@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -218,3 +218,11 @@ msgid ""
 msgstr ""
 "Hindi ma-reset ang mga setting ng Plasma: walang user na 'flufflinuxlogin'. "
 "Suriin ang pagkaka-install ng Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Itago ang mga kontrol pagkalipas ng (segundo):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Patayin ang mga display matapos maitago ang mga kontrol (segundo, 0 para huwag paganahin):"

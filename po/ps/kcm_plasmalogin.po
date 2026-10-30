@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -214,3 +214,11 @@ msgid ""
 msgstr ""
 "د Plasma امستنې نه بیاټاکل کېږي: 'flufflinuxlogin' کارن نشته. د Fluff Linux "
 "Login Manager لګول وګورئ."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "کنټرولونه له دې وخت وروسته پټ کړئ (ثانیې):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "د کنټرولونو له پټېدو وروسته پردې بندې کړئ (ثانیې، د نافعالولو لپاره 0):"

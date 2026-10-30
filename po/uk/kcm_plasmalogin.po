@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -260,3 +260,11 @@ msgstr "24-годинний"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12-годинний"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Приховувати елементи керування через (секунди):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Вимикати екрани після приховування елементів керування (секунди, 0 для вимкнення):"

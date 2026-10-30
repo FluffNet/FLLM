@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -214,3 +214,11 @@ msgid ""
 msgstr ""
 "Plasma баптауларын қалпына келтіру мүмкін емес: 'flufflinuxlogin' "
 "пайдаланушысы жоқ. Fluff Linux Login Manager орнатылуын тексеріңіз."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Басқару элементтерін жасыру уақыты (секунд):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Басқару элементтері жасырылғаннан кейін экрандарды өшіру (секунд, ажырату үшін 0):"

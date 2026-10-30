@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Немагчыма скінуць налады Plasma: карыстальнік 'flufflinuxlogin' не існуе. "
 "Праверце ўсталяванне Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Хаваць элементы кіравання праз (секунды):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Выключаць экраны пасля хаваньня элементаў кіравання (секунды, 0 для адключэння):"

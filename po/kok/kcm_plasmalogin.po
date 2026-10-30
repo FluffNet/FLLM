@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Plasma मांडावळी परत थारावपाक जायना: 'flufflinuxlogin' वापरपी अस्तित्वांत ना."
 " Fluff Linux Login Manager ची स्थापना तपासात."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "नियंत्रणां लिपोवपाचो वेळ (सेकंद):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "नियंत्रणां लिपयल्या उपरांत पडदे बंद करपाचो वेळ (सेकंद, अक्षम करपाक 0):"

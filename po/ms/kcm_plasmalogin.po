@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -216,3 +216,11 @@ msgid ""
 msgstr ""
 "Tetapan Plasma tidak dapat ditetapkan semula: pengguna 'flufflinuxlogin' "
 "tidak wujud. Semak pemasangan Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Sembunyikan kawalan selepas (saat):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Matikan paparan selepas kawalan disembunyikan (saat, 0 untuk nyahdayakan):"

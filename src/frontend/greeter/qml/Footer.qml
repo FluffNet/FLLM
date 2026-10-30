@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
     SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
 
@@ -55,7 +55,16 @@ RowLayout {
     Binding {
         target: PlasmaLogin.GreeterState
         property: "greeterHasFooterPopup"
+        when: root.visible
         value: keyboardButton.menu.opened || powerMenu.opened
+    }
+
+    Connections {
+        target: PlasmaLogin.GreeterState
+        function onDismissMenus(): void {
+            keyboardButton.menu.close();
+            powerMenu.close();
+        }
     }
 
     KeyboardIndicator {

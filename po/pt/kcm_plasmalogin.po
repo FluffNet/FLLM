@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -225,3 +225,11 @@ msgstr ""
 "Não foi possível repor as definições do Plasma: o utilizador "
 "'flufflinuxlogin' não existe. Verifique a instalação do Fluff Linux Login "
 "Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Ocultar os controlos após (segundos):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Desligar os ecrãs após ocultar os controlos (segundos, 0 para desativar):"

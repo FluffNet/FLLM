@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # German translations for plasma-login-manager package
 # German translation for plasma-login-manager.
 # Copyright (C) 2025 This file is copyright:
@@ -269,3 +269,11 @@ msgstr "24 Stunden"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 Stunden"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Bedienelemente ausblenden nach (Sekunden):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Bildschirme nach dem Ausblenden der Bedienelemente ausschalten (Sekunden, 0 zum Deaktivieren):"

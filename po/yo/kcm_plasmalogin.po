@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "A kò lè tún àwọn ètò Plasma ṣètò: aṣàmúlò 'flufflinuxlogin' kò sí. Ṣàyẹ̀wò "
 "fífi Fluff Linux Login Manager sílò."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Fi àwọn ìṣàkóso pamọ́ lẹ́yìn (ìṣẹ́jú àáyá):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Pa àwọn ojú ìwò lẹ́yìn fífi àwọn ìṣàkóso pamọ́ (ìṣẹ́jú àáyá, 0 láti mú kúrò):"

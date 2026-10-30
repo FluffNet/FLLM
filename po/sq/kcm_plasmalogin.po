@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -217,3 +217,11 @@ msgid ""
 msgstr ""
 "Cilësimet e Plasma nuk mund të rivendosen: përdoruesi 'flufflinuxlogin' nuk "
 "ekziston. Kontrolloni instalimin e Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Fshih kontrollet pas (sekondash):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Fik ekranet pasi fshihen kontrollet (sekonda, 0 për çaktivizim):"

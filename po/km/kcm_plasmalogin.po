@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "មិនអាចកំណត់ការកំណត់ Plasma ឡើងវិញបានទេ: មិនមានអ្នកប្រើ 'flufflinuxlogin' ទេ។"
 " សូមពិនិត្យការដំឡើង Fluff Linux Login Manager។"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "លាក់ឧបករណ៍បញ្ជាបន្ទាប់ពី (វិនាទី)៖"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "បិទអេក្រង់បន្ទាប់ពីលាក់ឧបករណ៍បញ្ជា (វិនាទី, 0 ដើម្បីបិទមុខងារ)៖"

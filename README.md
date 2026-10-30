@@ -64,6 +64,8 @@ The package installs `/usr/bin/fllm` and `fllm.service`, and uses Arch PAM confi
 
 ### Configuration
 
+Login Screen > Appearance includes idle delays. Controls hide after 30 seconds by default; displays turn off 60 seconds after the controls hide (90 seconds total). Set the display-off delay to 0 to keep displays on. The corresponding `[Greeter]` keys are `ControlsTimeout` and `ScreenOffTimeout`, in seconds. Existing explicit settings are preserved. Pointer movement after idle restores the controls and returns the cursor to the login display; while active, the cursor can move freely across displays.
+
 The Fluff Linux Login Manager frontend is configured by users through `/etc/FLLM.conf`, which overrides distro-provided defaults at `/usr/lib/FLLM/defaults.conf`. In managed scenarios, the latter file can be modified to set a default wallpaper or login session, with the settings module disabled via Kiosk.
 
 Local configuration snippets are read from `/etc/FLLM/` by both the daemon

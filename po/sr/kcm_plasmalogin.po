@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
 msgid ""
 msgstr ""
@@ -252,3 +252,11 @@ msgstr "24-часовни"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12-часовни"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Сакриј контроле после (секунди):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Искључи екране након скривања контрола (секунди, 0 за онемогућавање):"

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -216,3 +216,11 @@ msgid ""
 msgstr ""
 "Plasma seadeid ei saa lähtestada: kasutajat 'flufflinuxlogin' pole olemas. "
 "Kontrolli Fluff Linux Login Manageri paigaldust."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Peida juhtelemendid pärast (sekundit):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Lülita ekraanid välja pärast juhtelementide peitmist (sekundit, keelamiseks 0):"

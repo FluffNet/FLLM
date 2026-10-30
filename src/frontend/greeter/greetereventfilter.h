@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-10-30.
 /*
  *  SPDX-FileCopyrightText: 2026 Oliver Beard <olib141@outlook.com>
  *
@@ -19,6 +20,7 @@ public:
     void setWindow(QQuickWindow *window);
 
     Q_INVOKABLE void turnOffScreens();
+    Q_INVOKABLE void centerPointer();
 
 Q_SIGNALS:
     void windowChanged();

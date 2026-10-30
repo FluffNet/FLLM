@@ -128,16 +128,25 @@ Item {
     onInhibitGreeterTimeoutChanged: {
         let greeterShouldTimeOut = greeterState.activeWindow !== null && !greeterState.inhibitGreeterTimeout;
         if (greeterTimeoutTimer.running !== greeterShouldTimeOut) {
-            greeterTimeoutTimer.running = greeterShouldTimeOut;
+            if (greeterShouldTimeOut) greeterTimeoutTimer.restart();
+            else greeterTimeoutTimer.stop();
         }
     }
 
     signal screenOffRequested()
+    signal dismissMenus()
+    signal returnPointerToLoginDisplay()
+
+    function pointerActivity(): void {
+        const waking = internal.activeWindow === null;
+        activateWindow(loginWindow);
+        if (waking && internal.activeWindow) returnPointerToLoginDisplay();
+    }
 
     Timer {
         id: greeterTimeoutTimer
         running: false
-        interval: 10000
+        interval: Math.max(5, PlasmaLogin.Settings.controlsTimeout) * 1000
         onTriggered: {
             if (internal.activeWindow) {
                 greeterState.showPassword = false;

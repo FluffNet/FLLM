@@ -83,6 +83,10 @@ Item {
     Connections {
         target: PlasmaLogin.GreeterState
 
+        function onReturnPointerToLoginDisplay(): void {
+            if (root.loginDisplay) greeterEventFilter.centerPointer();
+        }
+
         function onScreenOffRequested(): void {
             greeterEventFilter.turnOffScreens();
         }
@@ -92,18 +96,21 @@ Item {
         id: loginScreenRoot
         anchors.fill: parent
 
-        acceptedButtons: root.loginDisplay ? Qt.AllButtons : Qt.NoButton
+        acceptedButtons: Qt.AllButtons
         hoverEnabled: true
 
         property bool uiVisible: root.loginDisplay && PlasmaLogin.GreeterState.activeWindow === Window.window
 
-        cursorShape: !root.loginDisplay || uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
+        cursorShape: PlasmaLogin.GreeterState.activeWindow ? Qt.ArrowCursor : Qt.BlankCursor
 
-        onPressed: if (root.loginDisplay) PlasmaLogin.GreeterState.activateWindow(Window.window);
+        onPressed: {
+            PlasmaLogin.GreeterState.dismissMenus();
+            PlasmaLogin.GreeterState.pointerActivity();
+        }
         // Pointer activity on decorative screens wakes the designated login
         // screen without giving the decorative window keyboard focus.
-        onEntered: PlasmaLogin.GreeterState.activateWindow(PlasmaLogin.GreeterState.loginWindow);
-        onPositionChanged: PlasmaLogin.GreeterState.activateWindow(PlasmaLogin.GreeterState.loginWindow);
+        onEntered: PlasmaLogin.GreeterState.pointerActivity();
+        onPositionChanged: PlasmaLogin.GreeterState.pointerActivity();
 
         DropShadow {
             id: clockShadow

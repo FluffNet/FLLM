@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -216,3 +216,11 @@ msgid ""
 msgstr ""
 "Izilungiselelo ze-Plasma azikwazi ukusethwa kabusha: umsebenzisi "
 "'flufflinuxlogin' akekho. Hlola ukufakwa kwe-Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Fihla izilawuli ngemva (kwemizuzwana):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Cisha izikrini ngemva kokufihlwa kwezilawuli (imizuzwana, 0 ukukhubaza):"

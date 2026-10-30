@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Translation of kcm_plasmalogin.po to Catalan
 # Copyright (C) 2025-2026 This_file_is_part_of_KDE
 # This file is distributed under the license LGPL version 2.1 or
@@ -266,3 +266,11 @@ msgstr "24 hores"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 hores"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Amaga els controls després de (segons):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Apaga les pantalles després d’amagar els controls (segons, 0 per desactivar):"

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Plasma دیاں سیٹنگاں بحال نہیں ہو سکیاں: ورتن والا 'flufflinuxlogin' موجود "
 "نہیں۔ Fluff Linux Login Manager دی تنصیب چیک کرو۔"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "کنٹرول لکوݨ دا ویلا (سکنٹ):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "کنٹرول لکݨ توں بعد سکریناں بند کرݨ دا ویلا (سکنٹ، بند کرݨ لئی 0):"

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Plasma کی ترتیبات بحال نہیں ہو سکیں: صارف 'flufflinuxlogin' موجود نہیں۔ "
 "Fluff Linux Login Manager کی تنصیب چیک کریں۔"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "کنٹرول چھپانے کا وقت (سیکنڈ):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "کنٹرول چھپنے کے بعد اسکرینیں بند کرنے کا وقت (سیکنڈ، غیر فعال کرنے کے لیے 0):"

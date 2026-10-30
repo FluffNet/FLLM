@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
 SPDX-FileCopyrightText: 2020 David Redondo <kde@david-redondo.de>
 SPDX-FileCopyrightText: 2025 Oliver Beard <olib141@outlook.com>
@@ -61,6 +61,32 @@ Kirigami.Page {
                 KCM.SettingStateBinding {
                     configObject: kcm.settings
                     settingName: "ClockFormat"
+                }
+            }
+
+            QQC2.SpinBox {
+                Kirigami.FormData.label: i18n("Hide controls after (seconds):")
+                from: 5
+                to: 3600
+                editable: true
+                value: kcm.settings.controlsTimeout
+                onValueModified: kcm.settings.controlsTimeout = value
+                KCM.SettingStateBinding {
+                    configObject: kcm.settings
+                    settingName: "ControlsTimeout"
+                }
+            }
+
+            QQC2.SpinBox {
+                Kirigami.FormData.label: i18n("Turn off displays after controls hide (seconds, 0 to disable):")
+                from: 0
+                to: 3600
+                editable: true
+                value: kcm.settings.screenOffTimeout
+                onValueModified: kcm.settings.screenOffTimeout = value
+                KCM.SettingStateBinding {
+                    configObject: kcm.settings
+                    settingName: "ScreenOffTimeout"
                 }
             }
 

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "ບໍ່ສາມາດຕັ້ງຄ່າ Plasma ຄືນໃໝ່ໄດ້: ບໍ່ມີຜູ້ໃຊ້ 'flufflinuxlogin'. "
 "ກະລຸນາກວດສອບການຕິດຕັ້ງ Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "ເຊື່ອງປຸ່ມຄວບຄຸມຫຼັງຈາກ (ວິນາທີ):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "ປິດໜ້າຈໍຫຼັງຈາກເຊື່ອງປຸ່ມຄວບຄຸມ (ວິນາທີ, 0 ເພື່ອປິດການໃຊ້ງານ):"

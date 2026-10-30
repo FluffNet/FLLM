@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -252,3 +252,11 @@ msgstr "24 saat"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 saat"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Denetimleri şu süre sonra gizle (saniye):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Denetimler gizlendikten sonra ekranları kapat (saniye, devre dışı bırakmak için 0):"

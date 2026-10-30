@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Spanish translations for kcm_plasmalogin.po package.
 # Copyright (C) 2025-2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -266,3 +266,11 @@ msgstr "24 horas"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 horas"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Ocultar los controles tras (segundos):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Apagar las pantallas después de ocultar los controles (segundos, 0 para desactivar):"

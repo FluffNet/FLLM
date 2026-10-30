@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-10-30.
 /*
     SPDX-FileCopyrightText: 2026 Oliver Beard <olib141@outlook.com>
 
@@ -46,6 +47,8 @@ PlasmaComponents.ComboBox {
 
     Connections {
         target: PlasmaLogin.GreeterState
+
+        function onDismissMenus(): void { root.popup.close(); }
 
         function onSessionIndexChanged() {
             if (root.currentIndex != PlasmaLogin.GreeterState.sessionIndex) {

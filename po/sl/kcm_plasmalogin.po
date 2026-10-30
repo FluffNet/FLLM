@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SPDX-FileCopyrightText: 2025 Matjaž Jeran <matjaz.jeran@amis.net>
 msgid ""
 msgstr ""
@@ -261,3 +261,11 @@ msgstr "12-urna"
 #~ "+ACI-Auto+AC0-login does not support unlocking your KDE Wallet automatically"
 #~ msgstr ""
 #~ "+ACI-Auto+AC0-login ne podpira samodejnega odklepanja denarnice KDE Wallet"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Skrij kontrolnike po (sekundah):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Izklopi zaslone po skritju kontrolnikov (sekunde, 0 za onemogočenje):"

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 # SPDX-FileCopyrightText: 2025, 2026 Shinjo Park <kde@peremen.name>
@@ -241,3 +241,11 @@ msgstr "24시간제"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12시간제"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "컨트롤 숨김 대기 시간(초):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "컨트롤을 숨긴 후 화면 끄기 대기 시간(초, 0은 비활성화):"

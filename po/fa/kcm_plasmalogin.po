@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "بازنشانی تنظیمات Plasma ممکن نیست: کاربر 'flufflinuxlogin' وجود ندارد. نصب "
 "Fluff Linux Login Manager را بررسی کنید."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "پنهان کردن کنترل‌ها پس از (ثانیه):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "خاموش کردن نمایشگرها پس از پنهان شدن کنترل‌ها (ثانیه، 0 برای غیرفعال کردن):"

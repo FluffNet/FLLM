@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Plasma সংহতিসমূহ পুনৰ স্থাপন কৰিব নোৱাৰি: 'flufflinuxlogin' ব্যৱহাৰকাৰী নাই।"
 " Fluff Linux Login Manager-ৰ স্থাপন পৰীক্ষা কৰক।"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "নিয়ন্ত্ৰণসমূহ লুকুৱাবলৈ সময় (ছেকেণ্ড):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "নিয়ন্ত্ৰণসমূহ লুকুওৱাৰ পিছত পৰ্দা বন্ধ কৰাৰ সময় (ছেকেণ্ড, নিষ্ক্ৰিয় কৰিবলৈ 0):"

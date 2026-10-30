@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -217,3 +217,11 @@ msgid ""
 msgstr ""
 "Plasma ဆက်တင်များကို ပြန်မသတ်မှတ်နိုင်ပါ: 'flufflinuxlogin' အသုံးပြုသူ "
 "မရှိပါ။ Fluff Linux Login Manager တပ်ဆင်မှုကို စစ်ဆေးပါ။"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "ထိန်းချုပ်မှုများကို ဖျောက်ရန် ကြာချိန် (စက္ကန့်):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "ထိန်းချုပ်မှုများ ဖျောက်ပြီးနောက် မျက်နှာပြင်များ ပိတ်ရန် ကြာချိန် (စက္ကန့်၊ ပိတ်ရန် 0):"

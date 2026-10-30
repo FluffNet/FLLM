@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SPDX-FileCopyrightText: 2025-2026 Xavier Besnard <xavier.besnard@kde.org>
 msgid ""
 msgstr ""
@@ -262,3 +262,11 @@ msgstr "24 heures"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 heures"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Masquer les commandes après (secondes) :"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Éteindre les écrans après le masquage des commandes (secondes, 0 pour désactiver) :"

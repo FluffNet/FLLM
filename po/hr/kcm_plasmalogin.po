@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -216,3 +216,11 @@ msgid ""
 msgstr ""
 "Nije moguće vratiti postavke Plasme: korisnik 'flufflinuxlogin' ne postoji. "
 "Provjerite instalaciju Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Sakrij kontrole nakon (sekundi):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Isključi zaslone nakon skrivanja kontrola (sekundi, 0 za onemogućavanje):"

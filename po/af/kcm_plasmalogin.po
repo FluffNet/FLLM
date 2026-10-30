@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -218,3 +218,11 @@ msgid ""
 msgstr ""
 "Kan nie Plasma-instellings herstel nie: die gebruiker 'flufflinuxlogin' "
 "bestaan nie. Kontroleer jou Fluff Linux Login Manager-installasie."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Versteek kontroles ná (sekondes):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Skakel skerms af nadat kontroles versteek is (sekondes, 0 om te deaktiveer):"

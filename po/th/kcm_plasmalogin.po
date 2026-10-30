@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -214,3 +214,11 @@ msgid ""
 msgstr ""
 "ไม่สามารถรีเซ็ตการตั้งค่า Plasma ได้: ไม่มีผู้ใช้ 'flufflinuxlogin' "
 "โปรดตรวจสอบการติดตั้ง Fluff Linux Login Manager"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "ซ่อนตัวควบคุมหลังจาก (วินาที):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "ปิดหน้าจอหลังจากซ่อนตัวควบคุม (วินาที, 0 เพื่อปิดใช้งาน):"

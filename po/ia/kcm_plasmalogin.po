@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -245,3 +245,11 @@ msgstr "Ultime session accedite"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr ""
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Celar le controlos post (secundas):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Extinguer le schermos post celar le controlos (secundas, 0 pro disactivar):"

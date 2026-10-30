@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Mîhengên Plasma nayên vegerandin: bikarhênerê 'flufflinuxlogin' tune ye. "
 "Sazkirina Fluff Linux Login Manager kontrol bike."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Kontrolan piştî vê demê veşêre (çirke):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Piştî veşartina kontrolan dîmenderan bigire (çirke, 0 ji bo neçalakkirinê):"

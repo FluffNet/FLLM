@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
 msgid ""
 msgstr ""
@@ -237,3 +237,11 @@ msgstr "Posljednja korišćena sesija"
 msgid "Select the default session to be shown at the login screen"
 msgstr ""
 "Izaberite podrazumijevanu sesiju koja se prikazuje na prijavnom ekranu"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Sakrij kontrole posle (sekundi):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Isključi ekrane nakon skrivanja kontrola (sekundi, 0 za onemogućavanje):"

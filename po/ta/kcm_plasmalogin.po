@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -278,3 +278,11 @@ msgstr "24 மணி"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 மணி"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "கட்டுப்பாடுகளை மறைக்கும் நேரம் (வினாடிகள்):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "கட்டுப்பாடுகள் மறைந்த பிறகு திரைகளை அணைக்கும் நேரம் (வினாடிகள், முடக்க 0):"

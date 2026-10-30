@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -222,3 +222,11 @@ msgstr ""
 "D'Plasma-Astellunge kënnen net zeréckgesat ginn: de Benotzer "
 "'flufflinuxlogin' existéiert net. Iwwerpréift d'Installatioun vu Fluff Linux"
 " Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Bedienelementer verstoppen no (Sekonnen):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Bildschiermer nom Verstoppe vun de Bedienelementer ausschalten (Sekonnen, 0 fir ze deaktivéieren):"

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -259,3 +259,11 @@ msgstr "24-საათიანი"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12-საათიანი"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "მართვის ელემენტების დამალვა შემდეგ (წამი):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "ეკრანების გამორთვა მართვის ელემენტების დამალვის შემდეგ (წამი, 0 გასათიშად):"

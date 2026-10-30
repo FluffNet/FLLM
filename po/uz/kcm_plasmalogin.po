@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -216,3 +216,11 @@ msgid ""
 msgstr ""
 "Plasma sozlamalarini tiklab bo‘lmadi: 'flufflinuxlogin' foydalanuvchisi "
 "mavjud emas. Fluff Linux Login Manager o‘rnatilishini tekshiring."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Boshqaruv elementlarini yashirish vaqti (soniya):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Boshqaruv elementlari yashirilgach ekranlarni oʻchirish (soniya, oʻchirishni bekor qilish uchun 0):"

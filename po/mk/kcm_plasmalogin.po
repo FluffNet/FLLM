@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -220,3 +220,11 @@ msgid ""
 msgstr ""
 "Поставките на Plasma не може да се вратат: корисникот 'flufflinuxlogin' не "
 "постои. Проверете ја инсталацијата на Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Сокриј ги контролите по (секунди):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Исклучи ги екраните по криењето на контролите (секунди, 0 за оневозможување):"

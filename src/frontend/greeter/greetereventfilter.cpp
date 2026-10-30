@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-10-30.
 /*
  *  SPDX-FileCopyrightText: 2026 Oliver Beard <olib141@outlook.com>
  *
@@ -8,6 +9,11 @@
 #include <kscreendpms/dpms.h>
 
 #include <QKeyEvent>
+#include <QGuiApplication>
+#include <QtWaylandClient/private/qwaylandwindow_p.h>
+#include <QtWaylandClient/private/qwaylanddisplay_p.h>
+#include <QtWaylandClient/private/qwaylandinputdevice_p.h>
+#include <QtWaylandClient/private/qwayland-pointer-warp-v1.h>
 
 #include "greetereventfilter.h"
 
@@ -38,6 +44,24 @@ void GreeterEventFilter::setWindow(QQuickWindow *window)
     }
 
     Q_EMIT windowChanged();
+}
+
+void GreeterEventFilter::centerPointer()
+{
+    if (!m_window || !m_window->isVisible() || !QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) return;
+    auto *window = static_cast<QtWaylandClient::QWaylandWindow *>(m_window->handle());
+    if (!window || !window->wlSurface()) return;
+    auto *warp = window->display()->pointerWarp();
+    if (!warp) return;
+    // The enter serial is valid across surfaces belonging to this client.
+    // Qt's QCursor::setPos only warps within the pointer-focused surface.
+    for (auto *seat : window->display()->inputDevices()) {
+        auto *pointer = seat->pointer();
+        if (!pointer || !pointer->focusSurface()) continue;
+        warp->warp_pointer(window->wlSurface(), pointer->object(),
+                           wl_fixed_from_int(m_window->width() / 2),
+                           wl_fixed_from_int(m_window->height() / 2), pointer->mEnterSerial);
+    }
 }
 
 void GreeterEventFilter::turnOffScreens()

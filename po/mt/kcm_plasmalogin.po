@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -221,3 +221,11 @@ msgstr ""
 "Ma jistgħux jiġu rrisettjati s-settings ta' Plasma: l-utent "
 "'flufflinuxlogin' ma jeżistix. Iċċekkja l-installazzjoni ta' Fluff Linux "
 "Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Aħbi l-kontrolli wara (sekondi):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Itfi l-iskrins wara li jinħbew il-kontrolli (sekondi, 0 biex tiddiżattiva):"

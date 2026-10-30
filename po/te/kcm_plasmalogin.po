@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Plasma అమరికలను రీసెట్ చేయలేకపోయాము: 'flufflinuxlogin' వాడుకరి లేరు. Fluff "
 "Linux Login Manager స్థాపనను తనిఖీ చేయండి."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "నియంత్రణలను దాచే సమయం (సెకన్లు):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "నియంత్రణలు దాగిన తర్వాత తెరలను ఆపే సమయం (సెకన్లు, నిలిపివేయడానికి 0):"

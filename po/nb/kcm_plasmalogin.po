@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Translation of kcm_plasmalogin to Norwegian Bokmål
 #
 # Martin Hansen <mh306602@gmail.com>, 2026.
@@ -292,3 +292,11 @@ msgstr "24 timer"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 timer"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Skjul kontroller etter (sekunder):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Slå av skjermer etter at kontrollene skjules (sekunder, 0 for å deaktivere):"

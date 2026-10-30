@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -216,3 +216,11 @@ msgid ""
 msgstr ""
 "Enweghị ike ịtọgharịa ntọala Plasma: onye ọrụ 'flufflinuxlogin' adịghị. "
 "Lelee nrụnye Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Zoo njikwa mgbe (sekọnd):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Gbanyụọ ihuenyo mgbe ezoro njikwa (sekọnd, 0 iji gbanyụọ ọrụ a):"

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -218,3 +218,11 @@ msgstr "頂擺登入 ê 工作階段"
 #, kde-format
 msgid "Select the default session to be shown at the login screen"
 msgstr ""
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "控制項隱藏進前的時間（秒）："
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "控制項隱藏了後關螢幕的時間（秒，0 是停用）："

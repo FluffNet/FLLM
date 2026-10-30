@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -216,3 +216,11 @@ msgid ""
 msgstr ""
 "Ba a iya sake saita saitunan Plasma ba: mai amfani 'flufflinuxlogin' ba ya "
 "nan. Duba girkin Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Ɓoye maɓallan sarrafawa bayan (daƙiƙu):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Kashe alluna bayan an ɓoye maɓallan sarrafawa (daƙiƙu, 0 don musaki):"

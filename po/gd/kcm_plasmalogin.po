@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -220,3 +220,11 @@ msgid ""
 msgstr ""
 "Cha ghabh roghainnean Plasma ath-shuidheachadh: chan eil an cleachdaiche "
 "'flufflinuxlogin' ann. Thoir sùil air stàladh Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Falaich na h-innealan-smachd an dèidh (diogan):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Cuir na sgrìnichean dheth an dèidh na h-innealan-smachd fhalach (diogan, 0 gus a chur à comas):"

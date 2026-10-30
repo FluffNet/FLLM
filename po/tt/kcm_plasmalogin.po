@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -214,3 +214,11 @@ msgid ""
 msgstr ""
 "Plasma көйләүләрен кире кайтарып булмый: 'flufflinuxlogin' кулланучысы юк. "
 "Fluff Linux Login Manager урнаштырылуын тикшерегез."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Идарә элементларын яшерү вакыты (секунд):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Идарә элементлары яшеренгәч экраннарны сүндерү вакыты (секунд, сүндермәү өчен 0):"

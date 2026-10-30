@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 # SPDX-FileCopyrightText: 2025 Vit Pelcak <vit@pelcak.org>
@@ -257,3 +257,11 @@ msgstr "24hodinový"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12hodinový"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Skrýt ovládací prvky po (sekundách):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Vypnout obrazovky po skrytí ovládacích prvků (sekundy, 0 pro vypnutí této funkce):"

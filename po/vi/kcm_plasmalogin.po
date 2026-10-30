@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -215,3 +215,11 @@ msgid ""
 msgstr ""
 "Không thể đặt lại cài đặt Plasma: người dùng 'flufflinuxlogin' không tồn "
 "tại. Hãy kiểm tra bản cài đặt Fluff Linux Login Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Ẩn các nút điều khiển sau (giây):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Tắt màn hình sau khi ẩn các nút điều khiển (giây, 0 để vô hiệu hóa):"

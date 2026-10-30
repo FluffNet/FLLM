@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -221,3 +221,11 @@ msgstr ""
 "Δεν είναι δυνατή η επαναφορά των ρυθμίσεων Plasma: ο χρήστης "
 "'flufflinuxlogin' δεν υπάρχει. Ελέγξτε την εγκατάσταση του Fluff Linux Login"
 " Manager."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Απόκρυψη στοιχείων ελέγχου μετά από (δευτερόλεπτα):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Απενεργοποίηση οθονών μετά την απόκρυψη των στοιχείων ελέγχου (δευτερόλεπτα, 0 για απενεργοποίηση):"

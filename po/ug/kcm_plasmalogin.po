@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Uyghur translation for kcm_plasmalogin.
 # Copyright (C) YEAR This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -253,3 +253,11 @@ msgstr "24 سائەتلىك"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 سائەتلىك"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "باشقۇرغۇچلارنى يوشۇرۇش ۋاقتى (سېكۇنت):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "باشقۇرغۇچلار يوشۇرۇنغاندىن كېيىن ئېكرانلارنى تاقاش ۋاقتى (سېكۇنت، چەكلەش ئۈچۈن 0):"

@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Lithuanian translations for plasma-login-manager package.
 # Copyright (C) 2025 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
@@ -255,3 +255,11 @@ msgstr "24 valandų"
 #. FLLM translation draft; native-speaker review welcome.
 msgid "12-hour"
 msgstr "12 valandų"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Slėpti valdiklius po (sekundžių):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Išjungti ekranus paslėpus valdiklius (sekundės, 0 norint išjungti funkciją):"

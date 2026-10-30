@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 #
 msgid ""
 msgstr ""
@@ -214,3 +214,11 @@ msgid ""
 msgstr ""
 "Plasma тохиргоог сэргээх боломжгүй: 'flufflinuxlogin' хэрэглэгч байхгүй. "
 "Fluff Linux Login Manager суулгалтыг шалгана уу."
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Удирдлагыг нуух хугацаа (секунд):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Удирдлагыг нуусны дараа дэлгэцийг унтраах хугацаа (секунд, идэвхгүй болгох бол 0):"

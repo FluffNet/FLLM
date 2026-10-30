@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-10-30.
 # Copyright (C) 2026 This file is copyright:
 # This file is distributed under the same license as the plasma-login-manager package.
 #
@@ -220,3 +220,11 @@ msgstr "Tíng-kái ting-ji̍p ê kang-tsok-kai-tuānn"
 msgid "Select the default session to be shown at the login screen"
 msgstr ""
 "Suán ū-siat ài tī ting-ji̍p uē-bīn hián-sī toh tsi̍t-ê kang-tsok-kai-tuānn"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Hide controls after (seconds):"
+msgstr "Khòng-chè hāng bo̍k ún-chông chìn-chêng ê sî-kan (bió):"
+
+#: src/frontend/kcm/ui/Appearance.qml
+msgid "Turn off displays after controls hide (seconds, 0 to disable):"
+msgstr "Khòng-chè hāng bo̍k ún-chông liáu-āu koan înn-bō͘ ê sî-kan (bió, 0 sī thêng-iōng):"
