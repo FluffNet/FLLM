@@ -33,6 +33,8 @@ Item {
     }
 
     readonly property var activeWindow: internal.activeWindow
+    // Keep the designated login window even while its controls are idle.
+    property var loginWindow: null
 
     // Shared state
 

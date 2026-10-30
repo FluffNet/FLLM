@@ -25,9 +25,15 @@ Item {
     property bool loginDisplay: false
     onLoginDisplayChanged: {
         if (loginDisplay) {
+            PlasmaLogin.GreeterState.loginWindow = root.Window.window;
             Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(root.Window.window));
-        } else if (PlasmaLogin.GreeterState.activeWindow === root.Window.window) {
-            PlasmaLogin.GreeterState.timeoutWindow(root.Window.window);
+        } else {
+            if (PlasmaLogin.GreeterState.loginWindow === root.Window.window) {
+                PlasmaLogin.GreeterState.loginWindow = null;
+            }
+            if (PlasmaLogin.GreeterState.activeWindow === root.Window.window) {
+                PlasmaLogin.GreeterState.timeoutWindow(root.Window.window);
+            }
         }
     }
 
@@ -87,14 +93,17 @@ Item {
         anchors.fill: parent
 
         acceptedButtons: root.loginDisplay ? Qt.AllButtons : Qt.NoButton
-        hoverEnabled: root.loginDisplay
+        hoverEnabled: true
 
         property bool uiVisible: root.loginDisplay && PlasmaLogin.GreeterState.activeWindow === Window.window
 
-        cursorShape: uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
+        cursorShape: !root.loginDisplay || uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
 
         onPressed: if (root.loginDisplay) PlasmaLogin.GreeterState.activateWindow(Window.window);
-        onPositionChanged: if (root.loginDisplay) PlasmaLogin.GreeterState.activateWindow(Window.window);
+        // Pointer activity on decorative screens wakes the designated login
+        // screen without giving the decorative window keyboard focus.
+        onEntered: PlasmaLogin.GreeterState.activateWindow(PlasmaLogin.GreeterState.loginWindow);
+        onPositionChanged: PlasmaLogin.GreeterState.activateWindow(PlasmaLogin.GreeterState.loginWindow);
 
         DropShadow {
             id: clockShadow
