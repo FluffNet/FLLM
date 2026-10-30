@@ -60,7 +60,10 @@ SessionManagementScreen {
                 height: width
                 radius: width / 2
                 color: "transparent"
-                border.color: "black"
+                // Follow the greeter's light/dark scheme without using its accent color.
+                border.color: Math.max(Kirigami.Theme.backgroundColor.r,
+                                       Kirigami.Theme.backgroundColor.g,
+                                       Kirigami.Theme.backgroundColor.b) > 0.5 ? "white" : "black"
                 border.width: 3
                 antialiasing: true
                 Behavior on width { NumberAnimation { duration: Kirigami.Units.longDuration } }
