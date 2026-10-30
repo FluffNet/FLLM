@@ -178,5 +178,5 @@ msgstr "Хисап язмасы бикләнгән. Ачу өчен админи
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Хисап язмасы бикләнгән. %1 узгач кабатлап карагыз."
+msgid "Account locked. Try again in %1"
+msgstr "Хисап язмасы бикләнгән. %1 узгач кабатлап карагыз"

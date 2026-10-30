@@ -178,5 +178,5 @@ msgstr "Hesab hatiye girtin. Ji bo vekirina wê bi rêveberê xwe re têkilî da
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Hesab hatiye girtin. Piştî %1 dîsa biceribînin."
+msgid "Account locked. Try again in %1"
+msgstr "Hesab hatiye girtin. Piştî %1 dîsa biceribînin"

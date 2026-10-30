@@ -180,5 +180,5 @@ msgstr "Account locked. Contact your administrator to unlock it."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Account locked. Try again in %1."
+msgid "Account locked. Try again in %1"
+msgstr "Account locked. Try again in %1"

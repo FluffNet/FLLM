@@ -201,5 +201,5 @@ msgstr "Tá an cuntas faoi ghlas. Déan teagmháil le do riarthóir chun é a dh
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Tá an cuntas faoi ghlas. Bain triail eile as i gceann %1."
+msgid "Account locked. Try again in %1"
+msgstr "Tá an cuntas faoi ghlas. Bain triail eile as i gceann %1"

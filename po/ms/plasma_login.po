@@ -178,5 +178,5 @@ msgstr "Akaun dikunci. Hubungi pentadbir untuk membukanya."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Akaun dikunci. Cuba lagi dalam %1."
+msgid "Account locked. Try again in %1"
+msgstr "Akaun dikunci. Cuba lagi dalam %1"

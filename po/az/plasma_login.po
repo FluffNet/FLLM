@@ -201,5 +201,5 @@ msgstr "Hesab kilidlənib. Kilidi açmaq üçün inzibatçı ilə əlaqə saxlay
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Hesab kilidlənib. %1 sonra yenidən cəhd edin."
+msgid "Account locked. Try again in %1"
+msgstr "Hesab kilidlənib. %1 sonra yenidən cəhd edin"

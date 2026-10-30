@@ -199,5 +199,5 @@ msgstr "계정이 잠겼습니다. 잠금을 해제하려면 관리자에게 문
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "계정이 잠겼습니다. %1 후에 다시 시도하십시오."
+msgid "Account locked. Try again in %1"
+msgstr "계정이 잠겼습니다. %1 후에 다시 시도하십시오"

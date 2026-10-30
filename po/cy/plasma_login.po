@@ -177,5 +177,5 @@ msgstr "Mae'r cyfrif wedi'i gloi. Cysylltwch â'ch gweinyddwr i'w ddatgloi."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Mae'r cyfrif wedi'i gloi. Rhowch gynnig arall arni ymhen %1."
+msgid "Account locked. Try again in %1"
+msgstr "Mae'r cyfrif wedi'i gloi. Rhowch gynnig arall arni ymhen %1"

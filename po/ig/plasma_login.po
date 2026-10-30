@@ -176,5 +176,5 @@ msgstr "Akpọchiela akaụntụ ahụ. Kpọtụrụ onye nchịkwa ka o meghee
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Akpọchiela akaụntụ ahụ. Nwaa ọzọ mgbe %1 gachara."
+msgid "Account locked. Try again in %1"
+msgstr "Akpọchiela akaụntụ ahụ. Nwaa ọzọ mgbe %1 gachara"

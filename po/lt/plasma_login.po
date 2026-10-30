@@ -202,5 +202,5 @@ msgstr "Paskyra užrakinta. Norėdami ją atrakinti, susisiekite su administrato
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Paskyra užrakinta. Bandykite dar kartą po %1."
+msgid "Account locked. Try again in %1"
+msgstr "Paskyra užrakinta. Bandykite dar kartą po %1"

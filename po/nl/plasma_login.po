@@ -201,5 +201,5 @@ msgstr "Account vergrendeld. Neem contact op met de beheerder om het te ontgrend
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Account vergrendeld. Probeer het over %1 opnieuw."
+msgid "Account locked. Try again in %1"
+msgstr "Account vergrendeld. Probeer het over %1 opnieuw"

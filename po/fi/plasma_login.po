@@ -201,5 +201,5 @@ msgstr "Tili on lukittu. Pyydä ylläpitäjää avaamaan lukitus."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Tili on lukittu. Yritä uudelleen %1 kuluttua."
+msgid "Account locked. Try again in %1"
+msgstr "Tili on lukittu. Yritä uudelleen %1 kuluttua"

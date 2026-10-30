@@ -178,5 +178,5 @@ msgstr "ఖాతా లాక్ చేయబడింది. అన్‌ల�
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "ఖాతా లాక్ చేయబడింది. %1 తర్వాత మళ్లీ ప్రయత్నించండి."
+msgid "Account locked. Try again in %1"
+msgstr "ఖాతా లాక్ చేయబడింది. %1 తర్వాత మళ్లీ ప్రయత్నించండి"

@@ -198,5 +198,5 @@ msgstr "アカウントがロックされています。解除するには管理
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "アカウントがロックされています。%1 後にもう一度お試しください。"
+msgid "Account locked. Try again in %1"
+msgstr "アカウントがロックされています。%1 後にもう一度お試しください"

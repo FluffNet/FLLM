@@ -178,5 +178,5 @@ msgstr "حساب قفل است. برای باز کردن قفل با مدیر س
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "حساب قفل است. %1 دیگر دوباره تلاش کنید."
+msgid "Account locked. Try again in %1"
+msgstr "حساب قفل است. %1 دیگر دوباره تلاش کنید"

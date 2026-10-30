@@ -178,5 +178,5 @@ msgstr "একাউণ্ট লক কৰা হৈছে। আনলক ক�
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "একাউণ্ট লক কৰা হৈছে। %1 পিছত পুনৰ চেষ্টা কৰক।"
+msgid "Account locked. Try again in %1"
+msgstr "একাউণ্ট লক কৰা হৈছে। %1 পিছত পুনৰ চেষ্টা কৰক"

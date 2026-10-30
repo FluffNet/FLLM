@@ -178,5 +178,5 @@ msgstr "Račun je zaključan. Obratite se administratoru kako biste ga otključa
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Račun je zaključan. Pokušajte ponovno za %1."
+msgid "Account locked. Try again in %1"
+msgstr "Račun je zaključan. Pokušajte ponovno za %1"

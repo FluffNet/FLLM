@@ -178,5 +178,5 @@ msgstr "اکاؤنٹ مقفل ہے۔ اسے کھولنے کے لیے اپنے م
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "اکاؤنٹ مقفل ہے۔ %1 بعد دوبارہ کوشش کریں۔"
+msgid "Account locked. Try again in %1"
+msgstr "اکاؤنٹ مقفل ہے۔ %1 بعد دوبارہ کوشش کریں"

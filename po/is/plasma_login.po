@@ -201,5 +201,5 @@ msgstr "Aðgangurinn er læstur. Hafðu samband við kerfisstjóra til að opna 
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Aðgangurinn er læstur. Reyndu aftur eftir %1."
+msgid "Account locked. Try again in %1"
+msgstr "Aðgangurinn er læstur. Reyndu aftur eftir %1"

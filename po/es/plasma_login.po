@@ -203,5 +203,5 @@ msgstr "Cuenta bloqueada. Contacta con el administrador para desbloquearla."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Cuenta bloqueada. Inténtalo de nuevo dentro de %1."
+msgid "Account locked. Try again in %1"
+msgstr "Cuenta bloqueada. Inténtalo de nuevo dentro de %1"

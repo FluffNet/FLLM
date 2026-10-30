@@ -176,5 +176,5 @@ msgstr "መለያው ተቆልፏል። ለመክፈት አስተዳዳሪዎን
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "መለያው ተቆልፏል። ከ%1 በኋላ እንደገና ይሞክሩ።"
+msgid "Account locked. Try again in %1"
+msgstr "መለያው ተቆልፏል። ከ%1 በኋላ እንደገና ይሞክሩ"

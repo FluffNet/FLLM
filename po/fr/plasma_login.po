@@ -198,5 +198,5 @@ msgstr "Compte verrouillé. Contactez votre administrateur pour le déverrouille
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Compte verrouillé. Réessayez dans %1."
+msgid "Account locked. Try again in %1"
+msgstr "Compte verrouillé. Réessayez dans %1"

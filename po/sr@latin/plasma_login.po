@@ -200,5 +200,5 @@ msgstr "Nalog je zaključan. Obratite se administratoru da ga otključa."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Nalog je zaključan. Pokušajte ponovo za %1."
+msgid "Account locked. Try again in %1"
+msgstr "Nalog je zaključan. Pokušajte ponovo za %1"

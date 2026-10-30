@@ -177,5 +177,5 @@ msgstr "Tài khoản đã bị khóa. Liên hệ quản trị viên để mở k
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Tài khoản đã bị khóa. Thử lại sau %1."
+msgid "Account locked. Try again in %1"
+msgstr "Tài khoản đã bị khóa. Thử lại sau %1"

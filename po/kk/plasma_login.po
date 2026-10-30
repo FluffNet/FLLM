@@ -178,5 +178,5 @@ msgstr "Тіркелгі бұғатталған. Бұғаттан шығару �
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Тіркелгі бұғатталған. %1 кейін қайталап көріңіз."
+msgid "Account locked. Try again in %1"
+msgstr "Тіркелгі бұғатталған. %1 кейін қайталап көріңіз"

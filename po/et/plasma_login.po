@@ -178,5 +178,5 @@ msgstr "Konto on lukustatud. Avamiseks pöördu administraatori poole."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Konto on lukustatud. Proovi uuesti %1 pärast."
+msgid "Account locked. Try again in %1"
+msgstr "Konto on lukustatud. Proovi uuesti %1 pärast"

@@ -201,5 +201,5 @@ msgstr "கணக்கு பூட்டப்பட்டுள்ளது. 
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "கணக்கு பூட்டப்பட்டுள்ளது. %1 கழித்து மீண்டும் முயற்சிக்கவும்."
+msgid "Account locked. Try again in %1"
+msgstr "கணக்கு பூட்டப்பட்டுள்ளது. %1 கழித்து மீண்டும் முயற்சிக்கவும்"

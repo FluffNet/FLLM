@@ -178,5 +178,5 @@ msgstr "Сметката е заклучена. Контактирајте го 
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Сметката е заклучена. Обидете се повторно за %1."
+msgid "Account locked. Try again in %1"
+msgstr "Сметката е заклучена. Обидете се повторно за %1"

@@ -177,5 +177,5 @@ msgstr "គណនីត្រូវបានចាក់សោ។ ទាក់�
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "គណនីត្រូវបានចាក់សោ។ សូមព្យាយាមម្ដងទៀតក្រោយ %1។"
+msgid "Account locked. Try again in %1"
+msgstr "គណនីត្រូវបានចាក់សោ។ សូមព្យាយាមម្ដងទៀតក្រោយ %1"

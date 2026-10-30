@@ -183,5 +183,5 @@ msgstr "Tha an cunntas glaiste. Cuir fios dhan rianaire agad gus a fhosgladh."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Tha an cunntas glaiste. Feuch ris a-rithist an ceann %1."
+msgid "Account locked. Try again in %1"
+msgstr "Tha an cunntas glaiste. Feuch ris a-rithist an ceann %1"

@@ -201,5 +201,5 @@ msgstr "Účet je uzamčen. Požádejte správce o jeho odemčení."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Účet je uzamčen. Zkuste to znovu za %1."
+msgid "Account locked. Try again in %1"
+msgstr "Účet je uzamčen. Zkuste to znovu za %1"

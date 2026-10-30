@@ -211,5 +211,5 @@ msgstr "Kontua blokeatuta dago. Jarri administratzailearekin harremanetan desblo
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Kontua blokeatuta dago. Saiatu berriro %1 barru."
+msgid "Account locked. Try again in %1"
+msgstr "Kontua blokeatuta dago. Saiatu berriro %1 barru"

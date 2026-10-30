@@ -177,5 +177,5 @@ msgstr "An kulle asusun. Tuntuɓi mai gudanarwa don buɗe shi."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "An kulle asusun. Sake gwadawa bayan %1."
+msgid "Account locked. Try again in %1"
+msgstr "An kulle asusun. Sake gwadawa bayan %1"

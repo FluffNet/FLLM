@@ -204,5 +204,5 @@ msgstr "El compte està bloquejat. Contacteu amb l'administrador per desbloqueja
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "El compte està bloquejat. Torneu-ho a provar d'aquí a %1."
+msgid "Account locked. Try again in %1"
+msgstr "El compte està bloquejat. Torneu-ho a provar d'aquí a %1"

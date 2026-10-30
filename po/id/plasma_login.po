@@ -201,5 +201,5 @@ msgstr "Akun terkunci. Hubungi administrator untuk membukanya."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Akun terkunci. Coba lagi dalam %1."
+msgid "Account locked. Try again in %1"
+msgstr "Akun terkunci. Coba lagi dalam %1"

@@ -201,5 +201,5 @@ msgstr "ਖਾਤਾ ਲੌਕ ਹੈ। ਇਸ ਨੂੰ ਅਨਲੌਕ ਕਰ
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "ਖਾਤਾ ਲੌਕ ਹੈ। %1 ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+msgid "Account locked. Try again in %1"
+msgstr "ਖਾਤਾ ਲੌਕ ਹੈ। %1 ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"

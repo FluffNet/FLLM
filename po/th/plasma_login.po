@@ -176,5 +176,5 @@ msgstr "บัญชีถูกล็อก โปรดติดต่อผ�
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
+msgid "Account locked. Try again in %1"
 msgstr "บัญชีถูกล็อก ลองอีกครั้งใน %1"

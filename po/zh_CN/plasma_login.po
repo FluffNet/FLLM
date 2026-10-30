@@ -200,5 +200,5 @@ msgstr "账户已锁定。请联系管理员解锁。"
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "账户已锁定。请在 %1 后重试。"
+msgid "Account locked. Try again in %1"
+msgstr "账户已锁定。请在 %1 后重试"

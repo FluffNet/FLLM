@@ -178,5 +178,5 @@ msgstr "Akaunti imefungwa. Wasiliana na msimamizi ili kuifungua."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Akaunti imefungwa. Jaribu tena baada ya %1."
+msgid "Account locked. Try again in %1"
+msgstr "Akaunti imefungwa. Jaribu tena baada ya %1"

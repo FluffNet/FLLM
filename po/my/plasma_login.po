@@ -178,5 +178,5 @@ msgstr "အကောင့်ကို လော့ခ်ချထားသည�
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "အကောင့်ကို လော့ခ်ချထားသည်။ %1 ကြာပြီးနောက် ထပ်မံကြိုးစားပါ။"
+msgid "Account locked. Try again in %1"
+msgstr "အကောင့်ကို လော့ခ်ချထားသည်။ %1 ကြာပြီးနောက် ထပ်မံကြိုးစားပါ"

@@ -178,5 +178,5 @@ msgstr "Hisob qulflangan. Qulfni ochish uchun administratorga murojaat qiling."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Hisob qulflangan. %1 dan keyin qayta urinib koʻring."
+msgid "Account locked. Try again in %1"
+msgstr "Hisob qulflangan. %1 dan keyin qayta urinib koʻring"

@@ -54,7 +54,7 @@ Item {
         if (seconds <= 0) return "";
         const minutes = Math.floor(seconds / 60);
         const countdown = minutes.toLocaleString(Qt.locale(), 'f', 0) + ":" + (seconds % 60).toLocaleString(Qt.locale(), 'f', 0).padStart(2, (0).toLocaleString(Qt.locale(), 'f', 0));
-        return i18nd("plasma_login", "Account locked. Try again in %1.", "\u2068" + countdown + "\u2069");
+        return i18nd("plasma_login", "Account locked. Try again in %1", "\u2068" + countdown + "\u2069");
     }
 
     property string notificationMessage

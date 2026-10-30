@@ -178,5 +178,5 @@ msgstr "അക്കൗണ്ട് ലോക്ക് ചെയ്തിരി�
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "അക്കൗണ്ട് ലോക്ക് ചെയ്തിരിക്കുന്നു. %1 കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക."
+msgid "Account locked. Try again in %1"
+msgstr "അക്കൗണ്ട് ലോക്ക് ചെയ്തിരിക്കുന്നു. %1 കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക"

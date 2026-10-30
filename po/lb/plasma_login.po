@@ -178,5 +178,5 @@ msgstr "De Kont ass gespaart. Kontaktéiert Ären Administrateur fir en opzespä
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "De Kont ass gespaart. Probéiert et an %1 nach eng Kéier."
+msgid "Account locked. Try again in %1"
+msgstr "De Kont ass gespaart. Probéiert et an %1 nach eng Kéier"

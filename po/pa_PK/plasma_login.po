@@ -178,5 +178,5 @@ msgstr "اکاؤنٹ لاک اے۔ اینوں ان لاک کرن لئی اپنے
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "اکاؤنٹ لاک اے۔ %1 بعد فیر کوشش کرو۔"
+msgid "Account locked. Try again in %1"
+msgstr "اکاؤنٹ لاک اے۔ %1 بعد فیر کوشش کرو"

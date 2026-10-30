@@ -202,5 +202,5 @@ msgstr "A fiók zárolva van. A feloldáshoz forduljon a rendszergazdához."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "A fiók zárolva van. Próbálja újra %1 múlva."
+msgid "Account locked. Try again in %1"
+msgstr "A fiók zárolva van. Próbálja újra %1 múlva"

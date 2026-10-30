@@ -178,5 +178,5 @@ msgstr "Il-kont huwa msakkar. Ikkuntattja lill-amministratur biex jiftħu."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Il-kont huwa msakkar. Erġa' pprova fi żmien %1."
+msgid "Account locked. Try again in %1"
+msgstr "Il-kont huwa msakkar. Erġa' pprova fi żmien %1"

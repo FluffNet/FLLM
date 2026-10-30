@@ -201,5 +201,5 @@ msgstr "Konts ir bloķēts. Sazinieties ar administratoru, lai to atbloķētu."
 
 #: src/frontend/greeter/qml/Main.qml
 #, kde-format
-msgid "Account locked. Try again in %1."
-msgstr "Konts ir bloķēts. Mēģiniet vēlreiz pēc %1."
+msgid "Account locked. Try again in %1"
+msgstr "Konts ir bloķēts. Mēģiniet vēlreiz pēc %1"
