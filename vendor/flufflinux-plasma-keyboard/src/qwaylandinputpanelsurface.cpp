@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
  * Copyright (c) 2017 Jan Arne Petersen
  * SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
@@ -41,6 +41,13 @@ void QWaylandInputPanelSurface::applyConfigure()
         break;
     case InputPanelRole::Keyboard:
     default: {
+        // KWin ignores set_toplevel's output and follows the pointer-active
+        // output. A full-display overlay is placed on the focused text input
+        // instead, keeping FLLM's keyboard on its designated login display.
+        if (qEnvironmentVariableIntValue("FLLM_GREETER_KEYBOARD") == 1) {
+            set_overlay_panel();
+            break;
+        }
         QtWaylandClient::QWaylandScreen *screen = window()->waylandScreen();
         if (!screen) {
             qCWarning(qLcQpaShellIntegration) << "No Wayland screen available, cannot configure input panel surface";

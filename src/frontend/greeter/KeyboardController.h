@@ -14,12 +14,16 @@ class KeyboardController : public QObject
     Q_PROPERTY(QVariantList displaySetups READ displaySetups NOTIFY changed)
     Q_PROPERTY(bool localeResolved READ localeResolved NOTIFY changed)
     Q_PROPERTY(QString dateLocale READ dateLocale NOTIFY changed)
+    Q_PROPERTY(bool virtualKeyboardVisible READ virtualKeyboardVisible NOTIFY virtualKeyboardVisibilityChanged)
     Q_PROPERTY(bool ready READ ready NOTIFY changed)
     Q_PROPERTY(QString error READ error NOTIFY changed)
     Q_PROPERTY(QVariantList layouts READ layouts NOTIFY changed)
     Q_PROPERTY(int activeIndex READ activeIndex NOTIFY changed)
     Q_PROPERTY(QString shortCode READ shortCode NOTIFY changed)
 public:
+    void setLoginDisplay(const QString &name);
+    Q_INVOKABLE void requestVirtualKeyboard(bool visible);
+    bool virtualKeyboardVisible() const { return m_virtualKeyboardVisible; }
     explicit KeyboardController(PLASMALOGIN::GreeterProxy *proxy, QObject *parent = nullptr);
     QVariantList displaySetups() const { return m_displaySetups; }
     bool localeResolved() const { return m_localeResolved; }
@@ -33,12 +37,16 @@ public:
     Q_INVOKABLE void switchLayout(int index);
 signals:
     void changed();
+    void virtualKeyboardVisibilityChanged();
     void languageRequested(const QStringList &languages);
 private slots:
+    void panelVisibilityChanged(bool visible);
     void receive(quint32 serial, const QString &json);
     void layoutListChanged();
     void layoutChanged(uint index);
 private:
+    QString m_loginDisplay;
+    bool m_virtualKeyboardVisible = false;
     void syncVirtualKeyboard();
     void applyNext();
     void fail(const QString &reason);

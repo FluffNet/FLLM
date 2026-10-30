@@ -38,8 +38,10 @@ KeyboardController::KeyboardController(PLASMALOGIN::GreeterProxy *proxy, QObject
     auto bus = QDBusConnection::sessionBus();
     bus.connect("org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts", "layoutListChanged", this, SLOT(layoutListChanged()));
     bus.connect("org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts", "layoutChanged", this, SLOT(layoutChanged(uint)));
-    auto keyboardWatcher = new QDBusServiceWatcher("org.flufflinux.PlasmaKeyboard", bus, QDBusServiceWatcher::WatchForRegistration, this);
+    bus.connect("org.flufflinux.PlasmaKeyboard", "/Keyboard", "org.flufflinux.PlasmaKeyboard1", "panelVisibleChanged", this, SLOT(panelVisibilityChanged(bool)));
+    auto keyboardWatcher = new QDBusServiceWatcher("org.flufflinux.PlasmaKeyboard", bus, QDBusServiceWatcher::WatchForOwnerChange, this);
     connect(keyboardWatcher, &QDBusServiceWatcher::serviceRegistered, this, [this] { syncVirtualKeyboard(); });
+    connect(keyboardWatcher, &QDBusServiceWatcher::serviceUnregistered, this, [this] { panelVisibilityChanged(false); });
     connect(this, &KeyboardController::changed, this, &KeyboardController::syncVirtualKeyboard);
     m_timeout.setSingleShot(true);
     m_timeout.setInterval(3000);
@@ -310,8 +312,34 @@ void KeyboardController::installShortcuts(const QJsonObject &actions)
     }
 }
 
+void KeyboardController::requestVirtualKeyboard(bool visible)
+{
+    auto call = QDBusMessage::createMethodCall("org.flufflinux.PlasmaKeyboard", "/Keyboard",
+                                              "org.flufflinux.PlasmaKeyboard1", "SetPanelRequested");
+    call << visible;
+    QDBusConnection::sessionBus().asyncCall(call);
+}
+
+void KeyboardController::setLoginDisplay(const QString &name)
+{
+    if (m_loginDisplay == name) return;
+    m_loginDisplay = name;
+    syncVirtualKeyboard();
+}
+
+void KeyboardController::panelVisibilityChanged(bool visible)
+{
+    if (m_virtualKeyboardVisible == visible) return;
+    m_virtualKeyboardVisible = visible;
+    emit virtualKeyboardVisibilityChanged();
+}
+
 void KeyboardController::syncVirtualKeyboard()
 {
+    auto displayCall = QDBusMessage::createMethodCall("org.flufflinux.PlasmaKeyboard", "/Keyboard",
+                                              "org.flufflinux.PlasmaKeyboard1", "SetDisplay");
+    displayCall << m_loginDisplay;
+    QDBusConnection::sessionBus().asyncCall(displayCall);
     auto call = QDBusMessage::createMethodCall("org.flufflinux.PlasmaKeyboard", "/Keyboard",
                                               "org.flufflinux.PlasmaKeyboard1", "SetProfile");
     call << uint(m_serial) << QString::fromUtf8(QJsonDocument(m_appliedProfile).toJson(QJsonDocument::Compact))

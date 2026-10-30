@@ -29,11 +29,11 @@ SessionManagementScreen {
         Binding { target: root.userList; property: "LayoutMirroring.enabled"; value: false }
         Binding { target: root.userList; property: "LayoutMirroring.childrenInherit"; value: true }
         Binding { target: root.userList; property: "layoutDirection"; value: Qt.LeftToRight }
-        Binding { target: root.userList; property: "delegate"; value: monochromeUserDelegate }
+        Binding { target: root.userList; property: "delegate"; value: profileUserDelegate }
     }
 
-    property Component monochromeUserDelegate: Component {
-        UserDelegate {
+    property Component profileUserDelegate: Component {
+        ProfileDelegate {
             id: avatar
             required property int index
             required property string icon
@@ -53,21 +53,7 @@ SessionManagementScreen {
                 root.userList.currentIndex = index;
                 root.userList.userSelected();
             }
-            Rectangle {
-                anchors.top: parent.top
-                anchors.horizontalCenter: parent.horizontalCenter
-                width: avatar.isCurrent ? avatar.faceSize : avatar.faceSize - Kirigami.Units.gridUnit
-                height: width
-                radius: width / 2
-                color: "transparent"
-                // Follow the greeter's light/dark scheme without using its accent color.
-                border.color: Math.max(Kirigami.Theme.backgroundColor.r,
-                                       Kirigami.Theme.backgroundColor.g,
-                                       Kirigami.Theme.backgroundColor.b) > 0.5 ? "white" : "black"
-                border.width: 3
-                antialiasing: true
-                Behavior on width { NumberAnimation { duration: Kirigami.Units.longDuration } }
-            }
+
         }
     }
 
@@ -164,7 +150,7 @@ SessionManagementScreen {
             focusPolicy: Qt.NoFocus
             visible: passwordBox.visible
             enabled: PlasmaLogin.Keyboard.ready
-            readonly property string actionLabel: Keyboards.KWinVirtualKeyboard.visible
+            readonly property string actionLabel: PlasmaLogin.Keyboard.virtualKeyboardVisible
                 ? i18nd("plasma_login", "Hide On-Screen Keyboard")
                 : i18nd("plasma_login", "Show On-Screen Keyboard")
             display: QQC2.AbstractButton.IconOnly
@@ -172,14 +158,16 @@ SessionManagementScreen {
             QQC2.ToolTip.visible: hovered
             QQC2.ToolTip.text: actionLabel
             QQC2.ToolTip.delay: 500
-            icon.name: Keyboards.KWinVirtualKeyboard.visible ? "input-keyboard-virtual-hide" : "input-keyboard-virtual-show"
+            icon.name: PlasmaLogin.Keyboard.virtualKeyboardVisible ? "input-keyboard-virtual-hide" : "input-keyboard-virtual-show"
             Layout.preferredHeight: passwordBox.implicitHeight
             Layout.preferredWidth: passwordBox.implicitHeight
             onClicked: {
                 passwordBox.forceActiveFocus();
-                if (Keyboards.KWinVirtualKeyboard.visible) {
+                if (PlasmaLogin.Keyboard.virtualKeyboardVisible) {
+                    PlasmaLogin.Keyboard.requestVirtualKeyboard(false);
                     Keyboards.KWinVirtualKeyboard.active = false;
                 } else {
+                    PlasmaLogin.Keyboard.requestVirtualKeyboard(true);
                     Keyboards.KWinVirtualKeyboard.forceActivate();
                 }
             }

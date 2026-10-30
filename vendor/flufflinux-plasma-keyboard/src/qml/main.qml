@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
     SPDX-FileCopyrightText: 2024 Aleix Pol i Gonzalez <aleixpol@kde.org>
     SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
@@ -20,6 +20,7 @@ InputPanelWindow {
     height: Screen.height
     width: Screen.width
     color: 'transparent'
+    greeterDisplay: GreeterLayout.enabled ? GreeterLayout.displayName : ""
 
     onVisibleChanged: {
         if (!visible) {
@@ -58,10 +59,15 @@ InputPanelWindow {
         onCandidateSelected: (index) => thing.overlayController.commitCandidate(index)
     }
 
-    interactiveRegion: Qt.rect(panelWrapper.x, panelWrapper.y, panelWrapper.width, panelWrapper.height)
+    interactiveRegion: panelWrapper.visible
+        ? Qt.rect(panelWrapper.x, panelWrapper.y, panelWrapper.width, panelWrapper.height)
+        : Qt.rect(0, 0, 0, 0)
 
     Kirigami.ShadowedRectangle {
         id: panelWrapper
+        // Keep the surface initialized for Qt input-method focus, but do not
+        // render or intercept input until the greeter requests the keyboard.
+        visible: !GreeterLayout.enabled || (GreeterLayout.panelRequested && Qt.inputMethod.visible)
 
         KeyboardTools {
             id: keyboardTools

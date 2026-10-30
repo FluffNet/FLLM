@@ -73,7 +73,8 @@ Item {
         onEscapeKeyPressed: {
             if (!root.loginDisplay) return;
             PlasmaLogin.GreeterState.timeoutWindow(loginScreenRoot.Window.window);
-            if (Keyboards.KWinVirtualKeyboard.visible) {
+            if (PlasmaLogin.Keyboard.virtualKeyboardVisible) {
+                PlasmaLogin.Keyboard.requestVirtualKeyboard(false);
                 Keyboards.KWinVirtualKeyboard.active = false;
             }
             PlasmaLogin.GreeterState.clearPasswords();

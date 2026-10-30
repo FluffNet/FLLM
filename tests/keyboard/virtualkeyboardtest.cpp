@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include <QtTest>
 #include <QJsonDocument>
@@ -7,6 +7,26 @@
 class VirtualKeyboardTest : public QObject {
     Q_OBJECT
 private slots:
+    void displayPinning() {
+        GreeterLayout greeter(true);
+        QVERIFY(greeter.SetDisplay("DP-1"));
+        QCOMPARE(greeter.displayName(), "DP-1");
+        QVERIFY(!greeter.SetDisplay(QString(129, QLatin1Char('x'))));
+        QCOMPARE(greeter.displayName(), "DP-1");
+        GreeterLayout desktop(false);
+        QVERIFY(!desktop.SetDisplay("DP-1"));
+        QVERIFY(desktop.displayName().isEmpty());
+        QSignalSpy visibility(&greeter, &GreeterLayout::panelVisibleChanged);
+        QVERIFY(greeter.SetPanelRequested(true));
+        visibility.clear();
+        greeter.setPanelVisible(true);
+        QCOMPARE(visibility.count(), 1);
+        QVERIFY(greeter.SetDisplay("HDMI-A-1"));
+        QCOMPARE(visibility.last().first().toBool(), true);
+        greeter.setPanelVisible(false);
+        QVERIFY(!greeter.panelRequested());
+        QVERIFY(!desktop.SetPanelRequested(true));
+    }
     void profiles() {
         GreeterLayout keyboard(true);
         auto profile = [](QString layouts, QString variants) {

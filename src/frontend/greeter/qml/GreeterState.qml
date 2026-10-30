@@ -109,7 +109,7 @@ Item {
     property bool greeterHasSessionButtonPopup: false
     property bool greeterHasFooterPopup: false
     readonly property bool inhibitGreeterTimeout: {
-        if (Keyboards.KWinVirtualKeyboard.visible) return true;
+        if (PlasmaLogin.Keyboard.virtualKeyboardVisible) return true;
         if (greeterState.loginState === GreeterState.LoginState.UserList && greeterState.userListPassword.length > 0) {
             // We're on the user list and a password is entered
             return true;

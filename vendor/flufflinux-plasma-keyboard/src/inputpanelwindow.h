@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
     SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
     SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
@@ -19,10 +19,13 @@ class InputPanelWindow : public QQuickWindow
     Q_OBJECT
     QML_ELEMENT
 
+    Q_PROPERTY(QString greeterDisplay READ greeterDisplay WRITE setGreeterDisplay NOTIFY greeterDisplayChanged)
     Q_PROPERTY(QRect interactiveRegion READ interactiveRegion WRITE setInteractiveRegion NOTIFY interactiveRegionChanged)
 
 public:
     explicit InputPanelWindow(QWindow *parent = nullptr);
+    QString greeterDisplay() const { return m_greeterDisplay; }
+    void setGreeterDisplay(const QString &name);
 
     // The interactive part of the keyboard that is reserved on the screen for the input panel.
     // The space outside of it will be overlaid will have input passed to underlying windows by the compositor.
@@ -41,8 +44,11 @@ public:
     Q_INVOKABLE bool initInputPanel(InputPanelRole::Role role);
 
 Q_SIGNALS:
+    void greeterDisplayChanged();
     void interactiveRegionChanged();
 
 private:
+    void updateGreeterDisplay();
+    QString m_greeterDisplay;
     QRect m_interactiveRegion;
 };

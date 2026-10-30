@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 /*
     SPDX-FileCopyrightText: 2024 Aleix Pol i Gonzalez <aleixpol@kde.org>
     SPDX-FileCopyrightText: 2025 Kristen McWilliam <kristen@kde.org>
@@ -25,6 +25,7 @@
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include "greeterlayout.h"
+#include <QInputMethod>
 #include <QQuickWindow>
 #include <QWindow>
 #include <qpa/qwindowsysteminterface.h>
@@ -91,6 +92,9 @@ int main(int argc, char **argv)
     // clang-format on
 
     GreeterLayout greeterLayout(qEnvironmentVariableIntValue("FLLM_GREETER_KEYBOARD") == 1);
+    QObject::connect(QGuiApplication::inputMethod(), &QInputMethod::visibleChanged, &greeterLayout, [&greeterLayout] {
+        greeterLayout.setPanelVisible(QGuiApplication::inputMethod()->isVisible());
+    });
     QQmlApplicationEngine view;
     view.rootContext()->setContextProperty(QStringLiteral("GreeterLayout"), &greeterLayout);
     KLocalization::setupLocalizedContext(&view);

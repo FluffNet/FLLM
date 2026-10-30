@@ -35,6 +35,7 @@ ecm_target_qml_sources(plasma-login-greeter
     qml/UserClock.qml
     qml/Main.qml
     qml/Login.qml
+    qml/ProfileDelegate.qml
     qml/SessionButton.qml
     qml/KeyboardButton.qml
     qml/KeyboardIndicator.qml

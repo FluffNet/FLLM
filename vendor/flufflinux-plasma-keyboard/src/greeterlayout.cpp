@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-10-30.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "greeterlayout.h"
 #include <QDBusConnection>
@@ -54,7 +54,7 @@ GreeterLayout::GreeterLayout(bool enabled, QObject *parent) : QObject(parent), m
     m_table = xkb_compose_table_new_from_locale(m_context, "C.UTF-8", XKB_COMPOSE_COMPILE_NO_FLAGS);
     if (m_table) m_compose = xkb_compose_state_new(m_table, XKB_COMPOSE_STATE_NO_FLAGS);
     auto bus = QDBusConnection::sessionBus();
-    bus.registerObject(QStringLiteral("/Keyboard"), this, QDBusConnection::ExportAllSlots);
+    bus.registerObject(QStringLiteral("/Keyboard"), this, QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals);
     bus.registerService(QStringLiteral("org.flufflinux.PlasmaKeyboard"));
 }
 GreeterLayout::~GreeterLayout()
@@ -65,6 +65,39 @@ GreeterLayout::~GreeterLayout()
     xkb_keymap_unref(m_keymap);
     xkb_context_unref(m_context);
 }
+void GreeterLayout::setPanelVisible(bool visible)
+{
+    if (m_panelVisible == visible) return;
+    m_panelVisible = visible;
+    if (!visible && m_panelRequested) {
+        m_panelRequested = false;
+        emit panelRequestedChanged();
+    }
+    emit panelVisibleChanged(m_panelVisible && m_panelRequested);
+}
+
+bool GreeterLayout::SetPanelRequested(bool requested)
+{
+    if (!m_enabled) return false;
+    if (m_panelRequested != requested) {
+        m_panelRequested = requested;
+        emit panelRequestedChanged();
+    }
+    emit panelVisibleChanged(m_panelVisible && m_panelRequested);
+    return true;
+}
+
+bool GreeterLayout::SetDisplay(const QString &name)
+{
+    if (!m_enabled || name.size() > 128 || name.contains(QChar::Null)) return false;
+    if (m_displayName != name) {
+        m_displayName = name;
+        emit displayChanged();
+    }
+    emit panelVisibleChanged(m_panelVisible && m_panelRequested);
+    return true;
+}
+
 bool GreeterLayout::SetProfile(uint serial, const QString &json, uint active, bool ready)
 {
     if (calledFromDBus() && message().service() != m_sender) {

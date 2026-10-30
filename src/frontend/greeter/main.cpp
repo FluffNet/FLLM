@@ -84,6 +84,7 @@ private:
         for (const auto &window : m_windows) {
             if (window && window->isVisible() && window->screen()->name() == selected) chosen = window;
         }
+        m_keyboard->setLoginDisplay(selected);
         // Only the login display may claim the Wayland keyboard seat. Mapping
         // decorative windows must not steal focus from the password field.
         for (const auto &window : m_windows) {
