@@ -5,6 +5,7 @@
 #include <QDataStream>
 #include <QSysInfo>
 #include <QFile>
+#include <QFileInfo>
 #include <QHash>
 #include <QRegularExpression>
 #include <QSet>
@@ -59,18 +60,22 @@ static bool readFile(const QString &path, QByteArray &contents, uid_t owner = 0,
     return ok;
 }
 
-static bool pamOptions(const QString &service, QStringList &options, QSet<QString> &seen, const QString &pamDirectory)
+static bool pamOptions(const QString &service, QStringList &options, QSet<QString> &seen, const QString &pamDirectory, const QString &vendorPamDirectory)
 {
     if (!QRegularExpression(QStringLiteral("^[A-Za-z0-9_.-]+$")).match(service).hasMatch() || seen.contains(service) || seen.size() >= 16) return false;
     seen.insert(service);
     QByteArray data;
-    if (!readFile(pamDirectory + "/" + service, data)) return false;
+    QString path = pamDirectory + "/" + service;
+    // Linux-PAM uses the vendor policy when /etc has no override.
+    if (!QFileInfo::exists(path) )
+        path = vendorPamDirectory + "/" + service;
+    if (!readFile(path, data)) return false;
     for (auto line : QString::fromUtf8(data).split('\n')) {
         line = line.section('#', 0, 0).trimmed();
         const auto fields = line.split(QRegularExpression("\\s+"), Qt::SkipEmptyParts);
         if (fields.size() < 3 || (fields[0] != "auth" && fields[0] != "-auth")) continue;
         if (fields[1] == "include" || fields[1] == "substack") {
-            if (!pamOptions(fields[2], options, seen, pamDirectory)) return false;
+            if (!pamOptions(fields[2], options, seen, pamDirectory, vendorPamDirectory)) return false;
         }
         for (qsizetype i = 2; i < fields.size(); ++i) {
             if (fields[i].section('/', -1) != "pam_faillock.so" || !fields.mid(i + 1).contains("preauth")) continue;
@@ -81,7 +86,7 @@ static bool pamOptions(const QString &service, QStringList &options, QSet<QStrin
     return true;
 }
 
-qint64 readUser(const QString &username, const QString &pamDirectory)
+qint64 readUser(const QString &username, const QString &pamDirectory, const QString &vendorPamDirectory)
 {
     if (username.isEmpty() || username.size() > 256 || username.contains('/') || username.contains(QChar::Null) || username == "." || username == "..") return -2;
     const auto encoded = username.toLocal8Bit();
@@ -90,7 +95,7 @@ qint64 readUser(const QString &username, const QString &pamDirectory)
     const uid_t uid = account->pw_uid;
     const gid_t gid = account->pw_gid;
     QStringList options; QSet<QString> seen;
-    if (!pamOptions("plasmalogin", options, seen, pamDirectory) || options.isEmpty()) return -2;
+    if (!pamOptions("plasmalogin", options, seen, pamDirectory, vendorPamDirectory) || options.isEmpty()) return -2;
     QString config = "/etc/security/faillock.conf";
     for (const auto &option : options) if (option.startsWith("conf=")) config = option.mid(5);
     if (!config.startsWith('/')) return -2;

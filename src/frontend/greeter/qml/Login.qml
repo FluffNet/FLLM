@@ -103,8 +103,13 @@ LoginScreen {
      * Login has been requested with the following username and password
      * If username field is visible, it will be taken from that, otherwise from the "name" property of the currentIndex
      */
+    readonly property bool passwordRequired: root.showUsernamePrompt || !userList.currentItem || userList.currentItem.needsPassword
+    readonly property bool canSubmit: PlasmaLogin.Keyboard.ready
+        && (showUsernamePrompt ? userNameInput.text.length > 0 : !!userList.selectedUser)
+        && (!passwordRequired || passwordBox.text.length > 0)
+
     function startLogin() {
-        if (!PlasmaLogin.Keyboard.ready) return;
+        if (!canSubmit) return;
         const username = showUsernamePrompt ? userNameInput.text : userList.selectedUser
         const password = passwordBox.text
 
@@ -243,7 +248,7 @@ LoginScreen {
 
         PlasmaComponents3.Button {
             id: loginButton
-            enabled: PlasmaLogin.Keyboard.ready
+            enabled: root.canSubmit
             Accessible.name: i18nd("plasma_login", "Log In")
             Layout.preferredHeight: passwordBox.implicitHeight
             Layout.preferredWidth: text.length === 0 ? loginButton.Layout.preferredHeight : -1

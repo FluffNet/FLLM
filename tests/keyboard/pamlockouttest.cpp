@@ -60,6 +60,11 @@ private slots:
         };
         QVERIFY(configure(180));
         QVERIFY(records(20));
+        const auto vendor = dir.path() + "/vendor";
+        QVERIFY(QDir().mkpath(vendor));
+        QVERIFY(QFile::rename(service, vendor + "/plasmalogin"));
+        QVERIFY(FllmLockout::readUser(user, dir.path(), vendor) >= 160);
+        QVERIFY(QFile::rename(vendor + "/plasmalogin", service));
         QVERIFY(FllmLockout::readUser(user, dir.path()) >= 160);
         QCOMPARE(pamResult(), PAM_AUTH_ERR);
         QVERIFY(configure(60)); // Re-read policy changes without restarting.
