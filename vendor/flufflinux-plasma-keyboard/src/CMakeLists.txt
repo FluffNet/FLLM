@@ -1,4 +1,4 @@
-# Modified by FluffNet LLC, 2026-10-29.
+# Modified by FluffNet LLC, 2026-11-15.
 # SPDX-FileCopyrightText: 2024 Aleix Pol <aleixpol@kde.org>
 # SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
 # SPDX-FileCopyrightText: 2025 Kristen McWilliam <kristen@kde.org>
@@ -7,7 +7,15 @@
 
 configure_file(config-plasma-keyboard.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-plasma-keyboard.h)
 
-add_executable(plasma-keyboard)
+find_program(FLLM_KEYBOARD_RUSTC rustc REQUIRED)
+set(accent_policy_object "${CMAKE_CURRENT_BINARY_DIR}/longpresspolicy.o")
+add_custom_command(OUTPUT "${accent_policy_object}"
+    COMMAND "${FLLM_KEYBOARD_RUSTC}" --edition=2021 --crate-type=lib
+        --emit=obj -C opt-level=2 -C panic=abort -C relocation-model=pic
+        "${CMAKE_CURRENT_SOURCE_DIR}/overlay/longpresspolicy.rs" -o "${accent_policy_object}"
+    DEPENDS overlay/longpresspolicy.rs VERBATIM)
+set_source_files_properties("${accent_policy_object}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+add_executable(plasma-keyboard "${accent_policy_object}")
 if(DEFINED FLLM_VERSION)
     target_compile_definitions(plasma-keyboard PRIVATE FLLM_KEYBOARD_RELEASE="${FLLM_VERSION}")
 else()

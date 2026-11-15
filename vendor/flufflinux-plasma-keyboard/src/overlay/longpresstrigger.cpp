@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-11-15.
 /*
     SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
 
@@ -12,6 +12,8 @@
 #include "plasmakeyboardsettings.h"
 
 #include <KLocalizedString>
+
+extern "C" bool fllm_accent_hold_allowed(bool alt, bool otherModifiers, bool repeat);
 
 using namespace Qt::StringLiterals;
 
@@ -154,14 +156,11 @@ bool LongPressTrigger::shouldHandleKey(const QKeyEvent *event) const
         return false;
     }
 
-    if (event->isAutoRepeat()) {
-        return false;
-    }
-
-    // Only handle simple textual keys without control/meta modifiers
+    // Translate Qt modifiers for the Rust shortcut policy. AltGr is excluded.
     const Qt::KeyboardModifiers mods = event->modifiers();
-    const bool modifierAllowed = mods == Qt::NoModifier || mods == Qt::ShiftModifier;
-    if (!modifierAllowed) {
+    if (!fllm_accent_hold_allowed(mods.testFlag(Qt::AltModifier),
+                                  bool(mods & ~(Qt::AltModifier | Qt::ShiftModifier)),
+                                  event->isAutoRepeat())) {
         return false;
     }
 

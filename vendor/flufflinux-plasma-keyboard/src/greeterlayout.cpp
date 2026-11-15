@@ -71,7 +71,7 @@ bool GreeterLayout::eventFilter(QObject *watched, QEvent *event)
         case QEvent::Wheel:
         case QEvent::KeyPress:
             m_activityTimer.start();
-            emit userActivity();
+            Q_EMIT userActivity();
             break;
         case QEvent::MouseMove:
         case QEvent::HoverMove:
@@ -79,7 +79,7 @@ bool GreeterLayout::eventFilter(QObject *watched, QEvent *event)
             // Coalesce motion only. Every tap/key press resets the idle timer.
             if (!m_activityTimer.isValid() || m_activityTimer.elapsed() >= 150) {
                 m_activityTimer.start();
-                emit userActivity();
+                Q_EMIT userActivity();
             }
             break;
         default:
@@ -103,9 +103,9 @@ void GreeterLayout::setPanelVisible(bool visible)
     m_panelVisible = visible;
     if (!visible && m_panelRequested) {
         m_panelRequested = false;
-        emit panelRequestedChanged();
+        Q_EMIT panelRequestedChanged();
     }
-    emit panelVisibleChanged(m_panelVisible && m_panelRequested);
+    Q_EMIT panelVisibleChanged(m_panelVisible && m_panelRequested);
 }
 
 bool GreeterLayout::SetPanelRequested(bool requested)
@@ -113,9 +113,9 @@ bool GreeterLayout::SetPanelRequested(bool requested)
     if (!m_enabled) return false;
     if (m_panelRequested != requested) {
         m_panelRequested = requested;
-        emit panelRequestedChanged();
+        Q_EMIT panelRequestedChanged();
     }
-    emit panelVisibleChanged(m_panelVisible && m_panelRequested);
+    Q_EMIT panelVisibleChanged(m_panelVisible && m_panelRequested);
     return true;
 }
 
@@ -124,9 +124,9 @@ bool GreeterLayout::SetDisplay(const QString &name)
     if (!m_enabled || name.size() > 128 || name.contains(QChar::Null)) return false;
     if (m_displayName != name) {
         m_displayName = name;
-        emit displayChanged();
+        Q_EMIT displayChanged();
     }
-    emit panelVisibleChanged(m_panelVisible && m_panelRequested);
+    Q_EMIT panelVisibleChanged(m_panelVisible && m_panelRequested);
     return true;
 }
 
@@ -140,24 +140,24 @@ bool GreeterLayout::SetProfile(uint serial, const QString &json, uint active, bo
     if (!m_enabled || !m_context || serial < m_serial || json.size() > 16384) return false;
     m_serial = serial;
     m_ready = false;
-    if (!ready) { if (m_compose) xkb_compose_state_reset(m_compose); ++m_revision; emit changed(); return true; }
+    if (!ready) { if (m_compose) xkb_compose_state_reset(m_compose); ++m_revision; Q_EMIT changed(); return true; }
     if (json != m_profile) {
         const auto profile = QJsonDocument::fromJson(json.toUtf8()).object();
         const QRegularExpression token(QStringLiteral("^[a-zA-Z0-9_:+,.-]*$"));
         for (const auto &key : {"LayoutList", "VariantList", "Model", "Options"}) {
             const auto value = profile[QString::fromLatin1(key)].toString();
-            if (value.size() > 1024 || !token.match(value).hasMatch() || value.contains(QStringLiteral(".."))) { emit changed(); return false; }
+            if (value.size() > 1024 || !token.match(value).hasMatch() || value.contains(QStringLiteral(".."))) { Q_EMIT changed(); return false; }
         }
         const auto layouts = profile[QStringLiteral("LayoutList")].toString().toLatin1();
         const auto variants = profile[QStringLiteral("VariantList")].toString().toLatin1();
         const auto model = profile[QStringLiteral("Model")].toString().toLatin1();
         const auto options = profile[QStringLiteral("Options")].toString().toLatin1();
-        if (layouts.isEmpty()) { emit changed(); return false; }
+        if (layouts.isEmpty()) { Q_EMIT changed(); return false; }
         xkb_rule_names names{"evdev", model.constData(), layouts.constData(), variants.constData(), options.constData()};
         auto keymap = xkb_keymap_new_from_names(m_context, &names, XKB_KEYMAP_COMPILE_NO_FLAGS);
-        if (!keymap || active >= xkb_keymap_num_layouts(keymap)) { xkb_keymap_unref(keymap); emit changed(); return false; }
+        if (!keymap || active >= xkb_keymap_num_layouts(keymap)) { xkb_keymap_unref(keymap); Q_EMIT changed(); return false; }
         auto state = xkb_state_new(keymap);
-        if (!state) { xkb_keymap_unref(keymap); emit changed(); return false; }
+        if (!state) { xkb_keymap_unref(keymap); Q_EMIT changed(); return false; }
         xkb_state_unref(m_state);
         xkb_keymap_unref(m_keymap);
         m_state = state;
@@ -166,16 +166,16 @@ bool GreeterLayout::SetProfile(uint serial, const QString &json, uint active, bo
         m_layoutIds = profile["LayoutList"].toString().split(',');
         QStringList languages;
         for (const auto &language : profile["Languages"].toArray()) languages.append(language.toString());
-        emit languageRequested(languages);
+        Q_EMIT languageRequested(languages);
         m_names.clear();
         for (const auto &name : profile[QStringLiteral("Names")].toArray()) m_names.append(name.toString());
     }
-    if (!m_state || active >= xkb_keymap_num_layouts(m_keymap)) { emit changed(); return false; }
+    if (!m_state || active >= xkb_keymap_num_layouts(m_keymap)) { Q_EMIT changed(); return false; }
     m_active = active;
     if (m_compose && resetCompose) xkb_compose_state_reset(m_compose);
     m_ready = true;
     ++m_revision;
-    emit changed();
+    Q_EMIT changed();
     return true;
 }
 void GreeterLayout::modifiers(bool shift)
