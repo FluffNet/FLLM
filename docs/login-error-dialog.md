@@ -52,3 +52,17 @@ This does not fix the independent FNRDP session-reuse/handoff issue.
 - No actual password login, destructive session failure or working-service
   replacement is part of this validation. Deploy matching daemon/helper/greeter
   binaries together; the private socket message set was extended.
+
+## Greeter restart ordering
+
+The FLLM greeter launcher now uses a Rust lifecycle adapter to wait for completed
+systemd stop jobs for the greeter target, compositor and UI before starting the
+replacement target. A rejected start exits with failure instead of entering an
+idle event loop without a greeter. Shutdown has a four-second wait bound; startup
+has one thirty-second bound across stop/start. Timeout does not claim job completion.
+Only FLLM greeter units are addressed; user desktop units are untouched.
+
+Validation: 12 Rust tests passed on macOS and Linux; the Linux launcher built.
+A disposable user service with a two-second ExecStop confirmed that a second stop
+waited for the already queued stop and returned with the service inactive/dead.
+Actual FNRDP handoff reproduction remains a user acceptance test.
