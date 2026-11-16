@@ -66,3 +66,27 @@ Validation: 12 Rust tests passed on macOS and Linux; the Linux launcher built.
 A disposable user service with a two-second ExecStop confirmed that a second stop
 waited for the already queued stop and returned with the service inactive/dead.
 Actual FNRDP handoff reproduction remains a user acceptance test.
+
+## Bounded local reuse of FNRDP desktops
+
+The existing password-authenticated reuse path now accepts a single matching
+`fnrdp-host-session` desktop as well as `plasmalogin`. It checks account UID,
+seat, graphical session type, local status, live state and nonzero VT, leader
+and birth timestamp. Ambiguous or unsuitable desktops are refused rather than
+starting a duplicate. The original identity and logind owner are rechecked after
+authentication. No session is renamed and its original PAM lifetime is retained.
+
+After successful activation, greeter cleanup does not launch a replacement
+compositor. It waits for the retained session's removal before starting a new
+greeter, provided no other desktop is active. Failed authentication or reuse
+validation leaves the current greeter available. The session-owner D-Bus type
+is explicitly registered for the identity reads.
+
+Validation: all 18 report/reuse/lifecycle tests passed locally and on Linux;
+the daemon built successfully. A read-only probe using the generated Qt
+accessors verified the live retained session. A real physical password login
+on 2026-11-16 then reused the original FNRDP session, leader and compositor;
+the physical VT remained that of the original desktop. Greeter cleanup
+completed without starting another greeter or opening another desktop session.
+Logout-to-greeter, cold-boot repetition and broader RDP scenarios remain for
+follow-up testing. Existing failed-attempt session remnants were not removed.

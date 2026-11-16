@@ -1,3 +1,4 @@
+extern "C" int fllm_reuse_cleanup(bool selected, bool activated);
 // Modified by FluffNet LLC, 2026-11-16.
 #include "LoginFailure.h"
 // Modified by FluffNet LLC, 2026-10-29.
@@ -272,7 +273,15 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
 
     m_reuseSessionId = QString();
 
-    m_reuseSessionId = seat()->reusableSessionId(user);
+    m_reuseActivated = false;
+    QString reuseError;
+    m_reuseSessionId = seat()->reusableSessionId(user, session.xdgSessionType(), &reuseError);
+    if (!reuseError.isEmpty()) {
+        LoginFailure::call(2, seat()->name(), reuseError);
+        m_socketServer->publishFailure();
+        emit loginFailed(m_socket);
+        return false;
+    }
 
     // save session desktop file name, we'll use it to set the
     // last session later, in slotAuthenticationFinished()
@@ -280,7 +289,7 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
 
     m_sessionTerminalId = {m_terminalId.tty(), m_terminalId.ttyFd().duplicate()};
 
-    if (m_greeter->isRunning()) {
+    if (m_reuseSessionId.isEmpty() && m_greeter->isRunning()) {
         // Create a new VT when we need to have another compositor running
         if (seat()->canTTY()) {
             m_sessionTerminalId = VirtualTerminal::setUpNewVt();
@@ -307,9 +316,7 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
     env.insert(QStringLiteral("XDG_SESSION_DESKTOP"), session.desktopNames());
 
     m_auth->setUser(user);
-    if (m_reuseSessionId.isNull()) {
-        m_auth->setSession(session.exec());
-    }
+    m_auth->setSession(m_reuseSessionId.isEmpty() ? session.exec() : QString());
     m_auth->insertEnvironment(env);
     m_auth->start();
 
@@ -327,15 +334,17 @@ void Display::slotAuthenticationFinished(const QString &user, bool success)
         qDebug() << "Authentication for user " << user << " successful";
 
         if (!m_reuseSessionId.isNull()) {
-            const auto failure = seat()->activateSession(m_reuseSessionId);
+            auto failure = seat()->revalidateReuse(user);
+            if (failure.isEmpty()) failure = seat()->activateSession(m_reuseSessionId);
             if (!failure.isEmpty()) {
                 LoginFailure::call(2, seat()->name(), failure);
                 m_socketServer->publishFailure();
                 emit loginFailed(m_socket);
                 m_socket = nullptr;
-                m_reuseSessionId.clear();
                 return;
             }
+            m_reuseActivated = true;
+            qInfo() << "Authenticated reuse of existing desktop" << m_reuseSessionId;
         }
 
         if (m_socket) {
@@ -384,7 +393,14 @@ void Display::slotHelperFinished(Auth::HelperExitStatus status)
     // we want to avoid greeter from restarting when an authentication
     // error happens (in this case we want to show the message from the
     // greeter
-    if (status != Auth::HELPER_AUTH_ERROR) {
+    const auto cleanup = fllm_reuse_cleanup(!m_reuseSessionId.isEmpty(), m_reuseActivated);
+    if (cleanup == 1) {
+        stop();
+    } else if (cleanup == 0) {
+        // An authentication-only reuse attempt never starts a new desktop.
+        // Keep the current greeter on failed authentication/revalidation.
+        m_reuseSessionId.clear();
+    } else if (status != Auth::HELPER_AUTH_ERROR) {
         stop();
     }
 }

@@ -50,7 +50,7 @@ public:
     QString sessionType() const;
     QString reuseSessionId() const
     {
-        return m_reuseSessionId;
+        return m_reuseActivated ? m_reuseSessionId : QString();
     }
 
     Seat *seat() const;
@@ -83,6 +83,7 @@ private:
     QString m_passPhrase;
     QString m_sessionName;
     QString m_reuseSessionId;
+    bool m_reuseActivated{false};
 
     Session m_autologinSession;
     QString m_autologinUser;
