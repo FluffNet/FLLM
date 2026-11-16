@@ -1,3 +1,6 @@
+// Modified by FluffNet LLC, 2026-11-16.
+#include "LoginFailure.h"
+#include "Seat.h"
 // Modified by FluffNet LLC, 2026-10-29.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
@@ -196,6 +199,8 @@ void Greeter::onHelperFinished(Auth::HelperExitStatus status)
     m_auth->deleteLater();
     m_auth = nullptr;
 
+    if (status != Auth::HELPER_SUCCESS)
+        LoginFailure::call(2, m_display->seat()->name(), QStringLiteral("Greeter helper exited with code %1").arg(int(status)));
     if (status == Auth::HELPER_TTY_ERROR) {
         Q_EMIT ttyFailed();
     } else if (status == Auth::HELPER_SESSION_ERROR) {
@@ -232,6 +237,7 @@ void Greeter::authError(const QString &message, Auth::Error error)
 {
     Q_UNUSED(error);
     qWarning() << "Error from greeter session:" << message;
+    LoginFailure::call(2, m_display->seat()->name(), message);
 }
 }
 

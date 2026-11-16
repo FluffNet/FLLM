@@ -1,3 +1,5 @@
+// Modified by FluffNet LLC, 2026-11-16.
+#include <cstring>
 /*
  * Qt Authentication Library
  * SPDX-FileCopyrightText: 2013 Martin Bříza <mbriza@redhat.com>
@@ -217,7 +219,7 @@ void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
 {
     if (exitStatus != QProcess::NormalExit) {
         qWarning("Auth: plasmalogin-helper (%s) crashed (signal %d)", qPrintable(child->arguments().join(QLatin1Char(' '))), exitCode);
-        Q_EMIT qobject_cast<Auth *>(parent())->error(child->errorString(), ERROR_INTERNAL);
+        Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper crashed (signal %1, %2): %3").arg(exitCode).arg(QString::fromLocal8Bit(strsignal(exitCode))).arg(child->errorString()), ERROR_INTERNAL);
         // A crashed helper's exit code is the terminating signal number, which
         // can collide with HELPER_AUTH_ERROR; report a generic error instead.
         Q_EMIT qobject_cast<Auth *>(parent())->finished(HELPER_OTHER_ERROR);
@@ -235,8 +237,9 @@ void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
 
 void Auth::Private::childError(QProcess::ProcessError error)
 {
-    Q_UNUSED(error);
-    Q_EMIT qobject_cast<Auth *>(parent())->error(child->errorString(), ERROR_INTERNAL);
+    Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper process error %1: %2").arg(int(error)).arg(child->errorString()), ERROR_INTERNAL);
+    if (error == QProcess::FailedToStart)
+        Q_EMIT qobject_cast<Auth *>(parent())->finished(HELPER_OTHER_ERROR);
 }
 
 void Auth::Private::requestFinished()

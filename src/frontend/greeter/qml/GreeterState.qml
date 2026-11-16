@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 // Modified by FluffNet LLC, 2026-10-30.
 /*
  *  SPDX-FileCopyrightText: 2026 Oliver Beard <olib141@outlook.com>
@@ -134,6 +135,7 @@ Item {
         running: false
         interval: Math.max(5, PlasmaLogin.Settings.controlsTimeout) * 1000
         onTriggered: {
+            if (PlasmaLogin.Authenticator.failureDetails.length > 0) { restart(); return; }
             if (internal.activeWindow) {
                 greeterState.showPassword = false;
                 timeoutWindow(internal.activeWindow);
@@ -152,6 +154,7 @@ Item {
         running: false
         interval: PlasmaLogin.Settings.screenOffTimeout * 1000
         onTriggered: {
+            if (PlasmaLogin.Authenticator.failureDetails.length > 0) { restart(); return; }
             greeterState.clearPasswords();
             greeterState.screenOffRequested();
         }

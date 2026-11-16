@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 /*
  * SPDX-FileCopyrightText: David Edmundson
  *
@@ -12,6 +13,7 @@
 
 MockGreeterProxy::MockGreeterProxy()
 {
+    m_failureDetails = qEnvironmentVariable("FLLM_TEST_FAILURE");
     qDebug().noquote() << QStringLiteral("Mock backend in use, use password %1 for successful login on any user").arg(s_mockPassword);
 }
 

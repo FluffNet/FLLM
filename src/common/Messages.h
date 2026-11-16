@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 // Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
@@ -27,6 +28,7 @@ enum class GreeterMessages {
     Login,
     KeyboardConfig,
     Lockout,
+    FailureDetails,
 };
 
 enum class DaemonMessages {
@@ -35,6 +37,7 @@ enum class DaemonMessages {
     InformationMessage,
     KeyboardConfig,
     Lockout,
+    FailureDetails,
 };
 
 enum class SessionType {

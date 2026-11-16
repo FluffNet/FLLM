@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 // Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
@@ -81,6 +82,13 @@ void GreeterProxy::requestKeyboardConfig(quint32 serial, const QString &username
     SocketWriter(d->socket) << quint32(GreeterMessages::KeyboardConfig) << serial << username;
 }
 
+void GreeterProxy::dismissFailure()
+{
+    SocketWriter(d->socket) << quint32(GreeterMessages::FailureDetails) << m_failureDetails;
+    m_failureDetails.clear();
+    Q_EMIT failureDetailsChanged();
+}
+
 void GreeterProxy::connected()
 {
     // log connection
@@ -103,6 +111,8 @@ void GreeterProxy::disconnected()
 void GreeterProxy::error()
 {
     qCritical() << "Socket error: " << d->socket->errorString();
+    m_failureDetails = QStringLiteral("Login-manager connection error: %1").arg(d->socket->errorString());
+    Q_EMIT failureDetailsChanged();
 }
 
 void GreeterProxy::readyRead()
@@ -124,6 +134,13 @@ void GreeterProxy::readyRead()
 
             // emit signal
             emit loginSucceeded();
+        } break;
+        case DaemonMessages::FailureDetails: {
+            QString details;
+            input >> details;
+            if (!input.commitTransaction()) return;
+            m_failureDetails = details;
+            Q_EMIT failureDetailsChanged();
         } break;
         case DaemonMessages::LoginFailed: {
             if (!input.commitTransaction()) return;

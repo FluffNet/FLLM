@@ -1,3 +1,5 @@
+// Modified by FluffNet LLC, 2026-11-16.
+#include <QTimer>
 // Modified by FluffNet LLC, 2026-10-30.
 /*
  * SPDX-FileCopyrightText: David Edmundson
@@ -203,7 +205,31 @@ int main(int argc, char *argv[])
     QQuickWindow::setDefaultAlphaBuffer(true);
     PLASMALOGIN::GreeterProxy *authenticator = nullptr;
     if (LoginGreeter::testModeEnabled()) {
-        qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", new MockGreeterProxy);
+        auto *mock = new MockGreeterProxy;
+        qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", mock);
+        if (qEnvironmentVariableIsSet("FLLM_TEST_FAILURE")) {
+            QTimer::singleShot(1500, &app, [mock, &app] {
+                for (auto *window : app.allWindows()) {
+                    auto *view = qobject_cast<QQuickView *>(window);
+                    if (!view || !view->rootObject()) continue;
+                    auto *dialog = view->rootObject()->findChild<QObject *>(QStringLiteral("loginFailureDialog"));
+                    auto *details = view->rootObject()->findChild<QObject *>(QStringLiteral("loginFailureDetails"));
+                    if (!dialog || !details || !dialog->property("visible").toBool()) continue;
+                    if (details->property("text").toString() != mock->m_failureDetails) { app.exit(2); return; }
+                    const auto image = qEnvironmentVariable("FLLM_TEST_FAILURE_IMAGE");
+                    if (!image.isEmpty()) view->grabWindow().save(image);
+                    mock->dismissFailure();
+                    QTimer::singleShot(1000, &app, [dialog, &app] {
+                        const bool closed = !dialog->property("visible").toBool();
+                        qInfo() << "Failure dialog content/dismissal test:" << closed;
+                        app.exit(closed ? 0 : 3);
+                    });
+                    return;
+                }
+                qCritical() << "Failure dialog was not visible";
+                app.exit(4);
+            });
+        }
     } else {
         qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Authenticator", authenticator = new PLASMALOGIN::GreeterProxy);
     }

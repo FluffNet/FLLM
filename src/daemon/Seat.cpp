@@ -1,3 +1,5 @@
+// Modified by FluffNet LLC, 2026-11-16.
+#include "LoginFailure.h"
 // Modified by FluffNet LLC, 2026-10-29.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2014 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
@@ -130,15 +132,16 @@ QString Seat::reusableSessionId(const QString &user) const
     return {};
 }
 
-void Seat::activateSession(const QString &sessionId) const
+QString Seat::activateSession(const QString &sessionId) const
 {
-    if (sessionId.isEmpty()) {
-        return;
-    }
-
     OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
-    manager.UnlockSession(sessionId);
-    manager.ActivateSession(sessionId);
+    auto unlock = manager.UnlockSession(sessionId);
+    unlock.waitForFinished();
+    if (unlock.isError()) return unlock.error().name() + QStringLiteral(": ") + unlock.error().message();
+    auto activate = manager.ActivateSession(sessionId);
+    activate.waitForFinished();
+    if (activate.isError()) return activate.error().name() + QStringLiteral(": ") + activate.error().message();
+    return {};
 }
 
 std::optional<int> Seat::vtForSession(const QString &sessionId) const
@@ -200,6 +203,8 @@ void Seat::setupAutoLogin(Display *display)
         autologinUser = PlasmaLogin::config()->autologinUser();
         autologinSession = PlasmaLogin::config()->autologinSession();
     }
+    // Retained failure requires an explicit user attempt, never another autologin.
+    if (!LoginFailure::call(4, m_name).isEmpty()) autologinUser.clear();
     display->setAutoLogin(autologinUser, autologinSession);
 }
 

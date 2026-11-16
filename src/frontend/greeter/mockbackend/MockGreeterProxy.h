@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 /*
  * SPDX-FileCopyrightText: David Edmundson
  *
@@ -12,12 +13,16 @@
 class MockGreeterProxy : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QString failureDetails MEMBER m_failureDetails NOTIFY failureDetailsChanged)
 public:
+    QString m_failureDetails;
+    Q_INVOKABLE void dismissFailure() { m_failureDetails.clear(); Q_EMIT failureDetailsChanged(); }
     MockGreeterProxy();
 public Q_SLOTS:
     void login(const QString &user, const QString &password, const PLASMALOGIN::SessionType sessionType, const QString &sessionFileName) const;
 
 Q_SIGNALS:
+    void failureDetailsChanged();
     void informationMessage(const QString &message);
 
     void socketDisconnected();

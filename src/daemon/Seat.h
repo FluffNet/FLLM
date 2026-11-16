@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
  *
@@ -39,7 +40,7 @@ public:
     bool tryLockFirstLogin();
     VirtualTerminal::Terminal availableVt() const;
     QString reusableSessionId(const QString &user) const;
-    void activateSession(const QString &sessionId) const;
+    QString activateSession(const QString &sessionId) const;
     std::optional<int> vtForSession(const QString &sessionId) const;
 
 private slots:
