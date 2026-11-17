@@ -180,3 +180,59 @@ msgstr "Račun je zaključan. Obratite se administratoru da ga otključa."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Račun je zaključan. Pokušajte ponovo za %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Prijava se nije mogla dovršiti"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Zatvorite ovaj dijalog i pokušajte ponovo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Greška"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Zatvori"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Autentifikacija ili provjera računa nije uspjela."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Sesija radne površine nije se pokrenula ili je neočekivano završila."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Pomoćnik za prijavu naišao je na unutrašnju ili sistemsku grešku."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Pomoćnik za prijavu nije mogao preuzeti kontrolu nad virtuelnim terminalom."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Pomoćnik za prijavu vratio je nepoznat izlazni kod."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Proces radne površine srušio se ili je prekinut signalom."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Program za pokretanje radne površine prijavio je grešku."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Izvorni detalji greške"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Upravitelj prijave prijavio je grešku."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Nema dodatnih detalja greške."

@@ -203,3 +203,59 @@ msgstr "Hesap kilitli. Kilidi açmak için yöneticinize başvurun."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Hesap kilitli. %1 sonra yeniden deneyin"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Oturum açma tamamlanamadı"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Bu iletişim kutusunu kapatıp yeniden deneyin."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Hata"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Kapat"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Kimlik doğrulama veya hesap denetimi başarısız oldu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Masaüstü oturumu başlayamadı veya beklenmedik biçimde sonlandı."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Oturum açma yardımcısı bir iç hata veya sistem hatasıyla karşılaştı."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Oturum açma yardımcısı sanal uçbirimin denetimini alamadı."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Oturum açma yardımcısı bilinmeyen bir çıkış kodu döndürdü."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Masaüstü süreci çöktü veya bir sinyalle sonlandırıldı."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Masaüstü başlatma programı bir hata bildirdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Özgün hata ayrıntıları"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Oturum açma yöneticisi bir hata bildirdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Ek hata ayrıntısı yok."

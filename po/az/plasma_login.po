@@ -203,3 +203,59 @@ msgstr "Hesab kilidlənib. Kilidi açmaq üçün inzibatçı ilə əlaqə saxlay
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Hesab kilidlənib. %1 sonra yenidən cəhd edin"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Giriş tamamlana bilmədi"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Bu dialoqu bağlayıb yenidən cəhd edin."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Xəta"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Bağla"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Kimlik və ya hesab yoxlaması uğursuz oldu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "İş masası seansı başlaya bilmədi və ya gözlənilmədən bitdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Giriş köməkçisi daxili və ya sistem xətası ilə qarşılaşdı."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Giriş köməkçisi virtual terminalı idarə edə bilmədi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Giriş köməkçisi naməlum çıxış kodu qaytardı."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "İş masası prosesi çökdü və ya siqnalla dayandırıldı."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "İş masasını başlatma proqramı xəta bildirdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Xətanın ilkin təfərrüatları"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Giriş meneceri xəta bildirdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Əlavə xəta təfərrüatları yoxdur."

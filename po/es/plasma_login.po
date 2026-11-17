@@ -205,3 +205,59 @@ msgstr "Cuenta bloqueada. Contacta con el administrador para desbloquearla."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Cuenta bloqueada. Inténtalo de nuevo dentro de %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "No se pudo completar el inicio de sesión"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Cierre este diálogo e inténtelo de nuevo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Error"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Cerrar"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Falló la autenticación o la validación de la cuenta."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "La sesión de escritorio no pudo iniciarse o terminó inesperadamente."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "El asistente de inicio de sesión encontró un error interno o del sistema."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "El asistente de inicio de sesión no pudo tomar el control del terminal virtual."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "El asistente de inicio de sesión devolvió un código de salida desconocido."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "El proceso del escritorio falló o fue terminado por una señal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "El programa de inicio del escritorio informó de un error."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Detalles originales del error"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "El gestor de inicio de sesión informó de un error."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "No hay más detalles disponibles sobre el error."

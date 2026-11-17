@@ -180,3 +180,59 @@ msgstr "ଖାତା ଲକ୍ ହୋଇଛି। ଅନଲକ୍ କରିବ�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ଖାତା ଲକ୍ ହୋଇଛି। %1 ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ଲଗଇନ୍ ସମ୍ପୂର୍ଣ୍ଣ ହୋଇପାରିଲା ନାହିଁ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ଏହି ସଂଳାପ ବନ୍ଦ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "ତ୍ରୁଟି"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "ବନ୍ଦ କରନ୍ତୁ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "ପ୍ରମାଣୀକରଣ କିମ୍ବା ଖାତା ଯାଞ୍ଚ ବିଫଳ ହେଲା।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ଡେସ୍କଟପ୍ ଅଧିବେଶନ ଆରମ୍ଭ ହେଲା ନାହିଁ କିମ୍ବା ଅପ୍ରତ୍ୟାଶିତ ଭାବେ ଶେଷ ହେଲା।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ଲଗଇନ୍ ସହାୟକରେ ଆଭ୍ୟନ୍ତରୀଣ କିମ୍ବା ସିଷ୍ଟମ୍ ତ୍ରୁଟି ଘଟିଲା।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ଲଗଇନ୍ ସହାୟକ ଭର୍ଚୁଆଲ୍ ଟର୍ମିନାଲ୍‌ର ନିୟନ୍ତ୍ରଣ ନେଇପାରିଲା ନାହିଁ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ଲଗଇନ୍ ସହାୟକ ଅଜଣା ପ୍ରସ୍ଥାନ କୋଡ୍ ଫେରାଇଲା।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ଡେସ୍କଟପ୍ ପ୍ରକ୍ରିୟା କ୍ରାଶ୍ ହେଲା କିମ୍ବା ସଙ୍କେତ ଦ୍ୱାରା ବନ୍ଦ ହେଲା।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ଡେସ୍କଟପ୍ ଆରମ୍ଭ ପ୍ରୋଗ୍ରାମ୍ ତ୍ରୁଟି ଜଣାଇଲା।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "ତ୍ରୁଟିର ମୂଳ ବିବରଣୀ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ଲଗଇନ୍ ପରିଚାଳକ ତ୍ରୁଟି ଜଣାଇଲା।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "ଅତିରିକ୍ତ ତ୍ରୁଟି ବିବରଣୀ ଉପଲବ୍ଧ ନାହିଁ।"

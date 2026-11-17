@@ -180,3 +180,59 @@ msgstr "অ্যাকাউন্ট লক করা আছে। আনল�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "অ্যাকাউন্ট লক করা আছে। %1 পরে আবার চেষ্টা করুন"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "লগইন সম্পূর্ণ করা যায়নি"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "এই সংলাপ বন্ধ করে আবার চেষ্টা করুন।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "ত্রুটি"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "প্রমাণীকরণ বা অ্যাকাউন্ট যাচাই ব্যর্থ হয়েছে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ডেস্কটপ সেশন শুরু হয়নি বা অপ্রত্যাশিতভাবে শেষ হয়েছে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "লগইন সহায়ক অভ্যন্তরীণ বা সিস্টেম ত্রুটির সম্মুখীন হয়েছে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "লগইন সহায়ক ভার্চুয়াল টার্মিনালের নিয়ন্ত্রণ নিতে পারেনি।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "লগইন সহায়ক অজানা প্রস্থান কোড ফেরত দিয়েছে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ডেস্কটপ প্রক্রিয়া ক্র্যাশ করেছে বা সংকেত দিয়ে বন্ধ করা হয়েছে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ডেস্কটপ শুরুর প্রোগ্রাম একটি ত্রুটি জানিয়েছে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "ত্রুটির মূল বিবরণ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "লগইন ব্যবস্থাপক একটি ত্রুটি জানিয়েছে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "ত্রুটির অতিরিক্ত বিবরণ নেই।"

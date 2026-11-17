@@ -179,3 +179,59 @@ msgstr "Mae'r cyfrif wedi'i gloi. Cysylltwch â'ch gweinyddwr i'w ddatgloi."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Mae'r cyfrif wedi'i gloi. Rhowch gynnig arall arni ymhen %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Nid oedd modd cwblhau'r mewngofnodi"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Caewch y deialog hwn a cheisiwch eto."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Gwall"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Cau"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Methodd dilysu neu wirio'r cyfrif."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Ni ddechreuodd sesiwn y bwrdd gwaith neu daeth i ben yn annisgwyl."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Daeth y cynorthwyydd mewngofnodi ar draws gwall mewnol neu system."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Ni allai'r cynorthwyydd mewngofnodi reoli'r derfynell rithwir."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Dychwelodd y cynorthwyydd mewngofnodi god ymadael anhysbys."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Chwalodd proses y bwrdd gwaith neu fe'i terfynwyd gan signal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Adroddodd rhaglen gychwyn y bwrdd gwaith wall."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Manylion gwreiddiol y gwall"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Adroddodd y rheolwr mewngofnodi wall."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Nid oes manylion gwall ychwanegol ar gael."

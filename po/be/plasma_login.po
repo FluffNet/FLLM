@@ -180,3 +180,59 @@ msgstr "Уліковы запіс заблакаваны. Звярніцеся �
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Уліковы запіс заблакаваны. Паўтарыце спробу праз %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Не ўдалося завяршыць уваход"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Закрыйце гэта акно і паспрабуйце зноў."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Памылка"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Закрыць"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Памылка аўтэнтыфікацыі або праверкі ўліковага запісу."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Сеанс працоўнага стала не запусціўся або нечакана завяршыўся."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Дапаможны працэс уваходу выявіў унутраную або сістэмную памылку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Дапаможны працэс уваходу не змог атрымаць кіраванне віртуальным тэрміналам."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Дапаможны працэс уваходу вярнуў невядомы код завяршэння."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Працэс працоўнага стала аварыйна завяршыўся або быў спынены сігналам."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Праграма запуску працоўнага стала паведаміла пра памылку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Зыходныя звесткі пра памылку"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Дыспетчар уваходу паведаміў пра памылку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Дадатковыя звесткі пра памылку адсутнічаюць."

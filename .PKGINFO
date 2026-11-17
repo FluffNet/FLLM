@@ -2,7 +2,7 @@
 pkgname = flufflinux-login-manager
 pkgbase = flufflinux-login-manager
 xdata = pkgtype=pkg
-pkgver = 2026.11-4
+pkgver = 2026.11-5
 pkgdesc = Fluff Linux Login Manager
 url = https://github.com/FluffNet/FLLM
 builddate = 0
@@ -46,6 +46,7 @@ depend = layer-shell-qt>=6.7.90
 depend = plasma-workspace>=6.7.90
 depend = libkscreen>=6.7.90
 depend = breeze
+depend = qqc2-breeze-style
 depend = pam
 depend = pambase
 depend = libxau
@@ -70,3 +71,4 @@ makedepend = pkgconf
 makedepend = qt6-tools>=6.11.0
 makedepend = qt6-shadertools>=6.11.0
 makedepend = wayland-protocols>=1.19
+makedepend = rust

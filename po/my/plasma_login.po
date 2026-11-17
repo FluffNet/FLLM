@@ -180,3 +180,59 @@ msgstr "အကောင့်ကို လော့ခ်ချထားသည�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "အကောင့်ကို လော့ခ်ချထားသည်။ %1 ကြာပြီးနောက် ထပ်မံကြိုးစားပါ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ဝင်ရောက်ခြင်းကို မပြီးစီးနိုင်ပါ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ဤဒိုင်ယာလော့ကိုပိတ်ပြီး ထပ်မံကြိုးစားပါ။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "အမှား"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "ပိတ်ရန်"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "အထောက်အထား သို့မဟုတ် အကောင့်စစ်ဆေးခြင်း မအောင်မြင်ပါ။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ဒက်စ်တော့ဆက်ရှင် မစတင်နိုင်ပါ သို့မဟုတ် မမျှော်လင့်ဘဲ ပြီးဆုံးသွားသည်။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ဝင်ရောက်မှုအကူတွင် အတွင်းပိုင်း သို့မဟုတ် စနစ်အမှား ဖြစ်ပွားခဲ့သည်။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ဝင်ရောက်မှုအကူသည် အတုအယောင်တာမီနယ်ကို မထိန်းချုပ်နိုင်ပါ။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ဝင်ရောက်မှုအကူက မသိသော ထွက်ခွာကုဒ်ကို ပြန်ပေးခဲ့သည်။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ဒက်စ်တော့လုပ်ငန်းစဉ် ပျက်သွားသည် သို့မဟုတ် အချက်ပြဖြင့် ရပ်ဆိုင်းခံရသည်။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ဒက်စ်တော့စတင်ပရိုဂရမ်က အမှားတင်ပြခဲ့သည်။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "မူရင်းအမှားအသေးစိတ်"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ဝင်ရောက်မှုမန်နေဂျာက အမှားတင်ပြခဲ့သည်။"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "နောက်ထပ်အမှားအသေးစိတ် မရှိပါ။"

@@ -180,3 +180,59 @@ msgstr "Herregni cufameera. Bansiisuuf bulchaa keessan qunnamaa."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Herregni cufameera. %1 booda irra deebi'aa yaalaa"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Seenuu xumuruu hin dandeenye"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Foddaa kana cufiitii irra deebi'ii yaali."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Dogoggora"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Cufi"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Mirkaneessuun ykn sakatta'iinsi herregaa hin milkoofne."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Walgahiin minjaalaa hin jalqabamne ykn osoo hin eegamin xumurame."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Gargaaraan seensaa dogoggora keessaa ykn sirnaa qunname."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Gargaaraan seensaa tarminaalii namtolchee to'achuu hin dandeenye."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Gargaaraan seensaa koodii bahumsaa hin beekamne deebise."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Adeemsi minjaalaa kufe ykn mallattoodhaan dhaabbate."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Sagantaan jalqabsiisaa minjaalaa dogoggora gabaase."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Bal'ina dogoggoraa jalqabaa"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Bulchaan seensaa dogoggora gabaase."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Bal'inni dogoggoraa dabalataa hin jiru."

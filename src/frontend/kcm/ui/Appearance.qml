@@ -27,98 +27,127 @@ Kirigami.Page {
 
     padding: 6  // Layout_ChildMarginWidth from Breeze
 
-    ColumnLayout {
+    QQC2.ScrollView {
         anchors.fill: parent
-        spacing: Kirigami.Units.smallSpacing
+        clip: true
+        contentWidth: availableWidth
 
-        Kirigami.FormLayout {
-            id: parentLayout // Don't change needed for correct alignment with wallpaper config
+        Flickable {
+            id: appearanceScroll
+            contentWidth: width
+            contentHeight: appearanceContent.implicitHeight
+            flickableDirection: Flickable.VerticalFlick
+            boundsBehavior: Flickable.StopAtBounds
 
-            QQC2.CheckBox {
-                Kirigami.FormData.label: i18n("Clock")
-                text: i18n("Show clock")
+            // The desktop ScrollView already supplies Kirigami wheel handling.
 
-                checked: kcm.settings.showClock
-                onToggled: kcm.settings.showClock = checked
+            ColumnLayout {
+                id: appearanceContent
+                width: appearanceScroll.width
+                spacing: Kirigami.Units.smallSpacing
 
-                KCM.SettingStateBinding {
-                    configObject: kcm.settings
-                    settingName: "ShowClock"
+                Kirigami.FormLayout {
+                    id: parentLayout // Don't change needed for correct alignment with wallpaper config
+
+                    QQC2.CheckBox {
+                        Kirigami.FormData.label: i18n("Clock")
+                        text: i18n("Show clock")
+
+                        checked: kcm.settings.showClock
+                        onToggled: kcm.settings.showClock = checked
+
+                        KCM.SettingStateBinding {
+                            configObject: kcm.settings
+                            settingName: "ShowClock"
+                        }
+                    }
+
+                    QQC2.ComboBox {
+                        Kirigami.FormData.label: i18n("Time format:")
+                        model: [
+                            {
+                                label: i18n("Follow user's time locale"),
+                                value: "locale"
+                            },
+                            {
+                                label: i18n("24-hour"),
+                                value: "24h"
+                            },
+                            {
+                                label: i18n("12-hour"),
+                                value: "12h"
+                            }
+                        ]
+                        textRole: "label"
+                        valueRole: "value"
+                        currentIndex: Math.max(0, model.findIndex(option => option.value === kcm.settings.clockFormat))
+                        onActivated: kcm.settings.clockFormat = currentValue
+                        KCM.SettingStateBinding {
+                            configObject: kcm.settings
+                            settingName: "ClockFormat"
+                        }
+                    }
+
+                    QQC2.SpinBox {
+                        Kirigami.FormData.label: i18n("Hide controls after (seconds):")
+                        from: 5
+                        to: 3600
+                        editable: true
+                        value: kcm.settings.controlsTimeout
+                        onValueModified: kcm.settings.controlsTimeout = value
+                        KCM.SettingStateBinding {
+                            configObject: kcm.settings
+                            settingName: "ControlsTimeout"
+                        }
+                    }
+
+                    QQC2.SpinBox {
+                        Kirigami.FormData.label: i18n("Turn off displays after controls hide (seconds, 0 to disable):")
+                        from: 0
+                        to: 3600
+                        editable: true
+                        value: kcm.settings.screenOffTimeout
+                        onValueModified: kcm.settings.screenOffTimeout = value
+                        KCM.SettingStateBinding {
+                            configObject: kcm.settings
+                            settingName: "ScreenOffTimeout"
+                        }
+                    }
+
+                    Item {
+                        Kirigami.FormData.isSection: true
+                    }
+
+                    QQC2.ComboBox {
+                        Kirigami.FormData.label: i18n("Wallpaper type:")
+                        model: kcm.availableWallpaperPlugins()
+                        textRole: "name"
+                        valueRole: "id"
+                        currentIndex: model.findIndex(wallpaper => wallpaper["id"] === kcm.settings.wallpaperPluginId)
+                        displayText: model[currentIndex]["name"]
+
+                        onActivated: {
+                            kcm.settings.wallpaperPluginId = model[index]["id"];
+                        }
+
+                        KCM.SettingStateBinding {
+                            configObject: kcm.settings
+                            settingName: "WallpaperPluginId"
+                        }
+                    }
+                }
+
+                WallpaperConfig {
+                    // Keep the plugin's gallery usable when the form grows in narrow
+                    // windows or with long translations. The outer page can scroll.
+                    Layout.minimumHeight: implicitHeight
+                    sourceFile: kcm.wallpaperConfigFile
+                    onConfigurationChanged: kcm.updateState()
+                    onConfigurationForceChanged: kcm.forceUpdateState()
+                    // Cancel out page margins so it touches the edges
+                    Layout.margins: -appearanceRoot.padding
                 }
             }
-
-            QQC2.ComboBox {
-                Kirigami.FormData.label: i18n("Time format:")
-                model: [
-                    { label: i18n("Follow user's time locale"), value: "locale" },
-                    { label: i18n("24-hour"), value: "24h" },
-                    { label: i18n("12-hour"), value: "12h" }
-                ]
-                textRole: "label"
-                valueRole: "value"
-                currentIndex: Math.max(0, model.findIndex(option => option.value === kcm.settings.clockFormat))
-                onActivated: kcm.settings.clockFormat = currentValue
-                KCM.SettingStateBinding {
-                    configObject: kcm.settings
-                    settingName: "ClockFormat"
-                }
-            }
-
-            QQC2.SpinBox {
-                Kirigami.FormData.label: i18n("Hide controls after (seconds):")
-                from: 5
-                to: 3600
-                editable: true
-                value: kcm.settings.controlsTimeout
-                onValueModified: kcm.settings.controlsTimeout = value
-                KCM.SettingStateBinding {
-                    configObject: kcm.settings
-                    settingName: "ControlsTimeout"
-                }
-            }
-
-            QQC2.SpinBox {
-                Kirigami.FormData.label: i18n("Turn off displays after controls hide (seconds, 0 to disable):")
-                from: 0
-                to: 3600
-                editable: true
-                value: kcm.settings.screenOffTimeout
-                onValueModified: kcm.settings.screenOffTimeout = value
-                KCM.SettingStateBinding {
-                    configObject: kcm.settings
-                    settingName: "ScreenOffTimeout"
-                }
-            }
-
-            Item {
-                Kirigami.FormData.isSection: true
-            }
-
-            QQC2.ComboBox {
-                Kirigami.FormData.label: i18n("Wallpaper type:")
-                model: kcm.availableWallpaperPlugins()
-                textRole: "name"
-                valueRole: "id"
-                currentIndex: model.findIndex(wallpaper => wallpaper["id"] === kcm.settings.wallpaperPluginId)
-                displayText: model[currentIndex]["name"]
-
-                onActivated: {
-                    kcm.settings.wallpaperPluginId = model[index]["id"]
-                }
-
-                KCM.SettingStateBinding {
-                    configObject: kcm.settings
-                    settingName: "WallpaperPluginId"
-                }
-            }
-        }
-
-        WallpaperConfig {
-            sourceFile: kcm.wallpaperConfigFile
-            onConfigurationChanged: kcm.updateState()
-            onConfigurationForceChanged: kcm.forceUpdateState()
-            // Cancel out page margins so it touches the edges
-            Layout.margins: -appearanceRoot.padding
         }
     }
 }

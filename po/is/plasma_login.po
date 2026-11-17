@@ -203,3 +203,59 @@ msgstr "Aðgangurinn er læstur. Hafðu samband við kerfisstjóra til að opna 
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Aðgangurinn er læstur. Reyndu aftur eftir %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Ekki tókst að ljúka innskráningu"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Lokaðu þessum glugga og reyndu aftur."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Villa"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Loka"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Auðkenning eða staðfesting aðgangs mistókst."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Skjáborðssetan ræstist ekki eða lauk óvænt."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Innskráningarhjálpin rakst á innri villu eða kerfisvillu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Innskráningarhjálpin gat ekki tekið stjórn á sýndarútstöðinni."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Innskráningarhjálpin skilaði óþekktum lokakóða."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Skjáborðsferlið hrundi eða var stöðvað með merki."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Ræsiforrit skjáborðsins tilkynnti villu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Upprunalegar villuupplýsingar"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Innskráningarstjórinn tilkynnti villu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Engar frekari villuupplýsingar eru tiltækar."

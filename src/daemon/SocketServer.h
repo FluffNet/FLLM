@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
@@ -39,6 +40,8 @@ public:
     void stop();
 
     QString socketAddress() const;
+    QString failureSeat;
+    void publishFailure();
 
 private slots:
     void newConnection();

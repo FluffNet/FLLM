@@ -180,3 +180,59 @@ msgstr "Yupay wichqasqa kachkan. Kicharinanpaq kamachiqwan rimay."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Yupay wichqasqa kachkan. %1 qhipaman musuqmanta ruway"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Yaykuyta mana tukuchikurqanchu"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Kay rimayta wisq'ay hinaspa wakmanta ruray."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Pantay"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Wisq'ay"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Riqsichikuy utaq yupay qhawariy mana allinchu karqan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Hamp'ara llamk'ayqa mana qallarirqanchu utaq mana suyasqa tukukurqan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Yaykuy yanapaq ukhupi utaq sistemapi pantaywan tarinakukurqan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Yaykuy yanapaq mana virtual terminalta kamachiyta atirqanchu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Yaykuy yanapaq mana riqsisqa lluqsiy codigota kutichirqan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Hamp'ara proceso pantarqan utaq señalwan sayachisqa karqan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Hamp'ara qallariy programa pantayta willarqan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Pantaypa qallariy willakuyninkuna"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Yaykuy kamachiq pantayta willarqan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Mana huk pantay willakuykunachu kan."

@@ -36,6 +36,7 @@ ecm_target_qml_sources(plasma-login-greeter
     qml/GreeterForeground.qml
     qml/LoginScreen.qml
     qml/UserClock.qml
+    qml/FailurePresentation.qml
     qml/Main.qml
     qml/Login.qml
     qml/ProfileDelegate.qml

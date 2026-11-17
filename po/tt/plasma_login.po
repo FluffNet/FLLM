@@ -180,3 +180,59 @@ msgstr "Хисап язмасы бикләнгән. Ачу өчен админи
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Хисап язмасы бикләнгән. %1 узгач кабатлап карагыз"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Керүне тәмамлап булмады"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Бу тәрәзәне ябыгыз һәм кабатлап карагыз."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Хата"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Ябу"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Шәхесне яки хисап язмасын тикшерү уңышсыз булды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Эш өстәле сеансы башланмады яки көтмәгәндә тәмамланды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Керү ярдәмчесендә эчке яки система хатасы килеп чыкты."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Керү ярдәмчесе виртуаль терминал белән идарә итә алмады."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Керү ярдәмчесе билгесез чыгу кодын кайтарды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Эш өстәле процессы җимерелде яки сигнал белән туктатылды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Эш өстәлен башлау программасы хата турында хәбәр итте."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Хатаның башлангыч мәгълүматлары"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Керү идарәчесе хата турында хәбәр итте."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Хата турында өстәмә мәгълүмат юк."

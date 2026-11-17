@@ -203,3 +203,59 @@ msgstr "Cont blocat. Contactați administratorul pentru deblocare."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Cont blocat. Încercați din nou peste %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Autentificarea nu a putut fi finalizată"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Închideți acest dialog și încercați din nou."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Eroare"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Închide"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Autentificarea sau validarea contului a eșuat."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Sesiunea de birou nu a pornit sau s-a încheiat neașteptat."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Asistentul de autentificare a întâmpinat o eroare internă sau de sistem."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Asistentul de autentificare nu a putut prelua controlul terminalului virtual."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Asistentul de autentificare a returnat un cod de ieșire necunoscut."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Procesul biroului s-a prăbușit sau a fost terminat printr-un semnal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Programul de pornire a biroului a raportat o eroare."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Detalii originale ale erorii"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Gestionarul de autentificare a raportat o eroare."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Nu sunt disponibile detalii suplimentare despre eroare."

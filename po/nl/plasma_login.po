@@ -203,3 +203,59 @@ msgstr "Account vergrendeld. Neem contact op met de beheerder om het te ontgrend
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Account vergrendeld. Probeer het over %1 opnieuw"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Aanmelden kon niet worden voltooid"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Sluit dit dialoogvenster en probeer het opnieuw."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Fout"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Sluiten"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Authenticatie of accountcontrole is mislukt."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "De bureaubladsessie kon niet starten of eindigde onverwacht."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "De aanmeldhulp heeft een interne fout of systeemfout aangetroffen."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "De aanmeldhulp kon de virtuele terminal niet overnemen."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "De aanmeldhulp gaf een onbekende afsluitcode terug."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Het bureaubladproces is gecrasht of door een signaal beëindigd."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Het opstartprogramma van het bureaublad heeft een fout gemeld."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Oorspronkelijke foutdetails"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "De aanmeldbeheerder heeft een fout gemeld."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Er zijn geen aanvullende foutdetails beschikbaar."

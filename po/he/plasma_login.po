@@ -200,3 +200,59 @@ msgstr "החשבון נעול. יש לפנות למנהל המערכת כדי ל
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "החשבון נעול. אפשר לנסות שוב בעוד %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "לא ניתן היה להשלים את הכניסה"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "אפשר לסגור את החלונית ולנסות שוב."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "שגיאה"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "סגירה"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "האימות או בדיקת החשבון נכשלו."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "הפעלת שולחן העבודה לא התחילה או הסתיימה באופן בלתי צפוי."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "בתהליך העזר לכניסה אירעה שגיאה פנימית או שגיאת מערכת."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "תהליך העזר לכניסה לא הצליח לקבל שליטה במסוף הווירטואלי."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "תהליך העזר לכניסה החזיר קוד יציאה לא מוכר."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "תהליך שולחן העבודה קרס או הופסק באמצעות אות."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "תוכנית ההפעלה של שולחן העבודה דיווחה על שגיאה."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "פרטי השגיאה המקוריים"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "מנהל הכניסה דיווח על שגיאה."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "אין פרטים נוספים על השגיאה."

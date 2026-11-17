@@ -1,3 +1,5 @@
+// Modified by FluffNet LLC, 2026-11-16.
+#include "LoginFailure.h"
 // Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2015 Pier Luigi Fiorini <pierluigi.fiorini@gmail.com>
@@ -66,6 +68,7 @@ bool SocketServer::start(const QString &displayName)
     if (!m_server->listen(socketName)) {
         // log message
         qCritical() << "Failed to start socket server.";
+        LoginFailure::call(2, failureSeat, QStringLiteral("Login-manager socket could not be opened: %1").arg(m_server->errorString()));
 
         // return fail
         return false;
@@ -137,6 +140,14 @@ void SocketServer::readyRead()
 
             // emit signal
             emit connected();
+            SocketWriter(socket) << quint32(DaemonMessages::FailureDetails) << LoginFailure::call(4, failureSeat);
+        } break;
+        case GreeterMessages::FailureDetails: {
+            QString acknowledged;
+            input >> acknowledged;
+            if (!input.commitTransaction()) return;
+            LoginFailure::call(5, failureSeat, acknowledged);
+            publishFailure();
         } break;
         case GreeterMessages::Login: {
             // log message
@@ -172,6 +183,16 @@ void SocketServer::readyRead()
             qWarning() << "Unknown message" << message;
         }
         }
+    }
+}
+
+void SocketServer::publishFailure()
+{
+    const auto details = LoginFailure::call(4, failureSeat);
+    const auto sockets = m_server ? m_server->findChildren<QLocalSocket *>() : QList<QLocalSocket *>();
+    for (auto *socket : sockets) {
+        if (socket->state() == QLocalSocket::ConnectedState)
+            SocketWriter(socket) << quint32(DaemonMessages::FailureDetails) << details;
     }
 }
 

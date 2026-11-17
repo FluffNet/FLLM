@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 // Modified by FluffNet LLC, 2026-10-30.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
@@ -32,6 +33,7 @@ class GreeterProxyPrivate;
 class GreeterProxy : public QObject
 {
     Q_OBJECT
+    Q_PROPERTY(QString failureDetails READ failureDetails NOTIFY failureDetailsChanged)
     Q_DISABLE_COPY(GreeterProxy)
 
 public:
@@ -39,9 +41,11 @@ public:
     ~GreeterProxy();
 
     bool isConnected() const;
+    QString failureDetails() const { return m_failureDetails; }
     void setSessionModel(SessionModel *model);
 
 public slots:
+    void dismissFailure();
     void requestLockout(quint32 serial, const QString &username);
     void requestKeyboardConfig(quint32 serial, const QString &username);
     void login(const QString &user, const QString &password, const PLASMALOGIN::SessionType sessionType, const QString &sessionFileName) const;
@@ -53,6 +57,7 @@ private slots:
     void error();
 
 signals:
+    void failureDetailsChanged();
     void lockoutReceived(quint32 serial, qint64 remaining);
     void keyboardConfigReceived(quint32 serial, const QString &settings);
     void daemonConnected();
@@ -64,6 +69,7 @@ signals:
 
 private:
     GreeterProxyPrivate *d{nullptr};
+    QString m_failureDetails;
 };
 }
 

@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 // Modified by FluffNet LLC, 2026-10-29.
 /*
     SPDX-FileCopyrightText: 2019 Aleix Pol Gonzalez <aleixpol@kde.org>
@@ -50,6 +51,8 @@
 #include "debug.h"
 #include "klookandfeelmanager.h"
 #include "lookandfeelsettings.h"
+
+extern "C" bool fllm_greeter_lifecycle(bool start);
 
 using namespace Qt::StringLiterals;
 
@@ -482,50 +485,11 @@ int main(int argc, char **argv)
         return 1;
     };
 
-    {
-        auto msg = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.systemd1"),
-                                                  QStringLiteral("/org/freedesktop/systemd1"),
-                                                  QStringLiteral("org.freedesktop.systemd1.Manager"),
-                                                  QStringLiteral("StartUnit"));
-        msg << QStringLiteral("plasma-login-wayland.target") << QStringLiteral("fail");
-        QDBusReply<QDBusObjectPath> reply = QDBusConnection::sessionBus().call(msg);
-        if (!reply.isValid()) {
-            qWarning() << "Could not start systemd managed Plasma session:" << reply.error().name() << reply.error().message();
-        }
+    if (!fllm_greeter_lifecycle(true)) {
+        return 1;
     }
 
-    // stopped by the sigterm handler
+    // Stopped by the signal handler. Rust waits for the actual stop jobs.
     app.exec();
-
-    qDebug() << "stopping";
-
-    {
-        auto msg = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.systemd1"),
-                                                  QStringLiteral("/org/freedesktop/systemd1"),
-                                                  QStringLiteral("org.freedesktop.systemd1.Manager"),
-                                                  QStringLiteral("StopUnit"));
-        msg << QStringLiteral("plasma-login-wayland.target") << QStringLiteral("fail");
-        QDBusReply<QDBusObjectPath> reply = QDBusConnection::sessionBus().call(msg);
-        if (!reply.isValid()) {
-            qWarning() << "Could not stop systemd managed Plasma session:" << reply.error().name() << reply.error().message();
-        }
-    }
-
-    qDebug() << "final cleanup";
-
-    // systemd returns when the call is made, but not all jobs are torn down
-    // this waits until kwin is definitely gone too, which helps logind
-    {
-        auto msg = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.systemd1"),
-                                                  QStringLiteral("/org/freedesktop/systemd1"),
-                                                  QStringLiteral("org.freedesktop.systemd1.Manager"),
-                                                  QStringLiteral("StopUnit"));
-        msg << QStringLiteral("plasma-login-kwin_wayland.service") << QStringLiteral("fail");
-        QDBusReply<QDBusObjectPath> reply = QDBusConnection::sessionBus().call(msg);
-        if (!reply.isValid()) {
-            qWarning() << "Could not close up systemd managed Plasma session:" << reply.error().name() << reply.error().message();
-        }
-    }
-
-    return 0;
+    return fllm_greeter_lifecycle(false) ? 0 : 1;
 }

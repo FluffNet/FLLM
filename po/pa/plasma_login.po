@@ -203,3 +203,59 @@ msgstr "ਖਾਤਾ ਲੌਕ ਹੈ। ਇਸ ਨੂੰ ਅਨਲੌਕ ਕਰ
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ਖਾਤਾ ਲੌਕ ਹੈ। %1 ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ਲਾਗਇਨ ਪੂਰਾ ਨਹੀਂ ਹੋ ਸਕਿਆ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ਇਹ ਡਾਈਲਾਗ ਬੰਦ ਕਰੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "ਗਲਤੀ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "ਬੰਦ ਕਰੋ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "ਪਰਮਾਣੀਕਰਨ ਜਾਂ ਖਾਤੇ ਦੀ ਜਾਂਚ ਅਸਫਲ ਹੋਈ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ਡੈਸਕਟਾਪ ਸ਼ੈਸ਼ਨ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ ਜਾਂ ਅਚਾਨਕ ਖਤਮ ਹੋ ਗਿਆ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ਲਾਗਇਨ ਸਹਾਇਕ ਨੂੰ ਅੰਦਰੂਨੀ ਜਾਂ ਸਿਸਟਮ ਗਲਤੀ ਮਿਲੀ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ਲਾਗਇਨ ਸਹਾਇਕ ਵਰਚੁਅਲ ਟਰਮੀਨਲ ਦਾ ਕੰਟਰੋਲ ਨਹੀਂ ਲੈ ਸਕਿਆ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ਲਾਗਇਨ ਸਹਾਇਕ ਨੇ ਅਣਜਾਣ ਨਿਕਾਸ ਕੋਡ ਵਾਪਸ ਕੀਤਾ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ਡੈਸਕਟਾਪ ਕਾਰਵਾਈ ਕਰੈਸ਼ ਹੋ ਗਈ ਜਾਂ ਸਿਗਨਲ ਨਾਲ ਖਤਮ ਕੀਤੀ ਗਈ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ਡੈਸਕਟਾਪ ਸ਼ੁਰੂ ਕਰਨ ਵਾਲੇ ਪ੍ਰੋਗਰਾਮ ਨੇ ਗਲਤੀ ਦੱਸੀ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "ਗਲਤੀ ਦੇ ਅਸਲ ਵੇਰਵੇ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ਲਾਗਇਨ ਮੈਨੇਜਰ ਨੇ ਗਲਤੀ ਦੱਸੀ।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "ਗਲਤੀ ਦੇ ਹੋਰ ਵੇਰਵੇ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।"

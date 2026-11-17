@@ -202,3 +202,59 @@ msgstr "الحساب مقفل. اتصل بالمسؤول لفتح القفل."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "الحساب مقفل. أعد المحاولة بعد %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "تعذر إكمال تسجيل الدخول"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "أغلق هذا الحوار وحاول مجددًا."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "خطأ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "إغلاق"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "فشلت المصادقة أو التحقق من الحساب."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "تعذر بدء جلسة سطح المكتب أو انتهت بشكل غير متوقع."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "واجه مساعد تسجيل الدخول خطأ داخليًا أو خطأ في النظام."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "تعذر على مساعد تسجيل الدخول التحكم في الطرفية الافتراضية."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "أعاد مساعد تسجيل الدخول رمز خروج غير معروف."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "تعطلت عملية سطح المكتب أو أُنهيت بإشارة."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "أبلغ برنامج بدء سطح المكتب عن خطأ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "تفاصيل الخطأ الأصلية"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "أبلغ مدير تسجيل الدخول عن خطأ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "لا تتوفر تفاصيل إضافية عن الخطأ."

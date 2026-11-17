@@ -1,3 +1,5 @@
+// Modified by FluffNet LLC, 2026-11-16.
+#include "LoginFailure.h"
 // Modified by FluffNet LLC, 2026-10-29.
 /*
  * Session process wrapper
@@ -34,12 +36,30 @@ namespace PLASMALOGIN
 UserSession::UserSession(HelperApp *parent)
     : QProcess(parent)
 {
-    connect(this, &QProcess::finished, this, &UserSession::finished);
+    setProcessChannelMode(QProcess::MergedChannels);
+    connect(this, &QProcess::readyReadStandardOutput, this, [this] {
+        while (bytesAvailable() > 0)
+            LoginFailure::call(1, QStringLiteral("session-output"), QString::fromUtf8(read(4096)));
+    });
+    connect(this, &QProcess::finished, this, [this, parent](int code, QProcess::ExitStatus status) {
+        while (bytesAvailable() > 0)
+            LoginFailure::call(1, QStringLiteral("session-output"), QString::fromUtf8(read(4096)));
+        if (status == QProcess::CrashExit)
+            LoginFailure::call(1, QStringLiteral("session-output"), QStringLiteral("Session process terminated by signal %1: %2").arg(code).arg(QString::fromLocal8Bit(strsignal(code))));
+        LoginFailure::call(3, QStringLiteral("session-output"), QStringLiteral("session"), status == QProcess::CrashExit ? -1 : code);
+        const auto details = LoginFailure::call(4, QStringLiteral("session-output"));
+        if (!details.isEmpty()) parent->error(details, Auth::ERROR_INTERNAL);
+        Q_EMIT finished(status == QProcess::CrashExit || code != 0 ? Auth::HELPER_SESSION_ERROR : Auth::HELPER_SUCCESS);
+    });
+    connect(this, &QProcess::errorOccurred, this, [this, parent](QProcess::ProcessError) {
+        parent->error(errorString(), Auth::ERROR_INTERNAL);
+    });
     setChildProcessModifier(std::bind(&UserSession::childModifier, this));
 }
 
 bool UserSession::start()
 {
+    LoginFailure::call(0, QStringLiteral("session-output"));
     QProcessEnvironment env = processEnvironment();
 
     bool isWaylandGreeter = false;
@@ -54,13 +74,14 @@ bool UserSession::start()
     } else if (env.value(QStringLiteral("XDG_SESSION_TYPE")) == QLatin1String("wayland")) {
         if (env.value(QStringLiteral("XDG_SESSION_CLASS")) == QLatin1String("greeter")) {
             isWaylandGreeter = true;
+            setProcessChannelMode(QProcess::ForwardedChannels);
         }
         setProgram(WAYLAND_SESSION_COMMAND);
         setArguments(QStringList{m_path});
         qInfo() << "Starting Wayland user session:" << program() << m_path;
         QProcess::start();
         closeWriteChannel();
-        closeReadChannel(QProcess::StandardOutput);
+
     } else {
         qCritical() << "Unable to run user session: unknown session type";
     }
@@ -248,38 +269,9 @@ void UserSession::childModifier()
         exit(Auth::HELPER_OTHER_ERROR);
     }
 
-    if (sessionClass != QLatin1String("greeter")) {
-        // we cannot use setStandardError file as this code is run in the child process
-        // we want to redirect after we setuid so that the log file is owned by the user
+    // Keep QProcess's original pipes: the helper retains a bounded transcript
+    // for failures instead of reopening a session-owned log from the daemon.
 
-        // determine stderr log file based on session type
-        QString sessionLog =
-            QStringLiteral("%1/%2")
-                .arg(QString::fromLocal8Bit(pw.pw_dir))
-                .arg(sessionType == QLatin1String("x11") ? PlasmaLogin::config()->x11SessionLogFile() : PlasmaLogin::config()->waylandSessionLogFile());
-
-        // create the path
-        QFileInfo finfo(sessionLog);
-        QDir().mkpath(finfo.absolutePath());
-
-        // swap the stderr pipe of this subprcess into a file
-        int fd = ::open(qPrintable(sessionLog), O_WRONLY | O_CREAT | O_TRUNC, 0600);
-        if (fd >= 0) {
-            dup2(fd, STDERR_FILENO);
-            ::close(fd);
-        } else {
-            qWarning() << "Could not open stderr to" << sessionLog;
-        }
-
-        // redirect any stdout to /dev/null
-        fd = ::open("/dev/null", O_WRONLY);
-        if (fd >= 0) {
-            dup2(fd, STDOUT_FILENO);
-            ::close(fd);
-        } else {
-            qWarning() << "Could not redirect stdout";
-        }
-    }
 }
 }
 

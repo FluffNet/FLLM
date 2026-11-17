@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-11-15.
 // SPDX-FileCopyrightText: 2026 Aleix Pol <aleixpol@kde.org>
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -98,6 +98,12 @@ public:
     void sendKey(uint32_t key, uint32_t state)
     {
         send_key(++m_serial, static_cast<uint32_t>(m_timer.elapsed()), key, state);
+    }
+
+    void setAlt(bool pressed)
+    {
+        // evdev/us Mod1 is the Alt modifier in the fixture keymap.
+        send_modifiers(++m_serial, pressed ? (1u << 3) : 0, 0, 0, 0);
     }
 
     bool keymapped() const
@@ -776,11 +782,28 @@ private Q_SLOTS:
         }
     }
 
+    void testPlainHoldDoesNotShowOverlayPanel()
+    {
+        QSignalSpy overlaySpy(m_inputPanel.get(), &InputPanelV1::overlayPanelRequested);
+        QSignalSpy keySpy(m_inputMethod->context(), &InputMethodContext::keyReceived);
+        sendKey(KEY_A, 2000);
+        QTest::qWait(300);
+        QVERIFY(overlaySpy.isEmpty());
+        // Leave the original press held until physical release, allowing the
+        // receiving application's normal key-repeat implementation to run.
+        QCOMPARE(keySpy.count(), 2);
+        QCOMPARE(keySpy.at(0).at(0).toUInt(), uint(KEY_A));
+        QCOMPARE(keySpy.at(0).at(1).toUInt(), uint(WL_KEYBOARD_KEY_STATE_PRESSED));
+        QCOMPARE(keySpy.at(1).at(1).toUInt(), uint(WL_KEYBOARD_KEY_STATE_RELEASED));
+    }
+
     void testLongPressShowsOverlayPanel()
     {
         QSignalSpy overlaySpy(m_inputPanel.get(), &InputPanelV1::overlayPanelRequested);
 
+        m_inputMethod->context()->keyboard()->setAlt(true);
         sendKey(KEY_A, 2000);
+        m_inputMethod->context()->keyboard()->setAlt(false);
         QVERIFY(overlaySpy.count() || overlaySpy.wait());
 
         QSignalSpy commitStringSpy(m_inputMethod->context(), &InputMethodContext::commitStringChanged);
@@ -845,7 +868,9 @@ private Q_SLOTS:
     {
         QSignalSpy overlaySpy(m_inputPanel.get(), &InputPanelV1::overlayPanelRequested);
 
+        m_inputMethod->context()->keyboard()->setAlt(true);
         sendKey(KEY_1, 2000);
+        m_inputMethod->context()->keyboard()->setAlt(false);
         QVERIFY(overlaySpy.count() || overlaySpy.wait());
 
         QSignalSpy commitStringSpy(m_inputMethod->context(), &InputMethodContext::commitStringChanged);

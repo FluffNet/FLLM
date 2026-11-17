@@ -180,3 +180,59 @@ msgstr "ಖಾತೆಯನ್ನು ಲಾಕ್ ಮಾಡಲಾಗಿದೆ. �
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ಖಾತೆಯನ್ನು ಲಾಕ್ ಮಾಡಲಾಗಿದೆ. %1 ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ಲಾಗಿನ್ ಪೂರ್ಣಗೊಳಿಸಲಾಗಲಿಲ್ಲ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ಈ ಸಂವಾದವನ್ನು ಮುಚ್ಚಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "ದೋಷ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "ಮುಚ್ಚಿ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "ದೃಢೀಕರಣ ಅಥವಾ ಖಾತೆ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ಗಣಕತೆರೆ ಅಧಿವೇಶನ ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ ಅಥವಾ ಅನಿರೀಕ್ಷಿತವಾಗಿ ಕೊನೆಗೊಂಡಿತು."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ಲಾಗಿನ್ ಸಹಾಯಕದಲ್ಲಿ ಆಂತರಿಕ ಅಥವಾ ವ್ಯವಸ್ಥೆಯ ದೋಷ ಉಂಟಾಗಿದೆ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ಲಾಗಿನ್ ಸಹಾಯಕವು ವರ್ಚುವಲ್ ಟರ್ಮಿನಲ್‌ನ ನಿಯಂತ್ರಣ ಪಡೆಯಲಾಗಲಿಲ್ಲ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ಲಾಗಿನ್ ಸಹಾಯಕವು ಅಜ್ಞಾತ ನಿರ್ಗಮನ ಕೋಡ್ ಮರಳಿಸಿದೆ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ಗಣಕತೆರೆಯ ಪ್ರಕ್ರಿಯೆ ಕುಸಿದಿದೆ ಅಥವಾ ಸಂಕೇತದಿಂದ ಕೊನೆಗೊಂಡಿದೆ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ಗಣಕತೆರೆ ಆರಂಭಿಸುವ ತಂತ್ರಾಂಶವು ದೋಷ ವರದಿ ಮಾಡಿದೆ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "ದೋಷದ ಮೂಲ ವಿವರಗಳು"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ಲಾಗಿನ್ ವ್ಯವಸ್ಥಾಪಕವು ದೋಷ ವರದಿ ಮಾಡಿದೆ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "ದೋಷದ ಹೆಚ್ಚುವರಿ ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ."

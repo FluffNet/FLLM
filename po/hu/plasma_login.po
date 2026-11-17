@@ -204,3 +204,59 @@ msgstr "A fiók zárolva van. A feloldáshoz forduljon a rendszergazdához."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "A fiók zárolva van. Próbálja újra %1 múlva"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "A bejelentkezés nem fejezhető be"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Zárja be ezt az ablakot, és próbálja újra."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Hiba"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Bezárás"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "A hitelesítés vagy a fiók ellenőrzése sikertelen."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Az asztali munkamenet nem indult el vagy váratlanul véget ért."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "A bejelentkezési segéd belső vagy rendszerhibát észlelt."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "A bejelentkezési segéd nem tudta átvenni a virtuális terminál vezérlését."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "A bejelentkezési segéd ismeretlen kilépési kódot adott vissza."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Az asztali folyamat összeomlott vagy egy jelzés leállította."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Az asztalindító program hibát jelzett."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Eredeti hibarészletek"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "A bejelentkezéskezelő hibát jelzett."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Nincsenek további hibarészletek."

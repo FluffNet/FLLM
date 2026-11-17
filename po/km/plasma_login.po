@@ -179,3 +179,59 @@ msgstr "គណនីត្រូវបានចាក់សោ។ ទាក់�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "គណនីត្រូវបានចាក់សោ។ សូមព្យាយាមម្ដងទៀតក្រោយ %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "មិនអាចបញ្ចប់ការចូលបានទេ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "បិទប្រអប់នេះ រួចព្យាយាមម្ដងទៀត។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "កំហុស"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "បិទ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ ឬគណនីបានបរាជ័យ។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "សម័យផ្ទៃតុមិនបានចាប់ផ្ដើម ឬបានបញ្ចប់ដោយមិនរំពឹងទុក។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "កម្មវិធីជំនួយការចូលបានជួបកំហុសខាងក្នុង ឬកំហុសប្រព័ន្ធ។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "កម្មវិធីជំនួយការចូលមិនអាចគ្រប់គ្រងស្ថានីយនិម្មិតបានទេ។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "កម្មវិធីជំនួយការចូលបានត្រឡប់លេខកូដចាកចេញមិនស្គាល់។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ដំណើរការផ្ទៃតុបានគាំង ឬត្រូវបានបញ្ចប់ដោយសញ្ញា។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "កម្មវិធីចាប់ផ្ដើមផ្ទៃតុបានរាយការណ៍កំហុស។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "ព័ត៌មានលម្អិតដើមនៃកំហុស"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "កម្មវិធីគ្រប់គ្រងការចូលបានរាយការណ៍កំហុស។"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "មិនមានព័ត៌មានលម្អិតបន្ថែមអំពីកំហុសទេ។"

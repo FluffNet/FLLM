@@ -180,3 +180,59 @@ msgstr "ගිණුම අගුළු දමා ඇත. අගුළු ඇර
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ගිණුම අගුළු දමා ඇත. %1 කින් නැවත උත්සාහ කරන්න"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "පිවිසීම සම්පූර්ණ කළ නොහැකි විය"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "මෙම සංවාදය වසා නැවත උත්සාහ කරන්න."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "දෝෂය"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "වසන්න"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "සත්‍යාපනය හෝ ගිණුම් පරීක්ෂාව අසාර්ථක විය."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "වැඩතල සැසිය ආරම්භ නොවීය හෝ අනපේක්ෂිතව අවසන් විය."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "පිවිසුම් සහායකයට අභ්‍යන්තර හෝ පද්ධති දෝෂයක් ඇති විය."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "පිවිසුම් සහායකයට අතථ්‍ය අග්‍රය පාලනය කළ නොහැකි විය."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "පිවිසුම් සහායකය නොදන්නා පිටවීමේ කේතයක් ලබා දුන්නේය."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "වැඩතල ක්‍රියාවලිය බිඳ වැටුණි හෝ සංඥාවකින් අවසන් කෙරිණි."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "වැඩතල ආරම්භක වැඩසටහන දෝෂයක් වාර්තා කළේය."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "දෝෂයේ මුල් විස්තර"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "පිවිසුම් කළමනාකරු දෝෂයක් වාර්තා කළේය."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "අමතර දෝෂ විස්තර නොමැත."

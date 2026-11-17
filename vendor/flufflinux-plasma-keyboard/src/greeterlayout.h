@@ -40,11 +40,11 @@ public:
     Q_INVOKABLE QString label(const QString &name, bool shift);
     Q_INVOKABLE QString typeKey(int code, bool shift);
     Q_INVOKABLE bool cancelCompose();
-public slots:
+public Q_SLOTS:
     bool SetDisplay(const QString &name);
     bool SetPanelRequested(bool requested);
     bool SetProfile(uint serial, const QString &profile, uint active, bool ready);
-signals:
+Q_SIGNALS:
     void displayChanged();
     void panelRequestedChanged();
     void userActivity();

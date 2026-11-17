@@ -180,3 +180,59 @@ msgstr "Iakhawunti itshixiwe. Qhagamshelana nomlawuli ukuze uyivule."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Iakhawunti itshixiwe. Zama kwakhona emva kwe-%1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Ukungena akukwazanga ukugqitywa"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Vala le bhokisi uze uzame kwakhona."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Impazamo"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Vala"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Ukuqinisekisa ubuwena okanye ukujonga iakhawunti kusilele."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Iseshoni yedesktop ayiqalanga okanye iphele kungalindelekanga."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Umncedisi wokungena udibene nempazamo yangaphakathi okanye yenkqubo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Umncedisi wokungena akakwazanga ukulawula itheminali ebonakalayo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Umncedisi wokungena ubuyise ikhowudi yokuphuma engaziwayo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Inkqubo yedesktop iwile okanye igqitywe ngumqondiso."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Inkqubo yokuqalisa idesktop ixele impazamo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Iinkcukacha zokuqala zempazamo"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Umphathi wokungena uxele impazamo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Azikho ezinye iinkcukacha zempazamo."

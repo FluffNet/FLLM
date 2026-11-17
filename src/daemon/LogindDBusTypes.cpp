@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2020 David Edmundson <davidedmundson@kde.org>
  *
@@ -32,6 +33,9 @@ public:
 
 LogindPathInternal::LogindPathInternal()
 {
+    qRegisterMetaType<NamedUserPath>("NamedUserPath");
+    qDBusRegisterMetaType<NamedUserPath>();
+
     qRegisterMetaType<NamedSeatPath>("NamedSeatPath");
     qDBusRegisterMetaType<NamedSeatPath>();
 

@@ -200,3 +200,59 @@ msgstr "アカウントがロックされています。解除するには管理
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "アカウントがロックされています。%1 後にもう一度お試しください"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ログインを完了できませんでした"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "このダイアログを閉じて、もう一度お試しください。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "エラー"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "閉じる"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "認証またはアカウントの確認に失敗しました。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "デスクトップセッションを開始できなかったか、予期せず終了しました。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ログイン補助プログラムで内部エラーまたはシステムエラーが発生しました。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ログイン補助プログラムが仮想端末の制御を取得できませんでした。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ログイン補助プログラムが不明な終了コードを返しました。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "デスクトッププロセスがクラッシュしたか、シグナルによって終了しました。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "デスクトップ起動プログラムがエラーを報告しました。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "元のエラー詳細"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ログインマネージャーがエラーを報告しました。"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "追加のエラー詳細はありません。"

@@ -180,3 +180,59 @@ msgstr "Тіркелгі бұғатталған. Бұғаттан шығару �
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Тіркелгі бұғатталған. %1 кейін қайталап көріңіз"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Жүйеге кіруді аяқтау мүмкін болмады"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Бұл терезені жауып, қайталап көріңіз."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Қате"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Жабу"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Аутентификация немесе тіркелгіні тексеру сәтсіз аяқталды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Жұмыс үстелі сеансы басталмады немесе күтпеген жерден аяқталды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Кіру көмекшісінде ішкі немесе жүйелік қате болды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Кіру көмекшісі виртуалды терминалды басқара алмады."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Кіру көмекшісі белгісіз шығу кодын қайтарды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Жұмыс үстелі процесі істен шықты немесе сигналмен тоқтатылды."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Жұмыс үстелін іске қосу бағдарламасы қате туралы хабарлады."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Қатенің бастапқы мәліметтері"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Кіру менеджері қате туралы хабарлады."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Қате туралы қосымша мәліметтер жоқ."

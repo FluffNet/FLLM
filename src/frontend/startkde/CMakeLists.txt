@@ -5,6 +5,7 @@ ecm_qt_declare_logging_category(startplasma_SRCS HEADER debug.h IDENTIFIER PLASM
 
 add_executable(startplasma-login-wayland startplasma.cpp ${startplasma_SRCS})
 target_link_libraries(startplasma-login-wayland PRIVATE
+    fllm-failure ${CMAKE_DL_LIBS} pthread m
     Qt::Core
     Qt::DBus
     KF6::ConfigCore

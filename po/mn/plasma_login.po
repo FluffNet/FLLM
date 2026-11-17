@@ -180,3 +180,59 @@ msgstr "Бүртгэл түгжигдсэн. Түгжээг тайлахын т�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Бүртгэл түгжигдсэн. %1 дараа дахин оролдоно уу"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Нэвтрэлтийг дуусгаж чадсангүй"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Энэ цонхыг хаагаад дахин оролдоно уу."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Алдаа"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Хаах"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Баталгаажуулалт эсвэл бүртгэл шалгах үйлдэл амжилтгүй боллоо."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Дэлгэцийн сеанс эхлээгүй эсвэл гэнэт дууссан."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Нэвтрэх туслах дотоод эсвэл системийн алдаатай тулгарлаа."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Нэвтрэх туслах виртуал терминалыг удирдаж чадсангүй."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Нэвтрэх туслах үл мэдэгдэх гарах код буцаалаа."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Дэлгэцийн процесс гацсан эсвэл дохиогоор зогсоогдсон."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Дэлгэц эхлүүлэх програм алдаа мэдээллээ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Алдааны анхны дэлгэрэнгүй"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Нэвтрэх менежер алдаа мэдээллээ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Алдааны нэмэлт мэдээлэл алга."

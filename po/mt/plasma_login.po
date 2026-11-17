@@ -180,3 +180,59 @@ msgstr "Il-kont huwa msakkar. Ikkuntattja lill-amministratur biex jiftħu."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Il-kont huwa msakkar. Erġa' pprova fi żmien %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Id-dħul ma setax jitlesta"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Agħlaq din it-tieqa u erġa’ pprova."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Żball"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Agħlaq"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "L-awtentikazzjoni jew il-validazzjoni tal-kont falliet."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Is-sessjoni tad-desktop ma bdietx jew intemmet bla mistenni."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "L-assistent tad-dħul sab żball intern jew tas-sistema."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "L-assistent tad-dħul ma setax jieħu kontroll tat-terminal virtwali."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "L-assistent tad-dħul irritorna kodiċi ta’ ħruġ mhux magħruf."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Il-proċess tad-desktop ġġarraf jew twaqqaf b’sinjal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Il-programm tal-bidu tad-desktop irrapporta żball."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Dettalji oriġinali tal-iżball"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Il-maniġer tad-dħul irrapporta żball."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "M’hemmx aktar dettalji tal-iżball."

@@ -1,4 +1,4 @@
-// Modified by FluffNet LLC, 2026-10-29.
+// Modified by FluffNet LLC, 2026-11-15.
 /*
     SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
 
@@ -238,7 +238,7 @@ bool OverlayController::processKeyRelease(QKeyEvent *event)
             return true;
         }
 
-        // The client was already sent a synthetic key press and release, so we just need
+        // The base text was already committed, so we just need
         // to clear pending state and consume the release (which would be extra as far as the client is concerned).
         qCDebug(PlasmaKeyboard) << "Releasing before overlay; key released";
         resetState();
@@ -439,15 +439,8 @@ void OverlayController::openOverlay(const QString &triggerId, const QString &bas
     Q_EMIT pendingTextChanged();
     Q_EMIT overlayRequested(triggerId, baseText);
 
-    // Start grace timer for diacritics long-press overlays: if the user keeps
-    // holding the key after the overlay opens, after a grace period the overlay
-    // closes and the base character starts auto-repeating.
-    //
-    // Only start if there is a physically held pending key (not for emoji/text-
-    // expansion overlays which don't use the hold timer pathway).
-    if (!m_pendingText.isEmpty() && m_pendingTrigger && !m_pendingKeyReleased) {
-        m_overlayGraceTimer.start(1000); // 1000 ms grace period after overlay opens
-    }
+    // Alt-hold choices remain open until selected or dismissed. Never forward
+    // a synthetic Alt-modified repeat to the application.
 }
 
 void OverlayController::handleTimerExpired()
@@ -522,8 +515,7 @@ void OverlayController::executeAction(const OverlayTriggerResult &result, Overla
             m_holdTimer.start(result.timerDurationMs);
         }
 
-        // Forward the key press to the client immediately, so the client can see the
-        // key event and insert the base character into the text field without delay.
+        // Commit the base character immediately without forwarding the Alt shortcut.
         //
         // The client will respond by inserting text and sending surrounding_text
         // back through the text-input protocol.
@@ -537,11 +529,9 @@ void OverlayController::executeAction(const OverlayTriggerResult &result, Overla
             // multiple surrounding_text events per commit_string.
             ++m_pendingSurroundingTextUpdates;
             m_surroundingTextSettleTimer.start();
-            m_inputPlugin->key(InputPlugin::Pressed, m_pendingNativeScanCode);
-            // We need to simulate a key release to prevent the client from doing
-            // auto-repeat on the key. We will swallow the next release event for this
-            // key, so the client doesn't see a double release.
-            m_inputPlugin->key(InputPlugin::Released, m_pendingNativeScanCode);
+            // Commit text without forwarding Alt+A as an application shortcut.
+            // The physical release is consumed by the pending-key handler.
+            m_inputPlugin->commit(m_pendingText);
         }
         break;
     case OverlayAction::None:

@@ -185,3 +185,59 @@ msgstr "Tha an cunntas glaiste. Cuir fios dhan rianaire agad gus a fhosgladh."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Tha an cunntas glaiste. Feuch ris a-rithist an ceann %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Cha b’ urrainn dhuinn an clàradh a-steach a choileanadh"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Dùin an còmhradh seo is feuch ris a-rithist."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Mearachd"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Dùin"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Dh’fhàillig an dearbhadh no dearbhadh a’ chunntais."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Cha do thòisich seisean an deasga no chrìochnaich e gun dùil."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Thachair mearachd a-staigh no siostaim dhan neach-cuideachaidh clàraidh a-steach."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Cha b’ urrainn dhan neach-cuideachaidh clàraidh a-steach smachd a ghabhail air an tèirmineal bhiortail."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Thill an neach-cuideachaidh clàraidh a-steach còd fàgail neo-aithnichte."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Thuislich pròiseas an deasga no chaidh crìoch a chur air le siognail."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Dh’aithris prògram tòiseachaidh an deasga mearachd."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Fiosrachadh tùsail na mearachd"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Dh’aithris manaidsear a’ chlàraidh a-steach mearachd."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Chan eil fiosrachadh a bharrachd mun mhearachd ri fhaighinn."

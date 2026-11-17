@@ -206,3 +206,59 @@ msgstr "El compte està bloquejat. Contacteu amb l'administrador per desbloqueja
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "El compte està bloquejat. Torneu-ho a provar d'aquí a %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "No s'ha pogut completar l'inici de sessió"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Tanqueu aquest diàleg i torneu-ho a provar."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Error"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Tanca"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Ha fallat l'autenticació o la validació del compte."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "La sessió d'escriptori no s'ha iniciat o ha acabat inesperadament."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "L'ajudant d'inici de sessió ha trobat un error intern o del sistema."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "L'ajudant d'inici de sessió no ha pogut controlar el terminal virtual."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "L'ajudant d'inici de sessió ha retornat un codi de sortida desconegut."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "El procés de l'escriptori ha fallat o ha estat finalitzat per un senyal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "El programa d'inici de l'escriptori ha informat d'un error."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Detalls originals de l'error"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "El gestor d'inici de sessió ha informat d'un error."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "No hi ha més detalls de l'error disponibles."

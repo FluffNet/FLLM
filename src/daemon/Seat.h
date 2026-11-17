@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 /***************************************************************************
  * SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
  *
@@ -38,8 +39,9 @@ public:
     bool canTTY();
     bool tryLockFirstLogin();
     VirtualTerminal::Terminal availableVt() const;
-    QString reusableSessionId(const QString &user) const;
-    void activateSession(const QString &sessionId) const;
+    QString reusableSessionId(const QString &user, const QString &type, QString *error);
+    QString revalidateReuse(const QString &user);
+    QString activateSession(const QString &sessionId) const;
     std::optional<int> vtForSession(const QString &sessionId) const;
 
 private slots:
@@ -50,6 +52,8 @@ private:
     void setupAutoLogin(Display *display);
 
     QString m_name;
+    QString m_reusePin;
+    QString m_reuseType;
 
     bool m_firstLoginLock = false;
 

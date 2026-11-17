@@ -180,3 +180,59 @@ msgstr "একাউণ্ট লক কৰা হৈছে। আনলক ক�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "একাউণ্ট লক কৰা হৈছে। %1 পিছত পুনৰ চেষ্টা কৰক"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "লগইন সম্পূৰ্ণ কৰিব নোৱাৰিলে"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "এই সংলাপ বন্ধ কৰি পুনৰ চেষ্টা কৰক।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "ত্ৰুটি"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "বন্ধ কৰক"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "প্ৰমাণীকৰণ বা একাউণ্ট পৰীক্ষা বিফল হ’ল।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ডেস্কটপ অধিবেশন আৰম্ভ নহ’ল বা অপ্ৰত্যাশিতভাৱে শেষ হ’ল।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "লগইন সহায়কে আভ্যন্তৰীণ বা ছিষ্টেমৰ ত্ৰুটিৰ সন্মুখীন হ’ল।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "লগইন সহায়কে ভাৰ্চুৱেল টাৰ্মিনেলৰ নিয়ন্ত্ৰণ ল’ব নোৱাৰিলে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "লগইন সহায়কে অজ্ঞাত প্ৰস্থান ক’ড ঘূৰাই দিলে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ডেস্কটপ প্ৰক্ৰিয়া বিকল হ’ল বা সংকেতেৰে বন্ধ কৰা হ’ল।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ডেস্কটপ আৰম্ভ কৰা প্ৰগ্ৰামে ত্ৰুটি জনালে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "ত্ৰুটিৰ মূল বিৱৰণ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "লগইন পৰিচালকে ত্ৰুটি জনালে।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "ত্ৰুটিৰ অতিৰিক্ত বিৱৰণ উপলব্ধ নহয়।"

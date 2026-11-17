@@ -181,3 +181,59 @@ msgstr "Ο λογαριασμός είναι κλειδωμένος. Επικο�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Ο λογαριασμός είναι κλειδωμένος. Δοκιμάστε ξανά σε %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Δεν ήταν δυνατή η ολοκλήρωση της σύνδεσης"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Κλείστε αυτό το παράθυρο και δοκιμάστε ξανά."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Σφάλμα"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Η ταυτοποίηση ή η επικύρωση λογαριασμού απέτυχε."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Η συνεδρία επιφάνειας εργασίας δεν ξεκίνησε ή τερματίστηκε απροσδόκητα."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Ο βοηθός σύνδεσης αντιμετώπισε εσωτερικό σφάλμα ή σφάλμα συστήματος."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Ο βοηθός σύνδεσης δεν μπόρεσε να ελέγξει το εικονικό τερματικό."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Ο βοηθός σύνδεσης επέστρεψε άγνωστο κωδικό εξόδου."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Η διεργασία επιφάνειας εργασίας κατέρρευσε ή τερματίστηκε από σήμα."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Το πρόγραμμα εκκίνησης της επιφάνειας εργασίας ανέφερε σφάλμα."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Αρχικές λεπτομέρειες σφάλματος"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Ο διαχειριστής σύνδεσης ανέφερε σφάλμα."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Δεν υπάρχουν επιπλέον λεπτομέρειες σφάλματος."

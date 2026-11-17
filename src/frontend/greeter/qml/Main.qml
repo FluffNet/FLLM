@@ -1,3 +1,4 @@
+// Modified by FluffNet LLC, 2026-11-16.
 // Modified by FluffNet LLC, 2026-10-30.
 /*
  * SPDX-FileCopyrightText: Oliver Beard
@@ -9,6 +10,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import org.kde.breeze as BreezeControls
 import Qt5Compat.GraphicalEffects
 
 import org.kde.kirigami as Kirigami
@@ -24,6 +26,7 @@ Item {
     anchors.fill: parent
     property bool loginDisplay: false
     onLoginDisplayChanged: {
+        Qt.callLater(showFailure);
         if (loginDisplay) {
             PlasmaLogin.GreeterState.loginWindow = root.Window.window;
             Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(root.Window.window));
@@ -86,6 +89,7 @@ Item {
         }
 
         onEscapeKeyPressed: {
+            if (failureDialog.visible) return;
             if (!root.loginDisplay) return;
             PlasmaLogin.GreeterState.timeoutWindow(loginScreenRoot.Window.window);
             if (PlasmaLogin.Keyboard.virtualKeyboardVisible) {
@@ -356,6 +360,104 @@ Item {
             }
         }
 
+    }
+
+    FailurePresentation {
+        id: failurePresentation
+        rawDetails: PlasmaLogin.Authenticator.failureDetails
+    }
+
+    BreezeControls.Dialog {
+        id: failureDialog
+        objectName: "loginFailureDialog"
+        parent: QQC2.Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(root.width - 32, 680)
+        height: Math.min(root.height - 32, Math.max(230, failureText.implicitHeight + 160))
+        padding: Kirigami.Units.largeSpacing
+        modal: true
+        title: i18nd("plasma_login", "Login could not be completed")
+        locale: Qt.locale(Qt.uiLanguage)
+        onOpened: standardButton(QQC2.Dialog.Close).text = Qt.binding(() => i18nd("plasma_login", "Close"))
+        Binding {
+            target: failureDialog.footer
+            property: "alignment"
+            value: Qt.AlignHCenter
+        }
+        closePolicy: QQC2.Popup.NoAutoClose
+        standardButtons: QQC2.Dialog.Close
+        onRejected: PlasmaLogin.Authenticator.dismissFailure()
+        contentItem: ColumnLayout {
+            LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+            LayoutMirroring.childrenInherit: true
+            RowLayout {
+                Layout.fillWidth: true
+                Kirigami.Icon {
+                    source: "dialog-error"
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                    Accessible.name: i18nd("plasma_login", "Error")
+                }
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    text: failurePresentation.summary + "\n" + i18nd("plasma_login", "Close this dialog and try again.")
+                    LayoutMirroring.enabled: false
+                    horizontalAlignment: Qt.application.layoutDirection === Qt.RightToLeft ? Text.AlignRight : Text.AlignLeft
+                    wrapMode: Text.Wrap
+                }
+            }
+            QQC2.Label {
+                text: i18nd("plasma_login", "Original error details")
+                Layout.fillWidth: true
+                LayoutMirroring.enabled: false
+                horizontalAlignment: Qt.application.layoutDirection === Qt.RightToLeft ? Text.AlignRight : Text.AlignLeft
+            }
+            QQC2.ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                Flickable {
+                    id: failureScroll
+                    clip: true
+                    contentWidth: width
+                    contentHeight: failureText.implicitHeight
+                    Kirigami.WheelHandler {
+                        target: failureScroll
+                        blockTargetWheel: true
+                        scrollFlickableTarget: true
+                    }
+                    QQC2.TextArea {
+                        id: failureText
+                        objectName: "loginFailureDetails"
+                        width: failureScroll.width
+                        text: failurePresentation.displayDetails
+                        LayoutMirroring.enabled: false
+                        textFormat: TextEdit.PlainText
+                        readOnly: true
+                        selectByMouse: true
+                        wrapMode: TextEdit.Wrap
+                    }
+                }
+            }
+
+        }
+    }
+
+    function showFailure() {
+        if (root.loginDisplay && PlasmaLogin.Authenticator.failureDetails.length > 0) {
+            mainStack.opacity = 1;
+            footer.opacity = 1;
+            mainStack.enabled = true;
+            footer.enabled = true;
+            PlasmaLogin.GreeterState.activateWindow(root.Window.window);
+            failureDialog.open();
+        } else {
+            failureDialog.close();
+        }
+    }
+    Component.onCompleted: Qt.callLater(showFailure)
+    Connections {
+        target: PlasmaLogin.Authenticator
+        function onFailureDetailsChanged() { root.showFailure(); }
     }
 
     function handleLoginRequest(username, password) {

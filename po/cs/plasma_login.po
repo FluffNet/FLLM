@@ -203,3 +203,59 @@ msgstr "Účet je uzamčen. Požádejte správce o jeho odemčení."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Účet je uzamčen. Zkuste to znovu za %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Přihlášení nebylo možné dokončit"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Zavřete toto okno a zkuste to znovu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Chyba"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Zavřít"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Ověření totožnosti nebo účtu selhalo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Relaci plochy se nepodařilo spustit nebo neočekávaně skončila."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Pomocník přihlášení narazil na vnitřní nebo systémovou chybu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Pomocník přihlášení nemohl převzít řízení virtuálního terminálu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Pomocník přihlášení vrátil neznámý návratový kód."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Proces plochy havaroval nebo byl ukončen signálem."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Program pro spuštění plochy ohlásil chybu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Původní podrobnosti chyby"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Správce přihlášení ohlásil chybu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Další podrobnosti chyby nejsou dostupné."

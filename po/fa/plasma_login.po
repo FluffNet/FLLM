@@ -180,3 +180,59 @@ msgstr "حساب قفل است. برای باز کردن قفل با مدیر س
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "حساب قفل است. %1 دیگر دوباره تلاش کنید"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ورود کامل نشد"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "این پنجره را ببندید و دوباره تلاش کنید."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "خطا"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "بستن"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "احراز هویت یا بررسی حساب ناموفق بود."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "نشست میزکار آغاز نشد یا به‌طور غیرمنتظره پایان یافت."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "دستیار ورود با خطای داخلی یا سیستمی روبه‌رو شد."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "دستیار ورود نتوانست کنترل پایانهٔ مجازی را به دست بگیرد."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "دستیار ورود کد خروج ناشناخته‌ای برگرداند."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "فرایند میزکار از کار افتاد یا با یک سیگنال پایان یافت."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "برنامهٔ راه‌اندازی میزکار خطایی گزارش کرد."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "جزئیات اصلی خطا"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "مدیر ورود خطایی گزارش کرد."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "جزئیات بیشتری دربارهٔ خطا موجود نیست."

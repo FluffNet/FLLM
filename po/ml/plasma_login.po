@@ -180,3 +180,59 @@ msgstr "അക്കൗണ്ട് ലോക്ക് ചെയ്തിരി�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "അക്കൗണ്ട് ലോക്ക് ചെയ്തിരിക്കുന്നു. %1 കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ലോഗിൻ പൂർത്തിയാക്കാനായില്ല"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ഈ ജാലകം അടച്ച് വീണ്ടും ശ്രമിക്കുക."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "പിശക്"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "അടയ്ക്കുക"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "പ്രാമാണീകരണമോ അക്കൗണ്ട് പരിശോധനയോ പരാജയപ്പെട്ടു."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "പണിയിട സെഷൻ തുടങ്ങിയില്ല അല്ലെങ്കിൽ അപ്രതീക്ഷിതമായി അവസാനിച്ചു."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ലോഗിൻ സഹായിയിൽ ആന്തരികമോ സിസ്റ്റം സംബന്ധിച്ചതോ ആയ പിശക് ഉണ്ടായി."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ലോഗിൻ സഹായിക്ക് വെർച്വൽ ടെർമിനലിന്റെ നിയന്ത്രണം ഏറ്റെടുക്കാനായില്ല."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ലോഗിൻ സഹായി അജ്ഞാതമായ എക്സിറ്റ് കോഡ് നൽകി."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "പണിയിട പ്രക്രിയ തകർന്നു അല്ലെങ്കിൽ സിഗ്നലിലൂടെ അവസാനിപ്പിച്ചു."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "പണിയിടം തുടങ്ങുന്ന പ്രോഗ്രാം പിശക് റിപ്പോർട്ട് ചെയ്തു."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "പിശകിന്റെ യഥാർത്ഥ വിവരങ്ങൾ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ലോഗിൻ മാനേജർ പിശക് റിപ്പോർട്ട് ചെയ്തു."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "പിശകിന്റെ അധിക വിവരങ്ങൾ ലഭ്യമല്ല."
