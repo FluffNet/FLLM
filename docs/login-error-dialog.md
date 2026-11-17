@@ -104,7 +104,7 @@ rewritten or used as authentication authority. The original report is still the
 exact acknowledgement key.
 
 The popup's content mirrors for RTL languages, with the icon on the right and
-Close on the left. Translated labels use explicit direction-aware alignment.
+Close centered in both directions. Translated labels use explicit direction-aware alignment.
 Technical details remain plain, selectable text. Untrusted directional controls
 are removed from the displayed copy; first-strong paragraph isolates and separate
 LTR ASCII diagnostic runs preserve numbers, paths and English fragments within

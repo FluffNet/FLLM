@@ -12,7 +12,7 @@ QtObject {
         // Explicit dependency also refreshes this computed explanation while open.
         const language = Qt.uiLanguage;
         if (/^Desktop process exit code: -1$/m.test(rawDetails))
-            return i18nd("plasma_login", "The desktop process crashed or was terminated by a signal.");
+            return i18nd("plasma_login", "The desktop session could not start or ended unexpectedly.");
         if (/^Desktop process exit code: -?\d+$/m.test(rawDetails))
             return i18nd("plasma_login", "The desktop startup program reported an error.");
         const helper = /^FLLM helper exit code: (-?\d+)$/m.exec(rawDetails);

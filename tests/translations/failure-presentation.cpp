@@ -38,7 +38,7 @@ int main(int argc, char **argv)
     for (int code = 1; code <= 5; ++code)
         if (!check(QStringLiteral("FLLM helper exit code: %1\n").arg(code), explanations[code - 1])) return 4;
     if (!check(QStringLiteral("Desktop process exit code: 64\n"), QStringLiteral("The desktop startup program reported an error."))) return 5;
-    if (!check(QStringLiteral("FLLM helper exit code: 2\nDesktop process exit code: -1\nSession process terminated by signal 64: Real-time signal 30"), QStringLiteral("The desktop process crashed or was terminated by a signal."))) return 6;
+    if (!check(QStringLiteral("FLLM helper exit code: 2\nDesktop process exit code: -1\nSession process terminated by signal 64: Real-time signal 30"), QStringLiteral("The desktop session could not start or ended unexpectedly."))) return 6;
     if (!check(QStringLiteral("external program exit code: 64\n<b>not markup</b>"), QStringLiteral("The login manager reported an error."))) return 7;
     const auto mixed = QString::fromUtf8("שגיאה בFLLM: קוד 64 (/dev/tty8)\nProcess crashed: -1\n");
     object->setProperty("rawDetails", mixed + QChar(0x202e) + QStringLiteral("64") + QChar(0x2069));
@@ -51,13 +51,13 @@ int main(int argc, char **argv)
     engine.setUiLanguage(QStringLiteral("he"));
     engine.retranslate();
     app.processEvents();
-    const auto hebrew = QString::fromUtf8("תהליך שולחן העבודה קרס או הופסק באמצעות אות.");
-    if (object->property("summary").toString() != hebrew) { qCritical() << object->property("summary") << engine.uiLanguage() << i18nd("plasma_login", "The desktop process crashed or was terminated by a signal."); return 10; }
+    const auto hebrew = QString::fromUtf8("הפעלת שולחן העבודה לא התחילה או הסתיימה באופן בלתי צפוי.");
+    if (object->property("summary").toString() != hebrew) { qCritical() << object->property("summary") << engine.uiLanguage() << i18nd("plasma_login", "The desktop session could not start or ended unexpectedly."); return 10; }
     KLocalizedString::setLanguages({QStringLiteral("en")});
     engine.setUiLanguage(QStringLiteral("en"));
     engine.retranslate();
     app.processEvents();
-    if (object->property("summary").toString() != QStringLiteral("The desktop process crashed or was terminated by a signal.")) return 11;
+    if (object->property("summary").toString() != QStringLiteral("The desktop session could not start or ended unexpectedly.")) return 11;
     qInfo() << "PASS: code namespaces, unknown diagnostics, mixed-direction isolation, immutable original and live Hebrew/English retranslation";
     return 0;
 }

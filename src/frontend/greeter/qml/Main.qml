@@ -382,7 +382,7 @@ Item {
         Binding {
             target: failureDialog.footer
             property: "alignment"
-            value: Qt.application.layoutDirection === Qt.RightToLeft ? Qt.AlignLeft : Qt.AlignRight
+            value: Qt.AlignHCenter
         }
         closePolicy: QQC2.Popup.NoAutoClose
         standardButtons: QQC2.Dialog.Close
