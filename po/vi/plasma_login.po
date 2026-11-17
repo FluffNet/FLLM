@@ -179,3 +179,59 @@ msgstr "Tài khoản đã bị khóa. Liên hệ quản trị viên để mở k
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Tài khoản đã bị khóa. Thử lại sau %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Không thể hoàn tất đăng nhập"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Đóng hộp thoại này rồi thử lại."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Lỗi"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Đóng"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Xác thực hoặc kiểm tra tài khoản thất bại."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Phiên màn hình nền không khởi động được hoặc đã kết thúc bất ngờ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Trình trợ giúp đăng nhập gặp lỗi nội bộ hoặc lỗi hệ thống."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Trình trợ giúp đăng nhập không thể kiểm soát thiết bị đầu cuối ảo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Trình trợ giúp đăng nhập trả về mã thoát không xác định."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Tiến trình màn hình nền bị sự cố hoặc bị kết thúc bởi tín hiệu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Chương trình khởi động màn hình nền báo lỗi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Chi tiết lỗi gốc"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Trình quản lý đăng nhập báo lỗi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Không có thêm chi tiết về lỗi."

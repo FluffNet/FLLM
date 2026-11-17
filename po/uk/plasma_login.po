@@ -203,3 +203,59 @@ msgstr "Обліковий запис заблоковано. Звернітьс
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Обліковий запис заблоковано. Спробуйте ще раз через %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Не вдалося завершити вхід"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Закрийте це вікно й повторіть спробу."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Помилка"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Закрити"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Помилка автентифікації або перевірки облікового запису."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Сеанс стільниці не запустився або несподівано завершився."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Допоміжний процес входу виявив внутрішню або системну помилку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Допоміжний процес входу не зміг отримати керування віртуальним терміналом."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Допоміжний процес входу повернув невідомий код завершення."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Процес стільниці аварійно завершився або був зупинений сигналом."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Програма запуску стільниці повідомила про помилку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Початкові відомості про помилку"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Менеджер входу повідомив про помилку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Додаткові відомості про помилку відсутні."

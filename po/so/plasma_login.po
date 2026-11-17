@@ -180,3 +180,59 @@ msgstr "Akoonka waa xiran yahay. La xiriir maamulaha si loo furo."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Akoonka waa xiran yahay. Isku day mar kale %1 ka dib"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Gelitaanka lama dhammaystiri karin"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Xir daaqaddan oo mar kale isku day."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Khalad"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Xir"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Xaqiijinta aqoonsiga ama hubinta akoonka ayaa fashilantay."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Fadhiga miiska ma bilaabmin ama si lama filaan ah ayuu u dhammaaday."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Kaaliyaha gelitaanka ayaa la kulmay khalad gudaha ah ama nidaamka ah."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Kaaliyaha gelitaanka ma xakamayn karin terminal-ka dalwaddii."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Kaaliyaha gelitaanka ayaa soo celiyey kood bixitaan aan la aqoon."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Hawsha miiska ayaa burburtay ama calaamad ayaa joojisay."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Barnaamijka bilaabista miiska ayaa sheegay khalad."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Faahfaahinta asalka ah ee khaladka"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Maamulaha gelitaanka ayaa sheegay khalad."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Faahfaahin dheeraad ah oo khaladka ah lama hayo."

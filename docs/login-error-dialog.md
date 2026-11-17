@@ -1,4 +1,4 @@
-# Login failure reporting (Needs localization)
+# Login failure reporting
 
 The greeter now presents a modal Breeze dialog with KDE's `dialog-error` icon,
 selectable plain text and Close. There is no Copy Details button. Only the
@@ -47,7 +47,7 @@ This does not fix the independent FNRDP session-reuse/handoff issue.
   `ctest -R login-failure-report --output-on-failure`.
 - In an isolated virtual KWin/private D-Bus session run the greeter with `--test`
   and `FLLM_TEST_FAILURE` set to synthetic details. The test verifies visible
-  exact details and dismissal, then exits. Optional `FLLM_TEST_FAILURE_IMAGE`
+  details (ignoring presentation-only direction isolates) and dismissal, then exits. Optional `FLLM_TEST_FAILURE_IMAGE`
   saves the rendered test window. These variables only affect mock test mode.
 - No actual password login, destructive session failure or working-service
   replacement is part of this validation. Deploy matching daemon/helper/greeter
@@ -90,3 +90,55 @@ the physical VT remained that of the original desktop. Greeter cleanup
 completed without starting another greeter or opening another desktop session.
 Logout-to-greeter, cold-boot repetition and broader RDP scenarios remain for
 follow-up testing. Existing failed-attempt session remnants were not removed.
+
+## Localized presentation and bidirectional text
+
+The title, error icon's accessible name, Close button, retry instruction,
+explanations and original-details heading are translated in all 98 supported
+language/region catalogs. The UI chooses explanations from FLLM's named helper
+and desktop exit-code namespaces; an arbitrary program's numeric exit code is
+not assigned a helper meaning. Other errors retain a translated general heading
+and their original details. Original diagnostic text, including FLLM's transport
+report and third-party messages, stays in its original language. It is not
+rewritten or used as authentication authority. The original report is still the
+exact acknowledgement key.
+
+The popup's content mirrors for RTL languages, with the icon on the right and
+Close on the left. Translated labels use explicit direction-aware alignment.
+Technical details remain plain, selectable text. Untrusted directional controls
+are removed from the displayed copy; first-strong paragraph isolates and separate
+LTR ASCII diagnostic runs preserve numbers, paths and English fragments within
+Hebrew/Arabic paragraphs. The retained original is unchanged. The existing
+Kirigami wheel handler and native touch scrolling are preserved.
+
+Validation on 2026-11-17:
+
+- All 392 catalogs passed extraction, gettext, placeholder and markup checks
+  (13,524 current messages across four domains).
+- KDE's installed translation loader loaded the new title from all 98 catalogs.
+- The actual QML presentation harness passed helper/desktop code distinctions,
+  unknown messages, mixed Hebrew/English/path isolation, hostile direction
+  controls, unchanged originals and live Hebrew/English retranslation.
+- The greeter rebuilt successfully. Private virtual-KWin/mock-backend English,
+  Hebrew RTL and compact Hebrew rendering/dismissal tests passed. Screenshots
+  are synthetic UI evidence, not a physical-input or real-login test.
+- Nothing was installed and no working service or desktop was restarted.
+  Linguistic validation by native speakers remains useful, especially for
+  less commonly used languages; catalog completeness is not that validation.
+
+To run the focused QML check after staging catalogs:
+
+```sh
+cmake -S tests/translations -B build-translation-tests
+cmake --build build-translation-tests
+LANG=en_US.UTF-8 LANGUAGE=en_US QT_QPA_PLATFORM=offscreen \
+XDG_DATA_DIRS="$PWD/fakeroot/usr/share:/usr/share" \
+build-translation-tests/failure-presentation \
+  "$PWD/src/frontend/greeter/qml/FailurePresentation.qml" \
+  "$PWD/fakeroot/usr/share/locale"
+```
+
+Use a translation-enabled locale; KDE deliberately bypasses catalogs under C.
+The greeter's mock UI test additionally accepts `FLLM_TEST_FAILURE_TITLE` and
+`FLLM_TEST_FAILURE_RTL` to require the expected localized title/direction. These
+checks and screenshot capture are confined to `--test`.

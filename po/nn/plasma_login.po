@@ -205,3 +205,59 @@ msgstr "Kontoen er låst. Kontakt administratoren for å låsa han opp."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Kontoen er låst. Prøv igjen om %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Innlogginga kunne ikkje fullførast"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Lukk dette vindauget og prøv igjen."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Feil"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Lukk"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Autentisering eller kontovalidering mislukkast."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Skrivebordsøkta kunne ikkje starta eller vart uventa avslutta."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Innloggingshjelparen støtte på ein intern feil eller systemfeil."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Innloggingshjelparen kunne ikkje ta kontroll over den virtuelle terminalen."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Innloggingshjelparen returnerte ein ukjend avslutningskode."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Skrivebordsprosessen krasja eller vart avslutta av eit signal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Oppstartsprogrammet for skrivebordet melde om ein feil."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Opphavlege feildetaljar"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Innloggingshandsamaren melde om ein feil."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Ingen fleire feildetaljar er tilgjengelege."

@@ -179,3 +179,59 @@ msgstr "An kulle asusun. Tuntuɓi mai gudanarwa don buɗe shi."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "An kulle asusun. Sake gwadawa bayan %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Ba a iya kammala shiga ba"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Rufe wannan taga sannan ka sake gwadawa."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Kuskure"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Rufe"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Tabbatar da shaida ko duba asusu ya gaza."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Zaman tebur bai fara ba ko ya ƙare ba zato ba tsammani."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Mai taimakon shiga ya gamu da kuskuren ciki ko na tsarin."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Mai taimakon shiga bai iya sarrafa tashar kama-da-wane ba."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Mai taimakon shiga ya mayar da lambar fita da ba a sani ba."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Tsarin aikin tebur ya rushe ko sigina ya dakatar da shi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Shirin fara tebur ya ba da rahoton kuskure."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Asalin bayanan kuskure"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Mai sarrafa shiga ya ba da rahoton kuskure."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Babu ƙarin bayanan kuskure."

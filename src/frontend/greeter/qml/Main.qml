@@ -362,7 +362,11 @@ Item {
 
     }
 
-    // Needs localization: retain plain source messages until the translation pass.
+    FailurePresentation {
+        id: failurePresentation
+        rawDetails: PlasmaLogin.Authenticator.failureDetails
+    }
+
     BreezeControls.Dialog {
         id: failureDialog
         objectName: "loginFailureDialog"
@@ -372,24 +376,41 @@ Item {
         height: Math.min(root.height - 32, Math.max(230, failureText.implicitHeight + 160))
         padding: Kirigami.Units.largeSpacing
         modal: true
-        title: "Login could not be completed"
+        title: i18nd("plasma_login", "Login could not be completed")
+        locale: Qt.locale(Qt.uiLanguage)
+        onOpened: standardButton(QQC2.Dialog.Close).text = Qt.binding(() => i18nd("plasma_login", "Close"))
+        Binding {
+            target: failureDialog.footer
+            property: "alignment"
+            value: Qt.application.layoutDirection === Qt.RightToLeft ? Qt.AlignLeft : Qt.AlignRight
+        }
         closePolicy: QQC2.Popup.NoAutoClose
         standardButtons: QQC2.Dialog.Close
         onRejected: PlasmaLogin.Authenticator.dismissFailure()
         contentItem: ColumnLayout {
+            LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
+            LayoutMirroring.childrenInherit: true
             RowLayout {
                 Layout.fillWidth: true
                 Kirigami.Icon {
                     source: "dialog-error"
                     Layout.preferredWidth: Kirigami.Units.iconSizes.medium
                     Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                    Accessible.name: "Error"
+                    Accessible.name: i18nd("plasma_login", "Error")
                 }
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: "The login manager reported the following details. You can close this dialog and try again."
+                    text: failurePresentation.summary + "\n" + i18nd("plasma_login", "Close this dialog and try again.")
+                    LayoutMirroring.enabled: false
+                    horizontalAlignment: Qt.application.layoutDirection === Qt.RightToLeft ? Text.AlignRight : Text.AlignLeft
                     wrapMode: Text.Wrap
                 }
+            }
+            QQC2.Label {
+                text: i18nd("plasma_login", "Original error details")
+                Layout.fillWidth: true
+                LayoutMirroring.enabled: false
+                horizontalAlignment: Qt.application.layoutDirection === Qt.RightToLeft ? Text.AlignRight : Text.AlignLeft
             }
             QQC2.ScrollView {
                 Layout.fillWidth: true
@@ -408,7 +429,8 @@ Item {
                         id: failureText
                         objectName: "loginFailureDetails"
                         width: failureScroll.width
-                        text: PlasmaLogin.Authenticator.failureDetails
+                        text: failurePresentation.displayDetails
+                        LayoutMirroring.enabled: false
                         textFormat: TextEdit.PlainText
                         readOnly: true
                         selectByMouse: true

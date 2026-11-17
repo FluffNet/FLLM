@@ -180,3 +180,59 @@ msgstr "Naka-lock ang account. Makipag-ugnayan sa administrator para i-unlock it
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Naka-lock ang account. Subukan muli pagkalipas ng %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Hindi makumpleto ang pag-sign in"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Isara ang dialog na ito at subukang muli."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Error"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Isara"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Nabigo ang pagpapatunay o pagsusuri ng account."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Hindi nagsimula ang sesyon ng desktop o natapos ito nang hindi inaasahan."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Nagkaroon ng panloob o pang-system na error ang katulong sa pag-sign in."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Hindi makontrol ng katulong sa pag-sign in ang virtual terminal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Nagbalik ang katulong sa pag-sign in ng hindi kilalang exit code."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Nag-crash ang proseso ng desktop o tinapos ito ng isang signal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Nag-ulat ng error ang programang nagpapasimula ng desktop."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Orihinal na mga detalye ng error"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Nag-ulat ng error ang tagapamahala ng pag-sign in."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Walang karagdagang detalye ng error."

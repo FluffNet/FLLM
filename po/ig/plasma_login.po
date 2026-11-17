@@ -178,3 +178,59 @@ msgstr "Akpọchiela akaụntụ ahụ. Kpọtụrụ onye nchịkwa ka o meghee
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Akpọchiela akaụntụ ahụ. Nwaa ọzọ mgbe %1 gachara"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Enweghị ike imecha nbanye"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Mechie windo a ma nwaa ọzọ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Njehie"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Mechie"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Nyocha njirimara ma ọ bụ akaụntụ dara."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Oge desktọọpụ amaliteghị ma ọ bụ kwụsịrị na mberede."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Onye enyemaka nbanye zutere njehie ime ma ọ bụ sistemụ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Onye enyemaka nbanye enweghị ike ịchịkwa ọnụ ụzọ mebere."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Onye enyemaka nbanye weghachiri koodu ọpụpụ amaghị."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Usoro desktọọpụ dara ma ọ bụ mgbaàmà kwụsịrị ya."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Mmemme mmalite desktọọpụ kọrọ njehie."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Nkọwa mbụ nke njehie"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Onye njikwa nbanye kọrọ njehie."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Enweghị nkọwa njehie ndị ọzọ."

@@ -180,3 +180,59 @@ msgstr "Հաշիվն արգելափակված է։ Ապաարգելափակել�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Հաշիվն արգելափակված է։ Կրկին փորձեք %1 հետո"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Չհաջողվեց ավարտել մուտքը"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Փակեք այս պատուհանը և կրկին փորձեք։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Սխալ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Փակել"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Նույնականացումը կամ հաշվի ստուգումը ձախողվեց։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Աշխատասեղանի աշխատաշրջանը չսկսվեց կամ անսպասելի ավարտվեց։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Մուտքի օգնականում ներքին կամ համակարգային սխալ առաջացավ։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Մուտքի օգնականը չկարողացավ կառավարել վիրտուալ տերմինալը։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Մուտքի օգնականը վերադարձրեց անհայտ ելքի կոդ։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Աշխատասեղանի գործընթացը խափանվեց կամ դադարեցվեց ազդանշանով։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Աշխատասեղանի գործարկման ծրագիրը հաղորդեց սխալի մասին։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Սխալի սկզբնական մանրամասները"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Մուտքի կառավարիչը հաղորդեց սխալի մասին։"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Սխալի լրացուցիչ մանրամասներ չկան։"

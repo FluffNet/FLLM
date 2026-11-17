@@ -203,3 +203,59 @@ msgstr "Tá an cuntas faoi ghlas. Déan teagmháil le do riarthóir chun é a dh
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Tá an cuntas faoi ghlas. Bain triail eile as i gceann %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Níorbh fhéidir an logáil isteach a chríochnú"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Dún an dialóg seo agus bain triail eile as."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Earráid"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Dún"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Theip ar an bhfíordheimhniú nó ar bhailíochtú an chuntais."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Níor thosaigh an seisiún deisce nó chríochnaigh sé gan choinne."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Tharla earráid inmheánach nó córais sa chúntóir logála isteach."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Níorbh fhéidir leis an gcúntóir logála isteach an teirminéal fíorúil a rialú."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "D'fhill an cúntóir logála isteach cód scoir anaithnid."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Thuairteáil an próiseas deisce nó cuireadh deireadh leis le comhartha."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Thuairiscigh clár tosaithe na deisce earráid."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Sonraí bunaidh na hearráide"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Thuairiscigh an bainisteoir logála isteach earráid."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Níl aon sonraí breise faoin earráid ar fáil."

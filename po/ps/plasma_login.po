@@ -178,3 +178,59 @@ msgstr "حساب تړل شوی دی. د خلاصولو لپاره له خپل م
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "حساب تړل شوی دی. له %1 وروسته بیا هڅه وکړئ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ننوتل بشپړ نه شول"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "دا کړکۍ وتړئ او بیا هڅه وکړئ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "تېروتنه"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "تړل"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "د هویت یا حساب تایید ناکام شو."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "د ډېسکټاپ ناسته پیل نه شوه یا ناڅاپه پای ته ورسېده."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "د ننوتلو مرستیال له داخلي یا سیسټمي تېروتنې سره مخ شو."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "د ننوتلو مرستیال ونه شو کولای د مجازي ټرمینل کنټرول واخلي."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "د ننوتلو مرستیال د وتلو نامعلوم کوډ راوګرځاوه."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "د ډېسکټاپ بهیر خراب شو یا د سیګنال له لارې پای ته ورسېد."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "د ډېسکټاپ د پیل پروګرام تېروتنه راپور کړه."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "د تېروتنې اصلي جزییات"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "د ننوتلو سمبالګر تېروتنه راپور کړه."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "د تېروتنې نور جزییات نشته."

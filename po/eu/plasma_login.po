@@ -213,3 +213,59 @@ msgstr "Kontua blokeatuta dago. Jarri administratzailearekin harremanetan desblo
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Kontua blokeatuta dago. Saiatu berriro %1 barru"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Ezin izan da saio-hasiera osatu"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Itxi elkarrizketa hau eta saiatu berriro."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Errorea"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Itxi"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Autentifikazioak edo kontuaren egiaztapenak huts egin du."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Mahaigaineko saioa ezin izan da hasi edo ustekabean amaitu da."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Saio-hasierako laguntzaileak barneko edo sistemako errore bat aurkitu du."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Saio-hasierako laguntzaileak ezin izan du terminal birtuala kontrolatu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Saio-hasierako laguntzaileak irteera-kode ezezagun bat itzuli du."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Mahaigaineko prozesua kraskatu egin da edo seinale batek amaitu du."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Mahaigaina abiatzeko programak errore baten berri eman du."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Errorearen jatorrizko xehetasunak"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Saio-hasierako kudeatzaileak errore baten berri eman du."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Ez dago errorearen xehetasun gehiago."

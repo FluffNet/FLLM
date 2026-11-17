@@ -180,3 +180,59 @@ msgstr "Hisob qulflangan. Qulfni ochish uchun administratorga murojaat qiling."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Hisob qulflangan. %1 dan keyin qayta urinib koʻring"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Kirishni yakunlab boʻlmadi"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Bu oynani yoping va qayta urinib koʻring."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Xato"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Yopish"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Autentifikatsiya yoki hisobni tekshirish bajarilmadi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Ish stoli seansi boshlanmadi yoki kutilmaganda tugadi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Kirish yordamchisida ichki yoki tizim xatosi yuz berdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Kirish yordamchisi virtual terminal boshqaruvini ololmadi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Kirish yordamchisi nomaʼlum chiqish kodini qaytardi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Ish stoli jarayoni ishdan chiqdi yoki signal bilan tugatildi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Ish stolini ishga tushirish dasturi xato haqida xabar berdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Xatoning asl tafsilotlari"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Kirish boshqaruvchisi xato haqida xabar berdi."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Xato haqida qoʻshimcha tafsilotlar yoʻq."

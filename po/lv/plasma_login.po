@@ -203,3 +203,59 @@ msgstr "Konts ir bloķēts. Sazinieties ar administratoru, lai to atbloķētu."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Konts ir bloķēts. Mēģiniet vēlreiz pēc %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Neizdevās pabeigt pieteikšanos"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Aizveriet šo logu un mēģiniet vēlreiz."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Kļūda"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Aizvērt"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Autentifikācija vai konta pārbaude neizdevās."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Darbvirsmas sesija nesākās vai negaidīti beidzās."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Pieteikšanās palīgs saskārās ar iekšēju vai sistēmas kļūdu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Pieteikšanās palīgs nevarēja pārņemt virtuālā termināļa vadību."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Pieteikšanās palīgs atgrieza nezināmu izejas kodu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Darbvirsmas process avarēja vai tika pārtraukts ar signālu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Darbvirsmas palaišanas programma ziņoja par kļūdu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Sākotnējā kļūdas informācija"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Pieteikšanās pārvaldnieks ziņoja par kļūdu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Papildu informācija par kļūdu nav pieejama."

@@ -180,3 +180,59 @@ msgstr "Llogaria është bllokuar. Kontaktoni administratorin për ta zhbllokuar
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Llogaria është bllokuar. Provoni përsëri pas %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Hyrja nuk mund të përfundohej"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Mbylleni këtë dialog dhe provoni sërish."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Gabim"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Mbylle"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Dështoi vërtetimi ose kontrolli i llogarisë."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Seanca e desktopit nuk filloi ose përfundoi papritur."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Ndihmësi i hyrjes hasi një gabim të brendshëm ose të sistemit."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Ndihmësi i hyrjes nuk mundi të kontrollonte terminalin virtual."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Ndihmësi i hyrjes ktheu një kod daljeje të panjohur."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Procesi i desktopit u rrëzua ose u ndërpre nga një sinjal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Programi i nisjes së desktopit raportoi një gabim."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Hollësitë origjinale të gabimit"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Administruesi i hyrjes raportoi një gabim."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Nuk ka hollësi të tjera për gabimin."

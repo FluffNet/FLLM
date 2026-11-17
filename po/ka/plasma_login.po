@@ -204,3 +204,59 @@ msgstr "ანგარიში დაბლოკილია. განსა
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ანგარიში დაბლოკილია. სცადეთ ხელახლა %1-ის შემდეგ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "შესვლა ვერ დასრულდა"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "დახურეთ ეს ფანჯარა და სცადეთ ხელახლა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "შეცდომა"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "დახურვა"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "ავთენტიფიკაცია ან ანგარიშის შემოწმება წარუმატებელია."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "სამუშაო მაგიდის სესია ვერ დაიწყო ან მოულოდნელად დასრულდა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "შესვლის დამხმარეს შიდა ან სისტემური შეცდომა შეექმნა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "შესვლის დამხმარემ ვირტუალურ ტერმინალზე კონტროლი ვერ მოიპოვა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "შესვლის დამხმარემ უცნობი გასვლის კოდი დააბრუნა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "სამუშაო მაგიდის პროცესი ავარიულად დასრულდა ან სიგნალმა შეწყვიტა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "სამუშაო მაგიდის გამშვებმა პროგრამამ შეცდომა გამოაცხადა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "შეცდომის საწყისი დეტალები"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "შესვლის მმართველმა შეცდომა გამოაცხადა."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "შეცდომის დამატებითი დეტალები ხელმისაწვდომი არ არის."

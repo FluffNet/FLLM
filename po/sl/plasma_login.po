@@ -203,3 +203,59 @@ msgstr "Račun je zaklenjen. Za odklep se obrnite na skrbnika."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Račun je zaklenjen. Poskusite znova čez %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Prijave ni bilo mogoče dokončati"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Zaprite to okno in poskusite znova."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Napaka"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Zapri"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Overjanje ali preverjanje računa ni uspelo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Seja namizja se ni zagnala ali se je nepričakovano končala."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Pomočnik za prijavo je naletel na notranjo ali sistemsko napako."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Pomočnik za prijavo ni mogel prevzeti nadzora nad navideznim terminalom."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Pomočnik za prijavo je vrnil neznano izhodno kodo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Proces namizja se je sesul ali ga je končal signal."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Program za zagon namizja je sporočil napako."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Izvirne podrobnosti napake"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Upravitelj prijave je sporočil napako."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Dodatne podrobnosti napake niso na voljo."

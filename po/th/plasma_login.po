@@ -178,3 +178,59 @@ msgstr "บัญชีถูกล็อก โปรดติดต่อผ�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "บัญชีถูกล็อก ลองอีกครั้งใน %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ไม่สามารถเข้าสู่ระบบได้สำเร็จ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ปิดกล่องโต้ตอบนี้แล้วลองอีกครั้ง"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "ข้อผิดพลาด"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "ปิด"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "การยืนยันตัวตนหรือการตรวจสอบบัญชีล้มเหลว"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "เซสชันเดสก์ท็อปเริ่มต้นไม่ได้หรือสิ้นสุดโดยไม่คาดคิด"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ตัวช่วยเข้าสู่ระบบพบข้อผิดพลาดภายในหรือข้อผิดพลาดของระบบ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ตัวช่วยเข้าสู่ระบบไม่สามารถควบคุมเทอร์มินัลเสมือนได้"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ตัวช่วยเข้าสู่ระบบส่งคืนรหัสออกที่ไม่รู้จัก"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "กระบวนการเดสก์ท็อปขัดข้องหรือถูกยุติด้วยสัญญาณ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "โปรแกรมเริ่มต้นเดสก์ท็อปรายงานข้อผิดพลาด"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "รายละเอียดข้อผิดพลาดต้นฉบับ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ตัวจัดการการเข้าสู่ระบบรายงานข้อผิดพลาด"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "ไม่มีรายละเอียดข้อผิดพลาดเพิ่มเติม"

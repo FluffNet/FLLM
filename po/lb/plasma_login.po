@@ -180,3 +180,59 @@ msgstr "De Kont ass gespaart. Kontaktéiert Ären Administrateur fir en opzespä
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "De Kont ass gespaart. Probéiert et an %1 nach eng Kéier"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "D'Umeldung konnt net ofgeschloss ginn"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Maacht dësen Dialog zou a probéiert nach eng Kéier."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Feeler"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Zoumaachen"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "D'Authentifikatioun oder d'Kontoprüfung ass feelgeschloen."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "D'Desktop-Sessioun konnt net starten oder gouf onerwaart ofgeschloss."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Den Umeldungshëllefer huet en internen oder Systemfeeler fonnt."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Den Umeldungshëllefer konnt de virtuellen Terminal net iwwerhuelen."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Den Umeldungshëllefer huet en onbekannten Ofschlosscode zeréckginn."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Den Desktop-Prozess ass ofgestierzt oder gouf duerch e Signal ofgeschloss."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Den Desktop-Startprogramm huet e Feeler gemellt."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Original Feelerdetailer"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Den Umeldungsmanager huet e Feeler gemellt."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Keng weider Feelerdetailer verfügbar."

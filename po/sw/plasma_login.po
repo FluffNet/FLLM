@@ -180,3 +180,59 @@ msgstr "Akaunti imefungwa. Wasiliana na msimamizi ili kuifungua."
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Akaunti imefungwa. Jaribu tena baada ya %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Kuingia hakukuweza kukamilika"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Funga kidirisha hiki kisha ujaribu tena."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Hitilafu"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Funga"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Uthibitishaji au ukaguzi wa akaunti umeshindwa."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Kipindi cha eneo-kazi hakikuanza au kiliisha bila kutarajiwa."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Msaidizi wa kuingia amepata hitilafu ya ndani au ya mfumo."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Msaidizi wa kuingia hakuweza kudhibiti terminali pepe."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Msaidizi wa kuingia amerudisha msimbo wa kutoka usiojulikana."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Mchakato wa eneo-kazi umevurugika au umesitishwa kwa ishara."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Programu ya kuanzisha eneo-kazi imeripoti hitilafu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Maelezo asili ya hitilafu"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Kidhibiti cha kuingia kimeripoti hitilafu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Hakuna maelezo ya ziada ya hitilafu."

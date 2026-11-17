@@ -178,3 +178,59 @@ msgstr "ບັນຊີຖືກລັອກ. ຕິດຕໍ່ຜູ້ດູ�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ບັນຊີຖືກລັອກ. ລອງໃໝ່ຫຼັງຈາກ %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "ບໍ່ສາມາດເຂົ້າລະບົບໃຫ້ສຳເລັດໄດ້"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ປິດກ່ອງໂຕ້ຕອບນີ້ແລ້ວລອງອີກຄັ້ງ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "ຂໍ້ຜິດພາດ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "ປິດ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "ການຢືນຢັນຕົວຕົນ ຫຼື ການກວດສອບບັນຊີລົ້ມເຫຼວ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ເຊດຊັນເດັສທັອບບໍ່ເລີ່ມ ຫຼື ສິ້ນສຸດໂດຍບໍ່ຄາດຄິດ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "ຕົວຊ່ວຍເຂົ້າລະບົບພົບຂໍ້ຜິດພາດພາຍໃນ ຫຼື ຂອງລະບົບ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "ຕົວຊ່ວຍເຂົ້າລະບົບບໍ່ສາມາດຄວບຄຸມເທີມິນັລສະເໝືອນໄດ້."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "ຕົວຊ່ວຍເຂົ້າລະບົບສົ່ງຄືນລະຫັດອອກທີ່ບໍ່ຮູ້ຈັກ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ຂະບວນການເດັສທັອບຂັດຂ້ອງ ຫຼື ຖືກຢຸດດ້ວຍສັນຍານ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ໂປຣແກຣມເລີ່ມເດັສທັອບລາຍງານຂໍ້ຜິດພາດ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "ລາຍລະອຽດຂໍ້ຜິດພາດຕົ້ນສະບັບ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "ຕົວຈັດການເຂົ້າລະບົບລາຍງານຂໍ້ຜິດພາດ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "ບໍ່ມີລາຍລະອຽດຂໍ້ຜິດພາດເພີ່ມເຕີມ."

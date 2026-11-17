@@ -215,7 +215,16 @@ int main(int argc, char *argv[])
                     auto *dialog = view->rootObject()->findChild<QObject *>(QStringLiteral("loginFailureDialog"));
                     auto *details = view->rootObject()->findChild<QObject *>(QStringLiteral("loginFailureDetails"));
                     if (!dialog || !details || !dialog->property("visible").toBool()) continue;
-                    if (details->property("text").toString() != mock->m_failureDetails) { app.exit(2); return; }
+                    // The presentation adds paragraph isolates, but the original report
+                    // must remain unchanged for acknowledgement and diagnostics.
+                    auto shown = details->property("text").toString();
+                    shown.remove(QChar(0x2066));
+                    shown.remove(QChar(0x2068));
+                    shown.remove(QChar(0x2069));
+                    if (shown != mock->m_failureDetails) { app.exit(2); return; }
+                    const auto expectedTitle = qEnvironmentVariable("FLLM_TEST_FAILURE_TITLE");
+                    if (!expectedTitle.isEmpty() && dialog->property("title").toString() != expectedTitle) { app.exit(5); return; }
+                    if (qEnvironmentVariableIsSet("FLLM_TEST_FAILURE_RTL") && app.layoutDirection() != Qt::RightToLeft) { app.exit(6); return; }
                     const auto image = qEnvironmentVariable("FLLM_TEST_FAILURE_IMAGE");
                     if (!image.isEmpty()) view->grabWindow().save(image);
                     mock->dismissFailure();

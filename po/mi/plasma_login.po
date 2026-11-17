@@ -180,3 +180,59 @@ msgstr "Kua maukatia te pūkete. Whakapā atu ki tō kaiwhakahaere kia wetekina.
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Kua maukatia te pūkete. Me ngana anō ā %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Kāore i taea te whakaoti i te takiuru"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Katia tēnei kōrero ka ngana anō."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Hapa"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Kati"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "I rahua te motuhēhēnga, te manatoko pūkete rānei."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Kāore te wātū papamahi i tīmata, i mutu ohorere rānei."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "I pā he hapa ā-roto, he hapa pūnaha rānei ki te kaiāwhina takiuru."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Kāore te kaiāwhina takiuru i āhei te whakahaere i te kāpeka mariko."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "I whakahoki te kaiāwhina takiuru i tētahi waehere putanga tē mōhiotia."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "I tukituki te tukanga papamahi, i whakamutua rānei e tētahi tohu."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "I pūrongo te papatono tīmata papamahi i tētahi hapa."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Ngā taipitopito hapa taketake"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "I pūrongo te kaiwhakahaere takiuru i tētahi hapa."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Kāore he taipitopito hapa anō e wātea ana."

@@ -180,3 +180,59 @@ msgstr "ఖాతా లాక్ చేయబడింది. అన్‌ల�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ఖాతా లాక్ చేయబడింది. %1 తర్వాత మళ్లీ ప్రయత్నించండి"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "లాగిన్ పూర్తి కాలేదు"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "ఈ సంవాదాన్ని మూసి మళ్లీ ప్రయత్నించండి."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "దోషం"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "మూసివేయి"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "ప్రమాణీకరణ లేదా ఖాతా తనిఖీ విఫలమైంది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "డెస్క్‌టాప్ సెషన్ ప్రారంభం కాలేదు లేదా అనుకోకుండా ముగిసింది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "లాగిన్ సహాయకానికి అంతర్గత లేదా వ్యవస్థ దోషం ఎదురైంది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "లాగిన్ సహాయకం వర్చువల్ టెర్మినల్ నియంత్రణను తీసుకోలేకపోయింది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "లాగిన్ సహాయకం తెలియని నిష్క్రమణ కోడ్‌ను ఇచ్చింది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "డెస్క్‌టాప్ ప్రక్రియ క్రాష్ అయింది లేదా సంకేతంతో ముగించబడింది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "డెస్క్‌టాప్ ప్రారంభ కార్యక్రమం దోషాన్ని నివేదించింది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "దోషం యొక్క అసలు వివరాలు"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "లాగిన్ నిర్వాహకం దోషాన్ని నివేదించింది."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "అదనపు దోష వివరాలు అందుబాటులో లేవు."

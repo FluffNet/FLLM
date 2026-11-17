@@ -201,3 +201,59 @@ msgstr "계정이 잠겼습니다. 잠금을 해제하려면 관리자에게 문
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "계정이 잠겼습니다. %1 후에 다시 시도하십시오"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "로그인을 완료할 수 없습니다"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "이 대화 상자를 닫고 다시 시도하십시오."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "오류"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "닫기"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "인증 또는 계정 확인에 실패했습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "데스크톱 세션을 시작할 수 없거나 예기치 않게 종료되었습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "로그인 도우미에서 내부 오류 또는 시스템 오류가 발생했습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "로그인 도우미가 가상 터미널의 제어권을 얻지 못했습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "로그인 도우미가 알 수 없는 종료 코드를 반환했습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "데스크톱 프로세스가 충돌했거나 시그널로 종료되었습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "데스크톱 시작 프로그램에서 오류를 보고했습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "원본 오류 세부 정보"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "로그인 관리자에서 오류를 보고했습니다."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "추가 오류 세부 정보가 없습니다."

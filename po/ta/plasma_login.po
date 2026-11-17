@@ -203,3 +203,59 @@ msgstr "கணக்கு பூட்டப்பட்டுள்ளது. 
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "கணக்கு பூட்டப்பட்டுள்ளது. %1 கழித்து மீண்டும் முயற்சிக்கவும்"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "உள்நுழைவை முடிக்க முடியவில்லை"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "இந்த உரையாடலை மூடிவிட்டு மீண்டும் முயலவும்."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "பிழை"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "மூடு"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "அடையாள உறுதிப்படுத்தல் அல்லது கணக்குச் சரிபார்ப்பு தோல்வியடைந்தது."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "பணிமேடை அமர்வு தொடங்கவில்லை அல்லது எதிர்பாராமல் முடிந்தது."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "உள்நுழைவு உதவியில் அகப் பிழை அல்லது கணினிப் பிழை ஏற்பட்டது."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "உள்நுழைவு உதவியால் மெய்நிகர் முனையத்தைக் கட்டுப்படுத்த முடியவில்லை."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "உள்நுழைவு உதவி அறியாத வெளியேற்றக் குறியீட்டை வழங்கியது."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "பணிமேடைச் செயல்முறை செயலிழந்தது அல்லது சமிக்ஞையால் நிறுத்தப்பட்டது."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "பணிமேடையைத் தொடக்கும் நிரல் பிழையை அறிவித்தது."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "பிழையின் அசல் விவரங்கள்"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "உள்நுழைவு மேலாளர் பிழையை அறிவித்தது."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "கூடுதல் பிழை விவரங்கள் இல்லை."

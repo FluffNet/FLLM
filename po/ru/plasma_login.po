@@ -203,3 +203,59 @@ msgstr "Учётная запись заблокирована. Обратите
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Учётная запись заблокирована. Повторите попытку через %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Не удалось завершить вход"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Закройте это окно и повторите попытку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Ошибка"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Закрыть"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Ошибка аутентификации или проверки учётной записи."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Сеанс рабочего стола не запустился или неожиданно завершился."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Вспомогательный процесс входа обнаружил внутреннюю или системную ошибку."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Вспомогательный процесс входа не смог получить управление виртуальным терминалом."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Вспомогательный процесс входа вернул неизвестный код завершения."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Процесс рабочего стола аварийно завершился или был остановлен сигналом."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Программа запуска рабочего стола сообщила об ошибке."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Исходные сведения об ошибке"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Диспетчер входа сообщил об ошибке."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Дополнительные сведения об ошибке отсутствуют."

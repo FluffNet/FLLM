@@ -179,3 +179,59 @@ msgstr "A ti ti àkọọ́lẹ̀ pa. Kàn sí alábòójútó rẹ láti ṣí 
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "A ti ti àkọọ́lẹ̀ pa. Gbìyànjú lẹ́ẹ̀kan sí i lẹ́yìn %1"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Kò ṣeé parí ìwọlé"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Pa àpótí ìjíròrò yìí dé kí o sì tún gbìyànjú."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Àṣìṣe"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Pa dé"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Ìjẹ́rìísí tàbí àyẹ̀wò àkọọ́lẹ̀ kùnà."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Àkókò ojú-iṣẹ́ kò bẹ̀rẹ̀ tàbí ó parí láìròtẹ́lẹ̀."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Olùrànlọ́wọ́ ìwọlé pàdé àṣìṣe inú tàbí ti ètò."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Olùrànlọ́wọ́ ìwọlé kò lè darí tẹ́mínà àfojúrí."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Olùrànlọ́wọ́ ìwọlé dá kóòdù ìjáde àìmọ̀ padà."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Ìlànà ojú-iṣẹ́ já lulẹ̀ tàbí àmì kan dá a dúró."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Ètò ìbẹ̀rẹ̀ ojú-iṣẹ́ ròyìn àṣìṣe."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Àwọn àlàyé àṣìṣe ìpilẹ̀ṣẹ̀"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Olùṣàkóso ìwọlé ròyìn àṣìṣe."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Kò sí àlàyé àṣìṣe àfikún."

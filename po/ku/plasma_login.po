@@ -180,3 +180,59 @@ msgstr "Hesab hatiye girtin. Ji bo vekirina wê bi rêveberê xwe re têkilî da
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "Hesab hatiye girtin. Piştî %1 dîsa biceribînin"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "Têketin nehat temamkirin"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "Vê paceyê bigire û dîsa biceribîne."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "Çewtî"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "Bigire"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "Nasnamekirin an kontrola hesabê bi ser neket."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "Danişîna sermaseyê dest pê nekir an ji nişka ve bi dawî bû."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "Alîkarê têketinê bi çewtiyeke hundirîn an pergalê re rû bi rû ma."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "Alîkarê têketinê nekarî termînala virtual kontrol bike."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "Alîkarê têketinê kodeke derketinê ya nenas vegerand."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "Pêvajoya sermaseyê têk çû an bi sînyalekê hate rawestandin."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "Bernameya destpêkirina sermaseyê çewtiyek ragihand."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "Hûrguliyên orîjînal ên çewtiyê"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "Rêvebirê têketinê çewtiyek ragihand."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "Hûrguliyên zêdetir ên çewtiyê tune ne."

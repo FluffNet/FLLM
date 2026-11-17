@@ -180,3 +180,59 @@ msgstr "खाता लक गरिएको छ। अनलक गर्न 
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "खाता लक गरिएको छ। %1 पछि फेरि प्रयास गर्नुहोस्"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "लगइन पूरा हुन सकेन"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "यो संवाद बन्द गरेर फेरि प्रयास गर्नुहोस्।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "त्रुटि"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "बन्द गर्नुहोस्"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "प्रमाणीकरण वा खाता जाँच असफल भयो।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "डेस्कटप सत्र सुरु भएन वा अप्रत्याशित रूपमा समाप्त भयो।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "लगइन सहायकमा आन्तरिक वा प्रणाली त्रुटि आयो।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "लगइन सहायकले भर्चुअल टर्मिनलको नियन्त्रण लिन सकेन।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "लगइन सहायकले अज्ञात निकास कोड फर्कायो।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "डेस्कटप प्रक्रिया क्र्यास भयो वा सङ्केतद्वारा समाप्त गरियो।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "डेस्कटप सुरु गर्ने कार्यक्रमले त्रुटि जनायो।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "त्रुटिको मूल विवरण"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "लगइन प्रबन्धकले त्रुटि जनायो।"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "त्रुटिको थप विवरण उपलब्ध छैन।"

@@ -204,3 +204,59 @@ msgstr "ھېسابات قۇلۇپلاندى. قۇلۇپنى ئېچىش ئۈچۈ�
 #, kde-format
 msgid "Account locked. Try again in %1"
 msgstr "ھېسابات قۇلۇپلاندى. %1 دىن كېيىن قايتا سىناڭ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Login could not be completed"
+msgstr "كىرىشنى تاماملىغىلى بولمىدى"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close this dialog and try again."
+msgstr "بۇ سۆزلەشكۈنى يېپىپ قايتا سىناڭ."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Error"
+msgstr "خاتالىق"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Close"
+msgstr "ياپ"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Authentication or account validation failed."
+msgstr "دەلىللەش ياكى ھېسابات تەكشۈرۈش مەغلۇپ بولدى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop session could not start or ended unexpectedly."
+msgstr "ئۈستەلئۈستى ئەڭگىمەسى باشلانمىدى ياكى كۈتۈلمىگەندە ئاخىرلاشتى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper encountered an internal or system error."
+msgstr "كىرىش ياردەمچىسى ئىچكى ياكى سىستېما خاتالىقىغا يولۇقتى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper could not take control of the virtual terminal."
+msgstr "كىرىش ياردەمچىسى مەۋھۇم تېرمىنالنى كونترول قىلالمىدى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login helper returned an unknown exit code."
+msgstr "كىرىش ياردەمچىسى نامەلۇم چېكىنىش كودىنى قايتۇردى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop process crashed or was terminated by a signal."
+msgstr "ئۈستەلئۈستى جەريانى چاتاق چىقاردى ياكى سىگنال بىلەن توختىتىلدى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The desktop startup program reported an error."
+msgstr "ئۈستەلئۈستىنى قوزغىتىش پىروگراممىسى خاتالىق مەلۇم قىلدى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "Original error details"
+msgstr "خاتالىقنىڭ ئەسلى تەپسىلاتى"
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "The login manager reported an error."
+msgstr "كىرىش باشقۇرغۇچ خاتالىق مەلۇم قىلدى."
+
+#. Login error dialog. Raw diagnostic output is preserved separately.
+msgid "No additional error details are available."
+msgstr "قوشۇمچە خاتالىق تەپسىلاتى يوق."
