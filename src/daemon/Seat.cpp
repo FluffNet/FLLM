@@ -20,6 +20,7 @@
 
 #include "Seat.h"
 #include "ActiveDesktop.h"
+#include "ReuseInventory.h"
 
 #include "DaemonApp.h"
 #include "MainConfigLoader.h"
@@ -45,7 +46,6 @@
 #include <unistd.h>
 #include <pwd.h>
 extern "C" bool fllm_reuse_same(const char *, const char *);
-extern "C" int fllm_reuse_candidate(const char *, const char *, unsigned int, const char *, const char *);
 
 namespace PLASMALOGIN
 {
@@ -123,47 +123,21 @@ QString Seat::reusableSessionId(const QString &user, const QString &type, QStrin
     const auto account = getpwnam(user.toUtf8().constData());
     if (!account) { *error = QStringLiteral("Cannot resolve the login account."); return {}; }
     const auto uid = account->pw_uid;
-    OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
-    auto reply = manager.ListSessions();
-    reply.waitForFinished();
-    if (reply.isError()) { *error = reply.error().message(); return {}; }
-    QString selected;
-    for (const SessionInfo &info : reply.value()) {
-        if (info.userName != user) continue;
-        OrgFreedesktopLogin1SessionInterface session(Logind::serviceName(), info.sessionPath.path(), QDBusConnection::systemBus());
-        if (!session.isValid()) { *error = QStringLiteral("Session inventory changed during login."); return {}; }
-        const QStringList fields{session.name(), QString::number(session.user().userId), session.seat().name,
-            session.className(), session.type(), session.remote() ? QStringLiteral("1") : QStringLiteral("0"), session.state(),
-            session.service(), QString::number(session.vTNr()), QString::number(session.leader()),
-            QString::number(session.timestampMonotonic()), session.id()};
-        if (session.lastError().isValid() || fields[0].isEmpty() || fields[3].isEmpty() || fields[6].isEmpty()) {
-            *error = QStringLiteral("Could not verify session %1: %2 %3").arg(info.sessionId, session.lastError().name(), session.lastError().message()); return {};
-        }
-        const auto row = fields.join(QLatin1Char('\t'));
-        const auto decision = fllm_reuse_candidate(row.toUtf8().constData(), user.toUtf8().constData(), uid,
-                                                   m_name.toUtf8().constData(), type.toUtf8().constData());
-        if (decision < 0 || (decision == 1 && !selected.isEmpty())) {
-            *error = QStringLiteral("Existing desktop sessions are ambiguous or unsuitable for safe reuse. No second desktop was started.");
-            return {};
-        }
-        if (decision == 1) {
-            selected = info.sessionId;
-            auto pin = fields;
-            pin[6] = QStringLiteral("live"); // online -> active is not a new lifetime
-            m_reusePin = pin.join(QLatin1Char('\t')) + info.sessionPath.path()
-                + QDBusConnection::systemBus().interface()->serviceOwner(Logind::serviceName()).value();
-        }
-    }
-    return selected;
+    const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
+        user, uid, m_name, type);
+    *error = inventory.error;
+    m_reusePin = inventory.pin;
+    return inventory.id;
 }
 
 QString Seat::revalidateReuse(const QString &user)
 {
-    const auto original = m_reusePin;
-    QString error;
-    const auto id = reusableSessionId(user, m_reuseType, &error);
-    if (!error.isEmpty()) return error;
-    if (id.isEmpty() || !fllm_reuse_same(original.toUtf8().constData(), m_reusePin.toUtf8().constData()))
+    const auto account = getpwnam(user.toUtf8().constData());
+    if (!account) return QStringLiteral("Cannot resolve the login account.");
+    const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
+        user, account->pw_uid, m_name, m_reuseType, m_reusePin);
+    if (!inventory.error.isEmpty()) return inventory.error;
+    if (inventory.id.isEmpty() || !fllm_reuse_same(m_reusePin.toUtf8().constData(), inventory.pin.toUtf8().constData()))
         return QStringLiteral("The selected desktop ended or changed during authentication. Please try again.");
     return {};
 }

@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.22)
+project(FllmReuseInventoryTests LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_AUTOMOC ON)
+find_package(Qt6 REQUIRED COMPONENTS Core DBus)
+get_filename_component(ROOT ../.. ABSOLUTE)
+set_source_files_properties(${ROOT}/data/interfaces/org.freedesktop.login1.Manager.xml PROPERTIES INCLUDE "LogindDBusTypes.h")
+qt_add_dbus_interface(SOURCES ${ROOT}/data/interfaces/org.freedesktop.login1.Manager.xml Login1Manager)
+find_program(RUSTC rustc REQUIRED)
+add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/reuse.a
+ COMMAND ${RUSTC} --edition=2021 --crate-type=staticlib -C relocation-model=pic ${ROOT}/src/common/session_reuse.rs -o ${CMAKE_CURRENT_BINARY_DIR}/reuse.a
+ DEPENDS ${ROOT}/src/common/session_reuse.rs)
+add_executable(reuse-inventory probe.cpp ${SOURCES} ${ROOT}/src/daemon/ReuseInventory.cpp ${ROOT}/src/daemon/LogindDBusTypes.cpp ${CMAKE_CURRENT_BINARY_DIR}/reuse.a)
+target_include_directories(reuse-inventory PRIVATE ${ROOT}/src/daemon ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(reuse-inventory PRIVATE Qt6::Core Qt6::DBus ${CMAKE_CURRENT_BINARY_DIR}/reuse.a dl pthread m)

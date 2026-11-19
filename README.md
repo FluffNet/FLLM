@@ -23,7 +23,7 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
 
 ### Build and stage for Fluff Linux packaging
 
-Version: **2026.11-6** (`2026.11` application version, package release `6`).
+Version: **2026.11-7** (`2026.11` application version, package release `7`).
 
 On Fluff Linux or Arch Linux, run as your normal user:
 
