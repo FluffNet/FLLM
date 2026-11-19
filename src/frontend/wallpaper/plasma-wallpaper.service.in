@@ -4,6 +4,9 @@ PartOf=plasma-login-wayland.target
 After=plasma-login-kwin_wayland.service
 
 [Service]
+# Output recreation can leave large renderer allocations in per-thread arenas.
+# Limit allocator retention in this process without capping live render memory.
+Environment=MALLOC_ARENA_MAX=2
 ExecStart=@CMAKE_INSTALL_FULL_BINDIR@/plasma-login-wallpaper
 Slice=background.slice
 

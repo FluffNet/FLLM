@@ -103,13 +103,13 @@ void WallpaperApp::setupWallpaperPlugin(WallpaperWindow *window)
 
     KConfigLoader *configLoader;
     if (xmlPath.isEmpty()) {
-        configLoader = new KConfigLoader(cfg, nullptr, this);
+        configLoader = new KConfigLoader(cfg, nullptr, window);
     } else {
         QFile file(xmlPath);
-        configLoader = new KConfigLoader(cfg, &file, this);
+        configLoader = new KConfigLoader(cfg, &file, window);
     }
 
-    KConfigPropertyMap *config = new KConfigPropertyMap(configLoader, this);
+    KConfigPropertyMap *config = new KConfigPropertyMap(configLoader, window);
     // potd (picture of the day) is using a kded to monitor changes and
     // cache data for the lockscreen. Let's notify it.
     config->setNotify(true);
@@ -130,10 +130,14 @@ void WallpaperApp::setupWallpaperPlugin(WallpaperWindow *window)
     auto wallpaperItem = qobject_cast<QQuickItem *>(wallpaperObject);
     if (!wallpaperItem) {
         qWarning() << "Failed to create wallpaper root object:" << component->errors();
+        delete wallpaperObject;
         return;
     }
     auto wallpaperContainer = window->rootObject()->property("wallpaperContainer").value<QQuickItem *>();
 
+    // Visual parenting does not transfer QObject ownership. Keep the plugin
+    // and its configuration tied to this window, including output removal.
+    wallpaperItem->QObject::setParent(wallpaperContainer);
     wallpaperItem->setParentItem(wallpaperContainer);
     wallpaperItem->setWidth(wallpaperContainer->width());
     wallpaperItem->setHeight(wallpaperContainer->height());
