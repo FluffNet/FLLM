@@ -6,6 +6,7 @@
 #include <QTimer>
 #include <QVariantList>
 #include <QElapsedTimer>
+#include <QPointer>
 namespace PLASMALOGIN { class GreeterProxy; }
 class QShortcut;
 class KeyboardController : public QObject
@@ -65,7 +66,7 @@ private:
     QVariantList m_layouts, m_displaySetups;
     int m_active = 0;
     int m_last = 0;
-    QList<QShortcut *> m_shortcuts;
+    QList<QPointer<QShortcut>> m_shortcuts;
     QTimer m_timeout;
     QElapsedTimer m_elapsed;
 };
