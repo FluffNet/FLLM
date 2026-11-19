@@ -25,9 +25,11 @@ Kirigami.Page {
 
     title: i18nc("@title", "Appearance")
 
-    padding: 6  // Layout_ChildMarginWidth from Breeze
+    padding: 0 // Keep the gallery flush with the page, not inside a framed scroll area.
 
     QQC2.ScrollView {
+        id: appearanceView
+        Kirigami.StyleHints.showFramedBackground: false
         anchors.fill: parent
         clip: true
         contentWidth: availableWidth
@@ -43,11 +45,14 @@ Kirigami.Page {
 
             ColumnLayout {
                 id: appearanceContent
-                width: appearanceScroll.width
+                width: appearanceView.availableWidth
                 spacing: Kirigami.Units.smallSpacing
 
                 Kirigami.FormLayout {
                     id: parentLayout // Don't change needed for correct alignment with wallpaper config
+                    Layout.leftMargin: 6 // Breeze Layout_ChildMarginWidth
+                    Layout.rightMargin: 6
+                    Layout.topMargin: 6
 
                     QQC2.CheckBox {
                         Kirigami.FormData.label: i18n("Clock")
@@ -138,14 +143,20 @@ Kirigami.Page {
                 }
 
                 WallpaperConfig {
-                    // Keep the plugin's gallery usable when the form grows in narrow
-                    // windows or with long translations. The outer page can scroll.
-                    Layout.minimumHeight: implicitHeight
+                    // Use the remaining page height instead of forcing a 30-unit
+                    // gallery and a second scrollbar in otherwise roomy windows.
+                    // Retain a usable minimum for narrow/tall translated forms;
+                    // only those need the outer page to scroll as well.
+                    Layout.minimumHeight: Kirigami.Units.gridUnit * 18
+                    Layout.preferredHeight: Math.max(Layout.minimumHeight,
+                        appearanceView.availableHeight - parentLayout.implicitHeight
+                        - parentLayout.Layout.topMargin - appearanceContent.spacing)
                     sourceFile: kcm.wallpaperConfigFile
                     onConfigurationChanged: kcm.updateState()
                     onConfigurationForceChanged: kcm.forceUpdateState()
-                    // Cancel out page margins so it touches the edges
-                    Layout.margins: -appearanceRoot.padding
+                    // Stay inside the outer scrollbar gutter. Negative margins
+                    // made the plugin's frame and scrollbar overlap it.
+                    clip: true
                 }
             }
         }
