@@ -8,6 +8,54 @@ use std::{
     sync::{LazyLock, Mutex},
 };
 const LIMIT: usize = 8192;
+
+// Called only after both normal session lookups found no desktop file.
+// This suppresses the obsolete first-boot configuration warning, not failures
+// of an installed setup session or another user's automatic login.
+#[no_mangle]
+pub unsafe extern "C" fn fllm_expected_missing_autologin(
+    user: *const c_char,
+    session: *const c_char,
+) -> bool {
+    if user.is_null() || session.is_null() {
+        return false;
+    }
+    CStr::from_ptr(user).to_bytes() == b"fluffsetup"
+        && matches!(
+            CStr::from_ptr(session).to_bytes(),
+            b"fluffsetup" | b"fluffsetup.desktop"
+        )
+}
+
+#[cfg(test)]
+mod autologin_tests {
+    use super::*;
+    use std::ffi::CString;
+
+    #[test]
+    fn suppresses_only_exact_temporary_account_and_session() {
+        for (user, session, expected) in [
+            ("fluffsetup", "fluffsetup.desktop", true),
+            ("fluffsetup", "fluffsetup", true),
+            ("alice", "fluffsetup.desktop", false),
+            ("fluffsetup", "plasma.desktop", false),
+            ("", "fluffsetup.desktop", false),
+            ("fluffsetup", "", false),
+            ("FluffSetup", "fluffsetup.desktop", false),
+            ("fluffsetup", "/tmp/fluffsetup.desktop", false),
+            ("fluffsetup", "fluffsetup.desktop.bak", false),
+            ("fluffsetup", " fluffsetup.desktop", false),
+        ] {
+            let u = CString::new(user).unwrap();
+            let s = CString::new(session).unwrap();
+            assert_eq!(
+                unsafe { fllm_expected_missing_autologin(u.as_ptr(), s.as_ptr()) },
+                expected
+            );
+        }
+        assert!(!unsafe { fllm_expected_missing_autologin(std::ptr::null(), std::ptr::null()) });
+    }
+}
 #[derive(Default)]
 struct Report {
     text: String,

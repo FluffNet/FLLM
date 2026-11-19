@@ -7,7 +7,7 @@ if(NOT version_count EQUAL 1)
     message(FATAL_ERROR ".PKGINFO must contain exactly one pkgver field.")
 endif()
 if(NOT version_lines MATCHES "^pkgver = ([0-9]+[.][0-9]+)-([1-9][0-9]*)$")
-    message(FATAL_ERROR "FLLM pkgver must have the form YYYY.MM-release, for example 2026.11-5.")
+    message(FATAL_ERROR "FLLM pkgver must have the form YYYY.MM-release, for example 2026.11-6.")
 endif()
 # CMake project(VERSION) accepts only the numeric application portion.
 set(PROJECT_VERSION "${CMAKE_MATCH_1}")

@@ -125,6 +125,10 @@ void Display::setAutoLogin(const QString &user, const QString &session)
         m_autologinSession = Session::create(Session::X11Session, session);
     }
     if (!m_autologinSession.isValid()) {
+        if (LoginFailure::expectedMissingAutologin(user, session)) {
+            qInfo() << "Ignoring leftover FluffSetup autologin configuration: setup session is absent; showing greeter";
+            return;
+        }
         LoginFailure::call(2, seat()->name(), QStringLiteral("The configured automatic-login session could not be found: %1").arg(session));
         qCritical() << "Unable to find autologin session entry" << session << "for user" << user << "on seat" << seat()->name()
                     << "— falling back to the greeter";
