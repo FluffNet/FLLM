@@ -142,3 +142,20 @@ Use a translation-enabled locale; KDE deliberately bypasses catalogs under C.
 The greeter's mock UI test additionally accepts `FLLM_TEST_FAILURE_TITLE` and
 `FLLM_TEST_FAILURE_RTL` to require the expected localized title/direction. These
 checks and screenshot capture are confined to `--test`.
+
+## Completed FluffSetup compatibility
+
+When both Wayland and X11 session lookup fail, the exact automatic-login account
+`fluffsetup` with session `fluffsetup.desktop` (or the supported extensionless
+`fluffsetup` spelling) falls back to the greeter without adding a failure dialog.
+An informational journal entry records the ignored setting. This does not clear
+any existing failure report or edit configuration. An installed setup session
+still launches normally, and its actual authentication/startup failures remain
+visible. Missing sessions for other accounts or other session names retain the
+normal error dialog.
+
+This is compatibility for stale first-boot settings, not proof that setup
+completed. FluffSetup must still remove its own automatic-login configuration
+from the current FLLM paths and legacy migration sources during successful
+cleanup. The focused policy cases and existing report/reuse/lifecycle suite
+pass (19 tests); installed first-boot/update validation remains pending.
