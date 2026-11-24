@@ -15,3 +15,14 @@ because QObject ownership is separate.
 
 This checks object lifetime, not hardware rendering, real output removal, RDP,
 physical input or an overnight memory plateau. Those need separate measurements.
+
+### Window migrated before removal
+
+With two platform screens available, set `FLLM_TEST_MIGRATED_SCREEN=1` to move
+the original window to the other screen before emitting the original screen's
+removal signal. This exercises the removal callback's identity rule; it is a
+forced ordering regression, not evidence that a particular compositor emits
+that ordering. It fails on the first retained window, avoiding continued growth.
+`FLLM_TEST_CYCLES=1000` requests the bounded extended run (default 30, maximum
+1000). The timeout scales with the selected cycle count. Both modes use the real
+wallpaper/plugin ownership path; they do not test hardware output signaling.

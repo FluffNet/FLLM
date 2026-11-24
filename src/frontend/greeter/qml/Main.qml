@@ -29,7 +29,7 @@ Item {
         Qt.callLater(showFailure);
         if (loginDisplay) {
             PlasmaLogin.GreeterState.loginWindow = root.Window.window;
-            Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(root.Window.window));
+            Qt.callLater(root.activateLoginWindow);
         } else {
             if (PlasmaLogin.GreeterState.loginWindow === root.Window.window) {
                 PlasmaLogin.GreeterState.loginWindow = null;
@@ -37,6 +37,14 @@ Item {
             if (PlasmaLogin.GreeterState.activeWindow === root.Window.window) {
                 PlasmaLogin.GreeterState.timeoutWindow(root.Window.window);
             }
+        }
+    }
+
+    // Delayed activation must not access a retired output or reclaim focus
+    // after another display has been selected.
+    function activateLoginWindow() {
+        if (root && root.loginDisplay && root.Window.window) {
+            PlasmaLogin.GreeterState.activateWindow(root.Window.window);
         }
     }
 
@@ -85,7 +93,7 @@ Item {
             if (!root.loginDisplay) return;
             // callLater, as otherwise 'enter' key press would arrive after waking
             // and the uiVisible check would pass and a login attempt would be made
-            Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(loginScreenRoot.Window.window));
+            Qt.callLater(root.activateLoginWindow);
         }
 
         onEscapeKeyPressed: {

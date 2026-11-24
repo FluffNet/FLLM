@@ -22,6 +22,18 @@ int main(int argc, char **argv)
     WallpaperApp app(argc, argv);
     auto *screen = app.primaryScreen();
     if (!screen || screen->name().isEmpty()) return 2;
+    const bool migrated = qEnvironmentVariableIsSet("FLLM_TEST_MIGRATED_SCREEN");
+    QScreen *fallback = nullptr;
+    if (migrated) {
+        for (auto *candidate : app.screens()) if (candidate != screen) fallback = candidate;
+        if (!fallback) return 8;
+        for (auto *window : app.topLevelWindows()) {
+            if (qobject_cast<WallpaperWindow *>(window) && window->screen() != screen) delete window;
+        }
+    }
+    const int requestedCycles = qEnvironmentVariableIntValue("FLLM_TEST_CYCLES");
+    const int cycleLimit = requestedCycles == 0 ? 30 : requestedCycles;
+    if (cycleLimit < 1 || cycleLimit > 1000) return 9;
     int cycles = 0;
     int leaked = 0;
     QTimer timer;
@@ -40,6 +52,8 @@ int main(int argc, char **argv)
         if (windows.isEmpty()) { app.exit(5); return; }
         // Synthetic signal, while the platform screen remains alive: exercise
         // the production removal callback without altering a real output.
+        // Model Qt migrating the window before the removal callback arrives.
+        if (migrated) for (const auto &window : windows) window->setScreen(fallback);
         app.screenRemoved(screen);
         for (const auto &window : windows) if (window) ++leaked;
         for (const auto &root : roots) if (root) ++leaked;
@@ -47,10 +61,11 @@ int main(int argc, char **argv)
         const auto maps = app.findChildren<KConfigPropertyMap *>().size();
         qInfo() << "cycle" << ++cycles << "retained roots/windows" << leaked
                 << "retained config loaders/maps" << loaders << maps;
-        if (cycles == 30) { app.exit(leaked || loaders || maps ? 1 : 0); return; }
+        if (migrated && leaked) { app.exit(1); return; }
+        if (cycles == cycleLimit) { app.exit(leaked || loaders || maps ? 1 : 0); return; }
         app.screenAdded(screen);
     });
     timer.start(100);
-    QTimer::singleShot(15000, &app, [&] { app.exit(6); });
+    QTimer::singleShot(cycleLimit * 100 + 15000, &app, [&] { app.exit(6); });
     return app.exec();
 }

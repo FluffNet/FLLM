@@ -64,8 +64,10 @@ void WallpaperApp::createWindowForScreen(QScreen *screen)
     window->setScreen(screen);
     window->setColor(Qt::black);
 
-    connect(qApp, &QGuiApplication::screenRemoved, window, [window](QScreen *screenRemoved) {
-        if (screenRemoved == window->screen()) {
+    // Qt may already have moved the window to a fallback/placeholder output.
+    // Retire the window belonging to the original output, not its temporary host.
+    connect(qApp, &QGuiApplication::screenRemoved, window, [window, screen](QScreen *screenRemoved) {
+        if (screenRemoved == screen) {
             delete window;
         }
     });
