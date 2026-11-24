@@ -1,0 +1,76 @@
+// SPDX-FileCopyrightText: 2026 FluffNet LLC
+// SPDX-License-Identifier: GPL-2.0-or-later
+#include <QtTest>
+#include "../../src/helper/backend/SessionEnvironment.h"
+#include "../../src/auth/AuthMessages.h"
+#include "../../src/common/Identity.h"
+#include <unistd.h>
+using namespace PLASMALOGIN;
+class EnvironmentTest : public QObject {
+    Q_OBJECT
+private slots:
+    void originalItemPolicyAndQtConversion() {
+        for (const auto &vt : {QString(), QStringLiteral("7"), QStringLiteral(" -2 "), QStringLiteral("bad"), QStringLiteral("2147483648")}) {
+            for (const auto &type : {QStringLiteral("wayland"), QStringLiteral("x11")}) {
+                for (const auto &kind : {QStringLiteral("user"), QStringLiteral("greeter")}) {
+                    QProcessEnvironment original;
+                    original.insert(QStringLiteral("XDG_SESSION_TYPE"), type);
+                    original.insert(QStringLiteral("XDG_SESSION_CLASS"), kind);
+                    original.insert(QStringLiteral("DISPLAY"), QStringLiteral(":2"));
+                    if (!vt.isNull()) original.insert(QStringLiteral("XDG_VTNR"), vt);
+                    original.insert(QStringLiteral("UNICODE"), QStringLiteral("שלום日本語🙂"));
+                    SessionEnvironment environment(original);
+                    QCOMPARE(environment.toQt(), original);
+                    QCOMPARE(environment.item(0), vt.isNull() ? QString() : QStringLiteral("/dev/tty%1").arg(vt.toInt()));
+                    QCOMPARE(environment.item(1), type == QLatin1String("x11") && kind == QLatin1String("user") ? QStringLiteral(":2") : QString());
+                }
+            }
+        }
+    }
+    void mergesOriginalPamEnvironmentAndCanonicalIdentity() {
+        const Identity user{uint32_t(getuid())}; QVERIFY(user);
+        QProcessEnvironment original;
+        original.insert(QStringLiteral("XDG_SESSION_CLASS"), QStringLiteral("greeter"));
+        original.insert(QStringLiteral("HOME"), QStringLiteral("stale"));
+        SessionEnvironment environment(original);
+        QProcessEnvironment pam;
+        pam.insert(QStringLiteral("PAM_KWALLET5_LOGIN"), QStringLiteral("fixture-path-only"));
+        pam.insert(QStringLiteral("HOME"), QStringLiteral("module-home"));
+        environment.merge(pam);
+        environment.finish(user.text(0));
+        const auto result = environment.toQt();
+        QCOMPARE(result.value(QStringLiteral("HOME")), user.text(1));
+        QCOMPARE(result.value(QStringLiteral("PWD")), user.text(1));
+        QCOMPARE(result.value(QStringLiteral("SHELL")), user.text(2));
+        QCOMPARE(result.value(QStringLiteral("USER")), user.text(0));
+        QCOMPARE(result.value(QStringLiteral("LOGNAME")), user.text(0));
+        QCOMPARE(result.value(QStringLiteral("PAM_KWALLET5_LOGIN")), QStringLiteral("fixture-path-only"));
+        QCOMPARE(result.value(QStringLiteral("QT_NO_XDG_DESKTOP_PORTAL")), QStringLiteral("1"));
+    }
+    void malformedEnvironmentDoesNotReplaceOriginalReply() {
+        for (const auto &entry : {QStringLiteral("BAD"), QStringLiteral("=value"), QStringLiteral("NAME=x\0y")}) {
+            QByteArray bytes; QDataStream write(&bytes, QIODevice::WriteOnly);
+            write << AUTHENTICATED << QStringList{entry};
+            QDataStream read(bytes); Msg opcode = MSG_UNKNOWN;
+            QProcessEnvironment value; value.insert(QStringLiteral("ORIGINAL"), QStringLiteral("kept"));
+            read >> opcode >> value;
+            QVERIFY(!fllm_helper_reply(AUTHENTICATED, opcode, read.status() == QDataStream::Ok, read.atEnd()));
+            QCOMPARE(value.value(QStringLiteral("ORIGINAL")), QStringLiteral("kept"));
+        }
+        QProcessEnvironment original; original.insert(QStringLiteral("VALUE"), QStringLiteral("more=values🙂"));
+        QByteArray bytes; QDataStream write(&bytes, QIODevice::WriteOnly); write << AUTHENTICATED << original;
+        for (int removed = 0; removed < bytes.size(); ++removed) {
+            QDataStream read(bytes.first(removed)); Msg opcode = MSG_UNKNOWN; QProcessEnvironment value;
+            read >> opcode >> value;
+            QVERIFY(!fllm_helper_reply(AUTHENTICATED, opcode, read.status() == QDataStream::Ok, read.atEnd()));
+        }
+        QDataStream read(bytes); Msg opcode = MSG_UNKNOWN; QProcessEnvironment value;
+        read >> opcode >> value;
+        QVERIFY(fllm_helper_reply(AUTHENTICATED, opcode, read.status() == QDataStream::Ok, read.atEnd()));
+        QCOMPARE(value, original);
+        bytes.append('x'); QDataStream trailing(bytes); trailing >> opcode >> value;
+        QVERIFY(!fllm_helper_reply(AUTHENTICATED, opcode, trailing.status() == QDataStream::Ok, trailing.atEnd()));
+    }
+};
+QTEST_GUILESS_MAIN(EnvironmentTest)
+#include "environment.moc"

@@ -11,10 +11,10 @@
 #include "Auth.h"
 #include "HelperApp.h"
 #include "PamHandle.h"
-#include "Identity.h"
+#include "SessionEnvironment.h"
 #include "core.h"
 #include "UserSession.h"
-#include "VirtualTerminal.h"
+
 
 #include <QtCore/QDebug>
 #include <QtCore/QProcessEnvironment>
@@ -84,36 +84,14 @@ bool PamBackend::authenticate()
 
 bool PamBackend::openSession()
 {
-    QProcessEnvironment sessionEnv = m_app->session()->processEnvironment();
-    QString tty, display;
-    if (sessionEnv.contains(QStringLiteral("XDG_VTNR"))) {
-        tty = VirtualTerminal::path(sessionEnv.value(QStringLiteral("XDG_VTNR")).toInt());
-    }
-    if (sessionEnv.value(QStringLiteral("XDG_SESSION_TYPE")) == QLatin1String("x11")
-        && sessionEnv.value(QStringLiteral("XDG_SESSION_CLASS")) == QLatin1String("user")
-        && !sessionEnv.value(QStringLiteral("DISPLAY")).isEmpty()) {
-        display = sessionEnv.value(QStringLiteral("DISPLAY"));
-    }
-    if (!m_pam->loginOpen(tty, display, sessionEnv)) {
+    SessionEnvironment environment(m_app->session()->processEnvironment());
+    if (!m_pam->loginOpen(environment.item(0), environment.item(1), environment.toQt())) {
         m_app->error(m_pam->errorString(), Auth::Error(m_pam->loginErrorKind()));
         return false;
     }
-    sessionEnv.insert(m_pam->getEnv());
-    m_app->session()->setProcessEnvironment(sessionEnv);
-
-    QProcessEnvironment env = m_app->session()->processEnvironment();
-    const Identity pw(m_app->user());
-    if (pw) {
-        env.insert(QStringLiteral("HOME"), pw.text(1));
-        env.insert(QStringLiteral("PWD"), pw.text(1));
-        env.insert(QStringLiteral("SHELL"), pw.text(2));
-        env.insert(QStringLiteral("USER"), pw.text(0));
-        env.insert(QStringLiteral("LOGNAME"), pw.text(0));
-    }
-    if (env.value(QStringLiteral("XDG_SESSION_CLASS")) == QLatin1String("greeter")) {
-        env.insert(QStringLiteral("QT_NO_XDG_DESKTOP_PORTAL"), QStringLiteral("1"));
-    }
-    m_app->session()->setProcessEnvironment(env);
+    environment.merge(m_pam->getEnv());
+    environment.finish(m_app->user());
+    m_app->session()->setProcessEnvironment(environment.toQt());
     return m_app->session()->start();
 }
 

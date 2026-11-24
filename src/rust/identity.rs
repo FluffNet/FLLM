@@ -36,9 +36,9 @@ unsafe extern "C" {
 pub struct Identity {
     pub(crate) uid: u32,
     pub(crate) gid: u32,
-    name: Vec<u8>,
+    pub(crate) name: Vec<u8>,
     pub(crate) home: Vec<u8>,
-    shell: Vec<u8>,
+    pub(crate) shell: Vec<u8>,
     pub(crate) needs_password: bool,
 }
 fn resolve(name: Option<&CStr>, uid: u32) -> Option<Identity> {

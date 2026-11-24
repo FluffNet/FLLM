@@ -194,7 +194,7 @@ runs use pre-migration images and must be reported separately from Rust results.
   input-protocol/query/IME event policy, KCM behavior.
 - Remaining greeter settings/UI orchestration and framework adapter review.
 - Manager/seat/display/session policy and authentication coordination.
-- Original PAM backend, environment/credential/session lifecycle orchestration.
+- Original child session process/credential-drop orchestration and remaining helper/framework adapter review.
 - Startup, settings authorization and persistence policy.
 - Fresh final-source builds, licensing/source archive, real login/restart/logout,
   keyboard/RTL UI acceptance and final-candidate endurance measurements.
@@ -256,3 +256,37 @@ failures now stop opening instead of being ignored. Fake-PAM tests inject each
 configuration failure and independent close/delete failures. The original
 conversation data also now outlives pam_end/module teardown. These checks are
 isolated evidence, not a new real password/desktop compatibility claim.
+
+
+### Original helper and pending-greeter continuation
+
+The full private dev-vm build and all 17 configured suites pass after moving
+original helper argument/startup decisions and post-PAM environment ownership
+to Rust. Missing, partial, malformed, wrong-opcode or trailing manager replies
+cannot authorize session opening. Auth-only success still performs no session
+open. One helper setup cannot execute authentication twice. Qt/native environment
+tests preserve original VT/display selection, canonical NSS identity fields,
+Unicode and PAM-provided entries (including a dummy wallet-path value); they do
+not exercise the wallet itself. Both temporary system-PAM permit/deny fixtures
+also pass through the migrated ordering with no real credentials or installed
+policy changes.
+
+Pending greeter start/stop generations now live in Rust. Duplicate start before
+ready is refused; stop covers the pending helper, and delayed old-generation
+completion cannot affect its replacement. This supplements, and does not replace,
+the existing completed-stop-job and original-desktop reuse safeguards.
+
+Expanded actual Qt/QProcess tests exposed a notifier crash when an error observer
+immediately destroyed Auth during process-start failure. The process bridge now
+defers destruction of the already-stopping original QProcess until its current
+notification unwinds. Request replacement and crash/error callbacks also guard
+against immediate observer destruction. The reproducer and deferred-object
+cleanup checks pass after the correction. The first failing run is retained
+privately; it is separate from the output-loss memory investigation.
+
+All 392 translation catalogs pass again. The original reuse, restart/error policy,
+error-dialog QML and KCM layout sources are byte-identical to the pre-migration
+fix baseline. Source-archive licensing validation awaits the next frozen archive;
+invoking it before archive generation correctly found no release-source archive.
+This remains a partial port, with no changed installed services or new real-login
+acceptance claim.

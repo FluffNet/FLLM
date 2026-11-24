@@ -27,3 +27,7 @@ set_tests_properties(helper-lifetime PROPERTIES TIMEOUT 45)
 add_executable(descriptor-ownership-test descriptor.cpp ../../src/common/filedescriptor.cpp)
 target_link_libraries(descriptor-ownership-test PRIVATE Qt6::Test fllm-core)
 add_test(NAME descriptor-ownership COMMAND descriptor-ownership-test)
+
+add_executable(helper-environment-test environment.cpp)
+target_link_libraries(helper-environment-test PRIVATE Qt6::Test Qt6::Gui Qt6::Qml fllm-core)
+add_test(NAME helper-environment COMMAND helper-environment-test)

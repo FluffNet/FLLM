@@ -59,65 +59,20 @@ HelperApp::HelperApp(int &argc, char **argv)
 void HelperApp::setUp()
 {
     const QStringList args = QCoreApplication::arguments();
-    QString server;
-    int pos;
-
-    if ((pos = args.indexOf(QStringLiteral("--socket"))) >= 0) {
-        if (pos >= args.length() - 1) {
-            qCritical() << "This application is not supposed to be executed manually";
-            exit(Auth::HELPER_OTHER_ERROR);
-            return;
-        }
-        server = args[pos + 1];
-    }
-
-    if ((pos = args.indexOf(QStringLiteral("--id"))) >= 0) {
-        if (pos >= args.length() - 1) {
-            qCritical() << "This application is not supposed to be executed manually";
-            exit(Auth::HELPER_OTHER_ERROR);
-            return;
-        }
-        m_id = QString(args[pos + 1]).toLongLong();
-    }
-
-    if ((pos = args.indexOf(QStringLiteral("--start"))) >= 0) {
-        if (pos >= args.length() - 1) {
-            qCritical() << "This application is not supposed to be executed manually";
-            exit(Auth::HELPER_OTHER_ERROR);
-            return;
-        }
-        m_session->setPath(args[pos + 1]);
-    }
-
-    if ((pos = args.indexOf(QStringLiteral("--user"))) >= 0) {
-        if (pos >= args.length() - 1) {
-            qCritical() << "This application is not supposed to be executed manually";
-            exit(Auth::HELPER_OTHER_ERROR);
-            return;
-        }
-        m_user = args[pos + 1];
-    }
-
-    if ((pos = args.indexOf(QStringLiteral("--display-server"))) >= 0) {
-        if (pos >= args.length() - 1) {
-            qCritical() << "This application is not supposed to be executed manually";
-            exit(Auth::HELPER_OTHER_ERROR);
-            return;
-        }
-    }
-    if ((pos = args.indexOf(QStringLiteral("--autologin"))) >= 0) {
-        m_backend->setAutologin(true);
-    }
-
-    if ((pos = args.indexOf(QStringLiteral("--greeter"))) >= 0) {
-        m_backend->setGreeter(true);
-    }
-
-    if (server.isEmpty() || m_id <= 0) {
+    QList<FllmText> values;
+    for (const auto &arg : args) values.append(rustText(arg));
+    m_setup.reset(fllm_helper_new(values.constData(), size_t(values.size())));
+    if (!m_setup) {
         qCritical() << "This application is not supposed to be executed manually";
         exit(Auth::HELPER_OTHER_ERROR);
         return;
     }
+    const auto server = qtText(fllm_helper_text(m_setup.get(), 0));
+    m_user = qtText(fllm_helper_text(m_setup.get(), 1));
+    m_session->setPath(qtText(fllm_helper_text(m_setup.get(), 2)));
+    m_id = fllm_helper_value(m_setup.get(), 0);
+    m_backend->setGreeter(fllm_helper_value(m_setup.get(), 1));
+    m_backend->setAutologin(fllm_helper_value(m_setup.get(), 2));
 
     connect(m_socket, &QLocalSocket::connected, this, &HelperApp::doAuth);
     connect(m_session, &UserSession::finished, this, &HelperApp::sessionFinished);
@@ -126,44 +81,43 @@ void HelperApp::setUp()
 
 void HelperApp::doAuth()
 {
-    SafeDataStream str(m_socket);
-    str << Msg::HELLO << m_id;
-    str.send();
-    if (str.status() != QDataStream::Ok) {
+    const auto result = fllm_helper_execute(m_setup.get(), this, getuid() == 0,
+        [](void *context, uint32_t step) { return static_cast<HelperApp *>(context)->performStep(step); });
+    if (result >= 0) exit(result);
+}
+
+bool HelperApp::performStep(uint32_t step)
+{
+    switch (step) {
+    case 1: {
+        SafeDataStream str(m_socket);
+        str << Msg::HELLO << m_id;
+        str.send();
+        if (str.status() == QDataStream::Ok) return true;
         qCritical() << "Couldn't write initial message:" << str.status();
+        return false;
     }
-
-    if (!m_backend->start(m_user)) {
-        authenticated(QString());
-        exit(Auth::HELPER_AUTH_ERROR);
-        return;
+    case 2: return m_backend->start(m_user);
+    case 3: return m_backend->authenticate();
+    case 4:
+        m_user = m_backend->userName();
+        return !m_user.isEmpty();
+    case 5: {
+        QProcessEnvironment environment;
+        if (!authenticated(m_user, environment)) return false;
+        environment.insert(m_session->processEnvironment());
+        m_session->setProcessEnvironment(environment);
+        return true;
     }
-
-    Q_ASSERT(getuid() == 0);
-    if (!m_backend->authenticate()) {
-        authenticated(QString());
-        exit(Auth::HELPER_AUTH_ERROR);
-        return;
+    case 6: return m_backend->openSession();
+    case 7: return sessionOpened(true);
+    case 8: {
+        QProcessEnvironment unused;
+        return authenticated(QString(), unused);
     }
-
-    m_user = m_backend->userName();
-    QProcessEnvironment env = authenticated(m_user);
-
-    if (!m_session->path().isEmpty()) {
-        env.insert(m_session->processEnvironment());
-        m_session->setProcessEnvironment(env);
-
-        if (!m_backend->openSession()) {
-            sessionOpened(false);
-            exit(Auth::HELPER_SESSION_ERROR);
-            return;
-        }
-
-        sessionOpened(true);
-    } else {
-        exit(Auth::HELPER_SUCCESS);
+    case 9: return sessionOpened(false);
+    default: return false;
     }
-    return;
 }
 
 void HelperApp::sessionFinished(int status)
@@ -194,45 +148,49 @@ Request HelperApp::request(const Request &request)
     SafeDataStream str(m_socket);
     str << Msg::REQUEST << request;
     str.send();
+    if (str.status() != QDataStream::Ok) return response;
     str.receive();
     str >> m >> response;
-    if (m != REQUEST) {
+    if (!fllm_helper_reply(REQUEST, m, str.status() == QDataStream::Ok, str.atEnd())) {
         response = Request();
         qCritical() << "Received a wrong opcode instead of REQUEST:" << m;
     }
     return response;
 }
 
-QProcessEnvironment HelperApp::authenticated(const QString &user)
+bool HelperApp::authenticated(const QString &user, QProcessEnvironment &environment)
 {
-    Msg m = Msg::MSG_UNKNOWN;
-    QProcessEnvironment env;
+    Msg opcode = Msg::MSG_UNKNOWN;
     SafeDataStream str(m_socket);
     str << Msg::AUTHENTICATED << user;
     str.send();
-    if (user.isEmpty()) {
-        return env;
-    }
+    if (str.status() != QDataStream::Ok) return false;
+    if (user.isEmpty()) return true;
     str.receive();
-    str >> m >> env;
-    if (m != AUTHENTICATED) {
-        env = QProcessEnvironment();
-        qCritical() << "Received a wrong opcode instead of AUTHENTICATED:" << m;
+    QProcessEnvironment received;
+    str >> opcode >> received;
+    if (!fllm_helper_reply(AUTHENTICATED, opcode, str.status() == QDataStream::Ok, str.atEnd())) {
+        qCritical() << "Invalid AUTHENTICATED reply:" << opcode << str.status();
+        return false;
     }
-    return env;
+    environment = received;
+    return true;
 }
 
-void HelperApp::sessionOpened(bool success)
+bool HelperApp::sessionOpened(bool success)
 {
-    Msg m = Msg::MSG_UNKNOWN;
+    Msg opcode = Msg::MSG_UNKNOWN;
     SafeDataStream str(m_socket);
     str << Msg::SESSION_STATUS << success;
     str.send();
+    if (str.status() != QDataStream::Ok) return false;
     str.receive();
-    str >> m;
-    if (m != SESSION_STATUS) {
-        qCritical() << "Received a wrong opcode instead of SESSION_STATUS:" << m;
+    str >> opcode;
+    if (!fllm_helper_reply(SESSION_STATUS, opcode, str.status() == QDataStream::Ok, str.atEnd())) {
+        qCritical() << "Invalid SESSION_STATUS reply:" << opcode << str.status();
+        return false;
     }
+    return true;
 }
 
 void HelperApp::displayServerStarted(const QString &displayName)
@@ -241,9 +199,10 @@ void HelperApp::displayServerStarted(const QString &displayName)
     SafeDataStream str(m_socket);
     str << Msg::DISPLAY_SERVER_STARTED << displayName;
     str.send();
+    if (str.status() != QDataStream::Ok) return;
     str.receive();
     str >> m;
-    if (m != DISPLAY_SERVER_STARTED) {
+    if (!fllm_helper_reply(DISPLAY_SERVER_STARTED, m, str.status() == QDataStream::Ok, str.atEnd())) {
         qCritical() << "Received a wrong opcode instead of DISPLAY_SERVER_STARTED:" << m;
     }
 }

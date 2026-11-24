@@ -490,8 +490,7 @@ mod private_system_pam {
         unsafe {
             let fixture = Fixture::new("pam_permit.so");
             let p = fixture.start();
-            assert!(fllm_pam_call(&mut *p, 0, 0));
-            assert!(fllm_pam_call(&mut *p, 1, 0));
+            assert!(login::fllm_pam_login_authenticate(&mut *p));
             assert!(fllm_pam_set_item(
                 &mut *p,
                 3,
@@ -515,12 +514,16 @@ mod private_system_pam {
             );
             fllm_pam_clearenv(&mut *p);
             assert!(fllm_pam_env(&*p, 0).is_null());
-            assert!(fllm_pam_call(&mut *p, 3, 2));
-            assert!(fllm_pam_call(&mut *p, 4, 0));
+            assert!(login::fllm_pam_login_open(
+                &mut *p,
+                c"fixture-tty".as_ptr(),
+                ptr::null(),
+                ptr::null(),
+                0
+            ));
             assert!(fllm_pam_open(&*p));
-            assert!(fllm_pam_call(&mut *p, 5, 0));
+            assert!(login::fllm_pam_login_cleanup(&mut *p));
             assert!(!fllm_pam_open(&*p));
-            assert!(fllm_pam_call(&mut *p, 3, 4));
             assert!(fllm_pam_call(&mut *p, 6, 0));
             assert!(!fllm_pam_call(&mut *p, 0, 0));
             fllm_pam_free(p);

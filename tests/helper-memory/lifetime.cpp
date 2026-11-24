@@ -100,6 +100,35 @@ private slots:
         SafeDataStream writer(&peer);writer<<ERROR<<QStringLiteral("fixture deletion")<<Auth::ERROR_INTERNAL;writer.send();
         QTRY_VERIFY(auth.isNull());QVERIFY(original.isNull());QTRY_COMPARE(peer.state(),QLocalSocket::UnconnectedState);
     }
+    void processFailureObserverCanDestroyOriginalAuth() {
+        for (bool failedStart : {false, true}) {
+            QPointer<Auth> auth = new Auth;
+            QVERIFY(start(*auth));
+            QPointer<QProcess> child = auth->findChild<QProcess *>();
+            if (failedStart) {
+                auth->stop();
+                QTRY_VERIFY(!auth->isActive());
+            }
+            connect(auth, &Auth::error, this, [auth] { delete auth; });
+            if (failedStart) child->start(QStringLiteral("/nonexistent/fllm-fixture-helper"));
+            else child->kill();
+            QTRY_VERIFY(auth.isNull());
+            QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+            QVERIFY(child.isNull());
+        }
+    }
+    void requestReplacementObserverCanDestroyOriginalAuth() {
+        QPointer<Auth> auth = new Auth;
+        QVERIFY(start(*auth));
+        QLocalSocket peer; QVERIFY(connectPeer(peer, generation));
+        QTRY_COMPARE(auth->findChildren<QLocalSocket *>().size(), 1);
+        connect(auth->request(), &AuthRequest::promptsChanged, this, [auth] { delete auth; });
+        SafeDataStream writer(&peer);
+        writer << REQUEST << Request({Prompt(AuthPrompt::LOGIN_PASSWORD, QStringLiteral("dummy prompt"), true)});
+        writer.send();
+        QTRY_VERIFY(auth.isNull());
+        QTRY_COMPARE(peer.state(), QLocalSocket::UnconnectedState);
+    }
     void malformedPayloadCannotSignalAuthentication() {
         Auth auth;QVERIFY(start(auth));QLocalSocket peer;QVERIFY(connectPeer(peer,generation));QTRY_COMPARE(auth.findChildren<QLocalSocket *>().size(),1);
         QSignalSpy authentication(&auth,&Auth::authentication),error(&auth,&Auth::error);

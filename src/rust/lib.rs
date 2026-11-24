@@ -12,8 +12,12 @@ mod descriptor;
 mod emoji;
 mod greeter_keys;
 mod greeter_state;
+mod greeter_process;
+mod helper_flow;
 #[cfg(target_os = "linux")]
 mod identity;
+#[cfg(target_os = "linux")]
+mod session_environment;
 mod input_context;
 mod input_policy;
 mod keyboard;

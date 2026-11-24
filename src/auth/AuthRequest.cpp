@@ -31,7 +31,8 @@ AuthRequest::AuthRequest(Auth *parent)
 
 void AuthRequest::setRequest(const Request *request)
 {
-    QList<AuthPrompt *> promptsCopy(d->prompts);
+    QList<QPointer<AuthPrompt>> promptsCopy;
+    for (auto *prompt : d->prompts) promptsCopy.append(prompt);
     d->prompts.clear();
     const auto generation = fllm_auth_request_begin(d->state.get(), request ? size_t(request->prompts.size()) : 0, request != nullptr);
     if (request != nullptr && generation) {
@@ -45,13 +46,17 @@ void AuthRequest::setRequest(const Request *request)
             fllm_auth_request_seed(d->state.get(), generation, index, !qap->response().isEmpty());
         }
     }
+    QPointer<AuthRequest> self(this);
+    for (const auto &prompt : promptsCopy) if (prompt) disconnect(prompt, nullptr, d, nullptr);
     Q_EMIT promptsChanged();
+    if (!self) return;
     // Replaced prompts are no longer in the QML model. Retire them on every
     // replacement, including another non-empty request, after notifying QML.
-    for (auto *prompt : promptsCopy) {
-        disconnect(prompt, nullptr, d, nullptr);
+    for (const auto &prompt : promptsCopy) {
+        if (!prompt) continue;
         prompt->setResponse({});
-        prompt->deleteLater();
+        if (!self) return;
+        if (prompt) prompt->deleteLater();
     }
 }
 

@@ -20,6 +20,8 @@
 #include <QObject>
 
 #include "Auth.h"
+#include "core.h"
+#include <memory>
 
 class QProcess;
 
@@ -41,14 +43,11 @@ public:
 public slots:
     bool start();
     void stop();
-    void finished();
 
 private slots:
     void onRequestChanged();
     void onSessionStarted(bool success);
     void onHelperFinished(Auth::HelperExitStatus status);
-    void onReadyReadStandardOutput();
-    void onReadyReadStandardError();
     void authInfo(const QString &message, Auth::Info info);
     void authError(const QString &message, Auth::Error error);
 
@@ -58,13 +57,13 @@ signals:
     void displayServerFailed();
 
 private:
-    bool m_started{false};
+    std::unique_ptr<FllmGreeterProcess, decltype(&fllm_greeter_process_free)> m_state{fllm_greeter_process_new(), fllm_greeter_process_free};
+    uint64_t m_generation{0};
 
     Display *const m_display{nullptr};
     QString m_socket;
 
     Auth *m_auth{nullptr};
-    QProcess *m_process{nullptr};
 
     static void insertEnvironmentList(QStringList names, QProcessEnvironment sourceEnv, QProcessEnvironment &targetEnv);
 };

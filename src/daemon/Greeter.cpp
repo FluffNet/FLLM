@@ -42,6 +42,7 @@ Greeter::Greeter(Display *parent)
 
 Greeter::~Greeter()
 {
+    if (m_auth) disconnect(m_auth, nullptr, this, nullptr);
     stop();
 }
 
@@ -52,10 +53,9 @@ void Greeter::setSocket(const QString &socket)
 
 bool Greeter::start()
 {
-    // check flag
-    if (m_started) {
-        return false;
-    }
+    const auto generation = fllm_greeter_process_begin(m_state.get());
+    if (!generation) return false;
+    m_generation = generation;
 
     QString greeterCommand = QStandardPaths::findExecutable(QStringLiteral("startplasma-login-wayland"));
     // allow overriding for test setups.
@@ -63,6 +63,8 @@ bool Greeter::start()
 
     if (greeterCommand.isEmpty()) {
         qCritical("Could not find greeter");
+        fllm_greeter_process_finished(m_state.get(), generation);
+        return false;
     }
 
     Q_ASSERT(m_display);
@@ -139,45 +141,21 @@ void Greeter::insertEnvironmentList(QStringList names, QProcessEnvironment sourc
 
 void Greeter::stop()
 {
-    // check flag
-    if (!m_started) {
-        return;
-    }
-
-    // log message
+    if (!fllm_greeter_process_stop(m_state.get())) return;
     qDebug() << "Greeter stopping...";
-    m_auth->stop();
-}
-
-void Greeter::finished()
-{
-    // check flag
-    if (!m_started) {
-        return;
-    }
-
-    // reset flag
-    m_started = false;
-
-    // log message
-    qDebug() << "Greeter stopped.";
-
-    // clean up
-    if (m_process) {
-        m_process->deleteLater();
-        m_process = nullptr;
-    }
+    if (m_auth) m_auth->stop();
 }
 
 void Greeter::onRequestChanged()
 {
-    m_auth->request()->setFinishAutomatically(true);
+    if (sender() == m_auth && fllm_greeter_process_accepts(m_state.get(), m_generation))
+        m_auth->request()->setFinishAutomatically(true);
 }
 
 void Greeter::onSessionStarted(bool success)
 {
-    // set flag
-    m_started = success;
+    if (sender() != m_auth || !fllm_greeter_process_accepts(m_state.get(), m_generation)) return;
+    fllm_greeter_process_started(m_state.get(), m_generation, success);
 
     // log message
     if (success) {
@@ -189,8 +167,7 @@ void Greeter::onSessionStarted(bool success)
 
 void Greeter::onHelperFinished(Auth::HelperExitStatus status)
 {
-    // reset flag
-    m_started = false;
+    if (sender() != m_auth || !fllm_greeter_process_finished(m_state.get(), m_generation)) return;
 
     // log message
     qDebug() << "Greeter stopped." << status;
@@ -210,21 +187,7 @@ void Greeter::onHelperFinished(Auth::HelperExitStatus status)
 
 bool Greeter::isRunning() const
 {
-    return (m_process && m_process->state() == QProcess::Running) || (m_auth && m_auth->isActive());
-}
-
-void Greeter::onReadyReadStandardError()
-{
-    if (m_process) {
-        qDebug() << "Greeter errors:" << m_process->readAllStandardError().constData();
-    }
-}
-
-void Greeter::onReadyReadStandardOutput()
-{
-    if (m_process) {
-        qDebug() << "Greeter output:" << m_process->readAllStandardOutput().constData();
-    }
+    return m_auth && fllm_greeter_process_accepts(m_state.get(), m_generation) && m_auth->isActive();
 }
 
 void Greeter::authInfo(const QString &message, Auth::Info info)

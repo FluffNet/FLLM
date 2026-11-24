@@ -60,8 +60,9 @@ public:
     {
         if (closed) return;
         closed = true;
+        QPointer<HelperChannel> self(this);
         socket->abort();
-        deleteLater();
+        if (self) deleteLater();
     }
     void drain()
     {
@@ -140,6 +141,7 @@ public:
     bool greeter{false};
     QProcessEnvironment environment{};
     qint64 id{0};
+    bool destroying{false};
 };
 
 
@@ -216,13 +218,19 @@ Auth::Private::~Private()
 {
     retire();
     if (channel) channel->close();
+    // Auth::stop has already requested the original child's termination. An error observer
+    // may destroy Auth inside QProcess's own notifier; keep that framework
+    // object alive until its current notification unwinds.
+    disconnect(child, nullptr, this, nullptr);
+    child->setParent(nullptr);
+    child->deleteLater();
 }
 
 void Auth::Private::retire()
 {
     SocketServer::instance()->helpers.remove(id);
     fllm_auth_run_retire(run.get(), id);
-    request->setRequest();
+    if (!destroying) request->setRequest();
 }
 
 bool Auth::Private::setChannel(HelperChannel *original, qint64 generation)
@@ -338,6 +346,7 @@ void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
     if (exitStatus != QProcess::NormalExit) {
         qWarning("Auth: plasmalogin-helper (%s) crashed (signal %d)", qPrintable(child->arguments().join(QLatin1Char(' '))), exitCode);
         Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper crashed (signal %1, %2): %3").arg(exitCode).arg(QString::fromLocal8Bit(strsignal(exitCode))).arg(child->errorString()), ERROR_INTERNAL);
+        if (!self) return;
         // A crashed helper's exit code is the terminating signal number, which
         // can collide with HELPER_AUTH_ERROR; report a generic error instead.
         Q_EMIT qobject_cast<Auth *>(parent())->finished(HELPER_OTHER_ERROR);
@@ -355,15 +364,19 @@ void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
 
 void Auth::Private::childError(QProcess::ProcessError error)
 {
+    QPointer<Private> self(this);
     Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper process error %1: %2").arg(int(error)).arg(child->errorString()), ERROR_INTERNAL);
+    if (!self) return;
     if (error == QProcess::FailedToStart) {
         retire();
+        if (!self) return;
         Q_EMIT qobject_cast<Auth *>(parent())->finished(HELPER_OTHER_ERROR);
     }
 }
 
 void Auth::Private::requestFinished()
 {
+    QPointer<Private> self(this);
     if (!channel || channel->closed || !fllm_auth_run_accepts(run.get(), id, false)) {
         request->setRequest();
         return;
@@ -373,9 +386,12 @@ void Auth::Private::requestFinished()
     str << REQUEST << r;
     str.send();
     request->setRequest();
+    if (!self) return;
     if (str.status() != QDataStream::Ok) {
         retire();
+        if (!self) return;
         if (channel) channel->close();
+        if (!self) return;
         Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Auth: Could not send the helper response"), ERROR_INTERNAL);
     }
 }
@@ -401,6 +417,7 @@ Auth::~Auth()
     // The owner is disposing this object, not starting another public lifecycle
     // notification while its destructor is already running.
     disconnect(this, nullptr, nullptr, nullptr);
+    d->destroying = true;
     stop();
     delete d;
 }
@@ -504,11 +521,15 @@ void Auth::setVerbose(bool on)
 void Auth::start()
 {
     if (isActive()) return;
+    QPointer<Auth> self(this);
     d->retire();
+    if (!self) return;
     if (d->channel) d->channel->close();
+    if (!self) return;
     d->id = fllm_auth_run_start(d->run.get());
     if (!d->id) {
         Q_EMIT error(QStringLiteral("Auth: Could not allocate a new helper generation"), ERROR_INTERNAL);
+        if (!self) return;
         Q_EMIT finished(HELPER_OTHER_ERROR);
         return;
     }
@@ -533,7 +554,9 @@ void Auth::start()
 
 void Auth::stop()
 {
+    QPointer<Auth> self(this);
     d->retire();
+    if (!self) return;
     if (d->child->state() == QProcess::NotRunning) {
         return;
     }
@@ -541,9 +564,8 @@ void Auth::stop()
     d->child->terminate();
 
     // wait for finished
-    if (!d->child->waitForFinished(5000)) {
-        d->child->kill();
-    }
+    const auto finished = d->child->waitForFinished(5000);
+    if (self && !finished) d->child->kill();
 }
 }
 

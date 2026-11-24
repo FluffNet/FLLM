@@ -185,10 +185,17 @@ inline QDataStream &operator>>(QDataStream &s, QProcessEnvironment &m)
 {
     QStringList l;
     s >> l;
-    for (QString s : l) {
-        int pos = s.indexOf(QLatin1Char('='));
-        m.insert(s.left(pos), s.mid(pos + 1));
+    if (s.status() != QDataStream::Ok) return s;
+    QProcessEnvironment decoded;
+    for (const auto &entry : l) {
+        const auto pos = fllm_helper_environment_key(rustText(entry));
+        if (pos < 0) {
+            s.setStatus(QDataStream::ReadCorruptData);
+            return s;
+        }
+        decoded.insert(entry.left(pos), entry.mid(pos + 1));
     }
+    m = decoded;
     return s;
 }
 

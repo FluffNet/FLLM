@@ -13,6 +13,7 @@
 #include <QtCore/QProcessEnvironment>
 
 #include "AuthMessages.h"
+#include <memory>
 
 class QLocalSocket;
 
@@ -34,17 +35,19 @@ public slots:
     Request request(const Request &request);
     void info(const QString &message, Auth::Info type);
     void error(const QString &message, Auth::Error type);
-    QProcessEnvironment authenticated(const QString &user);
+    bool authenticated(const QString &user, QProcessEnvironment &environment);
     void displayServerStarted(const QString &displayName);
-    void sessionOpened(bool success);
+    bool sessionOpened(bool success);
 
 private slots:
     void setUp();
     void doAuth();
+    bool performStep(uint32_t step);
 
     void sessionFinished(int status);
 
 private:
+    std::unique_ptr<FllmHelper, decltype(&fllm_helper_free)> m_setup{nullptr, fllm_helper_free};
     qint64 m_id{-1};
     PamBackend *m_backend{nullptr};
     UserSession *m_session{nullptr};
