@@ -109,6 +109,7 @@ add_subdirectory(vendor/flufflinux-plasma-keyboard)
 
 if (BUILD_TESTING)
     add_subdirectory(autotests)
+    add_subdirectory(tests/wallpaper-lifetime)
 endif()
 
 ki18n_install(po)

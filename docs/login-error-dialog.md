@@ -159,3 +159,23 @@ completed. FluffSetup must still remove its own automatic-login configuration
 from the current FLLM paths and legacy migration sources during successful
 cleanup. The focused policy cases and existing report/reuse/lifecycle suite
 pass (19 tests); installed first-boot/update validation remains pending.
+
+## Disappearing logind objects (2026.11-7)
+
+A short-lived same-account helper can disappear between ListSessions and its
+property read. FLLM now reads each session's properties in one GetAll exchange
+and retries the complete inventory only for the exact UnknownObject error.
+The Rust policy allows at most three scans and refuses results after six seconds.
+Other transport errors, malformed data and ambiguous desktops remain errors.
+
+A desktop observed before an unrelated object disappears is retained across
+retries. Authentication-time revalidation also retains the original desktop pin:
+account, UID, seat, type, local status, service, VT, leader, session birth, ID,
+object path and logind owner must still match (online/active are both live).
+Disappearance or replacement of that desktop cannot become a fresh launch.
+The original unique bus owner is addressed and checked throughout each scan.
+Existing authentication, activation and greeter-cleanup ordering is unchanged.
+
+See `tests/reuse-inventory/README.md` for the actual-transport fixture and the
+2026-11-19 dev-vm results. FNRDP has independent discovery code; this change does
+not establish or fix the cause of an RDP-created empty desktop.

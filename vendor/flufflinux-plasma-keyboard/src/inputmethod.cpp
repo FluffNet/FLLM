@@ -22,6 +22,11 @@
 InputMethod::InputMethod()
     : QWaylandClientExtensionTemplate<InputMethod>(1)
 {
+    // This extension is process-global. Release its active context while the
+    // application and Wayland connection still exist, not at static teardown.
+    connect(qApp, &QCoreApplication::aboutToQuit, this, [this] {
+        setCurrentContext(nullptr);
+    });
     connect(
         this,
         &InputMethod::activeChanged,
@@ -67,7 +72,13 @@ InputMethodContext::InputMethodContext(struct ::zwp_input_method_context_v1 *id)
 {
 }
 
-InputMethodContext::~InputMethodContext() = default;
+InputMethodContext::~InputMethodContext()
+{
+    // Generated QtWayland destructors do not release protocol objects.
+    if (isInitialized()) {
+        destroy();
+    }
+}
 
 void InputMethodContext::zwp_input_method_context_v1_reset()
 {
@@ -125,8 +136,16 @@ Keyboard::Keyboard(::wl_keyboard *keyboard, InputMethodContext *parent)
 
 Keyboard::~Keyboard()
 {
-    // needs version guarding, and the versioning here is messed up here, unless we're in sync with seat :/
-    //        release();
+    if (!isInitialized()) {
+        return;
+    }
+    // Input-method v1 grabs normally have version 1, independently of wl_seat.
+    // Older keyboards have no release request, but still need local teardown.
+    if (::wl_keyboard_get_version(object()) >= WL_KEYBOARD_RELEASE_SINCE_VERSION) {
+        release();
+    } else {
+        ::wl_keyboard_destroy(object());
+    }
 }
 
 void Keyboard::keyboard_keymap(uint32_t format, int32_t fd, uint32_t size)

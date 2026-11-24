@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Added only with BUILD_TESTING; never installed as an application.
+set(WALLPAPER_DIR ${CMAKE_SOURCE_DIR}/src/frontend/wallpaper)
+add_executable(wallpaper-lifetime-test probe.cpp ${WALLPAPER_DIR}/wallpaperapp.cpp ${WALLPAPER_DIR}/wallpaperwindow.cpp)
+target_include_directories(wallpaper-lifetime-test PRIVATE ${WALLPAPER_DIR} ${CMAKE_SOURCE_DIR}/src/frontend/settings ${CMAKE_BINARY_DIR}/src/frontend/settings)
+set(QT_QML_OUTPUT_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/qml")
+ecm_add_qml_module(wallpaper-lifetime-test URI "org.kde.plasma.login.wallpaper" GENERATE_PLUGIN_SOURCE)
+ecm_target_qml_sources(wallpaper-lifetime-test PRIVATE SOURCES ${WALLPAPER_DIR}/main.qml ${WALLPAPER_DIR}/WallpaperFader.qml)
+target_link_libraries(wallpaper-lifetime-test PRIVATE settings Qt::Core Qt::Gui Qt::DBus Qt::Quick KF6::WindowSystem KF6::Package KF6::I18nQml Plasma::PlasmaQuick LayerShellQt::Interface)
+qt_add_shaders(wallpaper-lifetime-test "test_wallpaper_shaders" PRECOMPILE BATCHABLE OPTIMIZED PREFIX "/qt/qml/org/kde/plasma/login/wallpaper/shaders" FILES ${WALLPAPER_DIR}/WallpaperFader.frag OUTPUTS WallpaperFader.frag.qsb)
+ecm_finalize_qml_module(wallpaper-lifetime-test)
+find_program(DBUS_RUN_SESSION dbus-run-session)
+find_program(XVFB_RUN xvfb-run)
+if(DBUS_RUN_SESSION AND XVFB_RUN)
+    add_test(NAME wallpaper-lifetime COMMAND ${XVFB_RUN} -a -s "-screen 0 1280x720x24" ${DBUS_RUN_SESSION} -- $<TARGET_FILE:wallpaper-lifetime-test>)
+    set_tests_properties(wallpaper-lifetime PROPERTIES TIMEOUT 25 ENVIRONMENT "QT_QPA_PLATFORM=xcb;QT_QUICK_BACKEND=software;QT_FORCE_STDERR_LOGGING=1")
+endif()

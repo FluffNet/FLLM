@@ -146,3 +146,99 @@ mod continuation_tests {
         assert!(!unsafe { fllm_reuse_same(empty.as_ptr(), empty.as_ptr()) });
     }
 }
+
+// Each callback performs a fresh complete inventory read. 1 means precisely
+// UnknownObject (a listed object disappeared); all other transport failures are
+// terminal. A pin observed in an incomplete pass is never forgotten.
+fn scan_inventory(mut read: impl FnMut() -> (i32, String), original: &str) -> i32 {
+    let mut retained = original.to_owned();
+    let started = std::time::Instant::now();
+    for _ in 0..3 {
+        let (status, observed) = read();
+        if started.elapsed() > std::time::Duration::from_secs(6) {
+            return 4;
+        }
+        if !observed.is_empty() {
+            if !retained.is_empty() && retained != observed {
+                return 3;
+            }
+            retained = observed.clone();
+        }
+        match status {
+            0 => {
+                return if !retained.is_empty() && observed != retained {
+                    3
+                } else {
+                    0
+                }
+            }
+            1 => continue,
+            _ => return 2,
+        }
+    }
+    4
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn fllm_reuse_scan(
+    context: *mut std::ffi::c_void,
+    read: unsafe extern "C" fn(*mut std::ffi::c_void, *mut c_char, usize) -> i32,
+    original: *const c_char,
+) -> i32 {
+    if original.is_null() {
+        return 2;
+    }
+    let Ok(original) = CStr::from_ptr(original).to_str() else {
+        return 2;
+    };
+    scan_inventory(
+        || {
+            let mut pin = [0u8; 4096];
+            let status = read(context, pin.as_mut_ptr().cast(), pin.len());
+            let Some(end) = pin.iter().position(|b| *b == 0) else {
+                return (2, String::new());
+            };
+            match std::str::from_utf8(&pin[..end]) {
+                Ok(pin) => (status, pin.to_owned()),
+                Err(_) => (2, String::new()),
+            }
+        },
+        original,
+    )
+}
+
+#[cfg(test)]
+mod inventory_tests {
+    use super::*;
+    fn run(sequence: &[(i32, &str)], original: &str) -> (i32, usize) {
+        let mut n = 0;
+        let result = scan_inventory(
+            || {
+                let row = sequence[n];
+                n += 1;
+                (row.0, row.1.to_owned())
+            },
+            original,
+        );
+        (result, n)
+    }
+    #[test]
+    fn disappearing_helper_restarts_whole_scan_and_keeps_original() {
+        assert_eq!(run(&[(1, "desktop5"), (0, "desktop5")], "desktop5"), (0, 2));
+        assert_eq!(run(&[(1, ""), (0, "desktop5")], "desktop5"), (0, 2));
+        assert_eq!(run(&[(1, "desktop5"), (0, "desktop5")], ""), (0, 2));
+    }
+    #[test]
+    fn original_loss_or_replacement_never_becomes_fresh_login() {
+        assert_eq!(run(&[(1, "desktop5"), (0, "")], ""), (3, 2));
+        assert_eq!(run(&[(1, ""), (0, "")], "desktop5"), (3, 2));
+        assert_eq!(run(&[(1, "desktop5"), (0, "desktop6")], "desktop5"), (3, 2));
+        assert_eq!(run(&[(0, "desktop5-new-leader")], "desktop5"), (3, 1));
+    }
+    #[test]
+    fn retries_are_bounded_and_other_failures_stay_errors() {
+        assert_eq!(run(&[(1, ""), (1, ""), (1, "")], ""), (4, 3));
+        assert_eq!(run(&[(2, "desktop5")], "desktop5"), (2, 1));
+        assert_eq!(run(&[(0, "")], ""), (0, 1));
+    }
+}

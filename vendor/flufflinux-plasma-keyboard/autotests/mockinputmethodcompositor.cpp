@@ -17,6 +17,7 @@
 #include <QtTest/QTest>
 
 #include <memory>
+#include <vector>
 
 #include <QtWaylandCompositor/QWaylandCompositor>
 #include <QtWaylandCompositor/QWaylandCompositorExtension>
@@ -485,8 +486,17 @@ public:
                 send_deactivate(resource->handle, contextResource->handle);
             }
         }
-        m_context.reset();
+        // Keep the server resource alive until the client explicitly destroys
+        // it. Deactivation alone does not destroy the protocol object.
+        m_retired.push_back(std::move(m_context));
         qInfo() << "input_method_v1 deactivated";
+    }
+
+    int retiredResourceCount() const
+    {
+        int count = 0;
+        for (const auto &context : m_retired) count += context->resourceMap().size();
+        return count;
     }
 
     InputMethodContext *context() const
@@ -523,6 +533,7 @@ private:
 
     bool m_activatePending = false;
     std::unique_ptr<InputMethodContext> m_context;
+    std::vector<std::unique_ptr<InputMethodContext>> m_retired;
     InputPanelV1 *m_inputPanel = nullptr;
 };
 
@@ -1022,13 +1033,28 @@ private Q_SLOTS:
         QCOMPARE(keySpy.at(last).at(1).toUInt(), static_cast<uint32_t>(WL_KEYBOARD_KEY_STATE_RELEASED));
     }
 
+    void testContextResourcesReleased()
+    {
+        for (int cycle = 0; cycle < 30; ++cycle) {
+            m_inputMethod->sendDeactivate();
+            wl_display_flush_clients(m_compositor->display());
+            QTRY_COMPARE_WITH_TIMEOUT(m_inputMethod->retiredResourceCount(), 0, 2000);
+            QCOMPARE(m_child->state(), QProcess::Running);
+            m_inputMethod->sendActivate();
+            wl_display_flush_clients(m_compositor->display());
+            QTRY_VERIFY_WITH_TIMEOUT(m_inputMethod->context()->keyboard(), 2000);
+        }
+    }
+
     void cleanupTestCase()
     {
         if (m_child) {
             if (m_child->state() != QProcess::NotRunning) {
                 m_child->terminate();
-                m_child->waitForFinished(2000);
+                QVERIFY(m_child->waitForFinished(2000));
             }
+            QCOMPARE(m_child->exitStatus(), QProcess::NormalExit);
+            QCOMPARE(m_child->exitCode(), 0);
             m_child.reset();
         }
     }
