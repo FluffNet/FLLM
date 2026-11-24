@@ -27,14 +27,10 @@ class PamData
 {
 public:
     PamData();
-
-    bool insertPrompt(const struct pam_message *msg, bool predict = true);
-    Auth::Info handleInfo(const struct pam_message *msg, bool predict);
+    FllmPamData *state() { return m_state.get(); }
 
     Request getRequest() const;
     bool completeRequest(const Request &request);
-
-    QByteArray getResponse(const struct pam_message *msg);
 
 private:
     std::unique_ptr<FllmPamData, decltype(&fllm_pam_data_free)> m_state;

@@ -18,36 +18,14 @@
 
 #include <QtCore/QDebug>
 #include <QtCore/QProcessEnvironment>
-#include <QtCore/QRegularExpression>
 #include <QtCore/QString>
 
-#include <pwd.h>
-#include <stdlib.h>
 
 namespace PLASMALOGIN
 {
 PamData::PamData()
     : m_state(fllm_pam_data_new(), fllm_pam_data_free)
 {
-}
-
-bool PamData::insertPrompt(const pam_message *msg, bool predict)
-{
-    return fllm_pam_data_insert(m_state.get(), msg->msg_style, rustText(QString::fromLocal8Bit(msg->msg)), predict);
-}
-
-Auth::Info PamData::handleInfo(const pam_message *msg, bool predict)
-{
-    return fllm_pam_data_info(m_state.get(), rustText(QString::fromLocal8Bit(msg->msg)), predict)
-        ? Auth::INFO_PASS_CHANGE_REQUIRED : Auth::INFO_UNKNOWN;
-}
-
-QByteArray PamData::getResponse(const pam_message *msg)
-{
-    const auto bytes = fllm_pam_data_take(m_state.get(), msg->msg_style, rustText(QString::fromLocal8Bit(msg->msg)));
-    const QByteArray result(reinterpret_cast<const char *>(bytes.data), qsizetype(bytes.len));
-    fllm_pam_data_clear_taken(m_state.get());
-    return result;
 }
 
 Request PamData::getRequest() const
@@ -193,66 +171,31 @@ QString PamBackend::userName()
 
 int PamBackend::converse(int n, const struct pam_message **msg, struct pam_response **resp)
 {
-    qDebug() << "[PAM] Conversation with" << n << "messages";
-
-    bool newRequest = false;
-
     static_assert(PAM_MAX_NUM_MSG == 32 && PAM_BUF_ERR == 5 && PAM_CONV_ERR == 19);
-    if (!msg || !resp || n <= 0 || n > PAM_MAX_NUM_MSG) {
-        return PAM_CONV_ERR;
-    }
-
+    if (!resp) return PAM_CONV_ERR;
     *resp = nullptr;
-    // Reject the whole malformed batch before changing request state or UI.
+    if (!msg || n <= 0 || n > PAM_MAX_NUM_MSG) return PAM_CONV_ERR;
+    // The Qt bridge only converts the module's local encoding. Rust owns the
+    // batch policy, prediction, request decision and response-array lifetime.
+    QList<QString> text;
     for (int i = 0; i < n; ++i) {
-        if (!msg[i] || !msg[i]->msg || msg[i]->msg_style < PAM_PROMPT_ECHO_OFF || msg[i]->msg_style > PAM_TEXT_INFO) return PAM_CONV_ERR;
+        if (!msg[i] || !msg[i]->msg) return PAM_CONV_ERR;
+        text.append(QString::fromLocal8Bit(msg[i]->msg));
     }
-    for (int i = 0; i < n; i++) {
-        switch (msg[i]->msg_style) {
-        case PAM_PROMPT_ECHO_OFF:
-        case PAM_PROMPT_ECHO_ON:
-            newRequest |= m_data->insertPrompt(msg[i], n == 1);
-            break;
-        case PAM_ERROR_MSG:
-            m_app->error(QString::fromLocal8Bit(msg[i]->msg), Auth::ERROR_AUTHENTICATION);
-            break;
-        case PAM_TEXT_INFO:
-            // if there's only the info message, let's predict the prompts too
-            m_app->info(QString::fromLocal8Bit(msg[i]->msg), m_data->handleInfo(msg[i], n == 1));
-            break;
-        default:
-            break;
-        }
-    }
-
-    if (newRequest) {
-        Request sent = m_data->getRequest();
-        Request received;
-
-        if (sent.valid()) {
-            received = m_app->request(sent);
-
-            if (!received.valid()) {
-                return PAM_CONV_ERR;
-            }
-
-            if (!m_data->completeRequest(received)) return PAM_CONV_ERR;
-        }
-    }
-
-    // Qt request transport owns these transient copies; Rust creates the
-    // contiguous libc-compatible array and cleans every partial allocation.
-    QList<QByteArray> values;
-    values.reserve(n);
-    for (int i = 0; i < n; ++i) values.append(
-        msg[i]->msg_style == PAM_PROMPT_ECHO_OFF || msg[i]->msg_style == PAM_PROMPT_ECHO_ON ? m_data->getResponse(msg[i]) : QByteArray());
-    QList<FllmPamReply> replies;
-    replies.reserve(n);
-    for (int i = 0; i < n; ++i) replies.append({reinterpret_cast<const unsigned char *>(values[i].constData()),
-                                              size_t(values[i].size()), msg[i]->msg_style});
-    const int result = fllm_pam_responses(replies.constData(), size_t(replies.size()), resp);
-    for (auto &value : values) value.fill('\0');
-    return result;
+    QList<FllmPamMessage> messages;
+    for (int i = 0; i < n; ++i) messages.append({msg[i]->msg_style, rustText(text[i])});
+    return fllm_pam_batch(m_data->state(), messages.constData(), size_t(n), this,
+        [](void *context) {
+            auto *self = static_cast<PamBackend *>(context);
+            const auto sent = self->m_data->getRequest();
+            const auto received = self->m_app->request(sent);
+            return received.valid() && self->m_data->completeRequest(received);
+        },
+        [](void *context, FllmText text, bool error, int32_t kind) {
+            auto *self = static_cast<PamBackend *>(context);
+            if (error) self->m_app->error(qtText(text), Auth::Error(kind));
+            else self->m_app->info(qtText(text), Auth::Info(kind));
+        }, resp);
 }
 
 void PamBackend::setAutologin(bool on)

@@ -102,6 +102,7 @@ pub struct Conversation {
     prompts: Vec<AuthPrompt>,
     sent: bool,
     taken: AuthPrompt,
+    batch_running: bool,
 }
 impl Conversation {
     fn new() -> Self {
@@ -109,6 +110,7 @@ impl Conversation {
             prompts: Vec::new(),
             sent: false,
             taken: prompt(0, Vec::new(), false),
+            batch_running: false,
         }
     }
     fn position(&self, kind: i32, message: &[u16]) -> Option<usize> {
@@ -238,6 +240,98 @@ pub unsafe extern "C" fn fllm_pam_data_take(
 #[no_mangle]
 pub extern "C" fn fllm_pam_data_clear_taken(p: &mut Conversation) {
     p.taken.replace(Vec::new());
+}
+
+#[repr(C)]
+pub struct Message {
+    pub style: i32,
+    pub text: Text,
+}
+type RequestCallback = unsafe extern "C" fn(*mut std::ffi::c_void) -> bool;
+type NoticeCallback = unsafe extern "C" fn(*mut std::ffi::c_void, Text, bool, i32);
+struct Batch(*mut Conversation);
+impl Drop for Batch {
+    fn drop(&mut self) {
+        unsafe {
+            (*self.0).batch_running = false;
+        }
+    }
+}
+/// Qt supplies decoded local-encoding messages and the original request/notice
+/// transport. No mutable reference crosses a callback into that transport.
+#[no_mangle]
+pub unsafe extern "C" fn fllm_pam_batch(
+    p: *mut Conversation,
+    messages: *const Message,
+    count: usize,
+    context: *mut std::ffi::c_void,
+    request: Option<RequestCallback>,
+    notice: Option<NoticeCallback>,
+    output: *mut *mut crate::pam_responses::PamResponse,
+) -> i32 {
+    if output.is_null() {
+        return 19;
+    }
+    *output = std::ptr::null_mut();
+    if p.is_null() || messages.is_null() || count == 0 || count > 32 || (*p).batch_running {
+        return 19;
+    }
+    let (Some(request), Some(notice)) = (request, notice) else {
+        return 19;
+    };
+    let messages = std::slice::from_raw_parts(messages, count);
+    if messages
+        .iter()
+        .any(|m| !matches!(m.style, 1..=4) || (m.text.len > 0 && m.text.data.is_null()))
+    {
+        return 19;
+    }
+    (*p).batch_running = true;
+    let _batch = Batch(p);
+    let mut new_request = false;
+    for m in messages {
+        match m.style {
+            1 | 2 => new_request |= fllm_pam_data_insert(&mut *p, m.style, m.text, count == 1),
+            3 => notice(context, m.text, true, 2),
+            4 => {
+                let kind = if fllm_pam_data_info(&mut *p, m.text, count == 1) {
+                    2
+                } else {
+                    1
+                };
+                notice(context, m.text, false, kind);
+            }
+            _ => unreachable!(),
+        }
+    }
+    if new_request && fllm_pam_data_count(&*p) > 0 && (!request(context) || !(*p).sent) {
+        (*p).prompts.clear();
+        (*p).taken.replace(Vec::new());
+        (*p).sent = false;
+        return 19;
+    }
+    // Each temporary response owns its erasure. The successfully packed libc
+    // array transfers to Linux-PAM; no Qt password-copy list is needed here.
+    let mut values = Vec::with_capacity(count);
+    for m in messages {
+        let mut value = prompt(0, Vec::new(), false);
+        if matches!(m.style, 1 | 2) {
+            let bytes = fllm_pam_data_take(&mut *p, m.style, m.text);
+            value.replace(bytes.copy());
+            fllm_pam_data_clear_taken(&mut *p);
+        }
+        values.push(value);
+    }
+    let replies: Vec<_> = values
+        .iter()
+        .zip(messages)
+        .map(|(v, m)| crate::pam_responses::ReplyInput {
+            data: v.response.as_ptr(),
+            len: v.response.len(),
+            style: m.style,
+        })
+        .collect();
+    crate::pam_responses::fllm_pam_responses(replies.as_ptr(), replies.len(), output)
 }
 #[cfg(test)]
 mod tests {

@@ -24,7 +24,7 @@ class PamBackend;
  * Almost everything is left the same except the following things:
  *
  * Mainly, state returns - if you call pam_start, pam_open_session and then
- * pam_start again, the new start is refused until the original transaction ends
+ * pam_start again, the new start is refused; each wrapper owns only its original transaction
  *
  * You don't need to pass PAM_SILENT to every call if you want PAM to be quiet.
  * You can set the flag globally by using the \ref setSilence method.

@@ -61,6 +61,16 @@ Migrated so far:
   is erased on replacement/destruction.
 - Original PAM prompt prediction, exact response identity and one-time response
   consumption, including account password-change and unknown-module prompts.
+- Original PAM conversation batch dispatch, notification ordering, original
+  request decision and response-array transfer. Qt supplies local-encoding
+  conversion and the existing request transport. Temporary Rust responses are
+  erased, cancellation rejects the batch, and a callback cannot merely assert
+  completion without supplying the original matching responses.
+- Helper transport framing and per-start generation authority. The wire remains
+  native-endian signed 64-bit length plus the unchanged Qt payload, capped at
+  16 MiB. Fragmented headers/bodies are accumulated exactly; invalid lengths and
+  partial EOF refuse. Qt socket notifications never wait on a partial inbound
+  frame. Each start has a fresh nonreusable ID and one original bound connection.
 - Owned prompt response buffers with explicit erasure; original-request
   completion and retired-generation rejection.
 - PAM response-array packing, partial-allocation cleanup and native handle
@@ -87,6 +97,24 @@ Concrete defects corrected during this work:
 - A malformed/missing physical keymap could reach XKB operations with a null
   state. Bounded owned loading now rejects it, closes its original descriptor,
   safely forwards uninterpreted keys and accepts a later valid replacement.
+
+- The shared authentication server retained rejected sockets and owned accepted
+  sockets beyond their original Auth object. Accepted sockets now belong to that
+  original helper object; rejected/unclaimed/disconnected sockets are retired.
+  An unclaimed handshake expires after five seconds without imposing a timeout
+  on an accepted helper's interactive password conversation.
+- Short helper framing could misinterpret a partial length, while closed partial
+  messages could wait forever. The decoder and socket bridge now handle both.
+  Malformed prompt counts/types are rejected before constructing UI requests.
+- Original final diagnostics are drained before process-finished notification,
+  including bytes still queued in the kernel when Qt reports child exit. The
+  initial new adapter failed this regression; a zero-wait socket poll corrected
+  it. Retired generations can supply diagnostics, never new authentication.
+- The migrated PAM wrapper no longer retries `pam_end` after a failed end.
+  Linux-PAM can have already dismantled module state before returning failure
+  ([upstream implementation](https://github.com/linux-pam/linux-pam/blob/master/libpam/pam_end.c)).
+  The original failure remains failure; subsequent operations/start are refused,
+  and destruction cannot repeat end. No cleanup success is inferred.
 
 These findings do not establish the cause of Harry's reported slow growth.
 
@@ -130,7 +158,7 @@ PAM policy, user desktop, wallet configuration or shy-pc installation is changed
   Mismatched response rows fail before any response is consumed; tests use dummy
   submissions and do not authenticate. The expanded corpus exposed and corrected
   a migration mismatch for Unicode long-s caseless matching before acceptance.
-- All 11 configured CTest suites pass with the migrated models and accent data,
+- The earlier 11 configured CTest suites passed with the migrated models and accent data,
   including the actual keyboard protocol fixture, repeated session-model rebuild,
   original candidate tables and the KCM smoke test. The seven standalone
   keyboard/controller/configuration suites also pass at their last affected step.
@@ -168,3 +196,29 @@ runs use pre-migration images and must be reported separately from Rust results.
 Do not describe this checkpoint as a full Rust port or ready to install. Slow
 remaining greeter growth, the recurring physical-output trigger, Intel/i915
 retention and candidate RDP validation remain distinct open questions.
+
+
+### Helper transport/conversation continuation
+
+The full dev-vm build and 13 configured suites pass at the transport/cleanup
+checkpoint, including the Rust conversation batch dispatcher and subsequent
+Qt observer-destruction guards. New actual Qt/kernel fixtures use a Rust sleeping child with no PAM,
+credentials or desktop launch. They cover 200 rejected connections with no FD
+accumulation, original socket destruction, duplicate/restarted IDs, partial
+HELLO responsiveness, partial bound-message EOF, unclaimed-peer timeout,
+malformed payload refusal, immediate observer destruction, and queued diagnostics
+versus retired authentication.
+The Rust PAM tests cover failed end without a second call. These are isolated
+ownership/transport tests, not an installed login or real password trial.
+
+Frozen `52095ea4` was separately rebuilt from its checksummed source archive in
+a new dev-vm directory; all 11 suites passed. The completed pre-Rust long-run
+measurements are in `OUTPUT-LOSS-MEMORY.md`. The existing fix-preservation matrix
+remains required for the final candidate, including actual desktop/login tests.
+
+
+At this checkpoint the 67 Rust core tests also pass optimized. Both explicit
+private system-PAM permit/deny fixtures pass after the end-retirement change.
+The actual private-bus original-desktop race fixture, QML queued teardown,
+original-output wallpaper removal and normal greeter/wallpaper exits were rerun
+against the rolling candidate and passed. No new physical login/RDP claim is made.

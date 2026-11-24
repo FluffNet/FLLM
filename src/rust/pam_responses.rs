@@ -7,9 +7,9 @@ use std::ffi::{c_char, c_void};
 use std::ptr;
 #[repr(C)]
 pub struct ReplyInput {
-    data: *const u8,
-    len: usize,
-    style: i32,
+    pub(crate) data: *const u8,
+    pub(crate) len: usize,
+    pub(crate) style: i32,
 }
 #[repr(C)]
 pub struct PamResponse {

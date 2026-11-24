@@ -18,6 +18,7 @@ class SafeDataStream : public QDataStream
 {
 public:
     SafeDataStream(QIODevice *device);
+    ~SafeDataStream();
     void send();
     void receive();
     void reset();

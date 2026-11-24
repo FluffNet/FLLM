@@ -93,7 +93,7 @@ introduced. Allocator contention remains a performance tradeoff to monitor.
 - Physical input, physical hotplug/sleep, i915 rendering and candidate RDP/login
   were not exercised. No PAM, session-reuse or authentication behavior changed.
 
-## Long tests still pending
+## Historical interim long-test observations
 
 At the recorded interim checkpoint, the baseline stress run had completed 348
 cycles, the corrected stress run 232, and the stable-output control 255 elapsed
@@ -166,3 +166,24 @@ so shared-cache charging is another limitation of strict cross-run comparisons.
 No additional production fix was made in this follow-up: no new FLLM ownership
 defect was established. Existing functional behavior remains unchanged while
 the remaining slow-growth and hardware-specific questions stay open.
+
+
+## Completed original endurance runs
+
+The corrected output-loss run and stable-display control both completed all
+1,000 eleven-second periods and their final ten-minute settling period, without
+a safety stop. These are the pre-migration images identified above, not the
+final Rust candidate. Component cgroups include more than process RSS.
+
+| Run | Greeter final / peak MiB | Wallpaper final / peak MiB | Compositor final / peak MiB |
+| --- | --- | --- | --- |
+| Corrected output-loss | 345.2 / 346.2 | 329.0 / 337.0 | 189.1 / 190.1 |
+| Stable output | 261.8 / 262.5 | 253.4 / 254.1 | 181.4 / 182.7 |
+
+Each log contains 1,000 cycle samples and 60 settling samples per component.
+The output-loss greeter rose from about 328 MiB around cycle 500 to 345 MiB at
+the end. The stable control stayed near 261-262 MiB after warmup. This is
+remaining slow output-related growth, not proof that its source is fixed.
+The separate frozen Rust `c87b4095` 200-cycle run is documented in
+`RUST-MIGRATION.md`; it has a different cadence and is not a direct endurance
+comparison. None of these fixtures proves the physical HDMI/i915/RDP trigger.

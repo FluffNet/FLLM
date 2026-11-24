@@ -2,7 +2,9 @@
 //! Application policy and owned state. Qt adapters copy borrowed UTF-16 views
 //! immediately; no Rust-owned pointer may be retained across a mutation/free.
 mod auth_prompt;
+mod auth_frame;
 mod auth_request;
+mod auth_run;
 mod compose;
 mod diacritics;
 mod emoji;

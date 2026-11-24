@@ -5,12 +5,36 @@
 #include <security/pam_appl.h>
 #include "core.h"
 #include <cstdlib>
+#include <cstring>
 #include <memory>
 #include <QQmlListProperty>
 #define private public
 #include "../../src/auth/AuthRequest.h"
 #undef private
 #include "../../src/auth/AuthMessages.h"
+
+struct BatchFixture {
+    std::unique_ptr<FllmPamData,decltype(&fllm_pam_data_free)> data{fllm_pam_data_new(),fllm_pam_data_free};
+    int requests=0,errors=0,infos=0;bool cancel=false,pretend=false;
+    static bool respond(void *ctx) {
+        auto *self=static_cast<BatchFixture *>(ctx);++self->requests;
+        if(self->cancel)return false;
+        if(self->pretend)return true;
+        QList<FllmPamPrompt> rows;
+        const auto count=fllm_pam_data_count(self->data.get());
+        for(size_t i=0;i<count;++i){const auto *row=fllm_pam_data_prompt(self->data.get(),i);
+            static const QByteArray user("fixture-user"),password("dummy-only");
+            const auto &bytes=fllm_auth_prompt_hidden(row)?password:user;
+            rows.append({fllm_auth_prompt_kind(row),fllm_auth_prompt_message(row),fllm_auth_prompt_hidden(row),reinterpret_cast<const unsigned char *>(bytes.constData()),size_t(bytes.size())});
+        }
+        return fllm_pam_data_complete(self->data.get(),rows.constData(),size_t(rows.size()));
+    }
+    static void notice(void *ctx,FllmText,bool error,int32_t) {auto *self=static_cast<BatchFixture *>(ctx);if(error)++self->errors;else ++self->infos;}
+    int call(const QList<FllmPamMessage> &rows,pam_response **out) {
+        return fllm_pam_batch(data.get(),rows.constData(),size_t(rows.size()),this,respond,notice,out);
+    }
+    static void release(pam_response *out,int count){for(int i=0;i<count;++i){if(out[i].resp)std::memset(out[i].resp,0,std::strlen(out[i].resp));std::free(out[i].resp);}std::free(out);}
+};
 
 class HelperMemoryTest : public QObject {
     Q_OBJECT
@@ -117,6 +141,36 @@ private slots:
         QCOMPARE(finished.count(), 1);
         request.done();
         QCOMPARE(finished.count(), 1);
+    }
+    void rustBatchPreservesPredictionOriginalRepliesAndNativeArray() {
+        BatchFixture fixture;const QString login=QStringLiteral("login:"),password=QStringLiteral("Password: "),info=QStringLiteral("fixture info"),error=QStringLiteral("fixture error");
+        pam_response *out=nullptr;
+        QCOMPARE(fixture.call({{PAM_PROMPT_ECHO_ON,rustText(login)}},&out),PAM_SUCCESS);QVERIFY(out);
+        QCOMPARE(QByteArray(out[0].resp),QByteArray("fixture-user"));BatchFixture::release(out,1);QCOMPARE(fixture.requests,1);
+        QCOMPARE(fixture.call({{PAM_PROMPT_ECHO_OFF,rustText(password)}},&out),PAM_SUCCESS);
+        QCOMPARE(QByteArray(out[0].resp),QByteArray("dummy-only"));BatchFixture::release(out,1);QCOMPARE(fixture.requests,1);
+        QCOMPARE(fixture.call({{PAM_TEXT_INFO,rustText(info)},{PAM_PROMPT_ECHO_ON,rustText(login)},{PAM_ERROR_MSG,rustText(error)},{PAM_PROMPT_ECHO_OFF,rustText(password)}},&out),PAM_SUCCESS);
+        QVERIFY(!out[0].resp);QCOMPARE(QByteArray(out[1].resp),QByteArray("fixture-user"));QVERIFY(!out[2].resp);QCOMPARE(QByteArray(out[3].resp),QByteArray("dummy-only"));
+        BatchFixture::release(out,4);QCOMPARE(fixture.requests,2);QCOMPARE(fixture.errors,1);QCOMPARE(fixture.infos,1);
+    }
+    void rustBatchRejectsWholeMalformedBatchAndUncompletedRequest() {
+        BatchFixture fixture;const QString password=QStringLiteral("Password: ");pam_response *out=nullptr;
+        QCOMPARE(fixture.call({{PAM_TEXT_INFO,rustText(password)},{99,rustText(password)}},&out),PAM_CONV_ERR);
+        QVERIFY(!out);QCOMPARE(fixture.infos,0);QCOMPARE(fixture.requests,0);
+        fixture.cancel=true;QCOMPARE(fixture.call({{PAM_PROMPT_ECHO_OFF,rustText(password)}},&out),PAM_CONV_ERR);QVERIFY(!out);
+        fixture.cancel=false;fixture.pretend=true;QCOMPARE(fixture.call({{PAM_PROMPT_ECHO_OFF,rustText(password)}},&out),PAM_CONV_ERR);QVERIFY(!out);
+        fixture.pretend=false;QCOMPARE(fixture.call({{PAM_PROMPT_ECHO_OFF,rustText(password)}},&out),PAM_SUCCESS);BatchFixture::release(out,1);
+    }
+    void malformedRequestCountAndKindsNeverCreatePrompts() {
+        for (qint32 length : {qint32(-1), qint32(65), qint32(2147483647), qint32(2)}) {
+            QByteArray bytes;QDataStream write(&bytes,QIODevice::WriteOnly);write<<length;
+            PLASMALOGIN::Request value;QDataStream read(bytes);read>>value;
+            QVERIFY(read.status()!=QDataStream::Ok);QVERIFY(value.prompts.isEmpty());
+        }
+        QByteArray bytes;QDataStream write(&bytes,QIODevice::WriteOnly);
+        write<<qint32(1)<<qint32(999)<<QStringLiteral("dummy")<<true<<QByteArray("dummy-only");
+        PLASMALOGIN::Request value;QDataStream read(bytes);read>>value;
+        QVERIFY(read.status()!=QDataStream::Ok);QVERIFY(value.prompts.isEmpty());
     }
     void responseArrayMatchesActualLinuxPamAbi() {
         static_assert(PAM_MAX_NUM_MSG == 32 && PAM_SUCCESS == 0 && PAM_BUF_ERR == 5 && PAM_CONV_ERR == 19);

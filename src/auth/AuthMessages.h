@@ -127,7 +127,7 @@ inline QDataStream &operator<<(QDataStream &s, const Msg &m)
 inline QDataStream &operator>>(QDataStream &s, Msg &m)
 {
     // TODO seriously?
-    qint32 i;
+    qint32 i = 0;
     s >> i;
     if (i >= MSG_LAST || i <= MSG_UNKNOWN) {
         s.setStatus(QDataStream::ReadCorruptData);
@@ -146,7 +146,7 @@ inline QDataStream &operator<<(QDataStream &s, const Auth::Error &m)
 inline QDataStream &operator>>(QDataStream &s, Auth::Error &m)
 {
     // TODO seriously?
-    qint32 i;
+    qint32 i = 0;
     s >> i;
     if (i >= Auth::_ERROR_LAST || i < Auth::ERROR_NONE) {
         s.setStatus(QDataStream::ReadCorruptData);
@@ -165,7 +165,7 @@ inline QDataStream &operator<<(QDataStream &s, const Auth::Info &m)
 inline QDataStream &operator>>(QDataStream &s, Auth::Info &m)
 {
     // TODO seriously?
-    qint32 i;
+    qint32 i = 0;
     s >> i;
     if (i >= Auth::_INFO_LAST || i < Auth::INFO_NONE) {
         s.setStatus(QDataStream::ReadCorruptData);
@@ -200,11 +200,16 @@ inline QDataStream &operator<<(QDataStream &s, const Prompt &m)
 
 inline QDataStream &operator>>(QDataStream &s, Prompt &m)
 {
-    qint32 type;
+    qint32 type = 0;
     QString message;
-    bool hidden;
+    bool hidden = false;
     QByteArray response;
     s >> type >> message >> hidden >> response;
+    if (s.status() != QDataStream::Ok || !fllm_auth_prompt_kind_valid(type)) {
+        s.setStatus(QDataStream::ReadCorruptData);
+        response.fill('\0');
+        return s;
+    }
     m.type = AuthPrompt::Type(type);
     m.message = message;
     m.hidden = hidden;
@@ -225,11 +230,16 @@ inline QDataStream &operator<<(QDataStream &s, const Request &m)
 inline QDataStream &operator>>(QDataStream &s, Request &m)
 {
     QList<Prompt> prompts;
-    qint32 length;
+    qint32 length = 0;
     s >> length;
+    if (s.status() != QDataStream::Ok || !fllm_auth_prompt_count_valid(length)) {
+        s.setStatus(QDataStream::ReadCorruptData);
+        return s;
+    }
     for (int i = 0; i < length; i++) {
         Prompt p;
         s >> p;
+        if (s.status() != QDataStream::Ok) return s;
         prompts << p;
     }
     if (prompts.length() != length) {

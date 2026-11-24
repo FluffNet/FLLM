@@ -90,6 +90,7 @@ pub struct Session<A: Api = Native> {
     result: i32,
     silent: i32,
     open: bool,
+    end_attempted: bool,
     environment: Vec<CString>,
 }
 impl<A: Api> Session<A> {
@@ -101,13 +102,18 @@ impl<A: Api> Session<A> {
             result: SUCCESS,
             silent: 0,
             open: false,
+            end_attempted: false,
             environment: Vec::new(),
         }
     }
     unsafe fn start(&mut self, service: *const c_char, user: *const c_char) -> bool {
         // A second start must not overwrite the only original handle, nor
-        // silently end an established session. The caller must end it first.
-        if !self.handle.is_null() || service.is_null() || self.conv.callback.is_none() {
+        // silently end an established session. This wrapper owns one transaction.
+        if !self.handle.is_null()
+            || self.end_attempted
+            || service.is_null()
+            || self.conv.callback.is_none()
+        {
             self.result = SYSTEM_ERR;
             return false;
         }
@@ -118,9 +124,12 @@ impl<A: Api> Session<A> {
         self.result == SUCCESS
     }
     unsafe fn call(&mut self, op: u32, flags: i32) -> bool {
-        if self.handle.is_null() || op > 6 {
+        if self.handle.is_null() || self.end_attempted || op > 6 {
             self.result = SYSTEM_ERR;
             return false;
+        }
+        if op == 6 {
+            self.end_attempted = true;
         }
         self.result = self.api.call(self.handle, op, flags | self.silent);
         if op == 1 && self.result == NEW_AUTHTOK {
@@ -144,9 +153,9 @@ impl<A: Api> Session<A> {
 }
 impl<A: Api> Drop for Session<A> {
     fn drop(&mut self) {
-        if !self.handle.is_null() {
-            // Preserve the original last end attempt. Failure cannot be
-            // reported as successful cleanup or permit another start.
+        if !self.handle.is_null() && !self.end_attempted {
+            // End exactly once. Failure may leave partially dismantled module
+            // state; it is not permission to retry or claim successful cleanup.
             unsafe {
                 if !self.call(6, 0) {
                     eprintln!("[PAM] end: {}", self.api.error(self.result));
@@ -196,7 +205,7 @@ pub extern "C" fn fllm_pam_silent(p: &mut Session, on: bool) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn fllm_pam_error(p: &Session) -> *const c_char {
-    pam_strerror(p.handle, p.result)
+    pam_strerror(ptr::null_mut(), p.result)
 }
 #[no_mangle]
 pub extern "C" fn fllm_pam_result(p: &Session) -> i32 {
@@ -204,7 +213,7 @@ pub extern "C" fn fllm_pam_result(p: &Session) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn fllm_pam_item(p: &mut Session, kind: i32) -> *const c_void {
-    if p.handle.is_null() {
+    if p.handle.is_null() || p.end_attempted {
         p.result = SYSTEM_ERR;
         return ptr::null();
     }
@@ -222,7 +231,7 @@ pub unsafe extern "C" fn fllm_pam_set_item(
     kind: i32,
     item: *const c_void,
 ) -> bool {
-    if p.handle.is_null() {
+    if p.handle.is_null() || p.end_attempted {
         p.result = SYSTEM_ERR;
         return false;
     }
@@ -231,7 +240,7 @@ pub unsafe extern "C" fn fllm_pam_set_item(
 }
 #[no_mangle]
 pub unsafe extern "C" fn fllm_pam_putenv(p: &mut Session, value: *const c_char) -> bool {
-    if p.handle.is_null() || value.is_null() {
+    if p.handle.is_null() || p.end_attempted || value.is_null() {
         p.result = SYSTEM_ERR;
         return false;
     }
@@ -257,7 +266,7 @@ impl Drop for Environment {
 #[no_mangle]
 pub unsafe extern "C" fn fllm_pam_readenv(p: &mut Session) -> usize {
     p.environment.clear();
-    if p.handle.is_null() {
+    if p.handle.is_null() || p.end_attempted {
         return 0;
     }
     let list = Environment(pam_getenvlist(p.handle));
@@ -359,10 +368,13 @@ mod tests {
             assert!(p.open);
             assert!(!p.call(6, 0));
             assert!(!p.handle.is_null());
+            assert!(p.end_attempted);
             assert!(!p.start(c"fixture-only".as_ptr(), ptr::null()));
+            assert!(!p.call(6, 0));
+            assert!(!p.call(0, 0));
             assert_eq!(s.borrow().starts, 1);
             drop(p);
-            assert_eq!(s.borrow().calls, vec![(4, 0), (5, 0), (6, 0), (6, 0)]);
+            assert_eq!(s.borrow().calls, vec![(4, 0), (5, 0), (6, 0)]);
         }
     }
     #[test]
