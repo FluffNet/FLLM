@@ -1,0 +1,5 @@
+add_executable(settings-files-adapter-test probe.cpp ../../src/frontend/kcm/auth/plasmaloginauthhelper.cpp ../../src/frontend/kcm/auth/plasmaloginauthhelper.h)
+target_compile_definitions(settings-files-adapter-test PRIVATE FLLM_SETTINGS_ADAPTER_TEST)
+target_include_directories(settings-files-adapter-test PRIVATE ../../src/rust ../../src/frontend/kcm/auth ${CMAKE_BINARY_DIR}/src/frontend/settings)
+target_link_libraries(settings-files-adapter-test PRIVATE Qt6::Test Qt6::DBus KF6::AuthCore)
+add_test(NAME settings-files-adapter COMMAND settings-files-adapter-test)

@@ -34,6 +34,4 @@ public Q_SLOTS:
      */
     ActionReply save(const QVariantMap &args);
 
-private:
-    bool adjustPermissionsFromPlasma6_6();
 };

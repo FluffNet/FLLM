@@ -42,7 +42,10 @@ struct FllmBytes { const unsigned char *data; size_t len; };
 struct FllmPamReply { const unsigned char *data; size_t len; int32_t style; };
 struct pam_response;
 struct pam_response;
+struct FllmConfigEntry { FllmText name; FllmBytes content; };
+struct FllmWallpaperEntry { FllmText name; int32_t descriptor; };
 extern "C" {
+bool fllm_settings_apply(uint32_t,FllmText,FllmBytes,const FllmConfigEntry *,size_t,const FllmWallpaperEntry *,size_t);
 struct FllmGreeterProcess;
 FllmGreeterProcess *fllm_greeter_process_new();
 void fllm_greeter_process_free(FllmGreeterProcess *);

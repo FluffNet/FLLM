@@ -18,6 +18,8 @@ mod helper_flow;
 mod identity;
 #[cfg(target_os = "linux")]
 mod session_environment;
+#[cfg(target_os = "linux")]
+mod settings_files;
 mod input_context;
 mod input_policy;
 mod keyboard;

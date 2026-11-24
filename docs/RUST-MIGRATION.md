@@ -286,7 +286,43 @@ privately; it is separate from the output-loss memory investigation.
 
 All 392 translation catalogs pass again. The original reuse, restart/error policy,
 error-dialog QML and KCM layout sources are byte-identical to the pre-migration
-fix baseline. Source-archive licensing validation awaits the next frozen archive;
-invoking it before archive generation correctly found no release-source archive.
+fix baseline. The initial source-archive check correctly refused before an archive existed;
+the subsequent complete frozen-source build and license/archive validation pass.
 This remains a partial port, with no changed installed services or new real-login
 acceptance claim.
+
+### Settings filesystem continuation
+
+The existing KAuth action surface now calls Rust for fixed-file synchronization,
+reset, wallpaper descriptor copying, ownership migration and the existing
+credential-dropped worker. Qt only converts the authorized QVariant arguments and
+retains their original descriptor objects through the synchronous call. The root
+configuration path remains a build-time constant. The worker does not introduce
+another service or desktop launcher.
+
+The port corrects two inspected persistence defects: an omitted synchronized
+setting attempted to remove the configuration directory instead of that named
+file, and wallpaper/write failures could return success. Original wallpaper open
+descriptions are duplicated with CLOEXEC, retain their offsets, and cannot be
+replaced by later pathname changes. Copies use fixed-size buffers, complete short
+writes and propagate read/write/flush failures. Existing openat2 confinement and
+symlink exclusion during ownership migration remain; ownership changes use the
+retained inode rather than a subsequently replaceable directory entry.
+
+The full dev-vm build and all 18 configured suites pass. The Rust core has 89
+active tests plus one explicitly ignored privileged fixture. Six new ordinary
+filesystem tests cover omitted files, Unicode, unrelated files, original offsets,
+replaced paths, descriptor roles, path escape, interrupted reads, partial writes
+and failed writes/flushes. The actual Qt/KAuth bridge fixture checks fixed-path
+selection, original descriptor retention and error propagation. The explicit
+root-only test separately passed with temporary directories and the system nobody
+identity: the original worker dropped privileges, the parent stayed root and an
+unrelated symlink target remained unchanged. No installed greeter home, policy or
+service was touched. Child work still uses the existing fork model; this is not a
+claim that arbitrary post-fork native libraries are async-signal-safe.
+
+Frozen checkpoint `42e019d3` also passed a fresh complete-source build, all 17
+then-configured suites and the corresponding-source/license/archive validation.
+Queued greeter teardown, output-migration and ordinary client-exit fixtures pass
+against its exact binaries. Its separate 1,000-cycle, 11-second virtual-output
+endurance run is in progress; do not describe it as completed evidence.
