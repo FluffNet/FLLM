@@ -117,3 +117,52 @@ maintenance after capture stops; a stopped capture pipeline alone does not
 prove those paths are inactive. Distinguish live wl_shm, DMA/GEM/imported
 buffers, compositor references and allocator retention before attributing the
 13 GiB. No integration protocol change is established by these findings.
+
+## Follow-up: remaining greeter growth
+
+A later interim long-run checkpoint reached 500 baseline stress cycles, 383
+corrected stress cycles and 407 stable-control periods. All remained running.
+The corrected greeter charged 324.7 MiB, wallpaper 320.5 MiB and KWin 184.8 MiB.
+Consecutive 50-cycle greeter averages increased from 321.3 to 323.6 MiB; the
+stable control averages were 260.23 and 260.25 MiB. Slow stress-related growth
+therefore remains unresolved. Neither a completed endurance pass nor a plateau
+is claimed.
+
+Additional private tests used the current `0e6c7052` application images:
+
+- 100 accelerated dev-vm output cycles plus 60 seconds settling completed
+  without the safety stop. Greeter settled around 301.4 MiB, with settling
+  samples between 301.4 and 302.9 MiB.
+- Another 100 cycles plus 90 seconds settling instrumented the QML engine.
+  Its child count stayed around 46-47. One diagnostic-only garbage collection
+  reclaimed approximately 0.4 MiB, insufficient to explain the observed charge.
+  No forced collection was added to production. Engine-child counts do not
+  enumerate every JavaScript object or native allocation.
+- A separate 40-cycle software-rendered Valgrind Massif run completed without
+  a safety stop. Saved allocation snapshots show some increasing SVG/icon
+  rasterization allocations through Qt, KIconLoader and Kirigami. This is a
+  profiling lead, not proof those allocations are leaked or unbounded. It does
+  not justify removing icons or changing cache policy. Unresolved frames and
+  differences between software rendering and the long GL run limit attribution.
+- Private shy-pc runs completed 60 cycles plus 60 seconds settling and 30 cycles
+  plus 30 seconds settling. Greeter charges settled at 103.1 and 98.4 MiB;
+  wallpaper at 82.4 and 69.7 MiB. The first greeter settling sequence decreased
+  from 104.7 to 103.1 MiB. These short runs did not reproduce runaway growth.
+- A further four-cycle probe directly identified the greeter's OpenGL renderer
+  as AMD Radeon RX 7800 XT/radeonsi. The test uses stock KWin's virtual backend
+  and synthetic output changes, not physical HDMI disconnect or DPMS. It is
+  real AMD rendering evidence, not Harry's Intel/i915 reproduction.
+
+All three shy-pc test units ended successfully. The existing desktop compositor
+kept its original process and start time. No installed binaries, display-manager
+services, physical outputs, authentication or wallet configuration were changed.
+Fixture clients are terminated by their bounded harness after measurements;
+this is not a replacement for the separately completed normal-exit regressions.
+
+The older app-child counter omitted the separately owned QML engine and must
+not be treated as comprehensive object evidence. The deeper probe corrects that
+measurement limitation. Test instances share the account's KDE cache locations,
+so shared-cache charging is another limitation of strict cross-run comparisons.
+No additional production fix was made in this follow-up: no new FLLM ownership
+defect was established. Existing functional behavior remains unchanged while
+the remaining slow-growth and hardware-specific questions stay open.
