@@ -24,6 +24,7 @@ class WallpaperApp : public QGuiApplication
 
 public:
     explicit WallpaperApp(int &argc, char **argv);
+    ~WallpaperApp() override;
 
     // DBus interface
 public Q_SLOTS:

@@ -26,3 +26,8 @@ that ordering. It fails on the first retained window, avoiding continued growth.
 `FLLM_TEST_CYCLES=1000` requests the bounded extended run (default 30, maximum
 1000). The timeout scales with the selected cycle count. Both modes use the real
 wallpaper/plugin ownership path; they do not test hardware output signaling.
+
+Set `FLLM_TEST_KEEP_SECOND_SCREEN=1` together with migration mode to retain the
+other output's real wallpaper view. The test requires that view and its plugin
+configuration to survive every removal of the first output. This guards against
+fixing retention by indiscriminately deleting unrelated displays.

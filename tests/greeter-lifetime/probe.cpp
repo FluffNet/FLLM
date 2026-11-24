@@ -1,14 +1,27 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Test-only Qt glue: destroy actual greeter views before queued QML work runs.
+// Test-only Qt glue: exercise the actual greeter's queued display activation.
 #include <QGuiApplication>
 #include <QQuickView>
 #include <QQuickItem>
+#include <QQmlExpression>
+#include <QQmlEngine>
 #include <QTimer>
 #include <QFileInfo>
+#include <QPointer>
 #include <cstdio>
 #include <atomic>
 
 static std::atomic<bool> delayedError = false;
+static bool active(QQuickView *view)
+{
+    if (!view || !view->rootObject()) return false;
+    auto *root = view->rootObject();
+    QQmlExpression expression(qmlContext(root), root,
+        QStringLiteral("PlasmaLogin.GreeterState.activeWindow === root.Window.window"));
+    const auto result = expression.evaluate();
+    if (expression.hasError()) fprintf(stderr, "%s\n", qPrintable(expression.error().toString()));
+    return !expression.hasError() && result.toBool();
+}
 static void start()
 {
     QTimer::singleShot(2000, [] {
@@ -19,22 +32,45 @@ static void start()
             if (message.contains(QStringLiteral("delayed function evaluation"))) delayedError = true;
             fprintf(stderr, "%s\n", qPrintable(message));
         });
-        int removed = 0;
+        QList<QPointer<QQuickView>> views;
         for (auto *window : app->allWindows()) {
-            if (auto *view = qobject_cast<QQuickView *>(window)) {
-                if (auto *root = view->rootObject()) {
-                    root->setProperty("loginDisplay", false);
-                    root->setProperty("loginDisplay", true);
+            if (auto *view = qobject_cast<QQuickView *>(window); view && view->rootObject()) {
+                views.append(view);
+                view->rootObject()->setProperty("loginDisplay", false);
+            }
+        }
+        if (views.size() < 2) { qInstallMessageHandler(previous); app->exit(2); return; }
+        views[0]->rootObject()->setProperty("loginDisplay", true);
+        QTimer::singleShot(100, app, [views, previous, app] {
+            if (!active(views[0])) { qInstallMessageHandler(previous); app->exit(3); return; }
+            // Queue activation for the old selection, then change selection
+            // before that queued work can execute.
+            views[0]->rootObject()->setProperty("loginDisplay", false);
+            views[0]->rootObject()->setProperty("loginDisplay", true);
+            views[0]->rootObject()->setProperty("loginDisplay", false);
+            views[1]->rootObject()->setProperty("loginDisplay", true);
+            QTimer::singleShot(100, app, [views, previous, app] {
+                if (!active(views[1]) || active(views[0])) { qInstallMessageHandler(previous); app->exit(4); return; }
+                if (qEnvironmentVariableIsSet("FLLM_TEST_GREETER_LIVE_EXIT")) {
+                    fprintf(stderr, "greeter live-window exit: views=%lld\n", static_cast<long long>(views.size()));
+                    qInstallMessageHandler(previous);
+                    app->exit(0);
+                    return;
+                }
+                int removed = 0;
+                for (const auto &view : views) {
+                    if (!view || !view->rootObject()) { qInstallMessageHandler(previous); app->exit(5); return; }
+                    view->rootObject()->setProperty("loginDisplay", false);
+                    view->rootObject()->setProperty("loginDisplay", true);
                     delete view;
                     ++removed;
                 }
-            }
-        }
-        QTimer::singleShot(100, app, [previous, removed] {
-            const int result = !removed ? 2 : delayedError.load() ? 1 : 0;
-            fprintf(stderr, "greeter queued teardown: views=%d delayed_error=%d\n", removed, int(delayedError.load()));
-            qInstallMessageHandler(previous);
-            QCoreApplication::exit(result);
+                QTimer::singleShot(100, app, [previous, removed] {
+                    fprintf(stderr, "greeter activation/selection/teardown: views=%d delayed_error=%d\n", removed, int(delayedError.load()));
+                    qInstallMessageHandler(previous);
+                    QCoreApplication::exit(delayedError.load() ? 1 : 0);
+                });
+            });
         });
     });
 }

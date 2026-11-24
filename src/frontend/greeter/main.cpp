@@ -110,6 +110,9 @@ private:
             return;
         }
 
+        // Retired guarded pointers no longer identify a display. Do not grow
+        // the selection registry on every output-loss/recreation cycle.
+        m_windows.removeIf([](const auto &candidate) { return candidate.isNull(); });
         auto *window = new QQuickView(m_engine.get(), nullptr);
         window->QObject::setParent(this);
         m_windows.append(window);

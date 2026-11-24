@@ -52,6 +52,14 @@ WallpaperApp::WallpaperApp(int &argc, char **argv)
     }
 }
 
+WallpaperApp::~WallpaperApp()
+{
+    // QObject base teardown is too late: QGuiApplication's rendering/platform
+    // state and our shared QML engine must still exist while views are retired.
+    const auto windows = findChildren<WallpaperWindow *>(QString(), Qt::FindDirectChildrenOnly);
+    qDeleteAll(windows);
+}
+
 void WallpaperApp::createWindowForScreen(QScreen *screen)
 {
     // Ignore the placeholder screen Qt adds when there are no outputs

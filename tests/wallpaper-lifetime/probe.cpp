@@ -23,12 +23,18 @@ int main(int argc, char **argv)
     auto *screen = app.primaryScreen();
     if (!screen || screen->name().isEmpty()) return 2;
     const bool migrated = qEnvironmentVariableIsSet("FLLM_TEST_MIGRATED_SCREEN");
+    const bool preserveOther = qEnvironmentVariableIsSet("FLLM_TEST_KEEP_SECOND_SCREEN");
+    if (preserveOther && !migrated) return 10;
+    QList<QPointer<WallpaperWindow>> unaffected;
     QScreen *fallback = nullptr;
     if (migrated) {
         for (auto *candidate : app.screens()) if (candidate != screen) fallback = candidate;
         if (!fallback) return 8;
         for (auto *window : app.topLevelWindows()) {
-            if (qobject_cast<WallpaperWindow *>(window) && window->screen() != screen) delete window;
+            if (auto *view = qobject_cast<WallpaperWindow *>(window); view && window->screen() != screen) {
+                if (preserveOther) unaffected.append(view);
+                else delete view;
+            }
         }
     }
     const int requestedCycles = qEnvironmentVariableIntValue("FLLM_TEST_CYCLES");
@@ -57,12 +63,13 @@ int main(int argc, char **argv)
         app.screenRemoved(screen);
         for (const auto &window : windows) if (window) ++leaked;
         for (const auto &root : roots) if (root) ++leaked;
+        for (const auto &window : unaffected) if (!window || !window->rootObject()) ++leaked;
         const auto loaders = app.findChildren<KCoreConfigSkeleton *>().size();
         const auto maps = app.findChildren<KConfigPropertyMap *>().size();
         qInfo() << "cycle" << ++cycles << "retained roots/windows" << leaked
                 << "retained config loaders/maps" << loaders << maps;
         if (migrated && leaked) { app.exit(1); return; }
-        if (cycles == cycleLimit) { app.exit(leaked || loaders || maps ? 1 : 0); return; }
+        if (cycles == cycleLimit) { app.exit(leaked || loaders != unaffected.size() || maps != unaffected.size() ? 1 : 0); return; }
         app.screenAdded(screen);
     });
     timer.start(100);
