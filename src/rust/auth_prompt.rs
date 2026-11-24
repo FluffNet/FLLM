@@ -5,18 +5,18 @@ use crate::Text;
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Bytes {
-    data: *const u8,
-    len: usize,
+    pub(crate) data: *const u8,
+    pub(crate) len: usize,
 }
 impl Bytes {
-    unsafe fn copy(self) -> Vec<u8> {
+    pub(crate) unsafe fn copy(self) -> Vec<u8> {
         if self.len == 0 {
             Vec::new()
         } else {
             std::slice::from_raw_parts(self.data, self.len).to_vec()
         }
     }
-    fn view(s: &[u8]) -> Self {
+    pub(crate) fn view(s: &[u8]) -> Self {
         Self {
             data: s.as_ptr(),
             len: s.len(),
@@ -24,10 +24,10 @@ impl Bytes {
     }
 }
 pub struct AuthPrompt {
-    kind: i32,
-    message: Vec<u16>,
-    hidden: bool,
-    response: Vec<u8>,
+    pub(crate) kind: i32,
+    pub(crate) message: Vec<u16>,
+    pub(crate) hidden: bool,
+    pub(crate) response: Vec<u8>,
 }
 impl AuthPrompt {
     fn erase(&mut self) {
@@ -38,7 +38,7 @@ impl AuthPrompt {
         }
         std::sync::atomic::compiler_fence(std::sync::atomic::Ordering::SeqCst);
     }
-    fn replace(&mut self, new: Vec<u8>) -> bool {
+    pub(crate) fn replace(&mut self, new: Vec<u8>) -> bool {
         if new == self.response {
             let mut copy = Self {
                 kind: 0,

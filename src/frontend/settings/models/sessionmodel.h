@@ -7,25 +7,8 @@
 #include <QAbstractListModel>
 #include <QUrl>
 
-struct Session {
-    enum Type {
-        X11 = 0,
-        Wayland
-    };
-
-    Type type;
-    QString path;
-    QString displayName;
-    QString comment;
-
-    Session(Type type, QString path, QString displayName, QString comment)
-        : type(type)
-        , path(std::move(path))
-        , displayName(std::move(displayName))
-        , comment(std::move(comment))
-    {
-    }
-};
+#include "core.h"
+#include <memory>
 
 class SessionModel : public QAbstractListModel
 {
@@ -52,8 +35,5 @@ public:
 
 private:
     void populate(const QStringList &xSessionsDirs, const QStringList &waylandSessionsDirs);
-    QStringList getSessionsPaths(const QStringList &sessionsDirs) const;
-    Session getSession(const QString path, const Session::Type type) const;
-
-    QList<Session> m_sessions;
+    std::unique_ptr<FllmSessions, decltype(&fllm_sessions_free)> m_sessions{fllm_sessions_new(),fllm_sessions_free};
 };

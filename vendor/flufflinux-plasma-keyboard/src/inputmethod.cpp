@@ -87,14 +87,13 @@ void InputMethodContext::zwp_input_method_context_v1_reset()
 
 void InputMethodContext::zwp_input_method_context_v1_commit_state(uint32_t serial)
 {
-    m_latestSerial = serial;
+    fllm_input_context_serial(m_state.get(), serial);
     Q_EMIT receivedCommit();
 }
 
 void InputMethodContext::zwp_input_method_context_v1_content_type(uint32_t hint, uint32_t purpose)
 {
-    m_contentHint = InputPlugin::ContentHint(hint);
-    m_contentPurpose = InputPlugin::ContentPurpose(purpose);
+    fllm_input_context_content(m_state.get(), hint, purpose);
     Q_EMIT contentTypeChanged();
 }
 
@@ -105,9 +104,7 @@ void InputMethodContext::zwp_input_method_context_v1_preferred_language(const QS
 
 void InputMethodContext::zwp_input_method_context_v1_surrounding_text(const QString &text, uint32_t cursor, uint32_t anchor)
 {
-    m_text = text;
-    m_cursor = cursor;
-    m_anchor = anchor;
+    fllm_input_context_surrounding(m_state.get(), rustText(text), cursor, anchor);
     Q_EMIT surroundingTextChanged(text, cursor, anchor);
 }
 
@@ -160,8 +157,7 @@ void Keyboard::keyboard_key(uint32_t serial, uint32_t time, uint32_t key, uint32
 {
     // Store the serial and time from the compositor so they can be used later
     // by InputPlugin::key() for synthetic key event forwarding.
-    m_parent->m_lastKeyboardSerial = serial;
-    m_parent->m_lastKeyboardTime = time;
+    m_parent->recordKey(serial, time);
 
     xkb_keysym_t sym = 0;
     if (!fllm_physical_key(m_state.get(), key, &sym)) {

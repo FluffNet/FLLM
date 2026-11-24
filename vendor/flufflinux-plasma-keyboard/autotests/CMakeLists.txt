@@ -26,3 +26,9 @@ qt6_generate_wayland_protocol_server_sources(mockinputmethodcompositor
         ${WaylandProtocols_DATADIR}/unstable/input-method/input-method-unstable-v1.xml
         ${Wayland_DATADIR}/wayland.xml
 )
+
+add_executable(diacritics-data-test diacriticsdata.cpp ../src/overlay/diacriticsdataloader.cpp)
+target_include_directories(diacritics-data-test PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/../src)
+target_compile_definitions(diacritics-data-test PRIVATE DIACRITICS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../src/overlay/diacritics")
+target_link_libraries(diacritics-data-test PRIVATE Qt6::Test fllm-core)
+add_test(NAME diacritics-data COMMAND diacritics-data-test)

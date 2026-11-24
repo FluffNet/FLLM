@@ -12,7 +12,7 @@ a build does not authorize a working-machine installation.
 
 The standard-library Rust core uses system XKB, zlib and libc. Rust owns
 candidate strings, keyboard maps/states, compose resources, prompt responses,
-request generations and lockout state. Qt adapters synchronously copy borrowed
+request generations, account records, keyboard selection and lockout state. Qt adapters synchronously copy borrowed
 text and never retain it across mutation or destruction. QObject lifetime owns
 each Rust handle through an explicit destructor. QML is unchanged. UTF-16 is
 preserved at the Qt boundary, including non-BMP characters.
@@ -21,7 +21,8 @@ The helper has a separate Rust library linked to system Linux PAM. The original
 helper and conversation remain in use. Rust owns the original PAM handle and
 PAM environment copies. Failed close/end is not reported as successful cleanup;
 a second start cannot overwrite a live handle. The helper's policy stack and
-account/session orchestration have not yet been migrated.
+account/session orchestration have not yet been migrated. Original conversation
+prediction, exact response matching and response retirement now live in Rust.
 
 Migrated so far:
 
@@ -37,11 +38,29 @@ Migrated so far:
 - Greeter layout validation, system XKB compilation, key labels/composition,
   profile generations/readiness, panel visibility, display pinning and idle
   activity coalescing.
+- Accent candidate ownership and locale-priority merging. All 22 packaged JSON
+  tables retain their exact candidate order through the Qt parser/Rust adapter;
+  file reads are now bounded to 1 MiB with a maximum-plus-one check.
+- User/session picker inventory, login-shell and UID-range filtering, display
+  ordering and duplicate-name disambiguation. KDE discovery, localized labels
+  and locale-aware collation remain framework adapters.
 - Bounded system emoji dictionary decompression/decoding and category ownership.
 - Greeter display-selection policy.
 - Lockout tally interpretation, checked deadline arithmetic, read-only policy
   traversal, protected tally reads, Linux NSS lookups and reply freshness. Linux
   NSS structures/open flags are never used with a different platform ABI.
+- Owned account lookup fields using reentrant Linux NSS calls; retained original
+  home/config descriptors and bounded, owned, nonsymlink preference-file reads.
+  These lookups do not change original-desktop verification or grant authority.
+- Keyboard preference validation, saved display priority, ordered locale
+  selection and imported-shortcut filtering, with KDE format/Unicode adapters.
+- Greeter keyboard-controller selection generations, queued changes, confirmation,
+  one-time fallback, layout history and rejection of delayed retired replies.
+- Original Wayland input-context text, positions, hints and serials. Context
+  replacement cannot carry old text/state into the next context; Rust-owned text
+  is erased on replacement/destruction.
+- Original PAM prompt prediction, exact response identity and one-time response
+  consumption, including account password-change and unknown-module prompts.
 - Owned prompt response buffers with explicit erasure; original-request
   completion and retired-generation rejection.
 - PAM response-array packing, partial-allocation cleanup and native handle
@@ -77,7 +96,7 @@ These findings do not establish the cause of Harry's reported slow growth.
 | --- | --- |
 | Verify the original desktop before reuse; unrelated logind disappearance must not cause duplicate creation | `session_reuse.rs` and `ReuseInventory` remain unchanged. The actual Qt private-bus race fixture passes on the Rust candidate. Original disappearance, changed leader, ambiguity, denied/malformed properties and bus loss still refuse. |
 | Greeter cleanup must not take the screen back; wait for stop jobs before restart | Existing Rust `greeter_lifecycle.rs` and daemon sequencing remain unchanged; login/reuse/lifecycle tests pass. A new real physical-login/RDP trial is still required after the helper migration. |
-| Detailed errors, explanations, centered Close, KDE error icon, all languages and bidi text | Existing failure policy, QML, catalogs and dialog are unchanged. All 98 language/region catalogs across four domains pass the translation audit. The actual mixed Hebrew/English QML presentation fixture remains a required acceptance check. |
+| Detailed errors, explanations, centered Close, KDE error icon, all languages and bidi text | Existing failure policy, QML, catalogs and dialog are unchanged. All 98 language/region catalogs across four domains pass the translation audit. The actual mixed Hebrew/English QML presentation fixture passes, including live Hebrew/English retranslation, original diagnostic retention and directional isolation. |
 | Only silence the exact removed FluffSetup automatic-login session | Existing bounded check and positive/negative tests remain unchanged and pass. Other automatic-login errors remain visible. |
 | Normal key hold repeats; Alt-hold opens accents; compose/dead keys still work | Actual keyboard/private-Wayland fixture passes regular repeat, Alt-hold, short press, candidate selection, compose/dead keys and context teardown; a compose sequence beginning during pending Alt-hold is also tested. |
 | Hide/focus, language switching, display selection, keyboard tools and shortcut callback lifetime | Existing keyboard fixture suites pass through the Rust adapters, including Hebrew/Russian layouts, dead-key cancellation on profile replacement, stale serial refusal, panel hide and shortcut destruction. |
@@ -106,6 +125,26 @@ PAM policy, user desktop, wallet configuration or shy-pc installation is changed
   password authentication, logind registration, wallet or login evidence.
 - Original-desktop private-bus regression; actual QML queued teardown;
   unrelated-output wallpaper preservation; normal application exits.
+- The Qt original-PAM-conversation ABI test passes. All 864 combinations in a
+  differential prompt-classification test agree with the original Qt expressions.
+  Mismatched response rows fail before any response is consumed; tests use dummy
+  submissions and do not authenticate. The expanded corpus exposed and corrected
+  a migration mismatch for Unicode long-s caseless matching before acceptance.
+- All 11 configured CTest suites pass with the migrated models and accent data,
+  including the actual keyboard protocol fixture, repeated session-model rebuild,
+  original candidate tables and the KCM smoke test. The seven standalone
+  keyboard/controller/configuration suites also pass at their last affected step.
+- The picker previously used a short-circuiting search to assign duplicate-name
+  ordinals, producing repeated index 2 for three same-name sessions. Rust counts
+  all matching predecessors; repeated Qt model rebuilds verify distinct labels.
+- Frozen source `c87b4095` was rebuilt from its checksummed source archive in a
+  fresh dev-vm tree. Its six affected CTest suites and real QML bidi fixture pass.
+  The QML translation fixture requires a UTF-8 locale; SSH's C locale suppresses
+  gettext translation and is not a valid localized-presentation test environment.
+- A frozen `c87b4095` 200-cycle virtual output-loss run completed without a safety
+  stop, followed by 120 seconds settling. Final cgroup memory was about 325 MiB
+  greeter, 332 MiB wallpaper and 136 MiB compositor. This predates subsequent
+  conversation/controller migrations and is not final-candidate endurance proof.
 - A first 100-cycle virtual output-loss Rust candidate completed without a
   safety stop, followed by 60 seconds settling. Final cgroup memory was about
   308 MiB greeter, 319 MiB wallpaper and 132 MiB compositor. This was an earlier
@@ -119,7 +158,7 @@ runs use pre-migration images and must be reported separately from Rust results.
 
 - Keyboard trigger data/settings policy, remaining overlay orchestration and
   input-protocol/query/IME event policy, KCM behavior.
-- Greeter keyboard/settings/session/user policy and remaining UI orchestration.
+- Remaining greeter settings/UI orchestration and framework adapter review.
 - Manager/seat/display/session policy and authentication coordination.
 - Original PAM backend, environment/credential/session lifecycle orchestration.
 - Startup, settings authorization and persistence policy.

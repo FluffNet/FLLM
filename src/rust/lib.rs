@@ -4,13 +4,22 @@
 mod auth_prompt;
 mod auth_request;
 mod compose;
+mod diacritics;
 mod emoji;
 mod greeter_keys;
 mod greeter_state;
+#[cfg(target_os = "linux")]
+mod identity;
+mod input_context;
 mod keyboard;
+mod keyboard_controller;
 mod layout_profile;
 #[cfg(target_os = "linux")]
 mod lockout;
+#[cfg(target_os = "linux")]
+mod user_files;
+#[cfg(target_os = "linux")]
+mod users;
 #[cfg(not(target_os = "linux"))]
 #[no_mangle]
 pub extern "C" fn fllm_lockout_read(_user: Text, _policy: Text, _tally: Text) -> i64 {
@@ -20,8 +29,11 @@ pub extern "C" fn fllm_lockout_read(_user: Text, _policy: Text, _tally: Text) ->
 mod lockout_state;
 mod overlay;
 mod pam_responses;
+mod pam_conversation;
 mod physical_keyboard;
 mod policy;
+mod preferences;
+mod sessions;
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Text {

@@ -56,7 +56,7 @@ void InputPlugin::setPreEditString(const QString &text)
     if (!m_context) {
         return;
     }
-    m_context->preedit_string(m_context->m_latestSerial, text, text);
+    m_context->preedit_string(m_context->value(2), text, text);
 }
 
 void InputPlugin::moveCursor(int cusorPosition, int anchorPosition)
@@ -96,7 +96,7 @@ void InputPlugin::commit(const QString &text)
     if (!m_context) {
         return;
     }
-    m_context->commit_string(m_context->m_latestSerial, text);
+    m_context->commit_string(m_context->value(2), text);
 }
 
 void InputPlugin::keysym(uint timestamp, uint sym, KeyState state, uint modifiers)
@@ -104,7 +104,7 @@ void InputPlugin::keysym(uint timestamp, uint sym, KeyState state, uint modifier
     if (!m_context) {
         return;
     }
-    m_context->keysym(m_context->m_latestSerial, timestamp, sym, state, modifiers);
+    m_context->keysym(m_context->value(2), timestamp, sym, state, modifiers);
 }
 
 void InputPlugin::key(KeyState state, quint32 scancode)
@@ -112,7 +112,7 @@ void InputPlugin::key(KeyState state, quint32 scancode)
     if (!m_context) {
         return;
     }
-    m_context->key(m_context->m_lastKeyboardSerial, m_context->m_lastKeyboardTime, scancode, static_cast<uint32_t>(state));
+    m_context->key(m_context->value(3), m_context->value(4), scancode, static_cast<uint32_t>(state));
 }
 
 InputPlugin::ContentHint InputPlugin::contentHint() const
@@ -120,7 +120,7 @@ InputPlugin::ContentHint InputPlugin::contentHint() const
     if (!m_context) {
         return InputPlugin::content_hint_none;
     }
-    return m_context->m_contentHint;
+    return InputPlugin::ContentHint(m_context->value(5));
 }
 
 InputPlugin::ContentPurpose InputPlugin::contentPurpose() const
@@ -128,7 +128,7 @@ InputPlugin::ContentPurpose InputPlugin::contentPurpose() const
     if (!m_context) {
         return InputPlugin::content_purpose_normal;
     }
-    return m_context->m_contentPurpose;
+    return InputPlugin::ContentPurpose(m_context->value(6));
 }
 
 QString InputPlugin::surroundingText() const
@@ -136,7 +136,7 @@ QString InputPlugin::surroundingText() const
     if (!m_context) {
         return QString();
     }
-    return m_context->m_text;
+    return m_context->text();
 }
 
 uint32_t InputPlugin::cursorPos() const
@@ -144,7 +144,7 @@ uint32_t InputPlugin::cursorPos() const
     if (!m_context) {
         return 0;
     }
-    return m_context->m_cursor;
+    return m_context->value(0);
 }
 
 uint32_t InputPlugin::anchorPos() const
@@ -152,7 +152,7 @@ uint32_t InputPlugin::anchorPos() const
     if (!m_context) {
         return 0;
     }
-    return m_context->m_anchor;
+    return m_context->value(1);
 }
 
 void InputPlugin::setGrabbingInternal()

@@ -58,23 +58,30 @@ fn identifier(s: &str) -> bool {
         && s.bytes()
             .all(|c| c.is_ascii_alphanumeric() || b"_:+,.-".contains(&c))
 }
+pub(crate) fn valid_fields(layout: &str, variants: &str, model: &str, options: &str) -> bool {
+    if ![layout, variants, model, options]
+        .into_iter()
+        .all(identifier)
+    {
+        return false;
+    }
+    let ids: Vec<_> = layout.split(',').collect();
+    !ids.is_empty()
+        && ids.len() <= 32
+        && !ids.contains(&"")
+        && variants.split(',').count() <= ids.len()
+}
 pub(crate) fn compile(
     layout: &str,
     variants: &str,
     model: &str,
     options: &str,
 ) -> Option<LayoutProfile> {
-    if ![layout, variants, model, options]
-        .into_iter()
-        .all(identifier)
-    {
+    if !valid_fields(layout, variants, model, options) {
         return None;
     }
     let ids: Vec<_> = layout.split(',').collect();
     let mut vars: Vec<_> = variants.split(',').collect();
-    if ids.is_empty() || ids.len() > 32 || ids.contains(&"") || vars.len() > ids.len() {
-        return None;
-    }
     vars.resize(ids.len(), "");
     let model = if model.is_empty() { "pc104" } else { model };
     let variants = vars.join(",");

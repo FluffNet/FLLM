@@ -59,7 +59,7 @@ private:
     bool shouldHandleKey(const QKeyEvent *event) const;
 
     /** Map of base characters to their diacritic variants. */
-    QHash<QChar, QStringList> m_diacriticsMap;
+    std::unique_ptr<FllmDiacritics, decltype(&fllm_diacritics_free)> m_diacriticsMap{nullptr,fllm_diacritics_free};
 
     int m_holdThresholdMs = 500;
     std::unique_ptr<FllmHold, decltype(&fllm_hold_free)> m_hold{fllm_hold_new(), fllm_hold_free};

@@ -19,6 +19,7 @@
  ***************************************************************************/
 
 #include "Seat.h"
+#include "Identity.h"
 #include "ActiveDesktop.h"
 #include "ReuseInventory.h"
 
@@ -120,9 +121,9 @@ QString Seat::reusableSessionId(const QString &user, const QString &type, QStrin
 {
     m_reusePin.clear();
     m_reuseType = type;
-    const auto account = getpwnam(user.toUtf8().constData());
+    const Identity account(user);
     if (!account) { *error = QStringLiteral("Cannot resolve the login account."); return {}; }
-    const auto uid = account->pw_uid;
+    const auto uid = account.uid();
     const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
         user, uid, m_name, type);
     *error = inventory.error;
@@ -132,10 +133,10 @@ QString Seat::reusableSessionId(const QString &user, const QString &type, QStrin
 
 QString Seat::revalidateReuse(const QString &user)
 {
-    const auto account = getpwnam(user.toUtf8().constData());
+    const Identity account(user);
     if (!account) return QStringLiteral("Cannot resolve the login account.");
     const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
-        user, account->pw_uid, m_name, m_reuseType, m_reusePin);
+        user, account.uid(), m_name, m_reuseType, m_reusePin);
     if (!inventory.error.isEmpty()) return inventory.error;
     if (inventory.id.isEmpty() || !fllm_reuse_same(m_reusePin.toUtf8().constData(), inventory.pin.toUtf8().constData()))
         return QStringLiteral("The selected desktop ended or changed during authentication. Please try again.");

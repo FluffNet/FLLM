@@ -62,14 +62,9 @@ public:
     ~InputMethodContext() override;
 
     std::shared_ptr<Keyboard> keyboard();
-    QString m_text;
-    uint32_t m_cursor = 0;
-    uint32_t m_anchor = 0;
-    uint32_t m_latestSerial = 0;
-    uint32_t m_lastKeyboardSerial = 0;
-    uint32_t m_lastKeyboardTime = 0;
-    InputPlugin::ContentHint m_contentHint = InputPlugin::content_hint_none;
-    InputPlugin::ContentPurpose m_contentPurpose = InputPlugin::content_purpose_normal;
+    uint32_t value(uint32_t field) const { return fllm_input_context_value(m_state.get(), field); }
+    QString text() const { return qtText(fllm_input_context_text(m_state.get())); }
+    void recordKey(uint32_t serial, uint32_t time) { fllm_input_context_key(m_state.get(), serial, time); }
 
 Q_SIGNALS:
     void reset();
@@ -87,6 +82,7 @@ private:
     void zwp_input_method_context_v1_preferred_language(const QString &language) override;
 
     std::weak_ptr<Keyboard> m_keyboard;
+    std::unique_ptr<FllmInputContext, decltype(&fllm_input_context_free)> m_state{fllm_input_context_new(), fllm_input_context_free};
 };
 
 class Keyboard : public QObject, public QtWayland::wl_keyboard

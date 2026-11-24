@@ -36,78 +36,61 @@ SessionModel::SessionModel(QObject *parent)
 
 int SessionModel::rowCount(const QModelIndex &parent) const
 {
-    return parent.isValid() ? 0 : m_sessions.count();
+    return parent.isValid() ? 0 : int(fllm_sessions_count(m_sessions.get()));
 }
 
 QVariant SessionModel::data(const QModelIndex &index, int role) const
 {
-    if (index.row() < 0 || index.row() >= m_sessions.count()) {
+    if (index.row() < 0 || index.row() >= int(fllm_sessions_count(m_sessions.get()))) {
         return {};
     }
 
-    Session session = m_sessions[index.row()];
+    const auto name=qtText(fllm_sessions_text(m_sessions.get(),size_t(index.row()),0));
+    const auto kind=fllm_sessions_value(m_sessions.get(),size_t(index.row()),0);
+    const auto flags=fllm_sessions_value(m_sessions.get(),size_t(index.row()),1);
+    const auto ordinal=fllm_sessions_value(m_sessions.get(),size_t(index.row()),2);
 
-    auto getDisplay = [this, session]() {
-        // Here we want to handle gracefully any sessions with the same display name by disambiguating using
-        // the session type and if not enough, an index (which will be as consistent as the installed files)
-
-        const bool shouldAppendType = std::any_of(m_sessions.cbegin(), m_sessions.cend(), [session](const Session &other) {
-            return session.path != other.path // Don't compare to ourselves
-                && session.displayName == other.displayName // Display names are the same...
-                && session.type != other.type; // ...but the type is different
-        });
-
-        int index = 1;
-        const bool shouldAppendIndex = std::any_of(m_sessions.cbegin(), m_sessions.cend(), [session, &index](const Session &other) {
-            const bool match = session.path != other.path // Don't compare to ourselves
-                && session.displayName == other.displayName // Display names are the same...
-                && session.type == other.type; // ..and so is the type
-
-            if (match && other.path < session.path) {
-                ++index;
-            }
-
-            return match;
-        });
-
+    auto getDisplay = [name,kind,flags,ordinal]() {
+        const bool shouldAppendType=flags & 1, shouldAppendIndex=flags & 2;
+        const auto index=ordinal;
         if (shouldAppendType && shouldAppendIndex) {
-            switch (session.type) {
-            case Session::Type::X11:
+            switch (kind) {
+            case 0:
                 return i18nc("@item:inmenu %1 is the localised name of a desktop session, %2 is the index of the session",
                              "%1 (X11) (%2)",
-                             session.displayName,
+                             name,
                              index);
-            case Session::Type::Wayland:
+            case 1:
                 return i18nc("@item:inmenu %1 is the localised name of a desktop session, %2 is the index of the session",
                              "%1 (Wayland) (%2)",
-                             session.displayName,
+                             name,
                              index);
             }
         } else if (shouldAppendType) {
-            switch (session.type) {
-            case Session::Type::X11:
-                return i18nc("@item:inmenu %1 is the localised name of a desktop session", "%1 (X11)", session.displayName);
-            case Session::Type::Wayland:
-                return i18nc("@item:inmenu %1 is the localised name of a desktop session", "%1 (Wayland)", session.displayName);
+            switch (kind) {
+            case 0:
+                return i18nc("@item:inmenu %1 is the localised name of a desktop session", "%1 (X11)", name);
+            case 1:
+                return i18nc("@item:inmenu %1 is the localised name of a desktop session", "%1 (Wayland)", name);
             }
         } else if (shouldAppendIndex) {
-            return i18nc("@item:inmenu %1 is the localised name of a desktop session, %2 is the index of the session", "%1 (%2)", session.displayName, index);
+            return i18nc("@item:inmenu %1 is the localised name of a desktop session, %2 is the index of the session", "%1 (%2)", name, index);
         }
 
-        return session.displayName;
+        return name;
     };
 
     switch (role) {
     case Qt::DisplayRole:
         return getDisplay();
     case SessionModel::DisplayNameRole:
-        return session.displayName;
+        return name;
     case SessionModel::TypeRole:
-        return session.type;
+        return int(kind);
     case SessionModel::FileNameRole:
-        return QFileInfo(session.path).fileName();
+        return qtText(fllm_sessions_text(m_sessions.get(),size_t(index.row()),2));
     case SessionModel::CommentRole:
-        return session.comment;
+        return qtText(fllm_sessions_text(m_sessions.get(),size_t(index.row()),1));
     default:
         break;
     }
@@ -131,7 +114,7 @@ int SessionModel::indexOfData(const QVariant &data, int role) const
         return -1;
     }
 
-    for (int i = 0; i < m_sessions.count(); ++i) {
+    for (int i = 0; i < int(fllm_sessions_count(m_sessions.get())); ++i) {
         if (SessionModel::data(index(i, 0), role) == data) {
             return i;
         }
@@ -144,78 +127,24 @@ void SessionModel::populate(const QStringList &xSessionsPaths, const QStringList
 {
     beginResetModel();
 
-    m_sessions.clear();
-
-    for (const auto &xSession : getSessionsPaths(xSessionsPaths)) {
-        m_sessions << getSession(xSession, Session::Type::X11);
-    }
-
-    for (const auto &waylandSession : getSessionsPaths(waylandSessionsPaths)) {
-        m_sessions << getSession(waylandSession, Session::Type::Wayland);
-    }
-
-    std::sort(m_sessions.begin(), m_sessions.end(), [](const Session &a, const Session &b) {
-        // Plasma first
-        const bool aIsPlasma = QFileInfo(a.path).fileName().startsWith(QStringLiteral("plasma"));
-        const bool bIsPlasma = QFileInfo(b.path).fileName().startsWith(QStringLiteral("plasma"));
-        if (aIsPlasma && !bIsPlasma) {
-            return true;
-        } else if (!aIsPlasma && bIsPlasma) {
-            return false;
-        }
-
-        // then alphabetical
-        const int compare = QString::localeAwareCompare(a.displayName, b.displayName);
-        if (compare < 0) {
-            return true;
-        } else if (compare > 0) {
-            return false;
-        }
-
-        // then Wayland first
-        const bool aIsWayland = (a.type == Session::Type::Wayland);
-        const bool bIsWayland = (b.type == Session::Type::Wayland);
-        if (aIsWayland && !bIsWayland) {
-            return true;
-        } else {
-            return false;
-        }
-    });
-
-    endResetModel();
-}
-
-QStringList SessionModel::getSessionsPaths(const QStringList &sessionsDirs) const
-{
-    QStringList sessionsPaths;
-
-    for (QDir sessionsDir : sessionsDirs) {
-        sessionsDir.setNameFilters({QStringLiteral("*.desktop")});
-        sessionsDir.setFilter(QDir::Files);
-
-        for (const auto &sessionPath : sessionsDir.entryList()) {
-            const QString sessionFileName = QFileInfo(sessionPath).fileName();
-
-            // Ignore duplicate sessions, already added ones take precedence
-            bool isDuplicate = std::any_of(sessionsPaths.begin(), sessionsPaths.end(), [&](const auto &existingSessionPath) {
-                return QFileInfo(existingSessionPath).fileName() == sessionFileName;
-            });
-
-            if (!isDuplicate) {
-                sessionsPaths.append(sessionsDir.absoluteFilePath(sessionFileName));
+    m_sessions.reset(fllm_sessions_new());
+    const auto read = [this](const QStringList &paths,uint32_t kind) {
+        for (QDir directory : paths) {
+            directory.setNameFilters({QStringLiteral("*.desktop")});
+            directory.setFilter(QDir::Files);
+            for (const auto &entry : directory.entryList()) {
+                const auto path=directory.absoluteFilePath(entry);
+                KDesktopFile desktop(path);
+                fllm_sessions_offer(m_sessions.get(),kind,rustText(path),rustText(desktop.readName()),rustText(desktop.readComment()));
             }
         }
-    }
-
-    return sessionsPaths;
-}
-
-Session SessionModel::getSession(const QString path, const Session::Type type) const
-{
-    qDebug().nospace() << "Reading session (" << type << ") from " << path;
-
-    KDesktopFile desktop(path);
-    return Session(type, path, desktop.readName(), desktop.readComment());
+    };
+    read(xSessionsPaths,0);
+    read(waylandSessionsPaths,1);
+    fllm_sessions_sort(m_sessions.get(),[](FllmText a,FllmText b)->int32_t {
+        return QString::localeAwareCompare(qtText(a),qtText(b));
+    });
+    endResetModel();
 }
 
 #include "moc_sessionmodel.cpp"

@@ -11,6 +11,7 @@
 #include "Auth.h"
 #include "HelperApp.h"
 #include "PamHandle.h"
+#include "Identity.h"
 #include "core.h"
 #include "UserSession.h"
 #include "VirtualTerminal.h"
@@ -25,176 +26,53 @@
 
 namespace PLASMALOGIN
 {
-static Request loginRequest{{{AuthPrompt::LOGIN_USER, QStringLiteral("login:"), false}, {AuthPrompt::LOGIN_PASSWORD, QStringLiteral("Password: "), true}}};
-
-static Request changePassRequest{{{AuthPrompt::CHANGE_CURRENT, QStringLiteral("(current) UNIX password: "), true},
-                                  {AuthPrompt::CHANGE_NEW, QStringLiteral("New password: "), true},
-                                  {AuthPrompt::CHANGE_REPEAT, QStringLiteral("Retype new password: "), true}}};
-
-static Request changePassNoOldRequest{
-    {{AuthPrompt::CHANGE_NEW, QStringLiteral("New password: "), true}, {AuthPrompt::CHANGE_REPEAT, QStringLiteral("Retype new password: "), true}}};
-
-static Request invalidRequest{{}};
-
-static Prompt invalidPrompt{};
-
 PamData::PamData()
+    : m_state(fllm_pam_data_new(), fllm_pam_data_free)
 {
 }
 
-AuthPrompt::Type PamData::detectPrompt(const struct pam_message *msg) const
+bool PamData::insertPrompt(const pam_message *msg, bool predict)
 {
-    if (msg->msg_style == PAM_PROMPT_ECHO_OFF) {
-        QString message = QString::fromLocal8Bit(msg->msg);
-        if ((QRegularExpression(QStringLiteral("\\bpassword\\b"), QRegularExpression::CaseInsensitiveOption)).match(message).hasMatch()) {
-            if ((QRegularExpression(QStringLiteral("\\b(re-?(enter|type)|again|confirm|repeat)\\b"), QRegularExpression::CaseInsensitiveOption))
-                    .match(message)
-                    .hasMatch()) {
-                return AuthPrompt::CHANGE_REPEAT;
-            } else if ((QRegularExpression(QStringLiteral("\\bnew\\b"), QRegularExpression::CaseInsensitiveOption)).match(message).hasMatch()) {
-                return AuthPrompt::CHANGE_NEW;
-            } else if ((QRegularExpression(QStringLiteral("\\b(old|current)\\b"), QRegularExpression::CaseInsensitiveOption)).match(message).hasMatch()) {
-                return AuthPrompt::CHANGE_CURRENT;
-            } else {
-                return AuthPrompt::LOGIN_PASSWORD;
-            }
-        }
-    } else {
-        return AuthPrompt::LOGIN_USER;
-    }
-
-    return AuthPrompt::UNKNOWN;
+    return fllm_pam_data_insert(m_state.get(), msg->msg_style, rustText(QString::fromLocal8Bit(msg->msg)), predict);
 }
 
-const Prompt &PamData::findPrompt(const struct pam_message *msg) const
+Auth::Info PamData::handleInfo(const pam_message *msg, bool predict)
 {
-    AuthPrompt::Type type = detectPrompt(msg);
-
-    for (const Prompt &p : m_currentRequest.prompts) {
-        if (type == p.type && p.message == QString::fromLocal8Bit(msg->msg)) {
-            return p;
-        }
-    }
-
-    return invalidPrompt;
+    return fllm_pam_data_info(m_state.get(), rustText(QString::fromLocal8Bit(msg->msg)), predict)
+        ? Auth::INFO_PASS_CHANGE_REQUIRED : Auth::INFO_UNKNOWN;
 }
 
-Prompt &PamData::findPrompt(const struct pam_message *msg)
+QByteArray PamData::getResponse(const pam_message *msg)
 {
-    AuthPrompt::Type type = detectPrompt(msg);
-
-    for (Prompt &p : m_currentRequest.prompts) {
-        if (type == AuthPrompt::UNKNOWN && QString::fromLocal8Bit(msg->msg) == p.message) {
-            return p;
-        }
-        if (type == p.type) {
-            return p;
-        }
-    }
-
-    return invalidPrompt;
+    const auto bytes = fllm_pam_data_take(m_state.get(), msg->msg_style, rustText(QString::fromLocal8Bit(msg->msg)));
+    const QByteArray result(reinterpret_cast<const char *>(bytes.data), qsizetype(bytes.len));
+    fllm_pam_data_clear_taken(m_state.get());
+    return result;
 }
 
-/*
- * Expects an empty prompt list if the previous request has been processed
- */
-bool PamData::insertPrompt(const struct pam_message *msg, bool predict)
+Request PamData::getRequest() const
 {
-    Prompt &p = findPrompt(msg);
-
-    // first, check if we already have stored this propmpt
-    if (p.valid()) {
-        // we have a response already - do nothing
-        if (m_sent) {
-            return false;
-        }
-        // we don't have a response yet - replace the message and prepare to send it
-        p.message = QString::fromLocal8Bit(msg->msg);
-        return true;
+    Request result;
+    for (size_t i = 0; i < fllm_pam_data_count(m_state.get()); ++i) {
+        const auto *row = fllm_pam_data_prompt(m_state.get(), i);
+        result.prompts.append(Prompt(AuthPrompt::Type(fllm_auth_prompt_kind(row)),
+                                    qtText(fllm_auth_prompt_message(row)), fllm_auth_prompt_hidden(row)));
     }
-    // this prompt is not stored but we have some prompts
-    else if (m_currentRequest.prompts.length() != 0) {
-        // check if we have already sent this - if we did, get rid of the answers
-        if (m_sent) {
-            m_currentRequest.clear();
-            m_sent = false;
-        }
+    return result;
+}
+
+bool PamData::completeRequest(const Request &request)
+{
+    QList<FllmPamPrompt> rows;
+    for (const auto &prompt : request.prompts) {
+        rows.append({int(prompt.type), rustText(prompt.message), prompt.hidden,
+                     reinterpret_cast<const unsigned char *>(prompt.response.constData()), size_t(prompt.response.size())});
     }
-
-    // we'll predict what will come next
-    if (predict) {
-        AuthPrompt::Type type = detectPrompt(msg);
-        switch (type) {
-        case AuthPrompt::LOGIN_USER:
-            m_currentRequest = Request(loginRequest);
-            return true;
-        case AuthPrompt::CHANGE_CURRENT:
-            m_currentRequest = Request(changePassRequest);
-            return true;
-        case AuthPrompt::CHANGE_NEW:
-            m_currentRequest = Request(changePassNoOldRequest);
-            return true;
-        default:
-            break;
-        }
+    if (!fllm_pam_data_complete(m_state.get(), rows.constData(), size_t(rows.size()))) {
+        qWarning() << "[PAM] Original request/response identity does not match";
+        return false;
     }
-
-    // or just add whatever comes exactly as it comes
-    m_currentRequest.prompts.append(Prompt(detectPrompt(msg), QString::fromLocal8Bit(msg->msg), msg->msg_style == PAM_PROMPT_ECHO_OFF));
-
     return true;
-}
-
-Auth::Info PamData::handleInfo(const struct pam_message *msg, bool predict)
-{
-    if ((QRegularExpression(QStringLiteral("^Changing password for [^ ]+$"))).match(QString::fromLocal8Bit(msg->msg)).hasMatch()) {
-        if (predict) {
-            m_currentRequest = Request(changePassRequest);
-        }
-        return Auth::INFO_PASS_CHANGE_REQUIRED;
-    }
-    return Auth::INFO_UNKNOWN;
-}
-
-/*
- * Destroys the prompt with that response
- */
-QByteArray PamData::getResponse(const struct pam_message *msg)
-{
-    QByteArray response = findPrompt(msg).response;
-    m_currentRequest.prompts.removeOne(findPrompt(msg));
-    if (m_currentRequest.prompts.length() == 0) {
-        m_sent = false;
-    }
-    return response;
-}
-
-const Request &PamData::getRequest() const
-{
-    if (!m_sent) {
-        return m_currentRequest;
-    } else {
-        return invalidRequest;
-    }
-}
-
-void PamData::completeRequest(const Request &request)
-{
-    if (request.prompts.length() != m_currentRequest.prompts.length()) {
-        qWarning() << "[PAM] Different request/response list length, ignoring";
-        return;
-    }
-
-    for (int i = 0; i < request.prompts.length(); i++) {
-        if (request.prompts[i].type != m_currentRequest.prompts[i].type || request.prompts[i].message != m_currentRequest.prompts[i].message
-            || request.prompts[i].hidden != m_currentRequest.prompts[i].hidden) {
-            qWarning() << "[PAM] Order or type of the messages doesn't match, ignoring";
-            return;
-        }
-    }
-
-    m_currentRequest = request;
-    m_sent = true;
 }
 
 PamBackend::PamBackend(HelperApp *parent)
@@ -281,14 +159,13 @@ bool PamBackend::openSession()
     m_app->session()->setProcessEnvironment(sessionEnv);
 
     QProcessEnvironment env = m_app->session()->processEnvironment();
-    struct passwd *pw;
-    pw = getpwnam(qPrintable(m_app->user()));
+    const Identity pw(m_app->user());
     if (pw) {
-        env.insert(QStringLiteral("HOME"), QString::fromLocal8Bit(pw->pw_dir));
-        env.insert(QStringLiteral("PWD"), QString::fromLocal8Bit(pw->pw_dir));
-        env.insert(QStringLiteral("SHELL"), QString::fromLocal8Bit(pw->pw_shell));
-        env.insert(QStringLiteral("USER"), QString::fromLocal8Bit(pw->pw_name));
-        env.insert(QStringLiteral("LOGNAME"), QString::fromLocal8Bit(pw->pw_name));
+        env.insert(QStringLiteral("HOME"), pw.text(1));
+        env.insert(QStringLiteral("PWD"), pw.text(1));
+        env.insert(QStringLiteral("SHELL"), pw.text(2));
+        env.insert(QStringLiteral("USER"), pw.text(0));
+        env.insert(QStringLiteral("LOGNAME"), pw.text(0));
     }
     if (env.value(QStringLiteral("XDG_SESSION_CLASS")) == QLatin1String("greeter")) {
         env.insert(QStringLiteral("QT_NO_XDG_DESKTOP_PORTAL"), QStringLiteral("1"));
@@ -359,7 +236,7 @@ int PamBackend::converse(int n, const struct pam_message **msg, struct pam_respo
                 return PAM_CONV_ERR;
             }
 
-            m_data->completeRequest(received);
+            if (!m_data->completeRequest(received)) return PAM_CONV_ERR;
         }
     }
 

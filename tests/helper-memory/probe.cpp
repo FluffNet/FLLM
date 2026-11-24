@@ -15,6 +15,54 @@
 class HelperMemoryTest : public QObject {
     Q_OBJECT
 private slots:
+    void originalPamConversationOwnsExactlyMatchingReplies() {
+        using PLASMALOGIN::AuthPrompt;
+        std::unique_ptr<FllmPamData, decltype(&fllm_pam_data_free)> data(fllm_pam_data_new(), fllm_pam_data_free);
+        const QString login = QStringLiteral("login:"), password = QStringLiteral("Password: ");
+        QVERIFY(fllm_pam_data_insert(data.get(), PAM_PROMPT_ECHO_ON, rustText(login), true));
+        QCOMPARE(fllm_pam_data_count(data.get()), size_t(2));
+        QCOMPARE(fllm_auth_prompt_kind(fllm_pam_data_prompt(data.get(), 0)), int(AuthPrompt::LOGIN_USER));
+        QCOMPARE(qtText(fllm_auth_prompt_message(fllm_pam_data_prompt(data.get(), 1))), password);
+        const QByteArray user("fixture-user"), value("dummy-only");
+        FllmPamPrompt rows[] = {
+            {AuthPrompt::LOGIN_USER,rustText(login),false,reinterpret_cast<const unsigned char *>(user.constData()),size_t(user.size())},
+            {AuthPrompt::LOGIN_PASSWORD,rustText(password),true,reinterpret_cast<const unsigned char *>(value.constData()),size_t(value.size())},
+        };
+        rows[1].hidden = false;
+        QVERIFY(!fllm_pam_data_complete(data.get(),rows,2));
+        rows[1].hidden = true;
+        QVERIFY(fllm_pam_data_complete(data.get(),rows,2));
+        QVERIFY(!fllm_pam_data_complete(data.get(),rows,2));
+        auto bytes = fllm_pam_data_take(data.get(),PAM_PROMPT_ECHO_ON,rustText(login));
+        QCOMPARE(QByteArray(reinterpret_cast<const char *>(bytes.data),qsizetype(bytes.len)),user);
+        QVERIFY(!fllm_pam_data_insert(data.get(),PAM_PROMPT_ECHO_OFF,rustText(password),true));
+        bytes = fllm_pam_data_take(data.get(),PAM_PROMPT_ECHO_OFF,rustText(password));
+        QCOMPARE(QByteArray(reinterpret_cast<const char *>(bytes.data),qsizetype(bytes.len)),value);
+        fllm_pam_data_clear_taken(data.get());
+        QCOMPARE(fllm_pam_data_count(data.get()),size_t(0));
+    }
+    void migratedPromptClassificationMatchesOriginalQtExpressions() {
+        using PLASMALOGIN::AuthPrompt;
+        const auto original = [](const QString &message) {
+            auto matches = [&message](const QString &pattern) {
+                return QRegularExpression(pattern,QRegularExpression::CaseInsensitiveOption).match(message).hasMatch();
+            };
+            if (!matches(QStringLiteral("\\bpassword\\b"))) return AuthPrompt::UNKNOWN;
+            if (matches(QStringLiteral("\\b(re-?(enter|type)|again|confirm|repeat)\\b"))) return AuthPrompt::CHANGE_REPEAT;
+            if (matches(QStringLiteral("\\bnew\\b"))) return AuthPrompt::CHANGE_NEW;
+            if (matches(QStringLiteral("\\b(old|current)\\b"))) return AuthPrompt::CHANGE_CURRENT;
+            return AuthPrompt::LOGIN_PASSWORD;
+        };
+        const QStringList prefixes{QString(),QStringLiteral("new "),QStringLiteral("Old "),QStringLiteral("CURRENT "),QStringLiteral("re-enter "),QStringLiteral("RETYPE "),QStringLiteral("again "),QStringLiteral("repeat_new "),QStringLiteral("חדש "),QStringLiteral("ſ"),QStringLiteral("K"),QStringLiteral("\n")};
+        const QStringList words{QStringLiteral("password"),QStringLiteral("PASSWORD"),QStringLiteral("paſſword"),QStringLiteral("passWord"),QStringLiteral("passwordless"),QStringLiteral("_password"),QStringLiteral("password_"),QStringLiteral("סיסמה"),QStringLiteral("token")};
+        const QStringList suffixes{QString(),QStringLiteral(": "),QStringLiteral(" confirm"),QStringLiteral("é"),QStringLiteral("ſ"),QStringLiteral("K"),QStringLiteral("\n"),QStringLiteral("_new")};
+        for (const auto &prefix : prefixes) for (const auto &word : words) for (const auto &suffix : suffixes) {
+            const QString message = prefix + word + suffix;
+            std::unique_ptr<FllmPamData, decltype(&fllm_pam_data_free)> data(fllm_pam_data_new(),fllm_pam_data_free);
+            QVERIFY(fllm_pam_data_insert(data.get(),PAM_PROMPT_ECHO_OFF,rustText(message),false));
+            QCOMPARE(fllm_auth_prompt_kind(fllm_pam_data_prompt(data.get(),0)),int(original(message)));
+        }
+    }
     void replacementReleasesRetiredPrompts() {
         PLASMALOGIN::AuthRequest request(nullptr);
         const PLASMALOGIN::Request input{{{PLASMALOGIN::AuthPrompt::LOGIN_PASSWORD, QStringLiteral("fixture only"), true}}};

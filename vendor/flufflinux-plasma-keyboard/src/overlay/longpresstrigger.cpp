@@ -116,12 +116,9 @@ QStringList LongPressTrigger::candidates(const QString &baseText) const
     }
 
     const QChar baseChar = baseText.at(0).toLower();
-    const auto it = m_diacriticsMap.find(baseChar);
-    if (it == m_diacriticsMap.end()) {
-        return {};
-    }
-
-    QStringList result = it.value();
+    QStringList result;
+    for (size_t i=0;i<fllm_diacritics_count(m_diacriticsMap.get(),baseChar.unicode());++i)
+        result.append(qtText(fllm_diacritics_at(m_diacriticsMap.get(),baseChar.unicode(),i)));
 
     // Preserve case
     if (baseText.at(0).isUpper()) {
@@ -158,7 +155,7 @@ bool LongPressTrigger::shouldHandleKey(const QKeyEvent *event) const
 
     // Check if we have diacritics for this character
     const QChar baseChar = event->text().at(0).toLower();
-    return m_diacriticsMap.contains(baseChar);
+    return fllm_diacritics_count(m_diacriticsMap.get(),baseChar.unicode()) != 0;
 }
 
 #include "moc_longpresstrigger.cpp"

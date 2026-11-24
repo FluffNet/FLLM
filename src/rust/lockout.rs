@@ -13,16 +13,6 @@ use std::{
 };
 const LIMIT: usize = 1_048_576;
 #[repr(C)]
-struct Passwd {
-    name: *mut c_char,
-    password: *mut c_char,
-    uid: u32,
-    gid: u32,
-    gecos: *mut c_char,
-    home: *mut c_char,
-    shell: *mut c_char,
-}
-#[repr(C)]
 struct Group {
     name: *mut c_char,
     password: *mut c_char,
@@ -30,13 +20,6 @@ struct Group {
     members: *mut *mut c_char,
 }
 unsafe extern "C" {
-    fn getpwnam_r(
-        name: *const c_char,
-        pwd: *mut Passwd,
-        buffer: *mut c_char,
-        len: usize,
-        result: *mut *mut Passwd,
-    ) -> c_int;
     fn getgrnam_r(
         name: *const c_char,
         group: *mut Group,
@@ -48,26 +31,9 @@ unsafe extern "C" {
     fn flock(fd: c_int, operation: c_int) -> c_int;
 }
 fn account(name: &CString) -> Option<(u32, u32)> {
-    unsafe {
-        let mut size = 4096;
-        while size <= 65536 {
-            let mut buf = vec![0; size];
-            let mut p = std::mem::zeroed::<Passwd>();
-            let mut out = std::ptr::null_mut();
-            let r = getpwnam_r(name.as_ptr(), &mut p, buf.as_mut_ptr(), size, &mut out);
-            if r == 34 {
-                size *= 2;
-                continue;
-            }
-            return if r == 0 && !out.is_null() {
-                Some((p.uid, p.gid))
-            } else {
-                None
-            };
-        }
-        None
-    }
+    crate::identity::lookup(name).map(|record| (record.uid, record.gid))
 }
+
 fn admin_group(name: &str, user: &CString, primary: u32) -> Option<bool> {
     unsafe {
         let name = CString::new(name).ok()?;
