@@ -16,6 +16,7 @@
 #include <QtWaylandClient/private/qwayland-pointer-warp-v1.h>
 
 #include "greetereventfilter.h"
+#include "MemoryDiagnostics.h"
 
 GreeterEventFilter::GreeterEventFilter(QObject *parent)
     : QObject(parent)
@@ -66,6 +67,7 @@ void GreeterEventFilter::centerPointer()
 
 void GreeterEventFilter::turnOffScreens()
 {
+    fllm_memory_event(3, 0, -1, -1);
     auto dpms = new KScreen::Dpms(this);
     if (dpms->isSupported()) {
         connect(dpms, &KScreen::Dpms::hasPendingChangesChanged, this, [dpms](bool hasPendingChanges) {

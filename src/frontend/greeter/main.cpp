@@ -33,6 +33,7 @@
 #include "LockoutController.h"
 #include "LoginDisplay.h"
 #include "greetereventfilter.h"
+#include "MemoryDiagnostics.h"
 #include "models/sessionmodel.h"
 #include "models/usermodel.h"
 #include "plasmaloginsettings.h"
@@ -47,6 +48,7 @@ public:
         , m_engine(PlasmaQuick::globalEngine())
         , m_keyboard(keyboard)
     {
+        MemoryDiagnostics::timer(this);
         KLocalization::setupLocalizedContext(m_engine.get());
         const auto systemLanguages = KLocalizedString::languages();
         const auto systemDirection = QGuiApplication::layoutDirection();
@@ -115,15 +117,19 @@ private:
         m_windows.removeIf([](const auto &candidate) { return candidate.isNull(); });
         auto *window = new QQuickView(m_engine.get(), nullptr);
         window->QObject::setParent(this);
+        const auto diagnosticOutput = MemoryDiagnostics::nextOutput();
+        MemoryDiagnostics::track(window, 0);
         m_windows.append(window);
         window->setScreen(screen);
         window->setColor(s_testMode ? Qt::darkGray : Qt::transparent);
 
         // Qt can migrate a window before screenRemoved is delivered. Delete
         // the window belonging to the removed output, not its temporary host.
-        connect(qApp, &QGuiApplication::screenRemoved, window, [window, screen](QScreen *screenRemoved) {
+        connect(qApp, &QGuiApplication::screenRemoved, window, [window, screen, diagnosticOutput](QScreen *screenRemoved) {
             if (screenRemoved == screen) {
+                fllm_memory_event(1, diagnosticOutput, -1, -1);
                 delete window;
+                QTimer::singleShot(0, qApp, [diagnosticOutput] { fllm_memory_event(2, diagnosticOutput, -1, -1); });
             }
         });
 
@@ -153,6 +159,8 @@ private:
         window->setResizeMode(QQuickView::SizeRootObjectToView);
 
         window->setSource(QUrl("qrc:/qt/qml/org/kde/plasma/login/Main.qml"));
+        MemoryDiagnostics::track(window->rootObject(), 1);
+        fllm_memory_event(0, diagnosticOutput, PlasmaLoginSettings::getInstance().controlsTimeout(), PlasmaLoginSettings::getInstance().screenOffTimeout());
         qInfo() << "Created greeter for" << screen->name() << "QML status:" << window->status();
         // Construct QML first so GreeterState selects the initial account, but
         // do not map a system-language frame before that account is resolved.
