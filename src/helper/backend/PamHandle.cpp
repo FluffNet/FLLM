@@ -16,6 +16,25 @@ PamHandle::PamHandle(PamBackend *parent) : m_state(nullptr, &fllm_pam_free) {
     m_state.reset(fllm_pam_new(&conv));
 }
 PamHandle::~PamHandle() = default;
+// Qt only converts the original string/environment ABI. Rust chooses the
+// installed policy service and owns operation ordering and cleanup results.
+static_assert(PAM_ESTABLISH_CRED == 2 && PAM_DELETE_CRED == 4 && PAM_TTY == 3 && PAM_XDISPLAY == 11);
+bool PamHandle::loginStart(const QString &user, bool greeter, bool automatic) {
+    const auto bytes = user.toLocal8Bit();
+    return fllm_pam_login_start(m_state.get(), user.isEmpty() ? nullptr : bytes.constData(), greeter, automatic);
+}
+bool PamHandle::loginAuthenticate() { return fllm_pam_login_authenticate(m_state.get()); }
+bool PamHandle::loginOpen(const QString &tty, const QString &display, const QProcessEnvironment &environment) {
+    const auto ttyBytes = tty.toLocal8Bit(), displayBytes = display.toLocal8Bit();
+    QList<QByteArray> entries;
+    for (const auto &entry : environment.toStringList()) entries.append(entry.toLocal8Bit());
+    QList<const char *> pointers;
+    for (const auto &entry : entries) pointers.append(entry.constData());
+    return fllm_pam_login_open(m_state.get(), tty.isNull() ? nullptr : ttyBytes.constData(),
+        display.isNull() ? nullptr : displayBytes.constData(), pointers.constData(), size_t(pointers.size()));
+}
+bool PamHandle::loginCleanup() { return fllm_pam_login_cleanup(m_state.get()); }
+uint32_t PamHandle::loginErrorKind() const { return fllm_pam_login_error_kind(m_state.get()); }
 bool PamHandle::call(uint32_t op, int flags, const char *name) {
     const bool ok = fllm_pam_call(m_state.get(), op, flags);
     if (!ok) qWarning() << "[PAM]" << name << errorString();

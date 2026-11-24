@@ -44,6 +44,12 @@ struct pam_response;
 struct pam_response;
 extern "C" {
 int32_t fllm_pam_batch(FllmPamData *,const FllmPamMessage *,size_t,void *,bool (*)(void *),void (*)(void *,FllmText,bool,int32_t),pam_response **);
+struct FllmInputRange { size_t start,end; };
+uint32_t fllm_input_hints(uint32_t,uint32_t,bool);
+bool fllm_input_navigation(bool,bool,bool,bool,bool);
+uint32_t fllm_input_key_forward(bool,bool,bool,bool);
+FllmInputRange fllm_input_byte_range(size_t,uint32_t,uint32_t,uint32_t);
+FllmInputRange fllm_input_character_range(size_t,size_t,int32_t,int32_t,bool);
 struct FllmTextTrigger;
 struct FllmTriggerResult { uint32_t action; bool consume; int32_t deletion; FllmText text; };
 FllmTextTrigger *fllm_text_trigger_new(bool);

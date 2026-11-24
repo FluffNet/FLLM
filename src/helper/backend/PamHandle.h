@@ -50,6 +50,11 @@ public:
      * \sa openSession
      */
     bool isOpen() const;
+    bool loginStart(const QString &user, bool greeter, bool automatic);
+    bool loginAuthenticate();
+    bool loginOpen(const QString &tty, const QString &display, const QProcessEnvironment &environment);
+    bool loginCleanup();
+    uint32_t loginErrorKind() const;
 
     /**
      * pam_set_item - set and update PAM informations

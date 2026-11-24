@@ -9,6 +9,7 @@
 
 #include "inputlisteneritem.h"
 #include "inputmethod_p.h"
+#include "inputpolicy.h"
 #include "logging.h"
 #include "plasmakeyboardsettings.h"
 
@@ -24,32 +25,11 @@
 #include <QDBusVariant>
 #include <QTextFormat>
 
-#include <set>
 
 #include <QtWaylandClient/private/qwaylandwindow_p.h>
 #include <qpa/qwindowsysteminterface.h>
 
 Q_GLOBAL_STATIC(InputMethod, s_im)
-
-Q_GLOBAL_STATIC_WITH_ARGS(const std::set<int>,
-                          IGNORED_KEYS,
-                          {
-                              Qt::Key_Context1 // Triggered by "special keys" button
-                          });
-// Keys to always capture for keyboard navigation
-QList<Qt::Key> initCapture()
-{
-    return {
-        Qt::Key_Left,
-        Qt::Key_Right,
-        Qt::Key_Up,
-        Qt::Key_Down,
-    };
-}
-Q_GLOBAL_STATIC_WITH_ARGS(const QList<Qt::Key>, KEYBOARD_NAVIGATION_CAPTURE_KEYS, (initCapture()));
-
-// Keys to capture when keyboard navigation is active
-Q_GLOBAL_STATIC_WITH_ARGS(const QList<Qt::Key>, KEYBOARD_NAVIGATION_ACTIVE_CAPTURE_KEYS, (initCapture() + QList<Qt::Key>{Qt::Key_Return}));
 
 InputListenerItem::InputListenerItem()
     : m_input(&(*s_im))
@@ -90,12 +70,12 @@ InputListenerItem::InputListenerItem()
 
         if (m_input.hasContext()) {
             // Re-activate when text input activates, and there is context
-            if (!window()->isVisible()) {
+            if (window() && !window()->isVisible()) {
                 QGuiApplication::inputMethod()->setVisible(true);
             }
 
             // Update vkbd input method only if the virtual keyboard panel is shown
-            if (window()->isExposed()) {
+            if (window() && window()->isExposed()) {
                 QGuiApplication::inputMethod()->update(Qt::ImSurroundingText);
             }
         }
@@ -109,7 +89,7 @@ InputListenerItem::InputListenerItem()
     });
     connect(QGuiApplication::inputMethod(), &QInputMethod::visibleChanged, this, [this] {
         const bool visible = QGuiApplication::inputMethod()->isVisible();
-        window()->setVisible(visible);
+        if (window()) window()->setVisible(visible);
         // An explicit hide leaves the text input focused. Tell KWin too, so a
         // later surrounding-text/focus update cannot briefly reopen the panel.
         // Context loss already deactivates it and must not affect a new context.
@@ -132,23 +112,13 @@ InputListenerItem::InputListenerItem()
             keyEvent->accept();
             return;
         }
-        // The window can have isVisible() = true, but not be shown by the compositor if the input panel is suppressed
-        if (!window()->isExposed()) {
-            return;
-        }
-
-        if (PlasmaKeyboardSettings::self()->keyboardNavigationEnabled()) {
-            // Keys to capture for keyboard navigation
-            const auto keys = m_keyboardNavigationActive ? *KEYBOARD_NAVIGATION_ACTIVE_CAPTURE_KEYS : *KEYBOARD_NAVIGATION_CAPTURE_KEYS;
-
-            // Forward and accept keyboard navigation events
-            for (const auto key : keys) {
-                if (keyEvent->key() == key) {
-                    keyEvent->accept();
-                    Q_EMIT keyNavigationPressed(key);
-                    break;
-                }
-            }
+        const bool arrow=keyEvent->key()==Qt::Key_Left || keyEvent->key()==Qt::Key_Right
+            || keyEvent->key()==Qt::Key_Up || keyEvent->key()==Qt::Key_Down;
+        if (fllm_input_navigation(arrow,keyEvent->key()==Qt::Key_Return,
+                PlasmaKeyboardSettings::self()->keyboardNavigationEnabled(),m_keyboardNavigationActive,
+                window() && window()->isExposed())) {
+            keyEvent->accept();
+            Q_EMIT keyNavigationPressed(keyEvent->key());
         }
     });
     connect(&m_input, &InputPlugin::keyReleased, this, [this](QKeyEvent *keyEvent) {
@@ -159,23 +129,13 @@ InputListenerItem::InputListenerItem()
             keyEvent->accept();
             return;
         }
-        // The window can have isVisible() = true, but not be shown by the compositor if the input panel is suppressed
-        if (!window()->isExposed()) {
-            return;
-        }
-
-        if (PlasmaKeyboardSettings::self()->keyboardNavigationEnabled()) {
-            // Keys to capture for keyboard navigation
-            const auto keys = m_keyboardNavigationActive ? *KEYBOARD_NAVIGATION_ACTIVE_CAPTURE_KEYS : *KEYBOARD_NAVIGATION_CAPTURE_KEYS;
-
-            // Forward and accept keyboard navigation events
-            for (const auto key : keys) {
-                if (keyEvent->key() == key) {
-                    keyEvent->accept();
-                    Q_EMIT keyNavigationReleased(key);
-                    break;
-                }
-            }
+        const bool arrow=keyEvent->key()==Qt::Key_Left || keyEvent->key()==Qt::Key_Right
+            || keyEvent->key()==Qt::Key_Up || keyEvent->key()==Qt::Key_Down;
+        if (fllm_input_navigation(arrow,keyEvent->key()==Qt::Key_Return,
+                PlasmaKeyboardSettings::self()->keyboardNavigationEnabled(),m_keyboardNavigationActive,
+                window() && window()->isExposed())) {
+            keyEvent->accept();
+            Q_EMIT keyNavigationReleased(keyEvent->key());
         }
     });
 
@@ -219,110 +179,20 @@ QVariant InputListenerItem::inputMethodQuery(Qt::InputMethodQuery query) const
         return true;
     case Qt::ImSurroundingText:
         return m_input.surroundingText();
-    case Qt::ImHints: {
-        const auto imHints = m_input.contentHint();
-        Qt::InputMethodHints qtHints;
-
-        // Disable Qt VirtualKeyboard's hunspell plugin
-        // It deals poorly with current external cursor position change
-        // logic, and causes problems when selecting text with a mouse.
-        qtHints |= Qt::ImhNoPredictiveText;
-
-        // if (imHints & InputPlugin::content_hint_default) { }
-        if (imHints & InputPlugin::content_hint_password) {
-            qtHints |= Qt::ImhSensitiveData;
-        }
-        if ((imHints & InputPlugin::content_hint_auto_capitalization) == 0 || !PlasmaKeyboardSettings::self()->autoCapitalizationEnabled()) {
-            qtHints |= Qt::ImhNoAutoUppercase;
-        }
-        // if (imHints & InputPlugin::content_hint_titlecase) { }
-        if (imHints & InputPlugin::content_hint_lowercase) {
-            qtHints |= Qt::ImhPreferLowercase;
-        }
-        if (imHints & InputPlugin::content_hint_uppercase) {
-            qtHints |= Qt::ImhPreferUppercase;
-        }
-        if (imHints & InputPlugin::content_hint_hidden_text) {
-            qtHints |= Qt::ImhSensitiveData;
-        }
-        if (imHints & InputPlugin::content_hint_sensitive_data) {
-            qtHints |= Qt::ImhSensitiveData;
-        }
-        if (imHints & InputPlugin::content_hint_latin) {
-            qtHints |= Qt::ImhPreferLatin;
-        }
-        if (imHints & InputPlugin::content_hint_multiline) {
-            qtHints |= Qt::ImhMultiLine;
-        }
-        const auto imPurpose = m_input.contentPurpose();
-        switch (imPurpose) {
-        case InputPlugin::content_purpose_normal:
-        case InputPlugin::content_purpose_alpha:
-        case InputPlugin::content_purpose_name:
-            break;
-        case InputPlugin::content_purpose_digits:
-            qtHints |= Qt::ImhDigitsOnly;
-            break;
-        case InputPlugin::content_purpose_number:
-            qtHints |= Qt::ImhPreferNumbers;
-            break;
-        case InputPlugin::content_purpose_phone:
-            qtHints |= Qt::ImhDialableCharactersOnly;
-            break;
-        case InputPlugin::content_purpose_url:
-            qtHints |= Qt::ImhUrlCharactersOnly;
-            break;
-        case InputPlugin::content_purpose_email:
-            qtHints |= Qt::ImhEmailCharactersOnly;
-            break;
-        case InputPlugin::content_purpose_password:
-            qtHints |= Qt::ImhSensitiveData;
-            break;
-        case InputPlugin::content_purpose_date:
-            qtHints |= Qt::ImhDate;
-            break;
-        case InputPlugin::content_purpose_time:
-            qtHints |= Qt::ImhTime;
-            break;
-        case InputPlugin::content_purpose_datetime:
-            qtHints |= Qt::ImhDate;
-            qtHints |= Qt::ImhTime;
-            break;
-        case InputPlugin::content_purpose_terminal:
-            qtHints |= Qt::ImhPreferLatin;
-            break;
-        }
-        return QVariant::fromValue<int>(qtHints);
-    }
-    case Qt::ImCurrentSelection: {
-        // cursorPos and anchorPos are in bytes, we need to convert QString to QByteArray for index operations
-        QByteArray surroundingText = m_input.surroundingText().toUtf8();
-        int start = qMin(m_input.cursorPos(), m_input.anchorPos());
-        int end = qMax(m_input.cursorPos(), m_input.anchorPos());
-        return QString::fromUtf8(surroundingText.mid(start, end - start));
-    }
-    case Qt::ImAnchorPosition: {
-        // anchorPos is in bytes, we need to convert QString to QByteArray for index operations
-        QByteArray surroundingText = m_input.surroundingText().toUtf8();
-        int anchorBytes = qBound(0, int(m_input.anchorPos()), surroundingText.size());
-        return QString::fromUtf8(surroundingText.first(anchorBytes)).length();
-    }
-    case Qt::ImCursorPosition: {
-        // cursorPos is in bytes, we need to convert QString to QByteArray for index operations
-        QByteArray surroundingText = m_input.surroundingText().toUtf8();
-        int cursorBytes = qBound(0, int(m_input.cursorPos()), surroundingText.size());
-        return QString::fromUtf8(surroundingText.first(cursorBytes)).length();
-    }
-    case Qt::ImTextBeforeCursor: {
-        // cursorPos is in bytes, we need to convert QString to QByteArray for index operations
-        QByteArray surroundingText = m_input.surroundingText().toUtf8();
-        int cursorBytes = qBound(0, int(m_input.cursorPos()), surroundingText.size());
-        return QString::fromUtf8(surroundingText.first(cursorBytes));
-    }
+    case Qt::ImHints:
+        return QVariant::fromValue<int>(InputPolicy::hints(m_input.contentHint(),m_input.contentPurpose(),
+            PlasmaKeyboardSettings::self()->autoCapitalizationEnabled()));
+    case Qt::ImCurrentSelection:
+    case Qt::ImAnchorPosition:
+    case Qt::ImCursorPosition:
+    case Qt::ImTextBeforeCursor:
     case Qt::ImTextAfterCursor: {
-        // cursorPos is in bytes, we need to convert QString to QByteArray for index operations
-        QByteArray surroundingText = m_input.surroundingText().toUtf8();
-        return QString::fromUtf8(surroundingText.mid(m_input.cursorPos()));
+        const auto text=m_input.surroundingText().toUtf8();
+        const uint32_t kind=query==Qt::ImCurrentSelection?0:query==Qt::ImTextAfterCursor?2:query==Qt::ImAnchorPosition?3:1;
+        const auto range=fllm_input_byte_range(size_t(text.size()),m_input.cursorPos(),m_input.anchorPos(),kind);
+        const auto result=QString::fromUtf8(text.mid(qsizetype(range.start),qsizetype(range.end-range.start)));
+        if(query==Qt::ImAnchorPosition || query==Qt::ImCursorPosition)return result.length();
+        return result;
     }
     case Qt::ImCursorRectangle:
     case Qt::ImFont:
@@ -345,34 +215,17 @@ QVariant InputListenerItem::inputMethodQuery(Qt::InputMethodQuery query) const
 
 void InputListenerItem::keyPressEvent(QKeyEvent *event)
 {
-    if (IGNORED_KEYS->find(event->key()) != IGNORED_KEYS->end()) {
-        return;
-    }
-
-    const QList<xkb_keysym_t> keys = QXkbCommon::toKeysym(event);
-    for (auto key : keys) {
-        // Simulate key press only if it's not textual
-        if (event->text().isEmpty() || key == XKB_KEY_Return) { // (return is technically "\n")
-            m_input.keysym(QDateTime::currentMSecsSinceEpoch(), key, InputPlugin::Pressed, 0);
-        }
+    for (auto key : QXkbCommon::toKeysym(event)) {
+        if (fllm_input_key_forward(event->key()==Qt::Key_Context1,event->text().isEmpty(),key==XKB_KEY_Return,false)==1)
+            m_input.keysym(QDateTime::currentMSecsSinceEpoch(),key,InputPlugin::Pressed,0);
     }
 }
-
 void InputListenerItem::keyReleaseEvent(QKeyEvent *event)
 {
-    if (IGNORED_KEYS->find(event->key()) != IGNORED_KEYS->end()) {
-        return;
-    }
-
-    const QList<xkb_keysym_t> keys = QXkbCommon::toKeysym(event);
-    for (auto key : keys) {
-        if (event->text().isEmpty() || key == XKB_KEY_Return) { // (return is technically "\n")
-            // Simulate the keyboard press for non textual keys
-            m_input.keysym(QDateTime::currentMSecsSinceEpoch(), key, InputPlugin::Released, 0);
-        } else {
-            // If we have text coming as a key event, use it to commit the string
-            m_input.commit(event->text());
-        }
+    for (auto key : QXkbCommon::toKeysym(event)) {
+        const auto action=fllm_input_key_forward(event->key()==Qt::Key_Context1,event->text().isEmpty(),key==XKB_KEY_Return,true);
+        if(action==1)m_input.keysym(QDateTime::currentMSecsSinceEpoch(),key,InputPlugin::Released,0);
+        else if(action==2)m_input.commit(event->text());
     }
 }
 
@@ -381,7 +234,7 @@ void InputListenerItem::inputMethodEvent(QInputMethodEvent *event)
     // Don't forward events from Qt VKBD to KWin if the keyboard window isn't open
     // This avoids the possibility of Qt VKBD causing text changes from receiving
     // events (ex. cursor movement) done by its input engine (for features like text prediction).
-    if (!window()->isExposed()) {
+    if (!window() || !window()->isExposed()) {
         return;
     }
 
@@ -394,13 +247,12 @@ void InputListenerItem::inputMethodEvent(QInputMethodEvent *event)
         // The positions we send to need to be in bytes (to support UTF8)
         QString surroundingText = m_input.surroundingText();
         QByteArray surroundingUtf8 = surroundingText.toUtf8();
-        int boundedCursorBytes = qBound(0, int(m_input.cursorPos()), surroundingUtf8.size());
-        int cursorChars = QString::fromUtf8(surroundingUtf8.first(boundedCursorBytes)).size();
-        int startChars = qBound(0, cursorChars + event->replacementStart(), surroundingText.size());
-        int endChars = qBound(startChars, startChars + event->replacementLength(), surroundingText.size());
-
-        int startBytes = surroundingText.first(startChars).toUtf8().size();
-        int endBytes = surroundingText.first(endChars).toUtf8().size();
+        const auto cursor=fllm_input_byte_range(size_t(surroundingUtf8.size()),m_input.cursorPos(),0,1);
+        const auto boundedCursorBytes=qsizetype(cursor.end);
+        const auto cursorChars=QString::fromUtf8(surroundingUtf8.first(boundedCursorBytes)).size();
+        const auto range=fllm_input_character_range(size_t(surroundingText.size()),size_t(cursorChars),event->replacementStart(),event->replacementLength(),false);
+        const auto startBytes=surroundingText.first(qsizetype(range.start)).toUtf8().size();
+        const auto endBytes=surroundingText.first(qsizetype(range.end)).toUtf8().size();
 
         if (endBytes > startBytes) {
             m_input.deleteSurroundingText(startBytes - boundedCursorBytes, endBytes - startBytes);
@@ -415,9 +267,11 @@ void InputListenerItem::inputMethodEvent(QInputMethodEvent *event)
     // Set attributes for style (ex. needed for CJK)
     for (const auto &x : event->attributes()) {
         if (x.type == QInputMethodEvent::TextFormat) {
-            int startBytes = preedit.first(qBound(0, x.start, preedit.size())).toUtf8().size();
-            int endBytes = preedit.first(qBound(0, x.start + x.length, preedit.size())).toUtf8().size();
-            m_input.setPreEditStyle(startBytes, endBytes - startBytes, x.value.value<QTextFormat>().type());
+            const auto range=fllm_input_character_range(size_t(preedit.size()),0,x.start,x.length,true);
+            if(range.end<range.start)continue;
+            const auto startBytes=preedit.first(qsizetype(range.start)).toUtf8().size();
+            const auto endBytes=preedit.first(qsizetype(range.end)).toUtf8().size();
+            m_input.setPreEditStyle(startBytes,endBytes-startBytes,x.value.value<QTextFormat>().type());
         }
     }
 
@@ -432,7 +286,8 @@ void InputListenerItem::inputMethodEvent(QInputMethodEvent *event)
         if (!attribute.value.isValid() || !attribute.value.toBool()) {
             preEditCursorPos = -1;
         } else {
-            preEditCursorPos = preedit.first(qBound(0, attribute.start, preedit.size())).toUtf8().size();
+            const auto range=fllm_input_character_range(size_t(preedit.size()),0,attribute.start,0,true);
+            preEditCursorPos=preedit.first(qsizetype(range.start)).toUtf8().size();
         }
         break;
     }

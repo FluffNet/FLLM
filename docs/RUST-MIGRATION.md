@@ -20,8 +20,9 @@ preserved at the Qt boundary, including non-BMP characters.
 The helper has a separate Rust library linked to system Linux PAM. The original
 helper and conversation remain in use. Rust owns the original PAM handle and
 PAM environment copies. Failed close/end is not reported as successful cleanup;
-a second start cannot overwrite a live handle. The helper's policy stack and
-account/session orchestration have not yet been migrated. Original conversation
+a second start cannot overwrite a live handle. The installed PAM policy stack is unchanged. Original service selection,
+authenticate/account ordering, configuration/credential/open ordering and cleanup
+now run in Rust on that same handle. Original conversation
 prediction, exact response matching and response retirement now live in Rust.
 
 Migrated so far:
@@ -236,3 +237,22 @@ Prefix/expansion compatibility checks cover original Qt extraction, custom
 prefix/minimum settings, Unicode whitespace, Hebrew, surrogate-pair lengths,
 longest matches, cancellation and reset while explicitly requiring both
 unfinished features to remain disabled.
+
+
+The keyboard-input/PAM-ordering checkpoint passes the full dev-vm build and all
+16 configured suites. The input-policy differential fixture checks all 30,720
+hint/purpose/capitalization combinations against the original Qt behavior,
+plus mixed Hebrew/Japanese/emoji selections, replacement/style offsets and key
+forwarding. Checked Rust ranges reject negative style lengths and avoid signed
+overflow for malformed replacement offsets. Null-window notifications cannot
+dereference a detached keyboard item. Actual private-Wayland regressions pass.
+
+The original PAM backend previously skipped credential deletion when establish
+succeeded but configuration/open failed, and unconditionally reported successful
+close after ignoring actual close/delete results. Rust now attempts deletion of
+its established credentials even on failed opening, retains the first actual
+cleanup failure and prevents repeated cleanup side effects. Configuration item
+failures now stop opening instead of being ignored. Fake-PAM tests inject each
+configuration failure and independent close/delete failures. The original
+conversation data also now outlives pam_end/module teardown. These checks are
+isolated evidence, not a new real password/desktop compatibility claim.

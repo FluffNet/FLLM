@@ -15,6 +15,7 @@ mod greeter_state;
 #[cfg(target_os = "linux")]
 mod identity;
 mod input_context;
+mod input_policy;
 mod keyboard;
 mod keyboard_controller;
 mod layout_profile;

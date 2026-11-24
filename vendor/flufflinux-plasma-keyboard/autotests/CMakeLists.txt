@@ -35,3 +35,7 @@ add_test(NAME diacritics-data COMMAND diacritics-data-test)
 add_executable(text-trigger-test texttriggers.cpp ../src/overlay/prefixquerytrigger.cpp ../src/overlay/textexpansiontrigger.cpp ../src/overlay/overlaytrigger.cpp)
 target_link_libraries(text-trigger-test PRIVATE Qt6::Test Qt6::Gui KF6::I18n fllm-core)
 add_test(NAME text-trigger-policy COMMAND text-trigger-test)
+
+add_executable(input-policy-test inputpolicy.cpp)
+target_link_libraries(input-policy-test PRIVATE Qt6::Test Qt6::Gui fllm-core)
+add_test(NAME input-policy COMMAND input-policy-test)

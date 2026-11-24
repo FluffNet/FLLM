@@ -5,6 +5,7 @@
 //! callback and copies strings; no policy stack or authentication is changed.
 use std::ffi::{c_char, c_int, c_void, CStr, CString};
 use std::ptr;
+mod login;
 const SUCCESS: i32 = 0;
 const SYSTEM_ERR: i32 = 4;
 const NEW_AUTHTOK: i32 = 12;
@@ -48,12 +49,24 @@ pub trait Api {
         out: *mut *mut c_void,
     ) -> i32;
     unsafe fn call(&mut self, handle: *mut c_void, op: u32, flags: i32) -> i32;
+    unsafe fn set_item(&mut self, _handle: *mut c_void, _kind: i32, _value: *const c_void) -> i32 {
+        SYSTEM_ERR
+    }
+    unsafe fn put_env(&mut self, _handle: *mut c_void, _value: *const c_char) -> i32 {
+        SYSTEM_ERR
+    }
     fn error(&self, result: i32) -> String {
         format!("PAM error {result}")
     }
 }
 pub struct Native;
 impl Api for Native {
+    unsafe fn set_item(&mut self, handle: *mut c_void, kind: i32, value: *const c_void) -> i32 {
+        pam_set_item(handle, kind, value)
+    }
+    unsafe fn put_env(&mut self, handle: *mut c_void, value: *const c_char) -> i32 {
+        pam_putenv(handle, value)
+    }
     fn error(&self, result: i32) -> String {
         unsafe {
             CStr::from_ptr(pam_strerror(ptr::null_mut(), result))
@@ -92,6 +105,7 @@ pub struct Session<A: Api = Native> {
     open: bool,
     end_attempted: bool,
     environment: Vec<CString>,
+    login: login::State,
 }
 impl<A: Api> Session<A> {
     fn new(api: A, conv: Conversation) -> Self {
@@ -104,6 +118,7 @@ impl<A: Api> Session<A> {
             open: false,
             end_attempted: false,
             environment: Vec::new(),
+            login: login::State::default(),
         }
     }
     unsafe fn start(&mut self, service: *const c_char, user: *const c_char) -> bool {
@@ -235,7 +250,7 @@ pub unsafe extern "C" fn fllm_pam_set_item(
         p.result = SYSTEM_ERR;
         return false;
     }
-    p.result = pam_set_item(p.handle, kind, item);
+    p.result = p.api.set_item(p.handle, kind, item);
     p.result == SUCCESS
 }
 #[no_mangle]
@@ -244,7 +259,7 @@ pub unsafe extern "C" fn fllm_pam_putenv(p: &mut Session, value: *const c_char) 
         p.result = SYSTEM_ERR;
         return false;
     }
-    p.result = pam_putenv(p.handle, value);
+    p.result = p.api.put_env(p.handle, value);
     p.result == SUCCESS
 }
 struct Environment(*mut *mut c_char);

@@ -63,74 +63,39 @@ PamBackend::PamBackend(HelperApp *parent)
 
 PamBackend::~PamBackend()
 {
-    delete m_data;
+    // The original conversation must outlive pam_end and module cleanup.
     delete m_pam;
+    delete m_data;
 }
 
 bool PamBackend::start(const QString &user)
 {
-    bool result;
-
-    QString service = QStringLiteral("plasmalogin");
-
-    if (user == QStringLiteral("flufflinuxlogin") && m_greeter) {
-        service = QStringLiteral("plasmalogin-greeter");
-    } else if (m_autologin) {
-        service = QStringLiteral("plasmalogin-autologin");
-    }
-    result = m_pam->start(service, user);
-
-    if (!result) {
-        m_app->error(m_pam->errorString(), Auth::ERROR_INTERNAL);
-    }
-
-    return result;
+    if (m_pam->loginStart(user, m_greeter, m_autologin)) return true;
+    m_app->error(m_pam->errorString(), Auth::Error(m_pam->loginErrorKind()));
+    return false;
 }
 
 bool PamBackend::authenticate()
 {
-    if (!m_pam->authenticate()) {
-        m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);
-        return false;
-    }
-    if (!m_pam->acctMgmt()) {
-        m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);
-        return false;
-    }
-    return true;
+    if (m_pam->loginAuthenticate()) return true;
+    m_app->error(m_pam->errorString(), Auth::Error(m_pam->loginErrorKind()));
+    return false;
 }
 
 bool PamBackend::openSession()
 {
-    if (!m_pam->setCred(PAM_ESTABLISH_CRED)) {
-        m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);
-        return false;
-    }
-
     QProcessEnvironment sessionEnv = m_app->session()->processEnvironment();
-    const auto sessionType = sessionEnv.value(QStringLiteral("XDG_SESSION_TYPE"));
-    const auto sessionClass = sessionEnv.value(QStringLiteral("XDG_SESSION_CLASS"));
+    QString tty, display;
     if (sessionEnv.contains(QStringLiteral("XDG_VTNR"))) {
-        QString tty = VirtualTerminal::path(sessionEnv.value(QStringLiteral("XDG_VTNR")).toInt());
-        m_pam->setItem(PAM_TTY, qPrintable(tty));
+        tty = VirtualTerminal::path(sessionEnv.value(QStringLiteral("XDG_VTNR")).toInt());
     }
-    if (sessionType == QLatin1String("x11") && (sessionClass == QLatin1String("user"))) {
-        QString display = sessionEnv.value(QStringLiteral("DISPLAY"));
-        if (!display.isEmpty()) {
-#ifdef PAM_XDISPLAY
-            m_pam->setItem(PAM_XDISPLAY, qPrintable(display));
-#else
-            m_pam->setItem(PAM_TTY, qPrintable(display));
-#endif
-        }
+    if (sessionEnv.value(QStringLiteral("XDG_SESSION_TYPE")) == QLatin1String("x11")
+        && sessionEnv.value(QStringLiteral("XDG_SESSION_CLASS")) == QLatin1String("user")
+        && !sessionEnv.value(QStringLiteral("DISPLAY")).isEmpty()) {
+        display = sessionEnv.value(QStringLiteral("DISPLAY"));
     }
-
-    if (!m_pam->putEnv(sessionEnv)) {
-        m_app->error(m_pam->errorString(), Auth::ERROR_INTERNAL);
-        return false;
-    }
-    if (!m_pam->openSession()) {
-        m_app->error(m_pam->errorString(), Auth::ERROR_INTERNAL);
+    if (!m_pam->loginOpen(tty, display, sessionEnv)) {
+        m_app->error(m_pam->errorString(), Auth::Error(m_pam->loginErrorKind()));
         return false;
     }
     sessionEnv.insert(m_pam->getEnv());
@@ -154,14 +119,10 @@ bool PamBackend::openSession()
 
 bool PamBackend::closeSession()
 {
-    if (m_pam->isOpen()) {
-        qDebug() << "[PAM] Closing session";
-        m_pam->closeSession();
-        m_pam->setCred(PAM_DELETE_CRED);
-        return true;
-    }
-    qWarning() << "[PAM] Asked to close the session but it wasn't previously open";
-    return true;
+    if (m_pam->loginCleanup()) return true;
+    qWarning() << "[PAM] Original session/credential cleanup failed:" << m_pam->errorString();
+    m_app->error(m_pam->errorString(), Auth::ERROR_INTERNAL);
+    return false;
 }
 
 QString PamBackend::userName()
