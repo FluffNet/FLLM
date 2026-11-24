@@ -32,3 +32,6 @@ target_include_directories(diacritics-data-test PRIVATE ${CMAKE_CURRENT_BINARY_D
 target_compile_definitions(diacritics-data-test PRIVATE DIACRITICS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/../src/overlay/diacritics")
 target_link_libraries(diacritics-data-test PRIVATE Qt6::Test fllm-core)
 add_test(NAME diacritics-data COMMAND diacritics-data-test)
+add_executable(text-trigger-test texttriggers.cpp ../src/overlay/prefixquerytrigger.cpp ../src/overlay/textexpansiontrigger.cpp ../src/overlay/overlaytrigger.cpp)
+target_link_libraries(text-trigger-test PRIVATE Qt6::Test Qt6::Gui KF6::I18n fllm-core)
+add_test(NAME text-trigger-policy COMMAND text-trigger-test)

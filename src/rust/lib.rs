@@ -7,6 +7,8 @@ mod auth_request;
 mod auth_run;
 mod compose;
 mod diacritics;
+#[cfg(target_os = "linux")]
+mod descriptor;
 mod emoji;
 mod greeter_keys;
 mod greeter_state;
@@ -36,6 +38,7 @@ mod physical_keyboard;
 mod policy;
 mod preferences;
 mod sessions;
+mod text_trigger;
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Text {

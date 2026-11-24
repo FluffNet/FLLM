@@ -24,3 +24,6 @@ target_link_libraries(helper-lifetime-test PRIVATE Qt6::Test Qt6::Qml Qt6::Netwo
 add_dependencies(helper-lifetime-test helper-lifetime-child)
 add_test(NAME helper-lifetime COMMAND helper-lifetime-test)
 set_tests_properties(helper-lifetime PROPERTIES TIMEOUT 45)
+add_executable(descriptor-ownership-test descriptor.cpp ../../src/common/filedescriptor.cpp)
+target_link_libraries(descriptor-ownership-test PRIVATE Qt6::Test fllm-core)
+add_test(NAME descriptor-ownership COMMAND descriptor-ownership-test)

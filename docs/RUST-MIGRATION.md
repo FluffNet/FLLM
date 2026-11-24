@@ -45,6 +45,11 @@ Migrated so far:
   ordering and duplicate-name disambiguation. KDE discovery, localized labels
   and locale-aware collation remain framework adapters.
 - Bounded system emoji dictionary decompression/decoding and category ownership.
+- Existing retained file-descriptor ownership, same-open-description cloning,
+  one-time transfer, move and teardown, using Rust `OwnedFd`. Qt adapters hold
+  the opaque owner; no tty pathname is reopened to substitute for an allocation.
+- Dormant prefix-query and text-expansion policy/state. Both remain disabled.
+  Native Qt Unicode whitespace classification and UTF-16 lengths are preserved.
 - Greeter display-selection policy.
 - Lockout tally interpretation, checked deadline arithmetic, read-only policy
   traversal, protected tally reads, Linux NSS lookups and reply freshness. Linux
@@ -222,3 +227,12 @@ private system-PAM permit/deny fixtures pass after the end-retirement change.
 The actual private-bus original-desktop race fixture, QML queued teardown,
 original-output wallpaper removal and normal greeter/wallpaper exits were rerun
 against the rolling candidate and passed. No new physical login/RDP claim is made.
+
+
+The following ownership/keyboard checkpoint passes the full application build
+and all 15 configured CTest suites. New native descriptor tests check CLOEXEC,
+shared offsets, retained aliases, one-time transfer, move/self-move and peer EOF.
+Prefix/expansion compatibility checks cover original Qt extraction, custom
+prefix/minimum settings, Unicode whitespace, Hebrew, surrogate-pair lengths,
+longest matches, cancellation and reset while explicitly requiring both
+unfinished features to remain disabled.

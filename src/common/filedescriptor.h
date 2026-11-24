@@ -4,6 +4,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 #pragma once
+#include "core.h"
+#include <memory>
 
 namespace PLASMALOGIN
 {
@@ -32,7 +34,7 @@ public:
     static bool isClosed(int fd);
 
 private:
-    int m_fd = -1;
+    std::unique_ptr<FllmDescriptor,decltype(&fllm_fd_free)> m_state{nullptr,fllm_fd_free};
 };
 
 inline FileDescriptor::operator bool() const
