@@ -10,6 +10,8 @@
 #define PROMPT_H
 
 #include <QtCore/QObject>
+#include "core.h"
+#include <memory>
 
 namespace PLASMALOGIN
 {
@@ -85,8 +87,7 @@ private:
     AuthPrompt(const Prompt *prompt, AuthRequest *parent = 0);
     QByteArray response() const;
     friend class AuthRequest;
-    class Private;
-    Private *d{nullptr};
+    std::unique_ptr<FllmAuthPrompt, decltype(&fllm_auth_prompt_free)> m_state{nullptr, fllm_auth_prompt_free};
 };
 }
 

@@ -6,6 +6,8 @@
 */
 
 #pragma once
+#include "core.h"
+#include <memory>
 
 #include "overlaycontroller.h"
 #include "overlaytrigger.h"
@@ -60,5 +62,5 @@ private:
     QHash<QChar, QStringList> m_diacriticsMap;
 
     int m_holdThresholdMs = 500;
-    bool m_timerStarted = false;
+    std::unique_ptr<FllmHold, decltype(&fllm_hold_free)> m_hold{fllm_hold_new(), fllm_hold_free};
 };

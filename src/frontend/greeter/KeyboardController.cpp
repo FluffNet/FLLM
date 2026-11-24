@@ -16,12 +16,12 @@
 #include <QDBusServiceWatcher>
 #include <QSaveFile>
 #include <QStandardPaths>
-#include <QRegularExpression>
 #include <KLocalizedString>
 #include <QGuiApplication>
 #include <QWindow>
 #include <QShortcut>
-#include <xkbcommon/xkbcommon.h>
+#include "core.h"
+#include <memory>
 
 using ChangeMap = QMap<QString, QList<QByteArray>>;
 static QDBusMessage keyboardCall(const QString &method)
@@ -123,45 +123,23 @@ QJsonObject KeyboardController::systemDefaults()
 
 bool KeyboardController::validate(QJsonObject &profile, QVariantList &layouts)
 {
-    auto ids = profile["LayoutList"].toString().split(',');
-    if (ids.isEmpty() || ids.contains(QString()) || ids.size() > 32) return false;
-    auto variants = profile["VariantList"].toString().split(',');
-    if (variants.size() > ids.size()) return false;
-    const QRegularExpression identifier("^[a-zA-Z0-9_:+,.-]*$");
-    for (const auto &key : {"LayoutList", "VariantList", "Model", "Options"}) {
-        auto value = profile[key].toString();
-        if (value.size() > 1024 || !identifier.match(value).hasMatch() || value.contains("..")) return false;
-    }
-    while (variants.size() < ids.size()) variants.append(QString());
-    profile["VariantList"] = variants.join(',');
-    if (profile["Model"].toString().isEmpty()) profile["Model"] = "pc104";
-    QByteArray model = profile["Model"].toString().toLatin1(), names = ids.join(',').toLatin1();
-    QByteArray variant = variants.join(',').toLatin1(), options = profile["Options"].toString().toLatin1();
-    auto context = xkb_context_new(xkb_context_flags(XKB_CONTEXT_NO_DEFAULT_INCLUDES | XKB_CONTEXT_NO_ENVIRONMENT_NAMES));
-    if (!context) return false;
-    xkb_context_include_path_append(context, "/usr/share/X11/xkb");
-    xkb_rule_names rules{"evdev", model.constData(), names.constData(), variant.constData(), options.constData()};
-    auto keymap = xkb_keymap_new_from_names(context, &rules, XKB_KEYMAP_COMPILE_NO_FLAGS);
-    xkb_context_unref(context);
-    if (!keymap) return false;
-    if (xkb_keymap_num_layouts(keymap) != uint(ids.size())) { xkb_keymap_unref(keymap); return false; }
+    const std::unique_ptr<FllmLayoutProfile, decltype(&fllm_layout_profile_free)> checked(
+        fllm_layout_profile_new(rustText(profile["LayoutList"].toString()), rustText(profile["VariantList"].toString()),
+                                rustText(profile["Model"].toString()), rustText(profile["Options"].toString())),
+        fllm_layout_profile_free);
+    if (!checked) return false;
+    profile["Model"] = qtText(fllm_layout_profile_text(checked.get(), 0, 0));
+    profile["VariantList"] = qtText(fllm_layout_profile_text(checked.get(), 1, 0));
     layouts.clear();
-    for (int i = 0; i < ids.size(); ++i) {
-        const QString originalName = QString::fromUtf8(xkb_keymap_layout_get_name(keymap, i));
-        QString name = i18nd("xkeyboard-config", xkb_keymap_layout_get_name(keymap, i));
-        const QString translatedName = name;
-        // Like FluffSetup, translate the XKB catalog name first, then append
-        // the arrangement. Translating a combined invented string loses the
-        // installed xkeyboard-config translation (notably English (US)).
-        if (ids[i] == "us" && variants[i].isEmpty()) name += " (QWERTY)";
-        QString code = ids[i].toUpper();
-        if (ids[i] == "us" || ids[i] == "gb") code = "EN";
-        if (ids[i] == "il") code = "HE";
-        if (ids[i] == "ara") code = "AR";
-        layouts.append(QVariantMap{{"id", QString::number(i)}, {"name", name}, {"code", code},
+    for (size_t i = 0; i < fllm_layout_profile_count(checked.get()); ++i) {
+        const QString originalName = qtText(fllm_layout_profile_text(checked.get(), 2, i));
+        const QString translatedName = i18nd("xkeyboard-config", originalName.toUtf8().constData());
+        QString name = translatedName;
+        if (fllm_layout_profile_qwerty(checked.get(), i)) name += " (QWERTY)";
+        layouts.append(QVariantMap{{"id", QString::number(i)}, {"name", name},
+                                  {"code", qtText(fllm_layout_profile_text(checked.get(), 3, i))},
                                   {"originalName", originalName}, {"translatedName", translatedName}});
     }
-    xkb_keymap_unref(keymap);
     return true;
 }
 

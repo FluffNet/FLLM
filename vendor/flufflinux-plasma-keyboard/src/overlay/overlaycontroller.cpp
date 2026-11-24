@@ -30,29 +30,11 @@ OverlayController::OverlayController(InputPlugin *inputPlugin, QObject *parent)
     m_surroundingTextSettleTimer.setSingleShot(true);
     m_surroundingTextSettleTimer.setInterval(SURROUNDING_TEXT_SETTLE_DELAY_MS);
 
-    // Initialize XKB compose state machine using the system locale.
-    m_xkbContext = xkb_context_new(XKB_CONTEXT_NO_FLAGS);
-    if (m_xkbContext) {
-        const char *locale = setlocale(LC_CTYPE, nullptr);
-        if (!locale || locale[0] == '\0') {
-            locale = "C";
-        }
-        m_xkbComposeTable = xkb_compose_table_new_from_locale(m_xkbContext, locale, XKB_COMPOSE_COMPILE_NO_FLAGS);
-        if (m_xkbComposeTable) {
-            m_xkbComposeState = xkb_compose_state_new(m_xkbComposeTable, XKB_COMPOSE_STATE_NO_FLAGS);
-        }
-    }
+    const char *locale = setlocale(LC_CTYPE, nullptr);
+    m_compose.reset(fllm_compose_new(locale && locale[0] ? locale : "C"));
 }
 
-OverlayController::~OverlayController()
-{
-    if (m_xkbComposeState)
-        xkb_compose_state_unref(m_xkbComposeState);
-    if (m_xkbComposeTable)
-        xkb_compose_table_unref(m_xkbComposeTable);
-    if (m_xkbContext)
-        xkb_context_unref(m_xkbContext);
-}
+OverlayController::~OverlayController() = default;
 
 void OverlayController::registerTrigger(OverlayTrigger *trigger)
 {
@@ -65,199 +47,51 @@ void OverlayController::registerTrigger(OverlayTrigger *trigger)
 
 bool OverlayController::processKeyPress(QKeyEvent *event)
 {
-    if (!event) {
-        return false;
-    }
+    if (!event) return false;
+    if (m_inputPlugin && m_inputPlugin->contentPurpose() == InputPlugin::content_purpose_terminal) return false;
+    if (fllm_overlay_suppress_repeat(m_state.get(), event->nativeScanCode(), event->isAutoRepeat())) return true;
+    const auto decision = fllm_overlay_key(m_state.get(), event->key(), size_t(m_candidateModel->rowCount()));
+    if (decision >= 16) { commitCandidate(int(decision - 16)); return true; }
+    if (decision == 3) { Q_EMIT overlayNavigationKeyPressed(event->key()); return true; }
+    if (decision == 1 || decision == 2) { cancelOverlay(); if (decision == 2) return true; }
 
-    const InputPlugin::ContentPurpose contentPurpose = m_inputPlugin ? m_inputPlugin->contentPurpose() : InputPlugin::content_purpose_normal;
-    // qCDebug(PlasmaKeyboard) << "Content purpose:" << contentPurpose;
-    if (contentPurpose == InputPlugin::content_purpose_terminal) {
-        // Don't trigger overlays in terminal input fields, since they don't usually offer
-        // us surrounding_text information. This can be revisited with text-input v3.2,
-        // which will support styling preedits again, and switching to preedit-based flow
-        // will work for terminals.
-        return false;
-    }
-
-    // Suppress auto-repeat key events for the pending key, so long-press for diacritics
-    // works without accidentally triggering repeat input on the client side.
-    //
-    // Compare by native scan code (physical key) rather than Qt key code, because
-    // the Qt key code can change if the modifier is released before the repeat fires
-    // (e.g. Shift+/ produces Key_Question on press but Key_Slash on repeat).
-    if (event->isAutoRepeat() && (event->nativeScanCode() == m_pendingNativeScanCode || event->nativeScanCode() == m_repeatNativeScanCode)) {
-        // qCDebug(PlasmaKeyboard) << "Suppressing repeat press of pending overlay key" << m_pendingText;
+    const auto compose = fllm_compose_feed(m_compose.get(), event->nativeVirtualKey());
+    if (compose == 1 || compose == 2) {
+        // Retire the old overlay without erasing the new compose sequence.
+        if (m_holdTimer.isActive() || overlayVisible()) cancelOverlayImpl(false);
+        if (compose == 2 && m_inputPlugin) {
+            size_t length = 0;
+            const auto *text = fllm_compose_text(m_compose.get(), &length);
+            if (length) {
+                fllm_overlay_credit(m_state.get());
+                m_surroundingTextSettleTimer.start();
+                m_inputPlugin->commit(QString::fromUtf8(text, qsizetype(length)));
+            }
+        }
         return true;
     }
-
-    // If overlay is visible, handle Esc to cancel
-    if (m_overlayVisible) {
-        if (event->key() == Qt::Key_Escape) {
-            qCDebug(PlasmaKeyboard) << "Esc pressed while overlay open; cancelling";
-            cancelOverlay();
-            return true;
-        }
-
-        // Handle number keys 1-9 for candidate selection
-        if (event->key() >= Qt::Key_1 && event->key() <= Qt::Key_9) {
-            int index = event->key() - Qt::Key_1;
-            if (index < m_candidateModel->rowCount()) {
-                qCDebug(PlasmaKeyboard) << "Number key" << (index + 1) << "pressed; committing candidate" << index;
-                commitCandidate(index);
-                return true;
-            }
-            // Number beyond available candidates - fall through to cancel
-        }
-
-        // Handle arrow/Enter keys for overlay navigation
-        switch (event->key()) {
-        case Qt::Key_Left:
-        case Qt::Key_Right:
-        case Qt::Key_Up:
-        case Qt::Key_Down:
-        case Qt::Key_Return:
-            // qCDebug(PlasmaKeyboard) << "Navigation key" << event->key() << "pressed while overlay open; forwarding to overlay";
-            Q_EMIT overlayNavigationKeyPressed(event->key());
-            return true;
-        }
-
-        // Any other key cancels the overlay
-        cancelOverlay();
-        // Fall through to process the new key
-    }
-
-    // XKB compose state machine — handles Multi_key sequences and dead keys.
-    // Keys that are part of a sequence are consumed here; the composed result
-    // is committed via commit_string so it never reaches the trigger pipeline.
-    if (m_xkbComposeState) {
-        const xkb_keysym_t keysym = static_cast<xkb_keysym_t>(event->nativeVirtualKey());
-        if (keysym != XKB_KEY_NoSymbol) {
-            const xkb_compose_feed_result feedResult = xkb_compose_state_feed(m_xkbComposeState, keysym);
-            if (feedResult == XKB_COMPOSE_FEED_ACCEPTED) {
-                const xkb_compose_status status = xkb_compose_state_get_status(m_xkbComposeState);
-                switch (status) {
-                case XKB_COMPOSE_COMPOSING:
-                    // Sequence started or continuing — cancel any pending overlay
-                    // (it belongs to a key typed before the sequence began).
-                    if (m_holdTimer.isActive() || m_overlayVisible) {
-                        cancelOverlay();
-                    }
-                    return true; // Consume; do not forward to compositor.
-                case XKB_COMPOSE_COMPOSED: {
-                    if (m_holdTimer.isActive() || m_overlayVisible) {
-                        cancelOverlay();
-                    }
-                    char buf[64] = {};
-                    if (xkb_compose_state_get_utf8(m_xkbComposeState, buf, sizeof(buf)) > 0 && m_inputPlugin) {
-                        ++m_pendingSurroundingTextUpdates;
-                        m_surroundingTextSettleTimer.start();
-                        m_inputPlugin->commit(QString::fromUtf8(buf));
-                    }
-                    xkb_compose_state_reset(m_xkbComposeState);
-                    return true; // Consume the completing key.
-                }
-                case XKB_COMPOSE_CANCELLED:
-                    xkb_compose_state_reset(m_xkbComposeState);
-                    break; // Fall through — process cancelling key normally.
-                case XKB_COMPOSE_NOTHING:
-                    break; // Not in a sequence; fall through.
-                }
-            } else {
-                // qCDebug(PlasmaKeyboard) << "XKB compose feed result:" << feedResult << "(keysym" << keysym << "not part of a compose sequence)";
-            }
-            // XKB_COMPOSE_FEED_IGNORED or post-cancel: fall through to triggers.
-        }
-    }
-
-    // Dispatch to triggers in order
     for (auto *trigger : m_triggers) {
-        if (!trigger->isEnabled()) {
-            continue;
-        }
-
+        if (!trigger->isEnabled()) continue;
         auto result = trigger->processEvent(OverlayInputEvent::KeyPress, event, event->text(), this);
-        if (result.action != OverlayAction::None || result.consumeEvent) {
-            executeAction(result, trigger);
-            return result.consumeEvent;
-        }
+        if (result.action != OverlayAction::None || result.consumeEvent) { executeAction(result, trigger); return result.consumeEvent; }
     }
-
     return false;
 }
 
 bool OverlayController::processKeyRelease(QKeyEvent *event)
 {
-    if (!event) {
-        return false;
-    }
-
-    // Compare by native scan code (physical key) so that modifier changes
-    // between press and release don't prevent the match.
-    bool keyMatchesPending = (event->nativeScanCode() == m_pendingNativeScanCode);
-
-    // If the overlay grace timer is running and the held key is released,
-    // stop the grace timer — the overlay stays visible waiting for selection
-    // or cancellation via the normal pathways.
-    if (m_overlayGraceTimer.isActive() && keyMatchesPending) {
-        // qCDebug(PlasmaKeyboard) << "Overlay grace timer stopped due to release of held key" << m_pendingNativeScanCode;
-        m_overlayGraceTimer.stop();
-    }
-
-    bool keyRepeatActive = (m_repeatNativeScanCode != 0 && event->nativeScanCode() == m_repeatNativeScanCode);
-    if (keyRepeatActive) {
-        // If key repeat is active, it means we sent a synthetic key(Pressed) to the
-        // client after the grace timer expired so that the client would do auto-repeat.
-        //
-        // Now that the physical key is released, we will simply not handle the release
-        // event, so it gets forwarded and the client sees the release and stops repeating.
-        // qCDebug(PlasmaKeyboard) << "Stopping repeat for" << m_repeatNativeScanCode;
-        resetState();
-        return false;
-    }
-
-    // Swallow release of a discarded/committed pending key.
-    if (m_swallowNextRelease && event->nativeScanCode() == m_ignoreReleaseNativeScanCode) {
-        if (!event->isAutoRepeat()) {
-            // qCDebug(PlasmaKeyboard) << "Swallowing release for discarded overlay key" << m_ignoreReleaseNativeScanCode;
-            m_swallowNextRelease = false;
-            m_ignoreReleaseNativeScanCode = 0;
-        }
-        return true;
-    }
-
-    // Handle pending key release.
-    if (!m_pendingText.isEmpty() && keyMatchesPending) {
-        // Stop timer if still active
-        if (m_holdTimer.isActive()) {
-            m_holdTimer.stop();
-        }
-
-        if (m_overlayVisible) {
-            // Release doesn't close overlay; wait for selection or cancel
-            m_pendingKeyReleased = true;
-            return true;
-        }
-
-        // The base text was already committed, so we just need
-        // to clear pending state and consume the release (which would be extra as far as the client is concerned).
-        qCDebug(PlasmaKeyboard) << "Releasing before overlay; key released";
-        resetState();
-        return true;
-    }
-
-    // Dispatch to triggers for release handling
+    if (!event) return false;
+    const auto flags = fllm_overlay_release(m_state.get(), event->nativeScanCode(), event->isAutoRepeat(), m_overlayGraceTimer.isActive());
+    if (flags & 1) m_overlayGraceTimer.stop();
+    if (flags & 8) m_holdTimer.stop();
+    if (flags & 2) resetState();
+    if (flags & 4) return true;
+    if (flags & 2) return false;
     for (auto *trigger : m_triggers) {
-        if (!trigger->isEnabled()) {
-            continue;
-        }
-
+        if (!trigger->isEnabled()) continue;
         auto result = trigger->processEvent(OverlayInputEvent::KeyRelease, event, event->text(), this);
-        if (result.action != OverlayAction::None || result.consumeEvent) {
-            executeAction(result, trigger);
-            return result.consumeEvent;
-        }
+        if (result.action != OverlayAction::None || result.consumeEvent) { executeAction(result, trigger); return result.consumeEvent; }
     }
-
     return false;
 }
 
@@ -295,17 +129,17 @@ bool OverlayController::processTextCommitted(const QString &text)
 
 bool OverlayController::overlayVisible() const
 {
-    return m_overlayVisible;
+    return fllm_overlay_visible(m_state.get());
 }
 
 QString OverlayController::activeTriggerId() const
 {
-    return m_activeTriggerId;
+    return qtText(fllm_overlay_text(m_state.get(), true));
 }
 
 QString OverlayController::pendingText() const
 {
-    return m_pendingText;
+    return qtText(fllm_overlay_text(m_state.get(), false));
 }
 
 CandidateModel *OverlayController::candidateModel() const
@@ -315,7 +149,7 @@ CandidateModel *OverlayController::candidateModel() const
 
 quint32 OverlayController::pendingNativeScanCode() const
 {
-    return m_pendingNativeScanCode;
+    return fllm_overlay_scan(m_state.get());
 }
 
 InputPlugin *OverlayController::inputPlugin() const
@@ -341,14 +175,14 @@ void OverlayController::commitText(const QString &text)
     qCDebug(PlasmaKeyboard) << "Committing overlay selection:" << text;
 
     if (m_inputPlugin) {
-        // The base character (m_pendingText) is still present in the text field —
+        // The base character (pendingText()) is still present in the text field —
         // it was committed on key-press and never retracted. Delete it now and
         // replace it with the selected candidate in one atomic operation:
         //   delete_surrounding_text is deferred by the compositor until the
         //   following commit_string, so sending both requests back-to-back
         //   guarantees they are applied together at the current cursor position.
-        if (!m_pendingText.isEmpty()) {
-            const int charCount = m_pendingText.length();
+        if (!pendingText().isEmpty()) {
+            const int charCount = pendingText().length();
             m_inputPlugin->deleteSurroundingText(-charCount, charCount);
         }
         m_inputPlugin->commit(text);
@@ -356,16 +190,14 @@ void OverlayController::commitText(const QString &text)
 
     setOverlayVisible(false);
 
-    // Only swallow the next release if the key is still physically held
-    if (!m_pendingKeyReleased) {
-        m_ignoreReleaseNativeScanCode = m_pendingNativeScanCode;
-        m_swallowNextRelease = true;
-    }
+    fllm_overlay_discard(m_state.get(), false);
 
     resetState();
 }
 
-void OverlayController::cancelOverlay()
+void OverlayController::cancelOverlay() { cancelOverlayImpl(true); }
+
+void OverlayController::cancelOverlayImpl(bool resetCompose)
 {
     // The base character was committed on key-press and is already present in
     // the text field. It was never retracted, so there is nothing to restore
@@ -374,47 +206,19 @@ void OverlayController::cancelOverlay()
 
     setOverlayVisible(false);
 
-    if (!m_pendingText.isEmpty() && !m_pendingKeyReleased) {
-        m_ignoreReleaseNativeScanCode = m_pendingNativeScanCode;
-        m_swallowNextRelease = true;
-    }
+    fllm_overlay_discard(m_state.get(), true);
 
     // Reset all triggers
     for (auto *trigger : m_triggers) {
         trigger->reset();
     }
 
-    resetState();
+    resetState(resetCompose);
 }
 
 void OverlayController::handleSurroundingTextChanged()
 {
-    // If we are expecting a surrounding-text update from one of our own
-    // commit/delete-surrounding-text operations, consume that credit and return.
-    if (m_pendingSurroundingTextUpdates > 0) {
-        qCDebug(PlasmaKeyboard) << "Ignoring self-caused surrounding-text update (" << m_pendingSurroundingTextUpdates << " remaining)";
-        --m_pendingSurroundingTextUpdates;
-        return;
-    }
-
-    // Counter exhausted — fall back to the settle timer.
-    //
-    // Some client apps (Firefox, Chromium, VS Code, …) send two or more
-    // surrounding_text events for a single commit_string. The credit counter
-    // above covers the first echo; the settle timer absorbs any remaining
-    // echoes without a cursor-position comparison (which is unreliable when
-    // the client reports a shifted surrounding-text window after insertion).
-    if (m_surroundingTextSettleTimer.isActive()) {
-        // qCDebug(PlasmaKeyboard) << "Ignoring extra surrounding-text echo (within settle window)";
-        return;
-    }
-
-    // An external event changed the cursor (e.g. user tapped elsewhere in the
-    // text field). Cancel any pending overlay state.
-    if (m_holdTimer.isActive() || m_overlayVisible) {
-        qCDebug(PlasmaKeyboard) << "External cursor move detected while overlay active; cancelling overlay";
-        cancelOverlay();
-    }
+    if (fllm_overlay_external_change(m_state.get(), m_surroundingTextSettleTimer.isActive(), m_holdTimer.isActive())) cancelOverlay();
 }
 
 void OverlayController::openOverlay(const QString &triggerId, const QString &baseText, const QStringList &candidates)
@@ -427,8 +231,7 @@ void OverlayController::openOverlay(const QString &triggerId, const QString &bas
         return;
     }
 
-    m_activeTriggerId = triggerId;
-    m_pendingText = baseText;
+    fllm_overlay_open(m_state.get(), rustText(triggerId), rustText(baseText));
 
     m_candidateModel->setTriggerId(triggerId);
     m_candidateModel->setCandidates(candidates);
@@ -445,11 +248,11 @@ void OverlayController::openOverlay(const QString &triggerId, const QString &bas
 
 void OverlayController::handleTimerExpired()
 {
-    if (m_pendingText.isEmpty() || !m_pendingTrigger) {
+    if (pendingText().isEmpty() || !m_pendingTrigger) {
         return;
     }
 
-    auto result = m_pendingTrigger->processEvent(OverlayInputEvent::TimerExpired, nullptr, m_pendingText, this);
+    auto result = m_pendingTrigger->processEvent(OverlayInputEvent::TimerExpired, nullptr, pendingText(), this);
 
     // If opening the overlay, the base character that was committed on key-press
     // is intentionally left in the text field. It will be replaced atomically
@@ -465,8 +268,8 @@ void OverlayController::executeAction(const OverlayTriggerResult &result, Overla
 {
     switch (result.action) {
     case OverlayAction::OpenOverlay: {
-        const auto candidates = trigger->candidates(m_pendingText);
-        openOverlay(trigger->triggerId(), m_pendingText, candidates);
+        const auto candidates = trigger->candidates(pendingText());
+        openOverlay(trigger->triggerId(), pendingText(), candidates);
         break;
     }
     case OverlayAction::CloseOverlay:
@@ -475,8 +278,8 @@ void OverlayController::executeAction(const OverlayTriggerResult &result, Overla
     case OverlayAction::CommitText:
         if (!result.commitText.isEmpty()) {
             commitText(result.commitText);
-        } else if (!m_pendingText.isEmpty()) {
-            commitText(m_pendingText);
+        } else if (!pendingText().isEmpty()) {
+            commitText(pendingText());
         }
         break;
     case OverlayAction::ReplaceText:
@@ -495,23 +298,10 @@ void OverlayController::executeAction(const OverlayTriggerResult &result, Overla
         resetState();
         break;
     case OverlayAction::StartTimer:
-        // Flush any previous pending state to prevent character drops during
-        // key rollover.
-        if (!m_pendingText.isEmpty()) {
-            // qCDebug(PlasmaKeyboard) << "New pending key arrived; flushing old pending state for" << m_pendingText;
-            if (m_holdTimer.isActive()) {
-                m_holdTimer.stop();
-            }
-            m_ignoreReleaseNativeScanCode = m_pendingNativeScanCode;
-            m_swallowNextRelease = true;
-        }
-
-        // Set new pending state and start the hold timer
-        m_pendingText = result.pendingText;
-        m_pendingNativeScanCode = result.pendingNativeScanCode;
+        if (fllm_overlay_start(m_state.get(), rustText(result.pendingText), result.pendingNativeScanCode)) m_holdTimer.stop();
         m_pendingTrigger = trigger;
         if (result.timerDurationMs > 0) {
-            // qCDebug(PlasmaKeyboard) << "Starting timer for" << m_pendingText << "duration" << result.timerDurationMs << "ms";
+            // qCDebug(PlasmaKeyboard) << "Starting timer for" << pendingText() << "duration" << result.timerDurationMs << "ms";
             m_holdTimer.start(result.timerDurationMs);
         }
 
@@ -522,16 +312,16 @@ void OverlayController::executeAction(const OverlayTriggerResult &result, Overla
         //
         // Increment the echo counter and start the settle timer to prevent this
         // echo from being misidentified as an external cursor move (which would cancel the overlay).
-        if (m_inputPlugin && !m_pendingText.isEmpty()) {
-            // qCDebug(PlasmaKeyboard) << "Forwarding key press for" << m_pendingText;
+        if (m_inputPlugin && !pendingText().isEmpty()) {
+            // qCDebug(PlasmaKeyboard) << "Forwarding key press for" << pendingText();
             // The primary credit counter absorbs the first echo. The settle
             // timer absorbs any additional echoes from clients that send
             // multiple surrounding_text events per commit_string.
-            ++m_pendingSurroundingTextUpdates;
+            fllm_overlay_credit(m_state.get());
             m_surroundingTextSettleTimer.start();
             // Commit text without forwarding Alt+A as an application shortcut.
             // The physical release is consumed by the pending-key handler.
-            m_inputPlugin->commit(m_pendingText);
+            m_inputPlugin->commit(pendingText());
         }
         break;
     case OverlayAction::None:
@@ -541,66 +331,29 @@ void OverlayController::executeAction(const OverlayTriggerResult &result, Overla
 
 void OverlayController::handleOverlayGraceTimer()
 {
-    // If the key was already released while the overlay was visible, don't
-    // start repeating — the overlay is still up waiting for selection.
-    if (m_pendingKeyReleased || m_pendingText.isEmpty()) {
-        return;
-    }
-
-    // qCDebug(PlasmaKeyboard) << "Overlay grace timer expired; starting repeat for" << m_pendingText;
-
+    const auto scan = fllm_overlay_repeat(m_state.get());
+    if (!scan) return;
     setOverlayVisible(false);
-
-    // Send a synthetic key press so the client will begin key repeat.
-    m_repeatNativeScanCode = m_pendingNativeScanCode;
-    m_inputPlugin->key(InputPlugin::Pressed, m_repeatNativeScanCode);
-    // No key release is sent here — the physical release (handled in processKeyRelease) sends
-    // the final key(Released) to balance it.
+    if (m_inputPlugin) m_inputPlugin->key(InputPlugin::Pressed, scan);
 }
 
-void OverlayController::resetState()
+void OverlayController::resetState(bool resetCompose)
 {
-    if (m_holdTimer.isActive()) {
-        m_holdTimer.stop();
-    }
-    m_repeatNativeScanCode = 0;
+    m_holdTimer.stop();
     m_overlayGraceTimer.stop();
-
-    const bool wasVisible = m_overlayVisible;
-    const bool hadPending = !m_pendingText.isEmpty();
-    const bool hadTrigger = !m_activeTriggerId.isEmpty();
-
-    m_overlayVisible = false;
-    m_pendingText.clear();
-    m_pendingNativeScanCode = 0;
-    m_pendingKeyReleased = false;
-    m_activeTriggerId.clear();
+    const auto changed = fllm_overlay_reset(m_state.get());
     m_pendingTrigger = nullptr;
     m_candidateModel->clear();
-    m_pendingSurroundingTextUpdates = 0;
     m_surroundingTextSettleTimer.stop();
-    if (m_xkbComposeState) {
-        xkb_compose_state_reset(m_xkbComposeState);
-    }
-
-    if (wasVisible) {
-        Q_EMIT overlayVisibleChanged();
-    }
-    if (hadPending) {
-        Q_EMIT pendingTextChanged();
-    }
-    if (hadTrigger) {
-        Q_EMIT activeTriggerIdChanged();
-    }
+    if (resetCompose) fllm_compose_reset(m_compose.get());
+    if (changed & 1) Q_EMIT overlayVisibleChanged();
+    if (changed & 2) Q_EMIT pendingTextChanged();
+    if (changed & 4) Q_EMIT activeTriggerIdChanged();
 }
 
 void OverlayController::setOverlayVisible(bool visible)
 {
-    if (m_overlayVisible == visible) {
-        return;
-    }
-    m_overlayVisible = visible;
-    Q_EMIT overlayVisibleChanged();
+    if (fllm_overlay_set_visible(m_state.get(), visible)) Q_EMIT overlayVisibleChanged();
 }
 
 #include "moc_overlaycontroller.cpp"

@@ -12,43 +12,30 @@
 
 namespace PLASMALOGIN
 {
-class AuthPrompt::Private : public Prompt
-{
-public:
-    Private(const Prompt *p)
-    {
-        // initializers are too mainstream i guess
-        type = p->type;
-        hidden = p->hidden;
-        message = p->message;
-        response = p->response;
-    }
-};
-
 AuthPrompt::AuthPrompt(const Prompt *prompt, AuthRequest *parent)
     : QObject(parent)
-    , d(new Private(prompt))
+    , m_state(fllm_auth_prompt_new(prompt->type, rustText(prompt->message), prompt->hidden,
+                                  {reinterpret_cast<const unsigned char *>(prompt->response.constData()), size_t(prompt->response.size())}),
+              fllm_auth_prompt_free)
 {
 }
 
-AuthPrompt::~AuthPrompt()
-{
-    delete d;
-}
+AuthPrompt::~AuthPrompt() = default;
 
 AuthPrompt::Type AuthPrompt::type() const
 {
-    return d->type;
+    return Type(fllm_auth_prompt_kind(m_state.get()));
 }
 
 QString AuthPrompt::message() const
 {
-    return d->message;
+    return qtText(fllm_auth_prompt_message(m_state.get()));
 }
 
 QByteArray AuthPrompt::response() const
 {
-    return d->response;
+    const auto response = fllm_auth_prompt_response(m_state.get());
+    return QByteArray(reinterpret_cast<const char *>(response.data), qsizetype(response.len));
 }
 
 QByteArray AuthPrompt::responseFake()
@@ -58,15 +45,14 @@ QByteArray AuthPrompt::responseFake()
 
 void AuthPrompt::setResponse(const QByteArray &r)
 {
-    if (r != d->response) {
-        d->response = r;
+    if (fllm_auth_prompt_set_response(m_state.get(), {reinterpret_cast<const unsigned char *>(r.constData()), size_t(r.size())})) {
         Q_EMIT responseChanged();
     }
 }
 
 bool AuthPrompt::hidden() const
 {
-    return d->hidden;
+    return fllm_auth_prompt_hidden(m_state.get());
 }
 }
 

@@ -1,3 +1,4 @@
+add_subdirectory(rust)
 add_subdirectory(common)
 
 add_subdirectory(daemon)

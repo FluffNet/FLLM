@@ -17,29 +17,29 @@ int CandidateModel::rowCount(const QModelIndex &parent) const
     if (parent.isValid()) {
         return 0;
     }
-    return static_cast<int>(m_candidates.size());
+    return static_cast<int>(fllm_candidates_len(m_state.get()));
 }
 
 QVariant CandidateModel::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid() || index.row() < 0 || index.row() >= m_candidates.size()) {
+    if (!index.isValid() || index.row() < 0 || size_t(index.row()) >= fllm_candidates_len(m_state.get())) {
         return {};
     }
 
-    const auto &candidate = m_candidates.at(index.row());
+    const auto text = qtText(fllm_candidates_at(m_state.get(), size_t(index.row())));
 
     switch (role) {
     case DisplayRole:
     case Qt::DisplayRole:
-        return candidate.display;
+        return text;
     case InsertTextRole:
-        return candidate.insertText.isEmpty() ? candidate.display : candidate.insertText;
+        return text;
     case DescriptionRole:
-        return candidate.description;
+        return QString();
     case CategoryRole:
-        return candidate.category;
+        return QString();
     case KeywordsRole:
-        return candidate.keywords;
+        return QStringList();
     default:
         return {};
     }
@@ -58,57 +58,53 @@ QHash<int, QByteArray> CandidateModel::roleNames() const
 
 QString CandidateModel::query() const
 {
-    return m_query;
+    return qtText(fllm_candidates_property(m_state.get(), true));
 }
 
 void CandidateModel::setQuery(const QString &query)
 {
-    if (m_query == query) {
+    if (!fllm_candidates_set_property(m_state.get(), true, rustText(query))) {
         return;
     }
-    m_query = query;
     Q_EMIT queryChanged();
 }
 
 QString CandidateModel::triggerId() const
 {
-    return m_triggerId;
+    return qtText(fllm_candidates_property(m_state.get(), false));
 }
 
 void CandidateModel::setTriggerId(const QString &triggerId)
 {
-    if (m_triggerId == triggerId) {
+    if (!fllm_candidates_set_property(m_state.get(), false, rustText(triggerId))) {
         return;
     }
-    m_triggerId = triggerId;
     Q_EMIT triggerIdChanged();
 }
 
 void CandidateModel::setCandidates(const QStringList &candidates)
 {
     beginResetModel();
-    m_candidates.clear();
-    m_candidates.reserve(candidates.size());
-    for (const auto &text : candidates) {
-        m_candidates.append({text, text, {}, {}, {}});
-    }
+    QList<FllmText> rows;
+    rows.reserve(candidates.size());
+    for (const auto &text : candidates) rows.append(rustText(text));
+    fllm_candidates_replace(m_state.get(), rows.constData(), size_t(rows.size()));
     endResetModel();
 }
 
 void CandidateModel::clear()
 {
     beginResetModel();
-    m_candidates.clear();
+    fllm_candidates_replace(m_state.get(), nullptr, 0);
     endResetModel();
 }
 
 QString CandidateModel::insertTextAt(int index) const
 {
-    if (index < 0 || index >= m_candidates.size()) {
+    if (index < 0 || size_t(index) >= fllm_candidates_len(m_state.get())) {
         return {};
     }
-    const auto &candidate = m_candidates.at(index);
-    return candidate.insertText.isEmpty() ? candidate.display : candidate.insertText;
+    return qtText(fllm_candidates_at(m_state.get(), size_t(index)));
 }
 
 #include "moc_candidatemodel.cpp"

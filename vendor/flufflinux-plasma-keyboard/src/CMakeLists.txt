@@ -1,3 +1,6 @@
+if(NOT TARGET fllm-core)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../src/rust ${CMAKE_CURRENT_BINARY_DIR}/rust-core)
+endif()
 # Modified by FluffNet LLC, 2026-11-15.
 # SPDX-FileCopyrightText: 2024 Aleix Pol <aleixpol@kde.org>
 # SPDX-FileCopyrightText: 2025 Devin Lin <devin@kde.org>
@@ -118,6 +121,7 @@ target_include_directories(plasma-keyboard PRIVATE
 
 target_link_libraries(plasma-keyboard
     PRIVATE
+    fllm-core
     KF6::CoreAddons
     KF6::I18n
     KF6::I18nQml

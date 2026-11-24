@@ -37,7 +37,7 @@ add_custom_target(fllm-failure-build DEPENDS "${failure_library}")
 add_library(fllm-failure STATIC IMPORTED GLOBAL)
 set_target_properties(fllm-failure PROPERTIES IMPORTED_LOCATION "${failure_library}")
 add_dependencies(fllm-failure fllm-failure-build)
-target_link_libraries(plasmalogin-common PUBLIC fllm-failure ${CMAKE_DL_LIBS} pthread m)
+target_link_libraries(plasmalogin-common PUBLIC fllm-core fllm-failure ${CMAKE_DL_LIBS} pthread m)
 
 if(BUILD_TESTING)
     set(failure_tests "${CMAKE_CURRENT_BINARY_DIR}/login-failure-tests")

@@ -17,6 +17,7 @@
 #include <qwayland-wayland.h>
 
 #include "inputplugin.h"
+#include "core.h"
 
 class InputMethodContext;
 class Keyboard;
@@ -106,8 +107,5 @@ protected:
 
 private:
     InputMethodContext *m_parent;
-    uint32_t mKeymapFormat = WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1;
-    QXkbCommon::ScopedXKBContext mXkbContext;
-    QXkbCommon::ScopedXKBKeymap mXkbKeymap;
-    QXkbCommon::ScopedXKBState mXkbState;
+    std::unique_ptr<FllmPhysicalKeyboard, decltype(&fllm_physical_free)> m_state{fllm_physical_new(), fllm_physical_free};
 };

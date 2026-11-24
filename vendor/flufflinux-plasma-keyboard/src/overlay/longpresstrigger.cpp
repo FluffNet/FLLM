@@ -71,7 +71,7 @@ OverlayTriggerResult LongPressTrigger::processEvent(OverlayInputEvent eventType,
         // wl_keyboard, which would trigger client-side auto-repeat. Instead,
         // the controller commits the base character immediately via
         // commit_string (no repeat) and retracts it if the overlay opens.
-        m_timerStarted = true;
+        fllm_hold_transition(m_hold.get(), 0, true, false);
         result.action = OverlayAction::StartTimer;
         result.consumeEvent = true;
         result.pendingText = keyEvent->text();
@@ -83,17 +83,9 @@ OverlayTriggerResult LongPressTrigger::processEvent(OverlayInputEvent eventType,
     }
 
     case OverlayInputEvent::TimerExpired: {
-        if (!m_timerStarted) {
-            return result;
-        }
-
-        // Timer expired, request overlay
-        const auto candidateList = this->candidates(text);
-        if (!candidateList.isEmpty()) {
+        if (fllm_hold_transition(m_hold.get(), 1, false, !candidates(text).isEmpty()) == 2) {
             result.action = OverlayAction::OpenOverlay;
-            // qCDebug(PlasmaKeyboard) << "LongPressTrigger: Timer expired, opening overlay for" << text;
         }
-        m_timerStarted = false;
         break;
     }
 
@@ -109,7 +101,7 @@ OverlayTriggerResult LongPressTrigger::processEvent(OverlayInputEvent eventType,
 
 void LongPressTrigger::reset()
 {
-    m_timerStarted = false;
+    fllm_hold_transition(m_hold.get(), 2, false, false);
 }
 
 bool LongPressTrigger::isEnabled() const

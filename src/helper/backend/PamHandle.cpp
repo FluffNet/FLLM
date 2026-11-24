@@ -7,189 +7,68 @@
  */
 #include "PamHandle.h"
 #include "PamBackend.h"
+#include <QDebug>
 
-#include <QtCore/QDebug>
-
-namespace PLASMALOGIN
-{
-bool PamHandle::putEnv(const QProcessEnvironment &env)
-{
-    const auto envs = env.toStringList();
-    for (const QString &s : envs) {
-        m_result = pam_putenv(m_handle, qPrintable(s));
-        if (m_result != PAM_SUCCESS) {
-            qWarning() << "[PAM] putEnv:" << pam_strerror(m_handle, m_result);
+namespace PLASMALOGIN {
+static_assert(PAM_SYSTEM_ERR == 4 && PAM_NEW_AUTHTOK_REQD == 12 && PAM_CHANGE_EXPIRED_AUTHTOK == 0x20 && PAM_SILENT == 0x8000);
+PamHandle::PamHandle(PamBackend *parent) : m_state(nullptr, &fllm_pam_free) {
+    const pam_conv conv{&PamHandle::converse, parent};
+    m_state.reset(fllm_pam_new(&conv));
+}
+PamHandle::~PamHandle() = default;
+bool PamHandle::call(uint32_t op, int flags, const char *name) {
+    const bool ok = fllm_pam_call(m_state.get(), op, flags);
+    if (!ok) qWarning() << "[PAM]" << name << errorString();
+    return ok;
+}
+bool PamHandle::authenticate(int flags) { return call(0, flags, "authenticate"); }
+bool PamHandle::acctMgmt(int flags) { return call(1, flags, "acctMgmt"); }
+bool PamHandle::chAuthTok(int flags) { return call(2, flags, "chAuthTok"); }
+bool PamHandle::setCred(int flags) { return call(3, flags, "setCred"); }
+bool PamHandle::openSession() { return call(4, 0, "openSession"); }
+bool PamHandle::closeSession() { return call(5, 0, "closeSession"); }
+bool PamHandle::end(int flags) { return call(6, flags, "end"); }
+bool PamHandle::isOpen() const { return fllm_pam_open(m_state.get()); }
+void PamHandle::setSilence(bool silent) { fllm_pam_silent(m_state.get(), silent); }
+QString PamHandle::errorString() { return QString::fromLocal8Bit(fllm_pam_error(m_state.get())); }
+bool PamHandle::start(const QString &service, const QString &user) {
+    const auto s = service.toLocal8Bit(), u = user.toLocal8Bit();
+    const bool ok = fllm_pam_start(m_state.get(), s.constData(), user.isEmpty() ? nullptr : u.constData());
+    if (!ok) qWarning() << "[PAM] start:" << errorString();
+    return ok;
+}
+bool PamHandle::setItem(int kind, const void *item) {
+    const bool ok = fllm_pam_set_item(m_state.get(), kind, item);
+    if (!ok) qWarning() << "[PAM] setItem:" << errorString();
+    return ok;
+}
+const void *PamHandle::getItem(int kind) {
+    const auto *item = fllm_pam_item(m_state.get(), kind);
+    if (fllm_pam_result(m_state.get()) != PAM_SUCCESS) qWarning() << "[PAM] getItem:" << errorString();
+    return item;
+}
+bool PamHandle::putEnv(const QProcessEnvironment &env) {
+    for (const auto &s : env.toStringList()) {
+        const auto value = s.toLocal8Bit();
+        if (!fllm_pam_putenv(m_state.get(), value.constData())) {
+            qWarning() << "[PAM] putEnv:" << errorString();
             return false;
         }
     }
     return true;
 }
-
-QProcessEnvironment PamHandle::getEnv()
-{
+QProcessEnvironment PamHandle::getEnv() {
     QProcessEnvironment env;
-    // get pam environment
-    char **envlist = pam_getenvlist(m_handle);
-    if (envlist == NULL) {
-        qWarning() << "[PAM] getEnv: Returned NULL";
-        return env;
+    const auto count = fllm_pam_readenv(m_state.get());
+    for (size_t i = 0; i < count; ++i) {
+        const auto s = QString::fromLocal8Bit(fllm_pam_env(m_state.get(), i));
+        const auto equal = s.indexOf(QLatin1Char('='));
+        if (equal != -1) env.insert(s.left(equal), s.mid(equal + 1));
     }
-
-    // copy it to the env map
-    for (int i = 0; envlist[i] != nullptr; ++i) {
-        QString s = QString::fromLocal8Bit(envlist[i]);
-
-        // find equal sign
-        int index = s.indexOf(QLatin1Char('='));
-
-        // add to the hash
-        if (index != -1) {
-            env.insert(s.left(index), s.mid(index + 1));
-        }
-
-        free(envlist[i]);
-    }
-    free(envlist);
+    fllm_pam_clearenv(m_state.get());
     return env;
 }
-
-bool PamHandle::chAuthTok(int flags)
-{
-    m_result = pam_chauthtok(m_handle, flags | m_silent);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] chAuthTok:" << pam_strerror(m_handle, m_result);
-    }
-    return m_result == PAM_SUCCESS;
-}
-
-bool PamHandle::acctMgmt(int flags)
-{
-    m_result = pam_acct_mgmt(m_handle, flags | m_silent);
-    if (m_result == PAM_NEW_AUTHTOK_REQD) {
-        // TODO see if this should really return the value or just true regardless of the outcome
-        return chAuthTok(PAM_CHANGE_EXPIRED_AUTHTOK);
-    } else if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] acctMgmt:" << pam_strerror(m_handle, m_result);
-        return false;
-    }
-    return true;
-}
-
-bool PamHandle::authenticate(int flags)
-{
-    qDebug() << "[PAM] Authenticating...";
-    m_result = pam_authenticate(m_handle, flags | m_silent);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] authenticate:" << pam_strerror(m_handle, m_result);
-    }
-    qDebug() << "[PAM] returning.";
-    return m_result == PAM_SUCCESS;
-}
-
-bool PamHandle::setCred(int flags)
-{
-    m_result = pam_setcred(m_handle, flags | m_silent);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] setCred:" << pam_strerror(m_handle, m_result);
-    }
-    return m_result == PAM_SUCCESS;
-}
-
-bool PamHandle::openSession()
-{
-    m_result = pam_open_session(m_handle, m_silent);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] openSession:" << pam_strerror(m_handle, m_result);
-    }
-    m_open = m_result == PAM_SUCCESS;
-    return m_open;
-}
-
-bool PamHandle::closeSession()
-{
-    m_result = pam_close_session(m_handle, m_silent);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] closeSession:" << pam_strerror(m_handle, m_result);
-    }
-    return m_result == PAM_SUCCESS;
-}
-
-bool PamHandle::isOpen() const
-{
-    return m_open;
-}
-
-bool PamHandle::setItem(int item_type, const void *item)
-{
-    m_result = pam_set_item(m_handle, item_type, item);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] setItem:" << pam_strerror(m_handle, m_result);
-    }
-    return m_result == PAM_SUCCESS;
-}
-
-const void *PamHandle::getItem(int item_type)
-{
-    const void *item;
-    m_result = pam_get_item(m_handle, item_type, &item);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] getItem:" << pam_strerror(m_handle, m_result);
-    }
-    return item;
-}
-
-int PamHandle::converse(int n, const struct pam_message **msg, struct pam_response **resp, void *data)
-{
-    qDebug() << "[PAM] Preparing to converse...";
-    PamBackend *c = static_cast<PamBackend *>(data);
-    return c->converse(n, msg, resp);
-}
-
-bool PamHandle::start(const QString &service, const QString &user)
-{
-    if (user.isEmpty()) {
-        m_result = pam_start(qPrintable(service), NULL, &m_conv, &m_handle);
-    } else {
-        m_result = pam_start(qPrintable(service), qPrintable(user), &m_conv, &m_handle);
-    }
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] start" << pam_strerror(m_handle, m_result);
-        return false;
-    } else {
-        qDebug() << "[PAM] Starting...";
-    }
-    return true;
-}
-
-bool PamHandle::end(int flags)
-{
-    if (!m_handle) {
-        return false;
-    }
-    m_result = pam_end(m_handle, m_silent | flags);
-    if (m_result != PAM_SUCCESS) {
-        qWarning() << "[PAM] end:" << pam_strerror(m_handle, m_result);
-        return false;
-    } else {
-        qDebug() << "[PAM] Ended.";
-    }
-    m_handle = NULL;
-    return true;
-}
-
-QString PamHandle::errorString()
-{
-    return QString::fromLocal8Bit(pam_strerror(m_handle, m_result));
-}
-
-PamHandle::PamHandle(PamBackend *parent)
-    : m_conv{&PamHandle::converse, parent}
-{ // create context
-}
-
-PamHandle::~PamHandle()
-{
-    // stop service
-    end();
+int PamHandle::converse(int n, const pam_message **msg, pam_response **resp, void *data) {
+    return static_cast<PamBackend *>(data)->converse(n, msg, resp);
 }
 }

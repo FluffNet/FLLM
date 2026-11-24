@@ -107,6 +107,16 @@ public:
         send_modifiers(++m_serial, pressed ? (1u << 3) : 0, 0, 0, 0);
     }
 
+    void sendInvalidKeymap()
+    {
+        const QByteArray data("malformed map without a terminator");
+        const int fd = createAnonymousKeymapFile(data.size());
+        QVERIFY(fd >= 0);
+        QCOMPARE(write(fd, data.constData(), data.size()), data.size());
+        send_keymap(WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1, fd, data.size());
+        close(fd);
+    }
+
     bool keymapped() const
     {
         return m_keymapped;
@@ -607,6 +617,7 @@ private Q_SLOTS:
         });
         auto env = QProcessEnvironment::systemEnvironment();
         env.insert(u"WAYLAND_DISPLAY"_s, m_socketPath);
+        env.insert(u"QT_QPA_PLATFORM"_s, u"wayland"_s);
         env.insert(u"QT_QUICK_BACKEND"_s, u"software"_s); // Without this plasma-keyboard explodes on alpine for some reason
         m_child->setProcessEnvironment(env);
 
@@ -899,6 +910,25 @@ private Q_SLOTS:
      * intermediate keys must be consumed and not forwarded to the compositor;
      * only the composed result should arrive via commit_string.
      */
+    void testComposeDuringPendingAltHold()
+    {
+        QSignalSpy commits(m_inputMethod->context(), &InputMethodContext::commitStringChanged);
+        auto *keyboard = m_inputMethod->context()->keyboard();
+        keyboard->setAlt(true);
+        keyboard->sendKey(KEY_A, WL_KEYBOARD_KEY_STATE_PRESSED);
+        wl_display_flush_clients(m_compositor->display());
+        QTRY_COMPARE(commits.count(), 1);
+        QCOMPARE(commits.first().first().toString(), QStringLiteral("a"));
+        keyboard->setAlt(false);
+        sendKey(KEY_COMPOSE, 10);
+        sendKey(KEY_T, 10);
+        sendKey(KEY_M, 10);
+        QTRY_COMPARE(commits.count(), 2);
+        QCOMPARE(commits.last().first().toString(), QStringLiteral("™"));
+        keyboard->sendKey(KEY_A, WL_KEYBOARD_KEY_STATE_RELEASED);
+        wl_display_flush_clients(m_compositor->display());
+    }
+
     void testComposeSequence()
     {
         // Skip if no XKB compose table is available for the current locale.
@@ -1031,6 +1061,27 @@ private Q_SLOTS:
         QCOMPARE(keySpy.at(secondLast).at(1).toUInt(), static_cast<uint32_t>(WL_KEYBOARD_KEY_STATE_PRESSED));
         QCOMPARE(keySpy.at(last).at(0).toUInt(), static_cast<uint32_t>(KEY_A));
         QCOMPARE(keySpy.at(last).at(1).toUInt(), static_cast<uint32_t>(WL_KEYBOARD_KEY_STATE_RELEASED));
+    }
+
+    void testInvalidMapThenRecovery()
+    {
+        auto *context = m_inputMethod->context();
+        auto keyboard = context->keyboard();
+        QVERIFY(keyboard);
+        keyboard->sendInvalidKeymap();
+        keyboard->setAlt(false); // modifiers must also tolerate missing state
+        wl_display_flush_clients(m_compositor->display());
+        QSignalSpy keys(context, &InputMethodContext::keyReceived);
+        sendKey(KEY_A, 10);
+        QTRY_VERIFY(keys.count() >= 2);
+        QCOMPARE(m_child->state(), QProcess::Running);
+        setKeymap("us");
+        wl_display_flush_clients(m_compositor->display());
+        QTest::qWait(100);
+        keys.clear();
+        sendKey(KEY_Z, 10);
+        QTRY_VERIFY(keys.count() >= 2);
+        QCOMPARE(m_child->state(), QProcess::Running);
     }
 
     void testContextResourcesReleased()

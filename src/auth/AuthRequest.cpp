@@ -9,38 +9,19 @@
 #include "AuthRequest.h"
 #include "Auth.h"
 #include "AuthMessages.h"
+#include "core.h"
+#include <memory>
+#include <QPointer>
 
 namespace PLASMALOGIN
 {
 class AuthRequest::Private : public QObject
 {
-    Q_OBJECT
-public slots:
-    void responseChanged();
-
 public:
-    Private(QObject *parent);
+    explicit Private(QObject *parent) : QObject(parent) {}
     QList<AuthPrompt *> prompts{};
-    bool finishAutomatically{false};
-    bool finished{true};
+    std::unique_ptr<FllmAuthRequest, decltype(&fllm_auth_request_free)> state{fllm_auth_request_new(), fllm_auth_request_free};
 };
-
-AuthRequest::Private::Private(QObject *parent)
-    : QObject(parent)
-{
-}
-
-void AuthRequest::Private::responseChanged()
-{
-    for (const AuthPrompt *qap : std::as_const(prompts)) {
-        if (qap->response().isEmpty()) {
-            return;
-        }
-    }
-    if (finishAutomatically && prompts.length() > 0) {
-        qobject_cast<AuthRequest *>(parent())->done();
-    }
-}
 
 AuthRequest::AuthRequest(Auth *parent)
     : QObject(parent)
@@ -52,19 +33,25 @@ void AuthRequest::setRequest(const Request *request)
 {
     QList<AuthPrompt *> promptsCopy(d->prompts);
     d->prompts.clear();
-    if (request != nullptr) {
+    const auto generation = fllm_auth_request_begin(d->state.get(), request ? size_t(request->prompts.size()) : 0, request != nullptr);
+    if (request != nullptr && generation) {
         for (const Prompt &p : std::as_const(request->prompts)) {
             AuthPrompt *qap = new AuthPrompt(&p, this);
+            const auto index = size_t(d->prompts.size());
             d->prompts << qap;
-            if (finishAutomatically()) {
-                connect(qap, &AuthPrompt::responseChanged, d, &AuthRequest::Private::responseChanged);
-            }
+            connect(qap, &AuthPrompt::responseChanged, d, [this, prompt = QPointer<AuthPrompt>(qap), generation, index] {
+                if (prompt && fllm_auth_request_response(d->state.get(), generation, index, !prompt->response().isEmpty())) Q_EMIT finished();
+            });
+            fllm_auth_request_seed(d->state.get(), generation, index, !qap->response().isEmpty());
         }
-        d->finished = false;
     }
     Q_EMIT promptsChanged();
-    if (request == nullptr) {
-        qDeleteAll(promptsCopy);
+    // Replaced prompts are no longer in the QML model. Retire them on every
+    // replacement, including another non-empty request, after notifying QML.
+    for (auto *prompt : promptsCopy) {
+        disconnect(prompt, nullptr, d, nullptr);
+        prompt->setResponse({});
+        prompt->deleteLater();
     }
 }
 
@@ -80,21 +67,17 @@ QQmlListProperty<AuthPrompt> AuthRequest::promptsDecl()
 
 void AuthRequest::done()
 {
-    if (!d->finished) {
-        d->finished = true;
-        Q_EMIT finished();
-    }
+    if (fllm_auth_request_done(d->state.get())) Q_EMIT finished();
 }
 
 bool AuthRequest::finishAutomatically()
 {
-    return d->finishAutomatically;
+    return fllm_auth_request_automatic(d->state.get());
 }
 
 void AuthRequest::setFinishAutomatically(bool value)
 {
-    if (value != d->finishAutomatically) {
-        d->finishAutomatically = value;
+    if (fllm_auth_request_set_automatic(d->state.get(), value)) {
         Q_EMIT finishAutomaticallyChanged();
     }
 }
@@ -113,7 +96,5 @@ Request AuthRequest::request() const
     return r;
 }
 }
-
-#include "AuthRequest.moc"
 
 #include "moc_AuthRequest.cpp"

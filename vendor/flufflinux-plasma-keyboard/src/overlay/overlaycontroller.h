@@ -6,6 +6,9 @@
 */
 
 #pragma once
+#include "core.h"
+#include <memory>
+#include <QPointer>
 
 #include "candidatemodel.h"
 #include "overlaytrigger.h"
@@ -189,7 +192,8 @@ private Q_SLOTS:
 
 private:
     void executeAction(const OverlayTriggerResult &result, OverlayTrigger *trigger);
-    void resetState();
+    void resetState(bool resetCompose = true);
+    void cancelOverlayImpl(bool resetCompose);
     void setOverlayVisible(bool visible);
 
     InputPlugin *m_inputPlugin = nullptr;
@@ -198,83 +202,8 @@ private:
 
     QTimer m_holdTimer;
     QTimer m_overlayGraceTimer;
-    bool m_overlayVisible = false;
-    QString m_activeTriggerId;
-    QString m_pendingText;
-    quint32 m_pendingNativeScanCode = 0;
-    bool m_swallowNextRelease = false;
-    quint32 m_ignoreReleaseNativeScanCode = 0;
-
-    /**
-     * Tracks whether the pending key was released while the overlay was still open.
-     *
-     * This scenario is likely when the user long-presses a key to open the overlay, then
-     * releases the key after the overlay is shown but before selecting a candidate.
-     */
-    bool m_pendingKeyReleased = false;
-
-    /** The trigger that is currently timing (for long-press). */
-    OverlayTrigger *m_pendingTrigger = nullptr;
-
-    /**
-     * Native scan code of the key currently being repeated. 0 when idle.
-     */
-    quint32 m_repeatNativeScanCode = 0;
-
-    /**
-     * Number of compositor surrounding-text echo events the controller is still
-     * waiting to receive as a consequence of its own commit_string operations.
-     *
-     * Only commit_string causes the compositor to send a surrounding_text
-     * event back to the input method. delete_surrounding_text does not.
-     *
-     * While this counter is non-zero the next incoming surrounding_text event
-     * is treated as self-caused and the counter is decremented rather than
-     * cancelling the active overlay.
-     *
-     * When the counter reaches zero, m_surroundingTextSettleTimer is used as
-     * a fallback: any surrounding_text event that arrives while the timer is
-     * still running is also treated as a self-caused echo. This handles clients
-     * that send more than one update per commit_string (e.g. Firefox, Chromium,
-     * VS Code), where a cursor-position comparison is unreliable because those
-     * clients report a shifted surrounding-text window after text insertion.
-     */
-    int m_pendingSurroundingTextUpdates = 0;
-
-    /**
-     * Single-shot timer that suppresses spurious surrounding_text echoes after
-     * a commit_string.
-     *
-     * Some clients (Firefox, Chromium, VS Code, …) send two or more
-     * surrounding_text events in response to a single commit_string. Once the
-     * primary credit counter (m_pendingSurroundingTextUpdates) is exhausted,
-     * events arriving while this timer is still active are treated as
-     * self-caused echoes rather than external cursor moves.
-     *
-     * The interval (see SURROUNDING_TEXT_SETTLE_DELAY_MS) is chosen to be:
-     *   - long enough for all compositor echoes to arrive (Wayland roundtrips
-     *     on a local session are typically < 5 ms)
-     *   - short enough not to mask genuine user interactions (well under
-     *     the long-press threshold)
-     */
+    std::unique_ptr<FllmOverlay, decltype(&fllm_overlay_free)> m_state{fllm_overlay_new(), fllm_overlay_free};
+    QPointer<OverlayTrigger> m_pendingTrigger;
     QTimer m_surroundingTextSettleTimer;
-
-    /**
-     * XKB compose state machine for handling client-side compose sequences (e.g.
-     * Multi_key + t + m → ™). The controller processes compose sequences locally so that
-     * the intermediate keys (e.g. Multi_key, t) can be consumed and not forwarded to the
-     * client, while only the final composed result (e.g. ™) is sent via commit_string.
-     */
-    xkb_context *m_xkbContext = nullptr;
-
-    /**
-     * XKB compose table compiled from the system locale, used to initialize the compose state.
-     */
-    xkb_compose_table *m_xkbComposeTable = nullptr;
-
-    /**
-     * XKB compose state initialized from the compose table, used to track the current
-     * compose sequence and produce the final composed result.
-     */
-    xkb_compose_state *m_xkbComposeState = nullptr;
+    std::unique_ptr<FllmCompose, decltype(&fllm_compose_free)> m_compose{nullptr, fllm_compose_free};
 };

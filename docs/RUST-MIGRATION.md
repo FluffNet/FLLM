@@ -1,0 +1,131 @@
+# Rust/QML migration - in progress
+
+Target: all application logic in Rust, QML retained, and C++ restricted to
+necessary Qt/KDE/Wayland binding glue. This is not yet a completed conversion
+or a ready-to-install release. Draft PR #5 (2026.12-1) remains the work branch.
+
+The preserved baseline is `16a1ae19`. Existing fixes and their regression tests
+are acceptance requirements, not optional cleanup during the migration. Passing
+a build does not authorize a working-machine installation.
+
+## Current ownership boundaries
+
+The standard-library Rust core uses system XKB, zlib and libc. Rust owns
+candidate strings, keyboard maps/states, compose resources, prompt responses,
+request generations and lockout state. Qt adapters synchronously copy borrowed
+text and never retain it across mutation or destruction. QObject lifetime owns
+each Rust handle through an explicit destructor. QML is unchanged. UTF-16 is
+preserved at the Qt boundary, including non-BMP characters.
+
+The helper has a separate Rust library linked to system Linux PAM. The original
+helper and conversation remain in use. Rust owns the original PAM handle and
+PAM environment copies. Failed close/end is not reported as successful cleanup;
+a second start cannot overwrite a live handle. The helper's policy stack and
+account/session orchestration have not yet been migrated.
+
+Migrated so far:
+
+- Candidate storage/replacement and overlay state, long-press timer state,
+  release/repeat decisions and echo accounting.
+- XKB compose context/table/state ownership and dynamically sized results.
+- Physical-keyboard received-descriptor ownership, bounded keymap loading,
+  map/state replacement and missing-map handling. Qt retains keysym-to-QKeyEvent
+  conversion and Wayland-generated binding glue. Received maps are capped at
+  16 MiB, read without changing the shared descriptor offset, and must contain
+  a terminator within the advertised bytes. A rejected map disables local
+  interpretation until a valid replacement; raw protocol keys still forward.
+- Greeter layout validation, system XKB compilation, key labels/composition,
+  profile generations/readiness, panel visibility, display pinning and idle
+  activity coalescing.
+- Bounded system emoji dictionary decompression/decoding and category ownership.
+- Greeter display-selection policy.
+- Lockout tally interpretation, checked deadline arithmetic, read-only policy
+  traversal, protected tally reads, Linux NSS lookups and reply freshness. Linux
+  NSS structures/open flags are never used with a different platform ABI.
+- Owned prompt response buffers with explicit erasure; original-request
+  completion and retired-generation rejection.
+- PAM response-array packing, partial-allocation cleanup and native handle
+  ownership. System PAM retains ownership of a successfully returned response
+  array, allocated with its required libc-compatible layout.
+
+Concrete defects corrected during this work:
+
+- Replacing a nonempty authentication request left its old QObject prompts
+  attached to the parent. Replacement now clears/disconnects/retires them after
+  notifying QML, including replacement by another nonempty request.
+- The old PAM conversation indexed an array of structures as an array of
+  pointers (`resp[i]->resp`). A two-response dummy reproduction triggers an
+  AddressSanitizer stack-buffer-overflow. The Rust packer returns the required
+  contiguous structure array, cleans every partial allocation, and rejects an
+  invalid batch before altering request state. The need for a new UI request
+  is accumulated across the whole PAM message batch.
+- Enabling automatic response completion after a request already existed did
+  not connect its prompts. Connections now remain present, with Rust checking
+  the current mode and original request generation. Completion occurs once.
+- Failed `pam_get_item` could return an uninitialized pointer. It now returns
+  null with the actual failure retained. A successful close updates open state;
+  a failed close does not claim closure.
+- A malformed/missing physical keymap could reach XKB operations with a null
+  state. Bounded owned loading now rejects it, closes its original descriptor,
+  safely forwards uninterpreted keys and accepts a later valid replacement.
+
+These findings do not establish the cause of Harry's reported slow growth.
+
+## Fix-preservation matrix
+
+| Existing behavior | Preserved implementation/evidence |
+| --- | --- |
+| Verify the original desktop before reuse; unrelated logind disappearance must not cause duplicate creation | `session_reuse.rs` and `ReuseInventory` remain unchanged. The actual Qt private-bus race fixture passes on the Rust candidate. Original disappearance, changed leader, ambiguity, denied/malformed properties and bus loss still refuse. |
+| Greeter cleanup must not take the screen back; wait for stop jobs before restart | Existing Rust `greeter_lifecycle.rs` and daemon sequencing remain unchanged; login/reuse/lifecycle tests pass. A new real physical-login/RDP trial is still required after the helper migration. |
+| Detailed errors, explanations, centered Close, KDE error icon, all languages and bidi text | Existing failure policy, QML, catalogs and dialog are unchanged. All 98 language/region catalogs across four domains pass the translation audit. The actual mixed Hebrew/English QML presentation fixture remains a required acceptance check. |
+| Only silence the exact removed FluffSetup automatic-login session | Existing bounded check and positive/negative tests remain unchanged and pass. Other automatic-login errors remain visible. |
+| Normal key hold repeats; Alt-hold opens accents; compose/dead keys still work | Actual keyboard/private-Wayland fixture passes regular repeat, Alt-hold, short press, candidate selection, compose/dead keys and context teardown; a compose sequence beginning during pending Alt-hold is also tested. |
+| Hide/focus, language switching, display selection, keyboard tools and shortcut callback lifetime | Existing keyboard fixture suites pass through the Rust adapters, including Hebrew/Russian layouts, dead-key cancellation on profile replacement, stale serial refusal, panel hide and shortcut destruction. |
+| Wallpaper plugin/config ownership and original-output retirement | Existing ownership and removal code is unchanged. The migrated candidate passes synthetic output removal after Qt window migration while preserving the other output. |
+| Delayed greeter activation and window-registry pruning | Existing QML activation guards/registry cleanup remain unchanged. Actual QML activation, changed selection and queued-destruction regression passes. |
+| Normal shutdown with live views | Greeter and wallpaper both exit normally in the stock virtual-KWin fixture. |
+| Allocator settings and bounded diagnostics | Service settings and Rust diagnostics remain unchanged; diagnostics tests pass. They are not a live-memory cap or proof of repaired graphics-buffer retention. |
+| Settings gutter and small-window scrolling | KCM QML/layout is unchanged. No scrolling implementation is replaced or layered during this checkpoint. |
+
+## Validation scope
+
+Builds and tests run in a private dev-vm source/build tree. No installed service,
+PAM policy, user desktop, wallet configuration or shy-pc installation is changed.
+
+- Full application build, including greeter, helper, daemon, wallpaper, settings
+  modules and bundled keyboard.
+- Rust core and fake-PAM lifetime tests, actual Qt prompt-retirement/response ABI
+  tests, existing login-failure/reuse/lifecycle and memory-diagnostics tests.
+- Seven keyboard/configuration/tool/shortcut/lockout suites and the actual
+  keyboard/private-Wayland protocol fixture.
+- Root-only lockout comparison with system `pam_faillock` using temporary private
+  policies/tallies. Installed failure tallies are not modified.
+- Two explicit system-PAM ABI/lifetime fixtures use temporary `pam_permit`/
+  `pam_deny` policy stacks and a literal fixture identity. They test failure,
+  original-handle operations, environment ownership and end. They are not real
+  password authentication, logind registration, wallet or login evidence.
+- Original-desktop private-bus regression; actual QML queued teardown;
+  unrelated-output wallpaper preservation; normal application exits.
+- A first 100-cycle virtual output-loss Rust candidate completed without a
+  safety stop, followed by 60 seconds settling. Final cgroup memory was about
+  308 MiB greeter, 319 MiB wallpaper and 132 MiB compositor. This was an earlier
+  migration checkpoint, not the final helper/keyboard candidate, and does not
+  prove an overnight plateau or physical hardware/RDP behavior.
+
+Private detailed logs remain on the test host. The earlier 11-second endurance
+runs use pre-migration images and must be reported separately from Rust results.
+
+## Remaining conversion and acceptance work
+
+- Keyboard trigger data/settings policy, remaining overlay orchestration and
+  input-protocol/query/IME event policy, KCM behavior.
+- Greeter keyboard/settings/session/user policy and remaining UI orchestration.
+- Manager/seat/display/session policy and authentication coordination.
+- Original PAM backend, environment/credential/session lifecycle orchestration.
+- Startup, settings authorization and persistence policy.
+- Fresh final-source builds, licensing/source archive, real login/restart/logout,
+  keyboard/RTL UI acceptance and final-candidate endurance measurements.
+
+Do not describe this checkpoint as a full Rust port or ready to install. Slow
+remaining greeter growth, the recurring physical-output trigger, Intel/i915
+retention and candidate RDP validation remain distinct open questions.
