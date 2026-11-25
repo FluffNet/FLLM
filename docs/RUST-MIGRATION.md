@@ -570,3 +570,32 @@ complete-source build remains part of candidate validation. Existing QML,
 translation catalogs, PAM policy files, wallpaper allocator/diagnostic settings,
 FluffSetup suppression and original desktop-reuse validation are unchanged.
 No installed service, wallet configuration or working desktop was changed.
+
+### Settings-source accumulation and overlay continuation
+
+The original settings singleton getter appended its configuration sources on
+every call, before returning the already-created instance. An isolated test
+against dev-vm's actual KConfig reproduced growth from one retained source to
+two on the very next call. Construction now runs once; explicit settings load
+and save APIs are unchanged. A 10,000-read regression requires the same object,
+source list and settings values. Output recreation calls this getter, so this
+is a concrete accumulating resource, but it does not establish the size or
+cause of all observed memory growth. The still-running frozen `42e019d3`
+endurance test predates this fix.
+
+The actual private-Wayland keyboard fixture also reproduced a multibyte
+replacement error: Alt+Shift+3 on the GB layout committed `£`, then selected
+`$` with a deletion of one byte instead of the required two. Rust now computes
+the exact UTF-8 deletion length, rejecting malformed UTF-16. The regression
+requires the original base commit, two-byte deletion and replacement commit
+in order. Plain repeat, Alt-hold, compose and context-retirement tests remain.
+
+Overlay state now carries a Rust revision so cancellation or replacement during
+a Qt notification cannot publish an old request or erase a replacement. Qt
+guarded pointers cover observers that immediately destroy the controller.
+Five actual Qt callback tests cover destruction, reentrant cancellation and
+replacement, without PAM, credentials or installed-service changes.
+
+Frozen `1a638ef1` was rebuilt from a full, checksummed Git-blob archive in a
+fresh dev-vm tree; all 29 configured suites passed. These later overlay and
+settings corrections are a subsequent checkpoint, not part of that archive.

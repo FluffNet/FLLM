@@ -196,7 +196,7 @@ private:
     void cancelOverlayImpl(bool resetCompose);
     void setOverlayVisible(bool visible);
 
-    InputPlugin *m_inputPlugin = nullptr;
+    QPointer<InputPlugin> m_inputPlugin;
     QList<OverlayTrigger *> m_triggers;
     CandidateModel *m_candidateModel = nullptr;
 

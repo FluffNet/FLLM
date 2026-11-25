@@ -36,19 +36,25 @@ static void addDirectoryToConfig(KSharedConfig::Ptr config, const QDir &dir)
 
 PlasmaLoginSettings &PlasmaLoginSettings::getInstance()
 {
-    auto config = KSharedConfig::openConfig(QStringLiteral(PLASMALOGIN_CONFIG_FILE), KConfig::NoGlobals);
+    // KConfig appends sources; repeating setup on every getter grows its
+    // retained source stack and reparses all previous copies. The framework
+    // singleton and its original source closure are constructed together once.
+    static const auto config = [] {
+        auto config = KSharedConfig::openConfig(QStringLiteral(PLASMALOGIN_CONFIG_FILE), KConfig::NoGlobals);
 
-    QDir plasmaLoginSystemConfigDir(QStringLiteral(PLASMALOGIN_CONFIG_DIR));
-    if (plasmaLoginSystemConfigDir.exists()) {
-        addDirectoryToConfig(config, plasmaLoginSystemConfigDir);
-    }
+        QDir plasmaLoginSystemConfigDir(QStringLiteral(PLASMALOGIN_CONFIG_DIR));
+        if (plasmaLoginSystemConfigDir.exists()) {
+            addDirectoryToConfig(config, plasmaLoginSystemConfigDir);
+        }
 
-    config->addConfigSources({QStringLiteral(PLASMALOGIN_SYSTEM_CONFIG_FILE)});
+        config->addConfigSources({QStringLiteral(PLASMALOGIN_SYSTEM_CONFIG_FILE)});
 
-    QDir plasmaLoginConfigDir(QStringLiteral(PLASMALOGIN_SYSTEM_CONFIG_DIR));
-    if (plasmaLoginConfigDir.exists()) {
-        addDirectoryToConfig(config, plasmaLoginConfigDir);
-    }
+        QDir plasmaLoginConfigDir(QStringLiteral(PLASMALOGIN_SYSTEM_CONFIG_DIR));
+        if (plasmaLoginConfigDir.exists()) {
+            addDirectoryToConfig(config, plasmaLoginConfigDir);
+        }
+        return config;
+    }();
 
     static PlasmaLoginSettings instance(config);
     return instance;

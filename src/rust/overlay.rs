@@ -14,6 +14,21 @@ pub struct Overlay {
     swallow: bool,
     released: bool,
     echoes: u32,
+    revision: u64,
+}
+impl Overlay {
+    fn advance(&mut self) {
+        self.revision = self.revision.checked_add(1).expect("overlay revision exhausted");
+    }
+}
+#[no_mangle]
+pub extern "C" fn fllm_overlay_revision(p: &Overlay) -> u64 { p.revision }
+#[no_mangle]
+pub extern "C" fn fllm_overlay_replacement_bytes(p: &Overlay) -> i32 {
+    // input-method-v1 deletion indices/lengths are UTF-8 bytes, not Qt UTF-16 units.
+    char::decode_utf16(p.text.iter().copied()).try_fold(0i32, |n, c| {
+        n.checked_add(i32::try_from(c.ok()?.len_utf8()).ok()?)
+    }).unwrap_or(-1)
 }
 #[no_mangle]
 pub extern "C" fn fllm_overlay_new() -> *mut Overlay {
@@ -45,6 +60,7 @@ pub extern "C" fn fllm_overlay_set_visible(p: &mut Overlay, v: bool) -> bool {
 }
 #[no_mangle]
 pub extern "C" fn fllm_overlay_reset(p: &mut Overlay) -> u32 {
+    p.advance();
     let changed = u32::from(p.visible)
         | (u32::from(!p.text.is_empty()) << 1)
         | (u32::from(!p.trigger.is_empty()) << 2);
@@ -59,6 +75,7 @@ pub extern "C" fn fllm_overlay_reset(p: &mut Overlay) -> u32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn fllm_overlay_start(p: &mut Overlay, text: Text, scan: u32) -> bool {
+    p.advance();
     let rollover = !p.text.is_empty();
     if rollover {
         p.ignore = p.scan;
@@ -70,6 +87,7 @@ pub unsafe extern "C" fn fllm_overlay_start(p: &mut Overlay, text: Text, scan: u
 }
 #[no_mangle]
 pub unsafe extern "C" fn fllm_overlay_open(p: &mut Overlay, trigger: Text, text: Text) {
+    p.advance();
     p.trigger = trigger.copy();
     p.text = text.copy();
 }
@@ -158,6 +176,25 @@ pub extern "C" fn fllm_overlay_key(p: &Overlay, key: i32, candidates: usize) -> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn replacement_is_utf8_bytes_and_rejects_broken_surrogates() {
+        for (text, bytes) in [("", 0), ("a", 1), ("£", 2), ("€", 3), ("ש", 2), ("😺", 4), ("a\u{301}", 3)] {
+            let p = Overlay { text: text.encode_utf16().collect(), ..Overlay::default() };
+            assert_eq!(fllm_overlay_replacement_bytes(&p), bytes);
+        }
+        let p = Overlay { text: vec![0xd800], ..Overlay::default() };
+        assert_eq!(fllm_overlay_replacement_bytes(&p), -1);
+    }
+    #[test]
+    fn replacement_and_retirement_invalidate_original_notifications() {
+        let mut p = Overlay::default();
+        let initial = p.revision;
+        unsafe { fllm_overlay_open(&mut p, Text::view(&[97]), Text::view(&[98])); }
+        assert_ne!(p.revision, initial);
+        let original = p.revision;
+        fllm_overlay_reset(&mut p);
+        assert_ne!(p.revision, original);
+    }
     #[test]
     fn release_does_not_drop_visible_choices() {
         unsafe {

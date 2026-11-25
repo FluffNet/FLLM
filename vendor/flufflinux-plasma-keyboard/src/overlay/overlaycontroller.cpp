@@ -48,17 +48,19 @@ void OverlayController::registerTrigger(OverlayTrigger *trigger)
 bool OverlayController::processKeyPress(QKeyEvent *event)
 {
     if (!event) return false;
+    QPointer<OverlayController> guard(this);
     if (m_inputPlugin && m_inputPlugin->contentPurpose() == InputPlugin::content_purpose_terminal) return false;
     if (fllm_overlay_suppress_repeat(m_state.get(), event->nativeScanCode(), event->isAutoRepeat())) return true;
     const auto decision = fllm_overlay_key(m_state.get(), event->key(), size_t(m_candidateModel->rowCount()));
     if (decision >= 16) { commitCandidate(int(decision - 16)); return true; }
     if (decision == 3) { Q_EMIT overlayNavigationKeyPressed(event->key()); return true; }
-    if (decision == 1 || decision == 2) { cancelOverlay(); if (decision == 2) return true; }
+    if (decision == 1 || decision == 2) { cancelOverlay(); if (!guard || decision == 2) return true; }
 
     const auto compose = fllm_compose_feed(m_compose.get(), event->nativeVirtualKey());
     if (compose == 1 || compose == 2) {
         // Retire the old overlay without erasing the new compose sequence.
         if (m_holdTimer.isActive() || overlayVisible()) cancelOverlayImpl(false);
+        if (!guard) return true;
         if (compose == 2 && m_inputPlugin) {
             size_t length = 0;
             const auto *text = fllm_compose_text(m_compose.get(), &length);
@@ -174,24 +176,15 @@ void OverlayController::commitText(const QString &text)
 
     qCDebug(PlasmaKeyboard) << "Committing overlay selection";
 
+    const auto bytes = fllm_overlay_replacement_bytes(m_state.get());
+    if (bytes < 0) { cancelOverlay(); return; }
     if (m_inputPlugin) {
-        // The base character (pendingText()) is still present in the text field —
-        // it was committed on key-press and never retracted. Delete it now and
-        // replace it with the selected candidate in one atomic operation:
-        //   delete_surrounding_text is deferred by the compositor until the
-        //   following commit_string, so sending both requests back-to-back
-        //   guarantees they are applied together at the current cursor position.
-        if (!pendingText().isEmpty()) {
-            const int charCount = pendingText().length();
-            m_inputPlugin->deleteSurroundingText(-charCount, charCount);
-        }
+        // Wayland applies deletion with the following commit. Never leave a
+        // standalone deletion queued for an unrelated later character.
+        if (bytes) m_inputPlugin->deleteSurroundingText(-bytes, bytes);
         m_inputPlugin->commit(text);
     }
-
-    setOverlayVisible(false);
-
     fllm_overlay_discard(m_state.get(), false);
-
     resetState();
 }
 
@@ -199,20 +192,10 @@ void OverlayController::cancelOverlay() { cancelOverlayImpl(true); }
 
 void OverlayController::cancelOverlayImpl(bool resetCompose)
 {
-    // The base character was committed on key-press and is already present in
-    // the text field. It was never retracted, so there is nothing to restore
-    // regardless of whether the overlay was visible or only the hold timer was
-    // running. Simply close the overlay and reset state.
-
-    setOverlayVisible(false);
-
+    // Retire original state before any observer runs. The already committed
+    // base character stays in the client; cancellation never deletes it.
     fllm_overlay_discard(m_state.get(), true);
-
-    // Reset all triggers
-    for (auto *trigger : m_triggers) {
-        trigger->reset();
-    }
-
+    for (auto *trigger : m_triggers) trigger->reset();
     resetState(resetCompose);
 }
 
@@ -233,13 +216,21 @@ void OverlayController::openOverlay(const QString &triggerId, const QString &bas
 
     fllm_overlay_open(m_state.get(), rustText(triggerId), rustText(baseText));
 
+    const QPointer<OverlayController> guard(this);
+    const auto revision = fllm_overlay_revision(m_state.get());
+    const auto current = [guard, revision] {
+        return guard && fllm_overlay_revision(guard->m_state.get()) == revision;
+    };
     m_candidateModel->setTriggerId(triggerId);
+    if (!current()) return;
     m_candidateModel->setCandidates(candidates);
-
+    if (!current()) return;
     setOverlayVisible(true);
-
+    if (!current()) return;
     Q_EMIT activeTriggerIdChanged();
+    if (!current()) return;
     Q_EMIT pendingTextChanged();
+    if (!current()) return;
     Q_EMIT overlayRequested(triggerId, baseText);
 
     // Alt-hold choices remain open until selected or dismissed. Never forward
@@ -333,8 +324,9 @@ void OverlayController::handleOverlayGraceTimer()
 {
     const auto scan = fllm_overlay_repeat(m_state.get());
     if (!scan) return;
+    const QPointer<OverlayController> guard(this);
     setOverlayVisible(false);
-    if (m_inputPlugin) m_inputPlugin->key(InputPlugin::Pressed, scan);
+    if (guard && m_inputPlugin) m_inputPlugin->key(InputPlugin::Pressed, scan);
 }
 
 void OverlayController::resetState(bool resetCompose)
@@ -343,11 +335,19 @@ void OverlayController::resetState(bool resetCompose)
     m_overlayGraceTimer.stop();
     const auto changed = fllm_overlay_reset(m_state.get());
     m_pendingTrigger = nullptr;
-    m_candidateModel->clear();
     m_surroundingTextSettleTimer.stop();
     if (resetCompose) fllm_compose_reset(m_compose.get());
+    const QPointer<OverlayController> guard(this);
+    const auto revision = fllm_overlay_revision(m_state.get());
+    const auto current = [guard, revision] {
+        return guard && fllm_overlay_revision(guard->m_state.get()) == revision;
+    };
+    m_candidateModel->clear();
+    if (!current()) return;
     if (changed & 1) Q_EMIT overlayVisibleChanged();
+    if (!current()) return;
     if (changed & 2) Q_EMIT pendingTextChanged();
+    if (!current()) return;
     if (changed & 4) Q_EMIT activeTriggerIdChanged();
 }
 

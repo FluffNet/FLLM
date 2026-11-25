@@ -1,3 +1,7 @@
 add_executable(settings-model-test probe.cpp ../../src/frontend/settings/models/sessionmodel.cpp)
 target_link_libraries(settings-model-test PRIVATE Qt6::Test KF6::ConfigCore KF6::I18n fllm-core)
 add_test(NAME settings-models COMMAND settings-model-test)
+add_executable(settings-singleton-test singleton.cpp)
+target_include_directories(settings-singleton-test PRIVATE ${CMAKE_SOURCE_DIR}/src/frontend/settings ${CMAKE_BINARY_DIR}/src/frontend/settings)
+target_link_libraries(settings-singleton-test PRIVATE Qt6::Test settings)
+add_test(NAME settings-singleton COMMAND settings-singleton-test)

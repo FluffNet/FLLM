@@ -359,6 +359,8 @@ FllmOverlay *fllm_overlay_new();
 void fllm_overlay_free(FllmOverlay *);
 FllmText fllm_overlay_text(const FllmOverlay *,bool);
 uint32_t fllm_overlay_scan(const FllmOverlay *);
+uint64_t fllm_overlay_revision(const FllmOverlay *);
+int32_t fllm_overlay_replacement_bytes(const FllmOverlay *);
 bool fllm_overlay_visible(const FllmOverlay *);
 bool fllm_overlay_set_visible(FllmOverlay *,bool);
 uint32_t fllm_overlay_reset(FllmOverlay *);

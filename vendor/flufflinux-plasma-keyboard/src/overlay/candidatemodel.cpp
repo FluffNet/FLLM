@@ -6,6 +6,7 @@
 */
 
 #include "candidatemodel.h"
+#include <QPointer>
 
 CandidateModel::CandidateModel(QObject *parent)
     : QAbstractListModel(parent)
@@ -84,7 +85,9 @@ void CandidateModel::setTriggerId(const QString &triggerId)
 
 void CandidateModel::setCandidates(const QStringList &candidates)
 {
+    const QPointer<CandidateModel> guard(this);
     beginResetModel();
+    if (!guard) return;
     QList<FllmText> rows;
     rows.reserve(candidates.size());
     for (const auto &text : candidates) rows.append(rustText(text));
@@ -94,7 +97,9 @@ void CandidateModel::setCandidates(const QStringList &candidates)
 
 void CandidateModel::clear()
 {
+    const QPointer<CandidateModel> guard(this);
     beginResetModel();
+    if (!guard) return;
     fllm_candidates_replace(m_state.get(), nullptr, 0);
     endResetModel();
 }

@@ -11,6 +11,7 @@
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QSignalSpy>
+#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QWindow>
@@ -105,6 +106,10 @@ public:
     {
         // evdev/us Mod1 is the Alt modifier in the fixture keymap.
         send_modifiers(++m_serial, pressed ? (1u << 3) : 0, 0, 0, 0);
+    }
+    void setShiftAlt(bool pressed)
+    {
+        send_modifiers(++m_serial, pressed ? ((1u << 3) | 1u) : 0, 0, 0, 0);
     }
 
     void sendInvalidKeymap()
@@ -229,6 +234,7 @@ Q_SIGNALS:
     void commitStringChanged(const QString &commitString);
     void keysymReceived(uint32_t sym, uint32_t state);
     void keyReceived(uint32_t key, uint32_t state);
+    void deletionReceived(int32_t index, uint32_t length);
 
 protected:
     void zwp_input_method_context_v1_destroy(Resource *resource) override
@@ -253,6 +259,7 @@ protected:
     {
         Q_UNUSED(resource);
         qInfo() << "delete_surrounding_text" << index << length;
+        Q_EMIT deletionReceived(index,length);
     }
 
     void zwp_input_method_context_v1_keysym(Resource *resource, uint32_t serial, uint32_t time, uint32_t sym, uint32_t state, uint32_t modifiers) override
@@ -839,6 +846,38 @@ private Q_SLOTS:
         QVERIFY(commitStringSpy.count() || commitStringSpy.wait());
         QCOMPARE(commitStringSpy.count(), 1);
         QCOMPARE(commitStringSpy.first().first().toString(), QStringLiteral("à"));
+    }
+
+    void testMultibyteBaseReplacement()
+    {
+        setKeymap("gb");
+        const auto restore = qScopeGuard([this] {
+            m_inputMethod->context()->keyboard()->setShiftAlt(false);
+            setKeymap("us");
+        });
+        auto *context = m_inputMethod->context();
+        QSignalSpy overlays(m_inputPanel.get(), &InputPanelV1::overlayPanelRequested);
+        QSignalSpy commits(context, &InputMethodContext::commitStringChanged);
+        QSignalSpy deletions(context, &InputMethodContext::deletionReceived);
+        QStringList order;
+        QObject subscription;
+        connect(context, &InputMethodContext::deletionReceived, &subscription, [&order] { order.append("delete"); });
+        connect(context, &InputMethodContext::commitStringChanged, &subscription, [&order] { order.append("commit"); });
+
+        context->keyboard()->setShiftAlt(true);
+        sendKey(KEY_3, 2000);
+        context->keyboard()->setShiftAlt(false);
+        QTRY_COMPARE(commits.count(), 1);
+        QCOMPARE(commits.first().first().toString(), QStringLiteral("£"));
+        QVERIFY(overlays.count() || overlays.wait());
+        QVERIFY(deletions.isEmpty());
+        sendKey(KEY_1, 10);
+        QTRY_COMPARE(commits.count(), 2);
+        QCOMPARE(commits.last().first().toString(), QStringLiteral("$"));
+        QCOMPARE(deletions.count(), 1);
+        QCOMPARE(deletions.first().at(0).toInt(), -2);
+        QCOMPARE(deletions.first().at(1).toUInt(), 2u);
+        QCOMPARE(order, QStringList({"commit", "delete", "commit"}));
     }
 
     /** Test that a short press of a key does not trigger the overlay panel and commits the expected character. */
