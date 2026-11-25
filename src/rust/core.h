@@ -45,6 +45,12 @@ struct pam_response;
 struct FllmConfigEntry { FllmText name; FllmBytes content; };
 struct FllmWallpaperEntry { FllmText name; int32_t descriptor; };
 extern "C" {
+struct FllmSessionDefinition;
+FllmSessionDefinition *fllm_session_definition_new(uint32_t,FllmText);
+void fllm_session_definition_free(FllmSessionDefinition *);
+uint32_t fllm_session_definition_value(const FllmSessionDefinition *,uint32_t);
+FllmText fllm_session_definition_text(const FllmSessionDefinition *,size_t);
+bool fllm_session_definition_load(FllmSessionDefinition *,FllmText,FllmText,FllmText,FllmText);
 struct FllmDisplayState;
 FllmDisplayState *fllm_display_new();
 void fllm_display_free(FllmDisplayState *);
@@ -76,7 +82,8 @@ uint64_t fllm_seats_read(FllmSeats *,FllmText,uint64_t);
 int32_t fllm_seats_update(FllmSeats *,FllmText,uint64_t,uint64_t,bool);
 uint64_t fllm_seats_begin(FllmSeats *,FllmText);
 bool fllm_seats_matches(const FllmSeats *,FllmText,uint64_t);
-bool fllm_seats_end(FllmSeats *,FllmText);
+uint64_t fllm_seats_end(FllmSeats *,FllmText);
+bool fllm_seats_drained(FllmSeats *,FllmText,uint64_t);
 
 struct FllmSessionLaunch;
 struct FllmSessionLaunchConfiguration {

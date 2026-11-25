@@ -442,3 +442,33 @@ filter/drop behavior; isolated Rust ordering checks cover preparation failure,
 cancellation and cleanup after an event-loop failure. No installed greeter startup
 or desktop login is claimed by these fixtures. An initial visibility-edit compile
 failure was corrected before this successful build.
+
+### Retiring seats and original selection
+
+Seat removal now retains its original Rust retirement token until the old Qt
+Seat's complete child teardown. A new graphical notification cannot start an
+overlapping replacement while old cleanup can still switch/stop resources. A
+late destruction callback cannot retire a newer token, and manager shutdown
+prevents reentrant creation. The actual Qt SeatManager fixture passes duplicate
+creation, removal during construction and reentrant callbacks during destruction;
+its Seat is inert and creates no desktop. Current graphical-state decisions and
+late/incorrect retirement tokens also have isolated Rust coverage.
+
+The selected desktop's full reuse pin and type now belong to the individual
+Display attempt, rather than mutable fields shared by all Displays on a seat.
+Revalidation receives that original pin explicitly. Original inventory checks,
+including bounded unrelated-disappearance retries, remain unchanged. A failed
+authentication cannot be followed by accepted success on that same attempt.
+The attempt tests cover independent simultaneous selections and reject activation
+without authenticated state and retained selection evidence.
+
+Desktop-file suffix/type decisions and parsed fields now live in Rust. KDE still
+loads and localizes the .desktop entry; each selection retains the values parsed
+for that selection. Shared KDE cache changes cannot replace the command in an
+already-selected definition. Qt copy/move and actual public-loader checks pass.
+
+The full dev-vm build and all 22 configured suites pass. There are 107 active Rust
+core tests plus two explicit privileged fixtures, and 30 failure/lifecycle tests.
+The initial additional D-Bus fixture build omitted its generated type include;
+that test-build configuration was corrected before the successful runs. These
+results do not establish real console hotplug, new physical login or RDP behavior.

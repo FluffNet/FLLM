@@ -79,7 +79,7 @@ void SeatManager::createSeat(const QString &name)
     // create a seat
     Seat *seat = new Seat(name, this);
 
-    if (!fllm_seats_matches(m_state.get(),rustText(name),token)) { seat->deleteLater(); return; }
+    if (!fllm_seats_matches(m_state.get(),rustText(name),token)) { disposeSeat(name,seat,token); return; }
     // add to the list
     m_seats.insert(name, seat);
 
@@ -89,7 +89,7 @@ void SeatManager::createSeat(const QString &name)
 
 void SeatManager::removeSeat(const QString &name)
 {
-    fllm_seats_end(m_state.get(),rustText(name));
+    const auto token=fllm_seats_end(m_state.get(),rustText(name));
     // check if seat exists
     if (!m_seats.contains(name)) {
         return;
@@ -99,10 +99,20 @@ void SeatManager::removeSeat(const QString &name)
     Seat *seat = m_seats.take(name);
 
     // delete seat
-    seat->deleteLater();
+    disposeSeat(name,seat,token);
 
     // emit signal
     emit seatRemoved(name);
+}
+
+void SeatManager::disposeSeat(const QString &name,Seat *seat,uint64_t token)
+{
+    // QObject::destroyed follows the Seat's explicit child teardown. The current
+    // graphical state is rechecked in Rust; an old callback cannot end a new seat.
+    connect(seat,&QObject::destroyed,this,[this,name,token] {
+        if(fllm_seats_drained(m_state.get(),rustText(name),token))createSeat(name);
+    });
+    seat->deleteLater();
 }
 
 void SeatManager::switchToGreeter(const QString &name)

@@ -57,6 +57,8 @@ pub struct Display {
     password: Secret,
     session: Vec<u16>,
     reuse: Vec<u16>,
+    reuse_pin: Vec<u16>,
+    reuse_type: Vec<u16>,
     activated: bool,
     autologin_user: Vec<u16>,
 }
@@ -75,6 +77,8 @@ impl Display {
         self.session_started = false;
         self.password.clear();
         self.reuse.clear();
+        self.reuse_pin.clear();
+        self.reuse_type.clear();
         self.activated = false;
         next
     }
@@ -105,6 +109,8 @@ impl Display {
         self.phase = 1;
         self.password.clear();
         self.reuse.clear();
+        self.reuse_pin.clear();
+        self.reuse_type.clear();
         self.activated = false;
         self.session_started = false;
         0
@@ -120,6 +126,8 @@ impl Display {
             1 => true,
             0 => {
                 self.reuse.clear();
+                self.reuse_pin.clear();
+                self.reuse_type.clear();
                 false
             }
             _ => status != 1,
@@ -181,6 +189,8 @@ pub unsafe extern "C" fn fllm_display_set_text(p: &mut Display, field: u32, valu
         1 => p.session = value.copy(),
         2 => p.reuse = value.copy(),
         3 => p.autologin_user = value.copy(),
+        4 => p.reuse_pin = value.copy(),
+        5 => p.reuse_type = value.copy(),
         _ => (),
     }
 }
@@ -191,6 +201,8 @@ pub extern "C" fn fllm_display_text(p: &Display, field: u32) -> Text {
         1 => &p.session,
         2 => &p.reuse,
         3 => &p.autologin_user,
+        4 => &p.reuse_pin,
+        5 => &p.reuse_type,
         _ => &[],
     })
 }
@@ -216,6 +228,8 @@ pub extern "C" fn fllm_display_prepared(p: &mut Display, attempt: u64, success: 
         p.phase = 0;
         p.password.clear();
         p.reuse.clear();
+        p.reuse_pin.clear();
+        p.reuse_type.clear();
         false
     }
 }
@@ -229,14 +243,17 @@ pub extern "C" fn fllm_display_authenticated(p: &mut Display, success: bool) -> 
     if !p.started || p.phase != 2 {
         return 0;
     }
-    if success {
-        p.phase = 3;
-    }
+    p.phase = if success { 3 } else { 4 };
     p.attempt
 }
 #[no_mangle]
 pub extern "C" fn fllm_display_activated(p: &mut Display, attempt: u64) -> bool {
-    if !p.current(attempt) || p.phase != 3 || p.reuse.is_empty() {
+    if !p.current(attempt)
+        || p.phase != 3
+        || p.reuse.is_empty()
+        || p.reuse_pin.is_empty()
+        || p.reuse_type.is_empty()
+    {
         return false;
     }
     p.activated = true;
@@ -289,6 +306,8 @@ mod tests {
         let mut p = start();
         assert_eq!(p.prepare(false, true, true, true), 0);
         p.reuse = "original".encode_utf16().collect();
+        p.reuse_pin = "original-pin".encode_utf16().collect();
+        p.reuse_type = "wayland".encode_utf16().collect();
         let a = p.attempt;
         assert!(fllm_display_prepared(&mut p, a, true));
         assert!(!fllm_display_activated(&mut p, a));
@@ -297,6 +316,8 @@ mod tests {
         assert!(p.reuse.is_empty());
         assert_eq!(p.prepare(false, true, true, true), 0);
         p.reuse = "original".encode_utf16().collect();
+        p.reuse_pin = "original-pin".encode_utf16().collect();
+        p.reuse_type = "wayland".encode_utf16().collect();
         let b = p.attempt;
         assert!(fllm_display_prepared(&mut p, b, true));
         fllm_display_authenticated(&mut p, true);
@@ -318,6 +339,28 @@ mod tests {
         assert!(!p.helper_finished(1));
         assert_eq!(p.prepare(false, true, true, true), 0);
         assert!(p.helper_finished(2));
+    }
+    #[test]
+    fn simultaneous_displays_retain_independent_original_desktop_proofs() {
+        let mut a = start();
+        let mut b = start();
+        for (p, id, pin) in [
+            (&mut a, "desktop-a", "pin-a"),
+            (&mut b, "desktop-b", "pin-b"),
+        ] {
+            assert_eq!(p.prepare(false, true, true, true), 0);
+            p.reuse = id.encode_utf16().collect();
+            p.reuse_pin = pin.encode_utf16().collect();
+            p.reuse_type = "wayland".encode_utf16().collect();
+            let attempt = p.attempt;
+            assert!(fllm_display_prepared(p, attempt, true));
+        }
+        b.helper_finished(1);
+        assert_eq!(a.reuse_pin, "pin-a".encode_utf16().collect::<Vec<_>>());
+        assert!(!fllm_display_activated(&mut a, 1));
+        fllm_display_authenticated(&mut a, false);
+        assert_eq!(fllm_display_authenticated(&mut a, true), 0);
+        assert!(!fllm_display_activated(&mut a, 1));
     }
     #[test]
     fn validation_and_delayed_cleanup_cannot_consume_replacement_attempt() {

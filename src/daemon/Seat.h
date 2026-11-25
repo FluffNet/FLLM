@@ -33,14 +33,15 @@ class Seat : public QObject
     Q_DISABLE_COPY(Seat)
 public:
     explicit Seat(const QString &name, QObject *parent = 0);
+    ~Seat() override;
 
     const QString &name() const;
     Display *createDisplay();
     bool canTTY();
     bool tryLockFirstLogin();
     VirtualTerminal::Terminal availableVt() const;
-    QString reusableSessionId(const QString &user, const QString &type, QString *error);
-    QString revalidateReuse(const QString &user);
+    QString reusableSessionId(const QString &user, const QString &type, QString *error, QString *pin) const;
+    QString revalidateReuse(const QString &user, const QString &type, const QString &pin) const;
     QString activateSession(const QString &sessionId) const;
     std::optional<int> vtForSession(const QString &sessionId) const;
 
@@ -52,8 +53,6 @@ private:
     void setupAutoLogin(Display *display);
 
     QString m_name;
-    QString m_reusePin;
-    QString m_reuseType;
 
     bool m_firstLoginLock = false;
 

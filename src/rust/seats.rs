@@ -20,6 +20,7 @@ pub struct Seats {
     observed: BTreeSet<Vec<u16>>,
     system: BTreeMap<Vec<u16>, Row>,
     active: BTreeMap<Vec<u16>, u64>,
+    retiring: BTreeMap<Vec<u16>, u64>,
 }
 impl Seats {
     fn token(&mut self) -> u64 {
@@ -117,7 +118,7 @@ impl Seats {
         if self.stopped {
             return 0;
         }
-        if self.active.contains_key(&name) {
+        if self.active.contains_key(&name) || self.retiring.contains_key(&name) {
             return 0;
         }
         let token = self.token();
@@ -149,6 +150,7 @@ pub extern "C" fn fllm_seats_shutdown(p: &mut Seats) {
     p.observed.clear();
     p.system.clear();
     p.active.clear();
+    p.retiring.clear();
 }
 #[no_mangle]
 pub extern "C" fn fllm_seats_snapshot_end(p: &mut Seats) {
@@ -191,8 +193,22 @@ pub unsafe extern "C" fn fllm_seats_matches(p: &Seats, name: Text, token: u64) -
     token != 0 && p.active.get(&name.copy()) == Some(&token)
 }
 #[no_mangle]
-pub unsafe extern "C" fn fllm_seats_end(p: &mut Seats, name: Text) -> bool {
-    p.active.remove(&name.copy()).is_some()
+pub unsafe extern "C" fn fllm_seats_end(p: &mut Seats, name: Text) -> u64 {
+    let name = name.copy();
+    let Some(token) = p.active.remove(&name) else {
+        return 0;
+    };
+    p.retiring.insert(name, token);
+    token
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_drained(p: &mut Seats, name: Text, token: u64) -> bool {
+    let name = name.copy();
+    if token == 0 || p.retiring.get(&name) != Some(&token) {
+        return false;
+    }
+    p.retiring.remove(&name);
+    !p.stopped && p.system.get(&name).is_some_and(|row| row.graphical)
 }
 #[cfg(test)]
 mod tests {
@@ -246,12 +262,45 @@ mod tests {
         let first = s.begin(name.clone());
         assert_ne!(first, 0);
         assert_eq!(s.begin(name.clone()), 0);
-        s.active.remove(&name);
+        let retired = unsafe { fllm_seats_end(&mut s, Text::view(&name)) };
+        assert_eq!(retired, first);
+        assert_eq!(s.begin(name.clone()), 0);
+        assert!(!unsafe { fllm_seats_drained(&mut s, Text::view(&name), first + 1) });
+        assert_eq!(s.begin(name.clone()), 0);
+        assert!(!unsafe { fllm_seats_drained(&mut s, Text::view(&name), first) });
         let second = s.begin(name.clone());
         assert_ne!(first, second);
         assert_eq!(s.active[&name], second);
         s.next = u64::MAX;
         assert_eq!(s.begin(text("seat1")), 0);
+    }
+    #[test]
+    fn replacement_waits_for_complete_original_teardown_and_latest_graphical_state() {
+        let mut s = Seats::default();
+        let name = text("seat0");
+        let view = Text::view(&name);
+        let generation = s.add(name.clone(), text("/original"), false);
+        s.update(&name, generation, 0, true);
+        let old = s.begin(name.clone());
+        assert_eq!(unsafe { fllm_seats_end(&mut s, view) }, old);
+        let next = s.add(name.clone(), text("/replacement"), false);
+        assert_eq!(s.update(&name, next, 0, true), 2);
+        assert_eq!(s.begin(name.clone()), 0);
+        assert_eq!(unsafe { fllm_seats_end(&mut s, view) }, 0);
+        assert!(unsafe { fllm_seats_drained(&mut s, view, old) });
+        let active = s.begin(name.clone());
+        assert_ne!(active, 0);
+        assert!(!unsafe { fllm_seats_drained(&mut s, view, old) });
+        assert_eq!(unsafe { fllm_seats_end(&mut s, view) }, active);
+        s.update(&name, next, 0, false);
+        assert!(!unsafe { fllm_seats_drained(&mut s, view, active) });
+        assert!(s.retiring.is_empty());
+        let last = s.begin(name.clone());
+        unsafe {
+            fllm_seats_end(&mut s, view);
+        }
+        fllm_seats_shutdown(&mut s);
+        assert!(!unsafe { fllm_seats_drained(&mut s, view, last) });
     }
     #[test]
     fn shutdown_and_completed_snapshot_do_not_retain_churn_or_revive() {

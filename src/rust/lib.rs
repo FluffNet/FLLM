@@ -51,6 +51,7 @@ mod physical_keyboard;
 mod policy;
 mod preferences;
 mod sessions;
+mod session_definition;
 mod seats;
 mod text_trigger;
 #[repr(C)]

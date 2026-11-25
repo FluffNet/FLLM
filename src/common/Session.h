@@ -17,8 +17,10 @@
 #ifndef PLASMALOGIN_SESSION_H
 #define PLASMALOGIN_SESSION_H
 
-#include <KSharedConfig>
+#include "core.h"
+#include <memory>
 #include <QString>
+#include <QDataStream>
 
 namespace PLASMALOGIN
 {
@@ -46,15 +48,14 @@ public:
     QString desktopNames() const;
 
 private:
-    Session(Type type, KSharedConfigPtr desktopFile);
-    Type m_type = WaylandSession;
-    KSharedConfig::Ptr m_desktopFile;
-    QString m_name;
+    explicit Session(Type type,const QString &name);
+    QString text(size_t field) const { return m_state ? qtText(fllm_session_definition_text(m_state.get(),field)) : QString(); }
+    std::shared_ptr<FllmSessionDefinition> m_state;
 };
 
 inline QDataStream &operator>>(QDataStream &stream, Session &session)
 {
-    quint32 type;
+    quint32 type = ~quint32(0);
     QString fileName;
     stream >> type >> fileName;
     session = Session::create(static_cast<Session::Type>(type), fileName);

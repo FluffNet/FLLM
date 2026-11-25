@@ -75,6 +75,14 @@ Seat::Seat(const QString &name, QObject *parent)
     }
 }
 
+Seat::~Seat()
+{
+    // Pending bus callbacks cannot recreate a display while this seat retires.
+    for(auto child:children())child->disconnect(this);
+    m_displays.clear();
+    while(!children().isEmpty())delete children().first();
+}
+
 const QString &Seat::name() const
 {
     return m_name;
@@ -117,28 +125,29 @@ VirtualTerminal::Terminal Seat::availableVt() const
     return VirtualTerminal::setUpNewVt();
 }
 
-QString Seat::reusableSessionId(const QString &user, const QString &type, QString *error)
+QString Seat::reusableSessionId(const QString &user, const QString &type, QString *error, QString *pin) const
 {
-    m_reusePin.clear();
-    m_reuseType = type;
+    pin->clear();
     const Identity account(user);
     if (!account) { *error = QStringLiteral("Cannot resolve the login account."); return {}; }
     const auto uid = account.uid();
+    const auto originalSeat=m_name;
     const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
-        user, uid, m_name, type);
+        user, uid, originalSeat, type);
     *error = inventory.error;
-    m_reusePin = inventory.pin;
+    *pin = inventory.pin;
     return inventory.id;
 }
 
-QString Seat::revalidateReuse(const QString &user)
+QString Seat::revalidateReuse(const QString &user, const QString &type, const QString &pin) const
 {
     const Identity account(user);
     if (!account) return QStringLiteral("Cannot resolve the login account.");
+    const auto originalSeat=m_name;
     const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
-        user, account.uid(), m_name, m_reuseType, m_reusePin);
+        user, account.uid(), originalSeat, type, pin);
     if (!inventory.error.isEmpty()) return inventory.error;
-    if (inventory.id.isEmpty() || !fllm_reuse_same(m_reusePin.toUtf8().constData(), inventory.pin.toUtf8().constData()))
+    if (inventory.id.isEmpty() || !fllm_reuse_same(pin.toUtf8().constData(), inventory.pin.toUtf8().constData()))
         return QStringLiteral("The selected desktop ended or changed during authentication. Please try again.");
     return {};
 }

@@ -5,6 +5,7 @@
 #include <QtTest>
 #include <QTemporaryDir>
 #include <KConfigGroup>
+#include <KSharedConfig>
 #include "Display.h"
 #include "Seat.h"
 #include "Greeter.h"
@@ -16,13 +17,15 @@ static int starts=0,stops=0,lookups=0;
 static std::function<void()> duringLookup;
 namespace PLASMALOGIN {
 Seat::Seat(const QString &name,QObject *parent):QObject(parent),m_name(name){}
+Seat::~Seat()=default;
 const QString &Seat::name() const{return m_name;}
 bool Seat::canTTY(){return false;}
 VirtualTerminal::Terminal Seat::availableVt() const{qFatal("fixture cannot allocate a VT");}
-QString Seat::reusableSessionId(const QString &,const QString &,QString *error){
+QString Seat::reusableSessionId(const QString &,const QString &,QString *error,QString *pin) const{
+    pin->clear();
     ++lookups; if(duringLookup)duringLookup(); *error=QStringLiteral("fixture unavailable inventory");return {};
 }
-QString Seat::revalidateReuse(const QString &){qFatal("fixture cannot authorize reuse");}
+QString Seat::revalidateReuse(const QString &,const QString &,const QString &) const{qFatal("fixture cannot authorize reuse");}
 QString Seat::activateSession(const QString &) const{qFatal("fixture cannot activate");}
 void Seat::displayStopped(){qFatal("fixture cannot restart a display");}
 Greeter::Greeter(Display *display):QObject(display),m_display(display){}
@@ -55,6 +58,14 @@ class DisplayLifetimeTest:public QObject {
 private slots:
     void initTestCase(){QVERIFY(directory.isValid());qputenv("XDG_DATA_HOME",directory.path().toUtf8());QVERIFY(QDir().mkpath(directory.filePath(QStringLiteral("wayland-sessions"))));}
     void init(){starts=stops=lookups=0;duringLookup={};}
+    void originalDefinitionSurvivesConfigReplacementAndCopy(){
+        const auto original=session();QVERIFY(original.isValid());auto copy=original;
+        auto config=KSharedConfig::openConfig(directory.filePath(QStringLiteral("wayland-sessions/fixture.desktop")),KConfig::SimpleConfig);
+        config->group(QStringLiteral("Desktop Entry")).writeEntry("Exec",QStringLiteral("replacement"));config->sync();
+        const auto replacement=Session::create(Session::WaylandSession,QStringLiteral("fixture"));
+        QCOMPARE(copy.exec(),QStringLiteral("never-executed"));QCOMPARE(original.exec(),copy.exec());QCOMPARE(replacement.exec(),QStringLiteral("replacement"));
+        QCOMPARE(copy.xdgSessionType(),QStringLiteral("wayland"));auto moved=std::move(copy);QVERIFY(!copy.isValid());QVERIFY(copy.exec().isEmpty());QVERIFY(moved.isValid());QVERIFY(!Session::create(Session::Type(99),QStringLiteral("fixture")).isValid());
+    }
     void stoppedQueueCannotStartGreeter(){
         Seat seat(QStringLiteral("fixture-seat"));LoginDisplay display(&seat);
         QSignalSpy stopped(&display,&LoginDisplay::stopped);

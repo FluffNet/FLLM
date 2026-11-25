@@ -272,9 +272,10 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
     const auto attempt=fllm_display_value(m_state.get(),2);
     setStateText(0,password);
     QPointer<Display> original(this);
-    QString reuseError;
-    const auto reuse=seat()->reusableSessionId(user,session.xdgSessionType(),&reuseError);
+    QString reuseError,reusePin;
+    const auto reuse=seat()->reusableSessionId(user,session.xdgSessionType(),&reuseError,&reusePin);
     if (!original || !fllm_display_current(m_state.get(),attempt)) return false;
+    if (!reuse.isEmpty() && reusePin.isEmpty()) reuseError=QStringLiteral("Could not verify the existing session properties.");
     if (!reuseError.isEmpty()) {
         fllm_display_prepared(m_state.get(),attempt,false);
         LoginFailure::call(2,seat()->name(),reuseError);
@@ -283,6 +284,8 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
         return false;
     }
     setStateText(2,reuse);
+    setStateText(4,reusePin);
+    setStateText(5,session.xdgSessionType());
     setStateText(1,filename);
 
     m_sessionTerminalId = {m_terminalId.tty(), m_terminalId.ttyFd().duplicate()};
@@ -338,7 +341,7 @@ void Display::slotAuthenticationFinished(const QString &user, bool success)
         qDebug() << "Authentication for user " << user << " successful";
 
         if (!stateText(2).isEmpty()) {
-            auto failure = seat()->revalidateReuse(user);
+            auto failure = seat()->revalidateReuse(user,stateText(5),stateText(4));
             if (!original || !fllm_display_current(m_state.get(),attempt)) return;
             if (failure.isEmpty()) failure = seat()->activateSession(stateText(2));
             if (!original || !fllm_display_current(m_state.get(),attempt)) return;
