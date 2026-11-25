@@ -379,6 +379,8 @@ Item {
     BreezeControls.Dialog {
         id: failureDialog
         objectName: "loginFailureDialog"
+        Component.onCompleted: greeterEventFilter.ownDialogButtonVisuals(
+            standardButton(QQC2.Dialog.Close)?.contentItem ?? null)
         property string incident: ""
         readonly property bool showsMemory: incident.length > 0 && failurePresentation.rawDetails.length === 0
         readonly property var fields: incident.split("/")

@@ -9,6 +9,7 @@
 #include <kscreendpms/dpms.h>
 
 #include <QKeyEvent>
+#include <QQuickItem>
 #include <QGuiApplication>
 #include <QtWaylandClient/private/qwaylandwindow_p.h>
 #include <QtWaylandClient/private/qwaylanddisplay_p.h>
@@ -63,6 +64,21 @@ void GreeterEventFilter::centerPointer()
                            wl_fixed_from_int(m_window->width() / 2),
                            wl_fixed_from_int(m_window->height() / 2), pointer->mEnterSerial);
     }
+}
+
+void GreeterEventFilter::ownDialogButtonVisuals(QQuickItem *content)
+{
+    if (!content) return;
+
+    // Breeze's standard button can create its icon and label after completion.
+    // They are children of this layout visually, but need a QObject owner too.
+    const auto adopt = [content] {
+        for (auto *item : content->childItems()) {
+            if (!item->parent()) item->setParent(content);
+        }
+    };
+    connect(content, &QQuickItem::childrenChanged, content, adopt);
+    adopt();
 }
 
 QString GreeterEventFilter::memoryIncident() const

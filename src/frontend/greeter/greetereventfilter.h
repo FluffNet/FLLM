@@ -6,6 +6,7 @@
  */
 
 #include <QQuickWindow>
+#include <QQuickItem>
 
 namespace KScreen { class Dpms; }
 
@@ -23,6 +24,7 @@ public:
 
     Q_INVOKABLE void turnOffScreens();
     Q_INVOKABLE void centerPointer();
+    Q_INVOKABLE void ownDialogButtonVisuals(QQuickItem *content);
     Q_INVOKABLE QString memoryIncident() const;
     Q_INVOKABLE void dismissMemoryIncident(const QString &token);
 

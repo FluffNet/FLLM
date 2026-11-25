@@ -6,6 +6,54 @@ restart a service or affect authentication. Rust implements collection, numeric
 parsing, rate limits and formatting; the Qt bridge only observes object lifetime
 and supplies output events.
 
+## Per-service memory budget and recovery
+
+Each renderer has its own cgroup with memory accounting enabled. At 1,843 MiB
+the kernel starts reclaim and throttling. At 2 GiB it enforces the hard memory
+limit. The swap allowance is zero. The separate login memory watcher checks
+`memory.current`, `memory.high` and the local high-event counter every two
+seconds. It records at most one warning per component invocation. A short
+crossing can leave a high event even when the next sample is below the threshold.
+
+Systemd supplies the termination result to a new stop-hook process. An
+`oom-kill` records an incident even if no threshold warning was sampled.
+This result alone cannot distinguish a local limit from an ancestor or global
+OOM. The service manager records the restart and its outcome. Direct restart
+keeps dependencies active during retry. The delay is five seconds and the
+start limit permits three starts per ten minutes. If the retry budget runs out,
+the component remains failed; a failed critical greeter can stop the login
+target. Recovery does not switch VTs or restart an authenticated desktop.
+
+The protected greeter presents incidents in its existing login error dialog.
+Authentication errors take priority. A Close acknowledgement covers the
+displayed component, incident stage and invocation. The journal retains the
+reason and a fixed set of records in the login account's runtime directory
+retains the latest warning and OOM for each component while outputs are absent.
+Pending UI state lasts for the lifetime of that runtime directory. An OOM
+restart of the wallpaper uses a solid surface without loading the plugin or
+blur effect. A greeter recovering from OOM uses software rendering and an
+opaque background with its regular authentication UI. These fallbacks persist
+for the lifetime of the affected login account's runtime directory.
+
+Shared pages charged to a renderer count toward its limit. Pages charged to
+KWin or another cgroup, and driver allocations outside memory-controller
+accounting, require separate observations. Do not add process RSS, shared
+object sizes and cgroup charge together. Monitor the slope of the settled
+charge well below the warning threshold.
+
+## Greeter ownership finding
+
+On the development VM, Breeze's standard Close button created an icon and a
+text item in `IconLabelContent.qml`. The items had a visual parent while
+the view was live. After output retirement both lost their visual parent and
+survived without a QObject owner. Their theme objects and animation behaviors
+also survived. The fix gives unowned children of this button's content layout
+a QObject parent when they appear. It uses the same standard button, dialog
+and KDE style. The two-view regression directly watches those children across
+window destruction. Four of four survived before the fix and zero survived
+afterward. This identifies a per-output leak on the VM; the allocation chain
+behind the Intel machine's multi-GiB shared-memory peak remains unresolved.
+
 ## Routine records
 
 Each process assigns opaque increasing output-instance IDs. `created`,

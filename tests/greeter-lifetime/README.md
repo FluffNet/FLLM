@@ -11,7 +11,7 @@ output while activation is queued, and verifies that the new selection stays
 active. It then queues activation in the real Main.qml and destroys those actual
 views in the same event-loop turn. It exits 1 for a delayed QML exception, 2 for
 fewer than two views, 3 for failed live activation, 4 for failed selection transfer,
-5 for an unexpectedly missing view, or 0 after successful teardown.
+5 for an unexpectedly missing view, 6 if the existing Close button has no visual children to observe, 7 if any button visual survives the view, or 0 after successful teardown.
 An outer timeout is required for startup failures. The module refuses to act
 unless the process is named plasma-login-greeter and has --test selected.
 

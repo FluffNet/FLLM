@@ -10,6 +10,7 @@
 #include <QPointer>
 #include <cstdio>
 #include <atomic>
+#include <algorithm>
 
 static std::atomic<bool> delayedError = false;
 static bool active(QQuickView *view)
@@ -58,17 +59,28 @@ static void start()
                     return;
                 }
                 int removed = 0;
+                QList<QPointer<QQuickItem>> buttonVisuals;
                 for (const auto &view : views) {
                     if (!view || !view->rootObject()) { qInstallMessageHandler(previous); app->exit(5); return; }
+                    auto *root = view->rootObject();
+                    QQmlExpression buttonContent(qmlContext(root), root,
+                        QStringLiteral("failureDialog.standardButton(QQC2.Dialog.Close).contentItem"));
+                    auto *content = qobject_cast<QQuickItem *>(buttonContent.evaluate().value<QObject *>());
+                    if (!content || content->childItems().isEmpty()) {
+                        qInstallMessageHandler(previous); app->exit(6); return;
+                    }
+                    for (auto *item : content->childItems()) buttonVisuals.append(item);
                     view->rootObject()->setProperty("loginDisplay", false);
                     view->rootObject()->setProperty("loginDisplay", true);
                     delete view;
                     ++removed;
                 }
-                QTimer::singleShot(100, app, [previous, removed] {
+                QTimer::singleShot(100, app, [previous, removed, buttonVisuals] {
+                    const auto retained = std::count_if(buttonVisuals.cbegin(), buttonVisuals.cend(), [](const auto &item) { return !item.isNull(); });
+                    fprintf(stderr, "Close button visuals: observed=%lld retained=%lld\n", static_cast<long long>(buttonVisuals.size()), static_cast<long long>(retained));
                     fprintf(stderr, "greeter activation/selection/teardown: views=%d delayed_error=%d\n", removed, int(delayedError.load()));
                     qInstallMessageHandler(previous);
-                    QCoreApplication::exit(delayedError.load() ? 1 : 0);
+                    QCoreApplication::exit(retained ? 7 : (delayedError.load() ? 1 : 0));
                 });
             });
         });
