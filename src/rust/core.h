@@ -226,6 +226,9 @@ void fllm_keyboard_controller_connected(FllmKeyboardController *,bool);
 bool fllm_keyboard_controller_select(FllmKeyboardController *,FllmText);
 bool fllm_keyboard_controller_accept(const FllmKeyboardController *,uint32_t);
 bool fllm_keyboard_controller_queue(FllmKeyboardController *,uint32_t);
+bool fllm_keyboard_controller_preparing(const FllmKeyboardController *,uint32_t);
+void fllm_keyboard_controller_cancel_preparation(FllmKeyboardController *,uint32_t);
+int32_t fllm_keyboard_controller_shortcut(const FllmKeyboardController *,int32_t);
 bool fllm_keyboard_controller_begin(FllmKeyboardController *);
 void fllm_keyboard_controller_applied(FllmKeyboardController *,uint32_t);
 bool fllm_keyboard_controller_confirm(FllmKeyboardController *);
@@ -481,4 +484,24 @@ uint64_t fllm_seat_policy_wait(FllmSeatPolicy *,FllmText);
 void fllm_seat_policy_removed(FllmSeatPolicy *,uint64_t,FllmText);
 void fllm_seat_policy_probe(FllmSeatPolicy *,uint64_t,bool);
 bool fllm_seat_policy_resume(FllmSeatPolicy *,uint64_t,int32_t,bool);
+}
+
+struct FllmKeyboardRuntime;
+extern "C" {
+FllmKeyboardRuntime *fllm_keyboard_runtime_new(FllmText,FllmText,FllmText,FllmText);
+void fllm_keyboard_runtime_free(FllmKeyboardRuntime *);
+FllmBytes fllm_keyboard_runtime_bytes(const FllmKeyboardRuntime *);
+FllmText fllm_keyboard_runtime_options(const FllmKeyboardRuntime *);
+}
+
+struct FllmOverlayActionInput {
+    uint32_t action; FllmText commit,pending; uint32_t scan;
+    int32_t duration,deletion; bool input_available;
+};
+struct FllmOverlayActionPlan;
+extern "C" {
+FllmOverlayActionPlan *fllm_overlay_action(FllmOverlay *,const FllmOverlayActionInput *);
+void fllm_overlay_action_free(FllmOverlayActionPlan *);
+FllmText fllm_overlay_action_text(const FllmOverlayActionPlan *);
+int32_t fllm_overlay_action_value(const FllmOverlayActionPlan *,uint32_t);
 }

@@ -58,7 +58,7 @@ private:
     QJsonObject systemDefaults();
     bool validate(QJsonObject &profile, QVariantList &layouts);
     void installShortcuts(const QJsonObject &actions);
-    PLASMALOGIN::GreeterProxy *m_proxy;
+    QPointer<PLASMALOGIN::GreeterProxy> m_proxy;
     QStringList m_languages;
     QJsonObject m_profile, m_appliedProfile;
     QVariantList m_layouts, m_displaySetups;

@@ -649,3 +649,20 @@ state/allocation-policy fixtures. An omitted private Wayland-data build prefix
 and a Rust callback type error were corrected before the successful build.
 The original reuse policy, translated QML, package service settings and wallet
 behavior remain unchanged. No installed service was changed.
+
+### Original keyboard profile and overlay actions
+
+An actual Qt callback test reproduced an old locale reply marking a replacement
+user selection resolved. Rust now pins preparation to the original selection;
+Qt guards reentrant destruction and rechecks that selection after notifications,
+blocking locale reads and configuration IO. A replacement remains pending and
+cannot receive old language/date readiness. Shortcut selection, the exact local
+KWin layout payload and overlay action plans are now Rust-owned. Qt retains
+atomic QSaveFile replacement, native notifications, timers and protocol effects.
+Existing defaults, candidate order, original base commit and UTF-8 replacement
+semantics remain covered.
+
+All eight standalone keyboard suites and all 31 full-build suites pass on dev-vm.
+The full run includes 135 active Rust core tests and the actual private-Wayland
+repeat/Alt-hold/compose tests. These are isolated observations, not physical
+keyboard/touchscreen acceptance or proof that all greeter growth is fixed.

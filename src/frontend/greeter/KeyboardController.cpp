@@ -76,10 +76,14 @@ void KeyboardController::selectUser(const QString &user)
     qDeleteAll(m_shortcuts);
     m_shortcuts.clear();
     m_elapsed.restart();
+    m_timeout.stop();
+    const QPointer<KeyboardController> self(this);
+    const auto serial=state(0);
     emit changed();
-    if (state(6)) {
-        m_proxy->requestKeyboardConfig(state(0), user);
-        if (!state(9)) m_timeout.start();
+    if(!self||!fllm_keyboard_controller_accept(m_state.get(),serial))return;
+    if (state(6) && m_proxy) {
+        m_proxy->requestKeyboardConfig(serial, user);
+        if(self&&fllm_keyboard_controller_accept(m_state.get(),serial)&&!state(9))m_timeout.start();
     } else if (!m_proxy) {
         receive(state(0), "{}");
     } else {
@@ -94,10 +98,14 @@ void KeyboardController::receive(quint32 serial, const QString &json)
     m_displaySetups = m_profile.take("DisplaySetups").toArray().toVariantList();
     m_languages.clear();
     for (const auto &language : m_profile.take("Languages").toArray()) m_languages.append(language.toString());
-    emit languageRequested(m_languages);
-    fllm_keyboard_controller_set_text(m_state.get(),2,rustText(m_profile.take("DateLocale").toString()));
+    const auto languages=m_languages;
+    const auto dateLocale=m_profile.take("DateLocale").toString();
+    const QPointer<KeyboardController> self(this);
+    emit languageRequested(languages);
+    if(!self||!fllm_keyboard_controller_accept(m_state.get(),serial))return;
+    fllm_keyboard_controller_set_text(m_state.get(),2,rustText(dateLocale));
     emit changed();
-    if (!fllm_keyboard_controller_queue(m_state.get(),serial)) return;
+    if (!self||!fllm_keyboard_controller_queue(m_state.get(),serial)) return;
     applyNext();
 }
 
@@ -140,32 +148,43 @@ bool KeyboardController::validate(QJsonObject &profile, QVariantList &layouts)
 void KeyboardController::applyNext()
 {
     if (!fllm_keyboard_controller_begin(m_state.get())) return;
+    const QPointer<KeyboardController> self(this);
+    const auto serial=state(1);
+    const auto current=[self,serial] {
+        if(!self)return false;
+        if(fllm_keyboard_controller_preparing(self->m_state.get(),serial))return true;
+        fllm_keyboard_controller_cancel_preparation(self->m_state.get(),serial);
+        self->applyNext();
+        return false;
+    };
     auto profile = m_profile;
+    QVariantList layouts;
     if (profile.isEmpty()) profile = systemDefaults();
+    if(!current())return;
     // Match KDE's ResetOldOptions semantics without inheriting the previous user.
     if (!profile["ResetOldOptions"].toBool()) profile["Options"] = systemDefaults()["Options"];
-    if (!validate(profile, m_layouts)) {
+    if(!current())return;
+    if (!validate(profile, layouts)) {
         profile = systemDefaults();
-        if (!validate(profile, m_layouts)) { fail(i18n("System keyboard configuration is unavailable.")); return; }
+        if(!current())return;
+        if (!validate(profile, layouts)) { fail(i18n("System keyboard configuration is unavailable.")); return; }
     }
-    // Fluff's two standard switching gestures supplement the user's shortcuts
-    // only in this greeter session. Never persist them to the user's settings.
-    auto options = profile["Options"].toString().split(',', Qt::SkipEmptyParts);
-    for (const auto &option : {QStringLiteral("grp:alt_shift_toggle"), QStringLiteral("grp:win_space_toggle")}) {
-        if (!options.contains(option)) options.append(option);
-    }
-    profile["Options"] = options.join(',');
+    std::unique_ptr<FllmKeyboardRuntime,decltype(&fllm_keyboard_runtime_free)> runtimeProfile(
+        fllm_keyboard_runtime_new(rustText(profile["LayoutList"].toString()),rustText(profile["VariantList"].toString()),
+            rustText(profile["Model"].toString()),rustText(profile["Options"].toString())),fllm_keyboard_runtime_free);
+    if(!runtimeProfile) { fail(i18n("System keyboard configuration is unavailable."));return; }
+    profile["Options"]=qtText(fllm_keyboard_runtime_options(runtimeProfile.get()));
     const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+    if(!current())return;
     if (runtime.isEmpty() || !QDir().mkpath(runtime + "/fllm-kwin")) { fail(i18n("Could not prepare keyboard configuration.")); return; }
     QSaveFile file(runtime + "/fllm-kwin/kxkbrc");
     if (!file.open(QIODevice::WriteOnly)) { fail(i18n("Could not write temporary keyboard configuration.")); return; }
-    QByteArray data("[Layout]\nUse=true\nResetOldOptions=true\nSwitchMode=Global\n");
-    QList<QByteArray> keys{"Use", "ResetOldOptions", "SwitchMode"};
-    for (const char *key : {"LayoutList", "VariantList", "Model", "Options"}) {
-        keys.append(key);
-        data += QByteArray(key) + '=' + profile[key].toString().toUtf8() + '\n';
-    }
-    if (file.write(data) != data.size() || !file.commit()) { fail(i18n("Could not save temporary keyboard configuration.")); return; }
+    const auto data=fllm_keyboard_runtime_bytes(runtimeProfile.get());
+    if(!current())return;
+    if (file.write(reinterpret_cast<const char *>(data.data),qsizetype(data.len)) != qsizetype(data.len) || !file.commit()) { fail(i18n("Could not save temporary keyboard configuration.")); return; }
+    if(!current())return;
+    const QList<QByteArray> keys{"Use","ResetOldOptions","SwitchMode","LayoutList","VariantList","Model","Options"};
+    m_layouts=layouts;
     m_appliedProfile = profile;
     QJsonArray names;
     for (const auto &layout : m_layouts) names.append(layout.toMap().value("name").toString());
@@ -193,12 +212,14 @@ void KeyboardController::layoutListChanged()
         if (!result) return;
         m_timeout.stop();
         if (result == 2) { fail(i18n("KWin could not select the default keyboard layout.")); return; }
+        const QPointer<KeyboardController> self(this);
         if (result == 3) {
             qInfo() << "FLLM keyboard selection applied in" << m_elapsed.elapsed() << "ms";
             emit changed();
         }
+        if(!self)return;
         applyNext();
-        if (!ready() && !state(9)) m_timeout.start();
+        if (self && !ready() && !state(9)) m_timeout.start();
     });
 }
 
@@ -228,12 +249,19 @@ void KeyboardController::switchLayout(int index)
 void KeyboardController::fail(const QString &reason)
 {
     m_timeout.stop();
-    // Resolve language and direction too when the initial lookup fails.
+    const QPointer<KeyboardController> self(this);
+    const auto serial=state(0);
+    // Resolve language and direction too when the original initial lookup fails.
     if (fllm_keyboard_controller_fail(m_state.get(),rustText(reason))) emit languageRequested({});
+    if(!self||!fllm_keyboard_controller_accept(m_state.get(),serial))return;
     qWarning() << reason;
     emit changed();
+    if(!self||!fllm_keyboard_controller_accept(m_state.get(),serial))return;
     if (fllm_keyboard_controller_fallback(m_state.get())) {
-        m_profile = systemDefaults();
+        const auto fallback=state(0);
+        auto profile=systemDefaults();
+        if(!self||!fllm_keyboard_controller_accept(m_state.get(),fallback))return;
+        m_profile=profile;
         qInfo() << "FLLM retrying with system keyboard defaults";
     }
     applyNext();
@@ -257,8 +285,8 @@ void KeyboardController::installShortcuts(const QJsonObject &actions)
             shortcut->setContext(Qt::ApplicationShortcut);
             shortcut->setAutoRepeat(false);
             connect(shortcut, &QShortcut::activated, this, [this, target] {
-                if (!ready() || m_layouts.isEmpty()) return;
-                switchLayout(target == -1 ? (activeIndex() + 1) % m_layouts.size() : target == -2 ? int(state(4)) : target);
+                const auto selected=fllm_keyboard_controller_shortcut(m_state.get(),target);
+                if(selected>=0)switchLayout(selected);
             });
             m_shortcuts.append(shortcut);
         }

@@ -9,6 +9,8 @@ pub struct Controller {
     serial: u32,
     pending_serial: u32,
     applying_serial: u32,
+    preparing_serial: u32,
+    preparing: bool,
     active: u32,
     last: u32,
     count: u32,
@@ -88,6 +90,7 @@ fn advance(p: &mut Controller) -> bool {
         p.ready = false;
         p.pending = false;
         p.applying = false;
+        p.preparing = false;
         p.confirming = false;
         return false;
     };
@@ -121,18 +124,51 @@ pub extern "C" fn fllm_keyboard_controller_queue(p: &mut Controller, serial: u32
 }
 #[no_mangle]
 pub extern "C" fn fllm_keyboard_controller_begin(p: &mut Controller) -> bool {
-    if p.retired || p.applying || !p.pending {
+    if p.retired || p.applying || p.preparing || !p.pending {
         return false;
     }
     p.pending = false;
+    p.preparing = true;
+    p.preparing_serial = p.pending_serial;
     true
 }
 #[no_mangle]
 pub extern "C" fn fllm_keyboard_controller_applied(p: &mut Controller, count: u32) {
+    if !p.preparing || p.preparing_serial != p.serial || p.retired {
+        return;
+    }
+    p.preparing = false;
     p.count = count;
     p.applying = true;
     p.confirming = false;
-    p.applying_serial = p.pending_serial;
+    p.applying_serial = p.preparing_serial;
+}
+#[no_mangle]
+pub extern "C" fn fllm_keyboard_controller_preparing(p: &Controller, serial: u32) -> bool {
+    !p.retired && p.preparing && p.preparing_serial == serial && serial == p.serial
+}
+#[no_mangle]
+pub extern "C" fn fllm_keyboard_controller_cancel_preparation(p: &mut Controller, serial: u32) {
+    if p.preparing && p.preparing_serial == serial {
+        p.preparing = false;
+    }
+}
+#[no_mangle]
+pub extern "C" fn fllm_keyboard_controller_shortcut(p: &Controller, target: i32) -> i32 {
+    if !p.ready || p.retired || p.count == 0 {
+        return -1;
+    }
+    let selected = match target {
+        -1 => (p.active + 1) % p.count,
+        -2 => p.last,
+        n if n >= 0 => n as u32,
+        _ => return -1,
+    };
+    if selected < p.count {
+        i32::try_from(selected).unwrap_or(-1)
+    } else {
+        -1
+    }
 }
 #[no_mangle]
 pub extern "C" fn fllm_keyboard_controller_confirm(p: &mut Controller) -> bool {
@@ -188,6 +224,7 @@ pub unsafe extern "C" fn fllm_keyboard_controller_fail(p: &mut Controller, reaso
     p.locale = true;
     p.ready = false;
     p.applying = false;
+    p.preparing = false;
     p.confirming = false;
     p.text[1] = reason.copy();
     unresolved
@@ -281,5 +318,38 @@ mod tests {
         assert!(!p.ready);
         assert!(!fllm_keyboard_controller_accept(&p, u32::MAX));
         assert!(!fllm_keyboard_controller_fallback(&mut p));
+    }
+}
+
+#[cfg(test)]
+mod preparation_tests {
+    use super::*;
+    #[test]
+    fn replacement_during_preparation_cannot_publish_old_configuration() {
+        let mut p = Controller::default();
+        unsafe {
+            fllm_keyboard_controller_select(&mut p, Text::view(&[97]));
+        }
+        let old = p.serial;
+        assert!(fllm_keyboard_controller_queue(&mut p, old));
+        assert!(fllm_keyboard_controller_begin(&mut p));
+        assert!(fllm_keyboard_controller_preparing(&p, old));
+        unsafe {
+            fllm_keyboard_controller_select(&mut p, Text::view(&[98]));
+        }
+        let new = p.serial;
+        assert!(fllm_keyboard_controller_queue(&mut p, new));
+        assert!(!fllm_keyboard_controller_preparing(&p, old));
+        assert!(!fllm_keyboard_controller_begin(&mut p));
+        fllm_keyboard_controller_applied(&mut p, 3);
+        assert!(!p.applying);
+        fllm_keyboard_controller_cancel_preparation(&mut p, old);
+        assert!(fllm_keyboard_controller_begin(&mut p));
+        fllm_keyboard_controller_applied(&mut p, 3);
+        assert_eq!(fllm_keyboard_controller_complete(&mut p, old, true), 0);
+        assert_eq!(fllm_keyboard_controller_complete(&mut p, new, true), 3);
+        assert_eq!(fllm_keyboard_controller_shortcut(&p, -1), 1);
+        assert_eq!(fllm_keyboard_controller_shortcut(&p, -2), 0);
+        assert_eq!(fllm_keyboard_controller_shortcut(&p, 3), -1);
     }
 }

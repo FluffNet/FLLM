@@ -257,66 +257,37 @@ void OverlayController::handleTimerExpired()
 
 void OverlayController::executeAction(const OverlayTriggerResult &result, OverlayTrigger *trigger)
 {
-    switch (result.action) {
-    case OverlayAction::OpenOverlay: {
-        const auto candidates = trigger->candidates(pendingText());
-        openOverlay(trigger->triggerId(), pendingText(), candidates);
+    static_assert(int(OverlayAction::None)==0 && int(OverlayAction::OpenOverlay)==1 && int(OverlayAction::CloseOverlay)==2
+        && int(OverlayAction::CommitText)==3 && int(OverlayAction::ReplaceText)==4 && int(OverlayAction::StartTimer)==5);
+    const FllmOverlayActionInput input{uint32_t(result.action),rustText(result.commitText),rustText(result.pendingText),
+        result.pendingNativeScanCode,result.timerDurationMs,result.deleteBeforeCursor,bool(m_inputPlugin)};
+    std::unique_ptr<FllmOverlayActionPlan,decltype(&fllm_overlay_action_free)> plan(fllm_overlay_action(m_state.get(),&input),fllm_overlay_action_free);
+    const auto text=qtText(fllm_overlay_action_text(plan.get()));
+    switch(OverlayAction(fllm_overlay_action_value(plan.get(),0))) {
+    case OverlayAction::OpenOverlay:
+        if(trigger)openOverlay(trigger->triggerId(),text,trigger->candidates(text));
         break;
-    }
-    case OverlayAction::CloseOverlay:
-        cancelOverlay();
-        break;
-    case OverlayAction::CommitText:
-        if (!result.commitText.isEmpty()) {
-            commitText(result.commitText);
-        } else if (!pendingText().isEmpty()) {
-            commitText(pendingText());
-        }
-        break;
-    case OverlayAction::ReplaceText:
-        // For text expansion: delete chars before cursor, then commit.
-        // Both operations are sent back-to-back; delete_surrounding_text is
-        // deferred by the compositor until the following commit_string, so
-        // they are applied atomically. No counter increment is needed —
-        // resetState() is called immediately below before the compositor's
-        // surrounding_text echo can arrive, so the echo is harmless.
-        if (m_inputPlugin && result.deleteBeforeCursor > 0) {
-            m_inputPlugin->deleteSurroundingText(-result.deleteBeforeCursor, result.deleteBeforeCursor);
-        }
-        if (!result.commitText.isEmpty() && m_inputPlugin) {
-            m_inputPlugin->commit(result.commitText);
-        }
+    case OverlayAction::CloseOverlay:cancelOverlay();break;
+    case OverlayAction::CommitText:commitText(text);break;
+    case OverlayAction::ReplaceText: {
+        const auto bytes=fllm_overlay_action_value(plan.get(),2);
+        if(m_inputPlugin && bytes)m_inputPlugin->deleteSurroundingText(-bytes,bytes);
+        if(m_inputPlugin && !text.isEmpty())m_inputPlugin->commit(text);
         resetState();
         break;
+    }
     case OverlayAction::StartTimer:
-        if (fllm_overlay_start(m_state.get(), rustText(result.pendingText), result.pendingNativeScanCode)) m_holdTimer.stop();
-        m_pendingTrigger = trigger;
-        if (result.timerDurationMs > 0) {
-            // qCDebug(PlasmaKeyboard) << "Starting timer for" << pendingText() << "duration" << result.timerDurationMs << "ms";
-            m_holdTimer.start(result.timerDurationMs);
-        }
-
-        // Commit the base character immediately without forwarding the Alt shortcut.
-        //
-        // The client will respond by inserting text and sending surrounding_text
-        // back through the text-input protocol.
-        //
-        // Increment the echo counter and start the settle timer to prevent this
-        // echo from being misidentified as an external cursor move (which would cancel the overlay).
-        if (m_inputPlugin && !pendingText().isEmpty()) {
-            // qCDebug(PlasmaKeyboard) << "Forwarding key press for" << pendingText();
-            // The primary credit counter absorbs the first echo. The settle
-            // timer absorbs any additional echoes from clients that send
-            // multiple surrounding_text events per commit_string.
-            fllm_overlay_credit(m_state.get());
+        if(fllm_overlay_action_value(plan.get(),3))m_holdTimer.stop();
+        m_pendingTrigger=trigger;
+        if(const auto duration=fllm_overlay_action_value(plan.get(),1);duration>0)m_holdTimer.start(duration);
+        // Commit the base immediately without forwarding the Alt shortcut.
+        // The existing original-release and surrounding-text guards remain.
+        if(fllm_overlay_action_value(plan.get(),4) && m_inputPlugin) {
             m_surroundingTextSettleTimer.start();
-            // Commit text without forwarding Alt+A as an application shortcut.
-            // The physical release is consumed by the pending-key handler.
-            m_inputPlugin->commit(pendingText());
+            m_inputPlugin->commit(text);
         }
         break;
-    case OverlayAction::None:
-        break;
+    case OverlayAction::None:break;
     }
 }
 

@@ -18,17 +18,24 @@ pub struct Overlay {
 }
 impl Overlay {
     fn advance(&mut self) {
-        self.revision = self.revision.checked_add(1).expect("overlay revision exhausted");
+        self.revision = self
+            .revision
+            .checked_add(1)
+            .expect("overlay revision exhausted");
     }
 }
 #[no_mangle]
-pub extern "C" fn fllm_overlay_revision(p: &Overlay) -> u64 { p.revision }
+pub extern "C" fn fllm_overlay_revision(p: &Overlay) -> u64 {
+    p.revision
+}
 #[no_mangle]
 pub extern "C" fn fllm_overlay_replacement_bytes(p: &Overlay) -> i32 {
     // input-method-v1 deletion indices/lengths are UTF-8 bytes, not Qt UTF-16 units.
-    char::decode_utf16(p.text.iter().copied()).try_fold(0i32, |n, c| {
-        n.checked_add(i32::try_from(c.ok()?.len_utf8()).ok()?)
-    }).unwrap_or(-1)
+    char::decode_utf16(p.text.iter().copied())
+        .try_fold(0i32, |n, c| {
+            n.checked_add(i32::try_from(c.ok()?.len_utf8()).ok()?)
+        })
+        .unwrap_or(-1)
 }
 #[no_mangle]
 pub extern "C" fn fllm_overlay_new() -> *mut Overlay {
@@ -178,18 +185,34 @@ mod tests {
     use super::*;
     #[test]
     fn replacement_is_utf8_bytes_and_rejects_broken_surrogates() {
-        for (text, bytes) in [("", 0), ("a", 1), ("£", 2), ("€", 3), ("ש", 2), ("😺", 4), ("a\u{301}", 3)] {
-            let p = Overlay { text: text.encode_utf16().collect(), ..Overlay::default() };
+        for (text, bytes) in [
+            ("", 0),
+            ("a", 1),
+            ("£", 2),
+            ("€", 3),
+            ("ש", 2),
+            ("😺", 4),
+            ("a\u{301}", 3),
+        ] {
+            let p = Overlay {
+                text: text.encode_utf16().collect(),
+                ..Overlay::default()
+            };
             assert_eq!(fllm_overlay_replacement_bytes(&p), bytes);
         }
-        let p = Overlay { text: vec![0xd800], ..Overlay::default() };
+        let p = Overlay {
+            text: vec![0xd800],
+            ..Overlay::default()
+        };
         assert_eq!(fllm_overlay_replacement_bytes(&p), -1);
     }
     #[test]
     fn replacement_and_retirement_invalidate_original_notifications() {
         let mut p = Overlay::default();
         let initial = p.revision;
-        unsafe { fllm_overlay_open(&mut p, Text::view(&[97]), Text::view(&[98])); }
+        unsafe {
+            fllm_overlay_open(&mut p, Text::view(&[97]), Text::view(&[98]));
+        }
         assert_ne!(p.revision, initial);
         let original = p.revision;
         fllm_overlay_reset(&mut p);
@@ -255,4 +278,139 @@ mod tests {
 #[no_mangle]
 pub extern "C" fn fllm_overlay_suppress_repeat(p: &Overlay, scan: u32, repeat: bool) -> bool {
     repeat && (scan == p.scan || scan == p.repeat)
+}
+
+// The Qt controller executes framework effects only. Rust chooses the original
+// text, release suppression and timer/echo policy before those effects run.
+#[repr(C)]
+pub struct ActionInput {
+    action: u32,
+    commit: Text,
+    pending: Text,
+    scan: u32,
+    duration: i32,
+    deletion: i32,
+    input_available: bool,
+}
+pub struct ActionPlan {
+    action: u32,
+    text: Vec<u16>,
+    duration: i32,
+    deletion: i32,
+    stop_hold: bool,
+    commit_base: bool,
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_overlay_action(
+    p: &mut Overlay,
+    input: &ActionInput,
+) -> *mut ActionPlan {
+    let mut plan = ActionPlan {
+        action: input.action,
+        text: Vec::new(),
+        duration: 0,
+        deletion: 0,
+        stop_hold: false,
+        commit_base: false,
+    };
+    match input.action {
+        0 | 2 => (),
+        1 => plan.text = p.text.clone(),
+        3 => {
+            plan.text = input.commit.copy();
+            if plan.text.is_empty() {
+                plan.text = p.text.clone();
+            }
+            if plan.text.is_empty() {
+                plan.action = 0;
+            }
+        }
+        4 => {
+            plan.text = input.commit.copy();
+            // Never queue a deletion without its matching commit. This dormant
+            // expansion path remains disabled by its existing trigger gate.
+            if input.input_available && !plan.text.is_empty() {
+                plan.deletion = input.deletion.max(0);
+            }
+        }
+        5 => {
+            plan.stop_hold = fllm_overlay_start(p, input.pending, input.scan);
+            plan.text = p.text.clone();
+            plan.duration = input.duration.max(0);
+            plan.commit_base = input.input_available && !plan.text.is_empty();
+            if plan.commit_base {
+                fllm_overlay_credit(p);
+            }
+        }
+        _ => plan.action = 0,
+    }
+    Box::into_raw(Box::new(plan))
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_overlay_action_free(p: *mut ActionPlan) {
+    if !p.is_null() {
+        drop(Box::from_raw(p));
+    }
+}
+#[no_mangle]
+pub extern "C" fn fllm_overlay_action_text(p: &ActionPlan) -> Text {
+    Text::view(&p.text)
+}
+#[no_mangle]
+pub extern "C" fn fllm_overlay_action_value(p: &ActionPlan, field: u32) -> i32 {
+    match field {
+        0 => p.action as i32,
+        1 => p.duration,
+        2 => p.deletion,
+        3 => i32::from(p.stop_hold),
+        4 => i32::from(p.commit_base),
+        _ => 0,
+    }
+}
+#[cfg(test)]
+mod action_tests {
+    use super::*;
+    #[test]
+    fn original_timer_base_and_fallback_commit_are_preserved() {
+        let mut p = Overlay::default();
+        let base: Vec<_> = "a".encode_utf16().collect();
+        unsafe {
+            let input = ActionInput {
+                action: 5,
+                commit: Text::view(&[]),
+                pending: Text::view(&base),
+                scan: 38,
+                duration: 500,
+                deletion: 0,
+                input_available: true,
+            };
+            let plan = Box::from_raw(fllm_overlay_action(&mut p, &input));
+            assert_eq!(plan.action, 5);
+            assert_eq!(plan.text, base);
+            assert_eq!(plan.duration, 500);
+            assert!(plan.commit_base);
+            assert!(!plan.stop_hold);
+            assert_eq!(p.echoes, 1);
+            assert!(Box::from_raw(fllm_overlay_action(&mut p, &input)).stop_hold);
+            let input = ActionInput { action: 3, ..input };
+            let plan = Box::from_raw(fllm_overlay_action(&mut p, &input));
+            assert_eq!(plan.text, base);
+            assert_eq!(plan.action, 3);
+            let input = ActionInput {
+                action: 4,
+                deletion: 2,
+                ..input
+            };
+            let plan = Box::from_raw(fllm_overlay_action(&mut p, &input));
+            assert_eq!(plan.deletion, 0); // empty replacement cannot delete
+            let input = ActionInput {
+                commit: Text::view(&base),
+                ..input
+            };
+            assert_eq!(
+                Box::from_raw(fllm_overlay_action(&mut p, &input)).deletion,
+                2
+            );
+        }
+    }
 }
