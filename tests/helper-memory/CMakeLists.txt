@@ -31,3 +31,7 @@ add_test(NAME descriptor-ownership COMMAND descriptor-ownership-test)
 add_executable(helper-environment-test environment.cpp)
 target_link_libraries(helper-environment-test PRIVATE Qt6::Test Qt6::Gui Qt6::Qml fllm-core)
 add_test(NAME helper-environment COMMAND helper-environment-test)
+
+add_executable(helper-launch-test launch.cpp)
+target_link_libraries(helper-launch-test PRIVATE Qt6::Test fllm-core)
+add_test(NAME helper-launch COMMAND helper-launch-test)

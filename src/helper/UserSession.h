@@ -12,6 +12,8 @@
 
 #include <QtCore/QObject>
 #include <QtCore/QProcess>
+#include "core.h"
+#include <memory>
 
 namespace PLASMALOGIN
 {
@@ -37,12 +39,7 @@ Q_SIGNALS:
     void finished(int exitCode);
 
 private:
-    void setup();
-
-    // Don't call it directly, it will be invoked by the child process only
-    void childModifier();
-
-    QString m_path{};
+    std::unique_ptr<FllmSessionLaunch, decltype(&fllm_session_launch_free)> m_launch{fllm_session_launch_new(), fllm_session_launch_free};
 };
 }
 

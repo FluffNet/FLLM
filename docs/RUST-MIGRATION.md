@@ -326,3 +326,37 @@ then-configured suites and the corresponding-source/license/archive validation.
 Queued greeter teardown, output-migration and ordinary client-exit fixtures pass
 against its exact binaries. Its separate 1,000-cycle, 11-second virtual-output
 endurance run is in progress; do not describe it as completed evidence.
+
+### Original session child and VT continuation
+
+The original QProcess launch now freezes its command, path, namespace inputs and
+stop policy in Rust. Child-side stdin setup, session leadership, controlling
+terminal, namespace entry, NSS lookup, PAM/account supplementary groups,
+credential drop and home-directory change are also Rust-owned. NSS remains after
+namespace entry. The original PAM handle, environment and bounded error transcript
+remain separate and unchanged by this step. This is the same original process
+launch, not another launcher or authentication conversation.
+
+Native VT allocation/switch operations now retain OwnedFd values in Rust. The
+original automatic-cleanup versus manual-controller distinction is preserved.
+Manual signal handlers are installed before VT_PROCESS is requested; the previous
+ordering briefly allowed a default signal disposition. Handlers use only the
+original native operations and preserve errno. Failed mode queries no longer
+permit activation based on a guessed mode. The cosmetic clear sequence uses its
+actual byte length rather than sizeof(pointer). None of this establishes separate
+physical-safety or compositor provenance guarantees.
+
+All 19 configured dev-vm suites pass. The 96 active Rust core tests also pass
+optimized; two privileged tests remain explicitly ignored by default. New tests
+cover original X11/Wayland command formation, Unicode/spaces, class-specific
+timeouts, frozen single-use configuration, automatic/manual VT cleanup ordering,
+interrupted activation and failure before later credential operations. A separately
+invoked root-only original-child fixture passed: it used the system nobody account,
+no VT/PAM/desktop, preserved parent credentials and exercised stdin descriptor zero
+without leaking CLOEXEC into the child interface. Namespace order and injected
+failures are simulated, not real configured-namespace compatibility evidence.
+
+The frozen `42e019d3` original-desktop race fixture passed all eight private-bus
+cases again, including unchanged pin after an unrelated disappearing session.
+Its endurance run predates this session/VT checkpoint and remains in progress.
+Real console login, VT switching, logout and RDP acceptance are still outstanding.

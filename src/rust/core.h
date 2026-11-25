@@ -45,6 +45,23 @@ struct pam_response;
 struct FllmConfigEntry { FllmText name; FllmBytes content; };
 struct FllmWallpaperEntry { FllmText name; int32_t descriptor; };
 extern "C" {
+struct FllmSessionLaunch;
+struct FllmSessionLaunchConfiguration {
+    FllmText kind,session_class; FllmBytes username; const FllmBytes *namespaces; size_t namespace_count;
+    FllmText session_command,x11_helper,wayland_command; int32_t vt;
+};
+FllmSessionLaunch *fllm_session_launch_new();
+void fllm_session_launch_free(FllmSessionLaunch *);
+void fllm_session_launch_path(FllmSessionLaunch *,FllmText);
+bool fllm_session_launch_configure(FllmSessionLaunch *,const FllmSessionLaunchConfiguration *);
+FllmText fllm_session_launch_text(const FllmSessionLaunch *,uint32_t);
+int32_t fllm_session_launch_value(const FllmSessionLaunch *,uint32_t);
+int32_t fllm_session_launch_child(const FllmSessionLaunch *);
+
+int32_t fllm_vt_current();
+int32_t fllm_vt_open(int32_t);
+int32_t fllm_vt_allocate(int32_t *);
+bool fllm_vt_jump(int32_t,bool);
 bool fllm_settings_apply(uint32_t,FllmText,FllmBytes,const FllmConfigEntry *,size_t,const FllmWallpaperEntry *,size_t);
 struct FllmGreeterProcess;
 FllmGreeterProcess *fllm_greeter_process_new();

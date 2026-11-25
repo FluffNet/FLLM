@@ -20,6 +20,10 @@ mod identity;
 mod session_environment;
 #[cfg(target_os = "linux")]
 mod settings_files;
+#[cfg(target_os = "linux")]
+mod virtual_terminal;
+#[cfg(target_os = "linux")]
+mod session_launch;
 mod input_context;
 mod input_policy;
 mod keyboard;
