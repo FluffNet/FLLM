@@ -104,6 +104,51 @@ private slots:
         QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
         QVERIFY(request.findChildren<PLASMALOGIN::AuthPrompt *>().isEmpty());
     }
+    void originalCredentialFillCannotPopulateReplacement() {
+        using namespace PLASMALOGIN;
+        AuthRequest request(nullptr);
+        const Request two{{{AuthPrompt::LOGIN_USER,"user",false},{AuthPrompt::LOGIN_PASSWORD,"password",true}}};
+        const Request replacement{{{AuthPrompt::LOGIN_PASSWORD,"replacement",true}}};
+        request.setRequest(&two);
+        QSignalSpy finished(&request,&AuthRequest::finished);
+        connect(request.prompts().first(),&AuthPrompt::responseChanged,&request,[&]{request.setRequest(&replacement);});
+        request.fillOriginal("fixture-user","dummy-only");
+        QCOMPARE(request.prompts().size(),1);
+        QCOMPARE(request.request().prompts.first().response,QByteArray());
+        QCOMPARE(finished.size(),0);
+        request.fillOriginal("fixture-user","next-dummy");
+        QCOMPARE(request.request().prompts.first().response,QByteArray("next-dummy"));
+        QCOMPARE(finished.size(),1);
+        request.fillOriginal("fixture-user","late-dummy");
+        QCOMPARE(request.request().prompts.first().response,QByteArray("next-dummy"));
+        QCOMPARE(finished.size(),1);
+    }
+    void originalCredentialFillToleratesImmediateDestruction() {
+        using namespace PLASMALOGIN;
+        QPointer<AuthRequest> request=new AuthRequest(nullptr);
+        const Request two{{{AuthPrompt::LOGIN_USER,"user",false},{AuthPrompt::LOGIN_PASSWORD,"password",true}}};
+        request->setRequest(&two);
+        connect(request->prompts().first(),&AuthPrompt::responseChanged,this,[&]{delete request.data();});
+        request->fillOriginal("fixture-user","dummy-only");
+        QVERIFY(!request);
+    }
+    void originalCredentialFillKeepsSingleAndDoubleLayouts() {
+        using namespace PLASMALOGIN;
+        AuthRequest request(nullptr);
+        for(int count=1;count<=3;++count) {
+            Request input;
+            for(int i=0;i<count;++i) input.prompts.append({AuthPrompt::UNKNOWN,"fixture",true});
+            request.setRequest(&input);
+            QSignalSpy finished(&request,&AuthRequest::finished);
+            request.fillOriginal("fixture-user","dummy-only");
+            const auto result=request.request();
+            for(int i=0;i<count;++i) {
+                const QByteArray expected=count==3 ? QByteArray() : QByteArray(count==2&&i==0 ? "fixture-user" : "dummy-only");
+                QCOMPARE(result.prompts[i].response,expected);
+            }
+            QCOMPARE(finished.size(),count==3?0:1);
+        }
+    }
     void promptSignalsAndWireValuesStayCompatible() {
         PLASMALOGIN::AuthRequest request(nullptr);
         const PLASMALOGIN::Request input{{{PLASMALOGIN::AuthPrompt::LOGIN_USER, QStringLiteral("שם משתמש"), false},

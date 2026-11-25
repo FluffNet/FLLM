@@ -129,8 +129,8 @@ These findings do not establish the cause of Harry's reported slow growth.
 | Existing behavior | Preserved implementation/evidence |
 | --- | --- |
 | Verify the original desktop before reuse; unrelated logind disappearance must not cause duplicate creation | `session_reuse.rs` and `ReuseInventory` remain unchanged. The actual Qt private-bus race fixture passes on the Rust candidate. Original disappearance, changed leader, ambiguity, denied/malformed properties and bus loss still refuse. |
-| Greeter cleanup must not take the screen back; wait for stop jobs before restart | Existing Rust `greeter_lifecycle.rs` and daemon sequencing remain unchanged; login/reuse/lifecycle tests pass. A new real physical-login/RDP trial is still required after the helper migration. |
-| Detailed errors, explanations, centered Close, KDE error icon, all languages and bidi text | Existing failure policy, QML, catalogs and dialog are unchanged. All 98 language/region catalogs across four domains pass the translation audit. The actual mixed Hebrew/English QML presentation fixture passes, including live Hebrew/English retranslation, original diagnostic retention and directional isolation. |
+| Greeter cleanup must not take the screen back; wait for stop jobs before restart | The original completed-stop boundary in `greeter_lifecycle.rs` remains intact; Rust now also sequences startup through it. Login/reuse/lifecycle tests pass. A new real physical-login/RDP trial is still required after the helper migration. |
+| Detailed errors, explanations, centered Close, KDE error icon, all languages and bidi text | Existing failure policy, QML, catalogs and dialog behavior are unchanged; the Rust library also imports the migrated display state. All 98 language/region catalogs across four domains pass the translation audit. The actual mixed Hebrew/English QML presentation fixture passes, including live Hebrew/English retranslation, original diagnostic retention and directional isolation. |
 | Only silence the exact removed FluffSetup automatic-login session | Existing bounded check and positive/negative tests remain unchanged and pass. Other automatic-login errors remain visible. |
 | Normal key hold repeats; Alt-hold opens accents; compose/dead keys still work | Actual keyboard/private-Wayland fixture passes regular repeat, Alt-hold, short press, candidate selection, compose/dead keys and context teardown; a compose sequence beginning during pending Alt-hold is also tested. |
 | Hide/focus, language switching, display selection, keyboard tools and shortcut callback lifetime | Existing keyboard fixture suites pass through the Rust adapters, including Hebrew/Russian layouts, dead-key cancellation on profile replacement, stale serial refusal, panel hide and shortcut destruction. |
@@ -599,3 +599,24 @@ replacement, without PAM, credentials or installed-service changes.
 Frozen `1a638ef1` was rebuilt from a full, checksummed Git-blob archive in a
 fresh dev-vm tree; all 29 configured suites passed. These later overlay and
 settings corrections are a subsequent checkpoint, not part of that archive.
+
+
+### Original request fill and configuration sources
+
+Configuration directory discovery and ordering now run in Rust with Qt retaining
+locale collation/path conversion and KConfig parsing. A real Qt differential
+fixture compares case, numeric and Unicode names, non-extension files, hidden
+entries, directories, symlinks and broken symlinks against the original QDir
+selection. Source precedence and one-time singleton construction remain intact.
+
+The original one-password or username/password prompt policy is now Rust-owned
+and bound to the original request generation. Actual QObject fixtures replace or
+destroy a request while its first response callback is running; no response or
+completion reaches the replacement request. Normal layouts and unsupported
+multi-prompt layouts retain their previous behavior. Local desktop launch
+environment selection is also Rust-owned; exact environment comparisons cover
+empty/multiple desktop names and absent/present VT numbers. This does not change
+original desktop discovery, PAM policy, wallet behavior or VT ownership.
+
+The complete private dev-vm build and all 31 configured suites pass. Both ongoing
+output-loss runs are separate frozen images; neither uses this later batch.

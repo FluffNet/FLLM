@@ -75,6 +75,21 @@ void AuthRequest::done()
     if (fllm_auth_request_done(d->state.get())) Q_EMIT finished();
 }
 
+void AuthRequest::fillOriginal(const QByteArray &user, const QByteArray &password)
+{
+    QPointer<AuthRequest> original(this);
+    const auto generation = fllm_auth_request_generation(d->state.get());
+    QList<QPointer<AuthPrompt>> rows;
+    for (auto *prompt : d->prompts) rows.append(prompt);
+    for (qsizetype index=0; index<rows.size(); ++index) {
+        if (!original || !rows[index]) return;
+        const auto field = fllm_auth_request_fill_field(d->state.get(),generation,size_t(index));
+        if (!field) return;
+        rows[index]->setResponse(field==1 ? user : password);
+    }
+    if (original && generation==fllm_auth_request_generation(d->state.get()) && !rows.isEmpty()) done();
+}
+
 bool AuthRequest::finishAutomatically()
 {
     return fllm_auth_request_automatic(d->state.get());

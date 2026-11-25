@@ -9,6 +9,21 @@ using namespace PLASMALOGIN;
 class EnvironmentTest : public QObject {
     Q_OBJECT
 private slots:
+    void selectedUserLaunchKeepsExactOriginalEnvironment() {
+        const QString path="/usr/bin",seatPath="/seat/0",sessionPath="/session/42",desktop="plasma",kind="wayland",seat="seat0";
+        for(const auto &names:{QString(),QString("KDE:Plasma")}) for(int vt:{-1,0,7}) {
+            const FllmUserLaunch c{rustText(path),rustText(seatPath),rustText(sessionPath),rustText(desktop),rustText(names),rustText(kind),rustText(seat),vt};
+            QProcessEnvironment previous; previous.insert("UNRELATED","not-inherited");
+            SessionEnvironment actual(previous); fllm_user_launch_environment(actual.state(),&c);
+            QProcessEnvironment expected;
+            expected.insert("PATH",path); expected.insert("XDG_SEAT_PATH",seatPath); expected.insert("XDG_SESSION_PATH",sessionPath);
+            expected.insert("DESKTOP_SESSION",desktop); expected.insert("XDG_SESSION_TYPE",kind); expected.insert("XDG_SEAT",seat);
+            expected.insert("XDG_SESSION_DESKTOP",names); expected.insert("XDG_SESSION_CLASS","user");
+            if(!names.isEmpty())expected.insert("XDG_CURRENT_DESKTOP",names);
+            if(vt>0)expected.insert("XDG_VTNR",QString::number(vt));
+            QCOMPARE(actual.toQt(),expected);
+        }
+    }
     void startupFiltersMatchOriginalQtPolicy() {
         const QStringList names={QStringLiteral("_"),QStringLiteral("SHELL"),QStringLiteral("SHLVL"),QStringLiteral("SHLVL2"),QStringLiteral("SHLV"),QStringLiteral("SNAP"),QStringLiteral("SNAP_NAME"),QStringLiteral("SNAPPY"),QStringLiteral("DISPLAY"),QStringLiteral("XAUTHORITY"),QStringLiteral("WAYLAND_DISPLAY"),QStringLiteral("WAYLAND_SOCKET"),QStringLiteral("XDG_RUNTIME_DIR"),QStringLiteral("XDG_"),QStringLiteral("XDG"),QStringLiteral("PAM_KWALLET5_LOGIN"),QStringLiteral("LANG"),QStringLiteral("עברית")};
         QProcessEnvironment original,expected;

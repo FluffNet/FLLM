@@ -9,7 +9,7 @@
 #include <limits>
 
 #include <QCollator>
-#include <QDir>
+#include "ConfigSources.h"
 #include <QFile>
 #include <QRegularExpression>
 #include <QTextStream>
@@ -21,19 +21,6 @@
 
 #include "plasmaloginsettings.h"
 
-static void addDirectoryToConfig(KSharedConfig::Ptr config, const QDir &dir)
-{
-    const auto entryInfoList = dir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware);
-
-    QStringList sources;
-
-    for (const QFileInfo &fi : entryInfoList) {
-        sources << fi.absoluteFilePath();
-    }
-
-    config->addConfigSources(sources);
-}
-
 PlasmaLoginSettings &PlasmaLoginSettings::getInstance()
 {
     // KConfig appends sources; repeating setup on every getter grows its
@@ -42,17 +29,9 @@ PlasmaLoginSettings &PlasmaLoginSettings::getInstance()
     static const auto config = [] {
         auto config = KSharedConfig::openConfig(QStringLiteral(PLASMALOGIN_CONFIG_FILE), KConfig::NoGlobals);
 
-        QDir plasmaLoginSystemConfigDir(QStringLiteral(PLASMALOGIN_CONFIG_DIR));
-        if (plasmaLoginSystemConfigDir.exists()) {
-            addDirectoryToConfig(config, plasmaLoginSystemConfigDir);
-        }
-
+        config->addConfigSources(configurationSources(QStringLiteral(PLASMALOGIN_CONFIG_DIR)));
         config->addConfigSources({QStringLiteral(PLASMALOGIN_SYSTEM_CONFIG_FILE)});
-
-        QDir plasmaLoginConfigDir(QStringLiteral(PLASMALOGIN_SYSTEM_CONFIG_DIR));
-        if (plasmaLoginConfigDir.exists()) {
-            addDirectoryToConfig(config, plasmaLoginConfigDir);
-        }
+        config->addConfigSources(configurationSources(QStringLiteral(PLASMALOGIN_SYSTEM_CONFIG_DIR)));
         return config;
     }();
 

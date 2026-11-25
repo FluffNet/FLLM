@@ -19,6 +19,7 @@ add_library(settings STATIC
     models/usermodel.cpp models/usermodel.h
 )
 set_property(TARGET settings PROPERTY POSITION_INDEPENDENT_CODE ON)
+target_include_directories(settings PRIVATE "${CMAKE_SOURCE_DIR}/src/common")
 
 kconfig_add_kcfg_files(settings GENERATE_MOC plasmaloginsettingsbase.kcfgc)
 target_link_libraries(settings

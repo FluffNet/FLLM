@@ -63,6 +63,7 @@ mod seats;
 mod daemon_policy;
 mod display_inventory;
 mod text_trigger;
+mod config_sources;
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct Text {

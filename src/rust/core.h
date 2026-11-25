@@ -5,6 +5,7 @@
 #include <QString>
 struct FllmText { const char16_t *data; size_t len; };
 struct FllmCandidates;
+struct FllmConfigSources;
 struct FllmCompose;
 struct FllmDiacritics;
 struct FllmPhysicalKeyboard;
@@ -45,6 +46,10 @@ struct pam_response;
 struct FllmConfigEntry { FllmText name; FllmBytes content; };
 struct FllmWallpaperEntry { FllmText name; int32_t descriptor; };
 extern "C" {
+FllmConfigSources *fllm_config_sources_new(FllmText,int32_t (*)(FllmText,FllmText));
+void fllm_config_sources_free(FllmConfigSources *);
+size_t fllm_config_sources_count(const FllmConfigSources *);
+FllmText fllm_config_sources_at(const FllmConfigSources *,size_t);
 struct FllmSessionDefinition;
 FllmSessionDefinition *fllm_session_definition_new(uint32_t,FllmText);
 void fllm_session_definition_free(FllmSessionDefinition *);
@@ -112,6 +117,8 @@ void fllm_greeter_process_started(FllmGreeterProcess *,uint64_t,bool);
 bool fllm_greeter_process_stop(FllmGreeterProcess *);
 bool fllm_greeter_process_finished(FllmGreeterProcess *,uint64_t);
 struct FllmSessionEnvironment;
+struct FllmUserLaunch { FllmText path,seat_path,session_path,desktop_session,desktop_names,kind,seat; int32_t vt; };
+void fllm_user_launch_environment(FllmSessionEnvironment *,const FllmUserLaunch *);
 struct FllmEnvironmentEntry { FllmText key,value; };
 FllmSessionEnvironment *fllm_session_env_new();
 void fllm_session_env_free(FllmSessionEnvironment *);
@@ -244,6 +251,8 @@ void fllm_config_files_free(FllmConfigFiles *);
 FllmBytes fllm_config_files_read(FllmConfigFiles *,uint32_t);
 FllmInputContext *fllm_input_context_new();
 struct FllmAuthOptions;
+uint64_t fllm_auth_request_generation(const FllmAuthRequest *);
+uint32_t fllm_auth_request_fill_field(const FllmAuthRequest *,uint64_t,size_t);
 FllmAuthOptions *fllm_auth_options_new();
 void fllm_auth_options_free(FllmAuthOptions *);
 FllmText fllm_auth_options_text(const FllmAuthOptions *,size_t);

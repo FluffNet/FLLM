@@ -6,6 +6,7 @@
 #include <QFile>
 #include <QAbstractItemModelTester>
 #include "core.h"
+#include "../../src/common/ConfigSources.h"
 #include <memory>
 #define private public
 #include "../../src/frontend/settings/models/sessionmodel.h"
@@ -13,6 +14,25 @@
 class SettingsModelTest : public QObject {
     Q_OBJECT
 private slots:
+    void sourceDiscoveryKeepsQtOrderingAndFilters() {
+        QTemporaryDir root;
+        QVERIFY(root.isValid());
+        for(const auto *name:{"20.conf","1.conf","A.conf","a.conf","é.conf","שלום.conf","no-extension",".hidden"}) {
+            QFile file(root.filePath(QString::fromUtf8(name)));
+            QVERIFY(file.open(QIODevice::WriteOnly));
+            QCOMPARE(file.write("[Fixture]\nValue=1\n"), qint64(18));
+        }
+        QVERIFY(QDir(root.path()).mkdir("nested"));
+        QVERIFY(QFile::link(root.filePath("1.conf"),root.filePath("linked.conf")));
+        QVERIFY(QFile::link(root.filePath("absent"),root.filePath("broken.conf")));
+        QStringList expected;
+        for(const auto &file:QDir(root.path()).entryInfoList(QDir::Files|QDir::NoDotAndDotDot,QDir::LocaleAware))
+            expected.append(file.absoluteFilePath());
+        QCOMPARE(configurationSources(root.path()),expected);
+        QCOMPARE(configurationSources(root.path()+"/nested/.."),expected);
+        QVERIFY(configurationSources(root.filePath("absent")).isEmpty());
+        QVERIFY(configurationSources(QString()).isEmpty());
+    }
     void retainedPrecedenceLabelsAndRepeatedRebuild() {
         QTemporaryDir root;
         QVERIFY(root.isValid());

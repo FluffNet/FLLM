@@ -15,6 +15,23 @@ pub extern "C" fn fllm_auth_request_new() -> *mut Request {
     Box::into_raw(Box::default())
 }
 #[no_mangle]
+pub extern "C" fn fllm_auth_request_generation(p: &Request) -> u64 {
+    p.generation
+}
+// Preserve the original single password / username-plus-password behavior.
+// A retired or replaced request cannot receive another field from that fill.
+#[no_mangle]
+pub extern "C" fn fllm_auth_request_fill_field(p: &Request, generation: u64, index: usize) -> u32 {
+    if generation == 0 || generation != p.generation || !p.active || p.finished {
+        return 0;
+    }
+    match (p.answered.len(), index) {
+        (1, 0) | (2, 1) => 2,
+        (2, 0) => 1,
+        _ => 0,
+    }
+}
+#[no_mangle]
 pub unsafe extern "C" fn fllm_auth_request_free(p: *mut Request) {
     if !p.is_null() {
         drop(Box::from_raw(p));
@@ -95,6 +112,25 @@ pub extern "C" fn fllm_auth_request_set_automatic(p: &mut Request, value: bool) 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn original_fill_does_not_cross_replacement_or_completion() {
+        let mut p = Request::default();
+        for count in 0..=4 {
+            let original = fllm_auth_request_begin(&mut p, count, true);
+            for index in 0..=4 {
+                let expected = match (count, index) {
+                    (1, 0) | (2, 1) => 2,
+                    (2, 0) => 1,
+                    _ => 0,
+                };
+                assert_eq!(fllm_auth_request_fill_field(&p, original, index), expected);
+            }
+            assert!(fllm_auth_request_done(&mut p));
+            assert_eq!(fllm_auth_request_fill_field(&p, original, 0), 0);
+            fllm_auth_request_begin(&mut p, 1, true);
+            assert_eq!(fllm_auth_request_fill_field(&p, original, 0), 0);
+        }
+    }
     #[test]
     fn completion_is_once_and_old_generations_cannot_complete_new_prompts() {
         let mut p = Request::default();

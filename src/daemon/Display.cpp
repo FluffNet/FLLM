@@ -20,6 +20,7 @@
  ***************************************************************************/
 
 #include "Display.h"
+#include "SessionEnvironment.h"
 
 #include "DaemonApp.h"
 #include "DisplayManager.h"
@@ -300,28 +301,20 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
     // some information
     qDebug() << "Session" << stateText(1) << "selected, command:" << session.exec() << "for VT" << m_sessionTerminalId.tty() << session.xdgSessionType();
 
-    QProcessEnvironment env;
-    env.insert(QStringLiteral("PATH"), PlasmaLogin::config()->defaultPath());
-    env.insert(QStringLiteral("XDG_SEAT_PATH"), daemonApp->displayManager()->seatPath(seat()->name()));
-    env.insert(QStringLiteral("XDG_SESSION_PATH"), daemonApp->displayManager()->sessionPath(QStringLiteral("Session%1").arg(daemonApp->newSessionId())));
-    env.insert(QStringLiteral("DESKTOP_SESSION"), session.desktopSession());
-    if (!session.desktopNames().isEmpty()) {
-        env.insert(QStringLiteral("XDG_CURRENT_DESKTOP"), session.desktopNames());
-    }
-    env.insert(QStringLiteral("XDG_SESSION_CLASS"), QStringLiteral("user"));
-    env.insert(QStringLiteral("XDG_SESSION_TYPE"), session.xdgSessionType());
-    env.insert(QStringLiteral("XDG_SEAT"), seat()->name());
-    if (m_sessionTerminalId.isValid()) {
-        env.insert(QStringLiteral("XDG_VTNR"), QString::number(m_sessionTerminalId.tty()));
-    }
-    env.insert(QStringLiteral("XDG_SESSION_DESKTOP"), session.desktopNames());
+    const auto path=PlasmaLogin::config()->defaultPath(),seatName=seat()->name();
+    const auto seatPath=daemonApp->displayManager()->seatPath(seatName);
+    const auto sessionPath=daemonApp->displayManager()->sessionPath(QStringLiteral("Session%1").arg(daemonApp->newSessionId()));
+    const auto desktop=session.desktopSession(),names=session.desktopNames(),kind=session.xdgSessionType();
+    const FllmUserLaunch configuration{rustText(path),rustText(seatPath),rustText(sessionPath),rustText(desktop),rustText(names),rustText(kind),rustText(seatName),m_sessionTerminalId.tty()};
+    SessionEnvironment env(QProcessEnvironment{});
+    fllm_user_launch_environment(env.state(),&configuration);
 
     if (!fllm_display_prepared(m_state.get(),attempt,true)) return false;
     m_auth->setUser(user);
     if (!original || !fllm_display_current(m_state.get(),attempt)) return false;
     m_auth->setSession(stateText(2).isEmpty() ? session.exec() : QString());
     if (!original || !fllm_display_current(m_state.get(),attempt)) return false;
-    m_auth->insertEnvironment(env);
+    m_auth->insertEnvironment(env.toQt());
     m_auth->start();
 
     return true;
@@ -409,14 +402,7 @@ void Display::slotHelperFinished(Auth::HelperExitStatus status)
 
 void Display::slotRequestChanged()
 {
-    if (m_auth->request()->prompts().length() == 1) {
-        m_auth->request()->prompts()[0]->setResponse(qPrintable(stateText(0)));
-        m_auth->request()->done();
-    } else if (m_auth->request()->prompts().length() == 2) {
-        m_auth->request()->prompts()[0]->setResponse(qPrintable(m_auth->user()));
-        m_auth->request()->prompts()[1]->setResponse(qPrintable(stateText(0)));
-        m_auth->request()->done();
-    }
+    m_auth->request()->fillOriginal(m_auth->user().toLocal8Bit(),stateText(0).toLocal8Bit());
 }
 
 void Display::slotSessionStarted(bool success)

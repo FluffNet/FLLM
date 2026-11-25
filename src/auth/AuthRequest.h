@@ -58,6 +58,7 @@ public:
 
     bool finishAutomatically();
     void setFinishAutomatically(bool value);
+    void fillOriginal(const QByteArray &user, const QByteArray &password);
 public Q_SLOTS:
     /**
      * Call this slot when all prompts has been filled to your satisfaction

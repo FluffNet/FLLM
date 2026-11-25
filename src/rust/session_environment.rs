@@ -14,6 +14,46 @@ pub struct Environment {
     pub(crate) values: BTreeMap<Vec<u16>, Vec<u16>>,
     pub(crate) scratch: Vec<u16>,
 }
+#[repr(C)]
+pub struct UserLaunch {
+    path: Text,
+    seat_path: Text,
+    session_path: Text,
+    desktop_session: Text,
+    desktop_names: Text,
+    kind: Text,
+    seat: Text,
+    vt: i32,
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_user_launch_environment(p: &mut Environment, c: &UserLaunch) {
+    p.values.clear();
+    for (key, value) in [
+        ("PATH", c.path),
+        ("XDG_SEAT_PATH", c.seat_path),
+        ("XDG_SESSION_PATH", c.session_path),
+        ("DESKTOP_SESSION", c.desktop_session),
+        ("XDG_SESSION_TYPE", c.kind),
+        ("XDG_SEAT", c.seat),
+        ("XDG_SESSION_DESKTOP", c.desktop_names),
+    ] {
+        p.set(key, &value.copy());
+    }
+    p.set(
+        "XDG_SESSION_CLASS",
+        &"user".encode_utf16().collect::<Vec<_>>(),
+    );
+    let desktops = c.desktop_names.copy();
+    if !desktops.is_empty() {
+        p.set("XDG_CURRENT_DESKTOP", &desktops);
+    }
+    if c.vt > 0 {
+        p.set(
+            "XDG_VTNR",
+            &c.vt.to_string().encode_utf16().collect::<Vec<_>>(),
+        );
+    }
+}
 impl Environment {
     pub(crate) fn get(&self, key: &str) -> &[u16] {
         self.values
