@@ -389,3 +389,31 @@ VT, PAM session or desktop was created by that fixture. All 20 configured suites
 seat-hotplug compatibility claim is made. This fixes a concrete ownership defect but is not evidence that it caused
 Harry's slow growth. Remaining Seat/Display sequencing still needs migration and
 real-login/cleanup acceptance.
+
+### Display attempt continuation
+
+The original Display now keeps start/stop generations, queued greeter starts,
+login-attempt state, password ownership and separate reuse activation in Rust.
+The existing exact original-desktop resolver and cleanup decision remain the
+source of reuse policy. Authentication alone never marks the desktop activated.
+A queued start from a retired display or a delayed cleanup timer from an older
+login cannot act on a replacement. A second login cannot substitute its response
+socket into the original attempt. Rust's owned password buffer is wiped on
+retirement; this does not claim erasure of every Qt or PAM copy.
+
+Qt object teardown now disconnects replacement-producing callbacks and destroys
+original children while their Rust owner is still alive. Synchronous callbacks
+around lookup, authentication setters and stopping are guarded against immediate
+object destruction. The original socket serialization bridge uses scoped stream
+ownership and a guarded original socket; null autologin response sockets and
+already-destroyed peers are not dereferenced.
+
+All 26 failure/lifecycle Rust tests pass locally. The dev-vm full application build
+and 21 configured suites pass, including a new actual Display/Qt fixture covering
+retired queued starts, deliberate destruction without replacement, immediate
+observer deletion, invalid login and removal during discovery. That fixture uses
+inert seat/greeter effects and no credentials, VT, PAM or desktop. It is not an
+installed login test. The initial fixture did not compile because of a Qt/X11
+name collision and a private Session constructor; those test-only mistakes were
+corrected using the actual public session loader. Real console acceptance remains
+outstanding and installed services remain unchanged.

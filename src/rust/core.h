@@ -45,6 +45,25 @@ struct pam_response;
 struct FllmConfigEntry { FllmText name; FllmBytes content; };
 struct FllmWallpaperEntry { FllmText name; int32_t descriptor; };
 extern "C" {
+struct FllmDisplayState;
+FllmDisplayState *fllm_display_new();
+void fllm_display_free(FllmDisplayState *);
+uint64_t fllm_display_begin(FllmDisplayState *);
+bool fllm_display_stop(FllmDisplayState *);
+uint64_t fllm_display_queue(FllmDisplayState *);
+bool fllm_display_take_queue(FllmDisplayState *,uint64_t);
+uint64_t fllm_display_value(const FllmDisplayState *,uint32_t);
+void fllm_display_set_text(FllmDisplayState *,uint32_t,FllmText);
+FllmText fllm_display_text(const FllmDisplayState *,uint32_t);
+int32_t fllm_display_prepare(FllmDisplayState *,bool,bool,bool,bool);
+bool fllm_display_prepared(FllmDisplayState *,uint64_t,bool);
+bool fllm_display_current(const FllmDisplayState *,uint64_t);
+uint64_t fllm_display_authenticated(FllmDisplayState *,bool);
+bool fllm_display_activated(FllmDisplayState *,uint64_t);
+bool fllm_display_helper_finished(FllmDisplayState *,int32_t);
+uint64_t fllm_display_session_started(FllmDisplayState *,bool);
+bool fllm_display_cleanup_timer(const FllmDisplayState *,uint64_t);
+
 struct FllmSeats;
 FllmSeats *fllm_seats_new();
 void fllm_seats_free(FllmSeats *);

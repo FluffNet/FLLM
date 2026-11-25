@@ -1,4 +1,3 @@
-extern "C" int fllm_reuse_cleanup(bool selected, bool activated);
 // Modified by FluffNet LLC, 2026-11-16.
 #include "LoginFailure.h"
 // Modified by FluffNet LLC, 2026-10-29.
@@ -93,8 +92,13 @@ Display::Display(Seat *parent)
 
 Display::~Display()
 {
-    disconnect(m_auth, &Auth::finished, this, &Display::slotHelperFinished);
+    // Deliberate destruction cannot request a replacement display. Stop child
+    // callbacks before their synchronous teardown and keep Rust state alive until
+    // all original QObject children have gone.
+    disconnect(this, nullptr, nullptr, nullptr);
+    for (auto child : children()) child->disconnect(this);
     stop();
+    while (!children().isEmpty()) delete children().first();
 }
 
 int Display::terminalId() const
@@ -114,7 +118,7 @@ Seat *Display::seat() const
 
 void Display::setAutoLogin(const QString &user, const QString &session)
 {
-    m_autologinUser = user;
+    setStateText(3,user);
     m_autologinSession = Session();
     if (user.isEmpty()) {
         return;
@@ -131,31 +135,30 @@ void Display::setAutoLogin(const QString &user, const QString &session)
         }
         LoginFailure::call(2, seat()->name(), QStringLiteral("The configured automatic-login session could not be found: %1").arg(session));
         qCritical() << "Unable to find autologin session entry" << session << "for user" << user << "on seat" << seat()->name()
-                    << "— falling back to the greeter";
+                    << "- falling back to the greeter";
     }
 }
 
 bool Display::start()
 {
-    if (m_started) {
+    if (fllm_display_value(m_state.get(),0)) {
         return true;
     }
 
-    m_started = true;
+    if (!fllm_display_begin(m_state.get())) return false;
 
     // Handle autologin early, unless it needs the display server to be up
     // (rootful X + X11 autologin session).
     if (m_autologinSession.isValid()) {
+        QPointer<Display> original(this);
         m_auth->setAutologin(true);
-        if (startAuth(m_autologinUser, QString(), m_autologinSession)) {
-            return true;
-        } else {
-            return handleAutologinFailure();
-        }
+        if (!original) return false;
+        if (startAuth(stateText(3), QString(), m_autologinSession)) return true;
+        return original && handleAutologinFailure();
     }
 
     // no reason for this to be queued, other than porting
-    QMetaObject::invokeMethod(this, &Display::displayServerStarted, Qt::QueuedConnection);
+    queueGreeterStart();
     return true;
 }
 
@@ -181,38 +184,40 @@ void Display::startSocketServerAndGreeter()
 bool Display::handleAutologinFailure()
 {
     qWarning() << "Autologin failed!";
+    QPointer<Display> original(this);
     m_auth->setAutologin(false);
+    if (!original) return false;
     // For late autologin handling only the greeter needs to be started.
 
-    QMetaObject::invokeMethod(this, &Display::displayServerStarted, Qt::QueuedConnection);
+    queueGreeterStart();
     return true;
 }
 
-void Display::displayServerStarted()
+void Display::queueGreeterStart()
 {
-    // log message
-    qDebug() << "Display server started.";
-
-    startSocketServerAndGreeter();
+    const auto generation=fllm_display_queue(m_state.get());
+    if (!generation) return;
+    QMetaObject::invokeMethod(this,[this,generation] {
+        if (fllm_display_take_queue(m_state.get(),generation)) startSocketServerAndGreeter();
+    },Qt::QueuedConnection);
 }
 
 void Display::stop()
 {
     // check flag
-    if (!m_started) {
+    if (!fllm_display_stop(m_state.get())) {
         return;
     }
 
-    // stop the greeter
+    QPointer<Display> original(this);
+    // Retired above, before either synchronous child stop can emit callbacks.
     m_greeter->stop();
-
+    if (!original) return;
     m_auth->stop();
+    if (!original) return;
 
     // stop socket server
     m_socketServer->stop();
-
-    // reset flag
-    m_started = false;
 
     // emit signal
     emit stopped();
@@ -220,6 +225,13 @@ void Display::stop()
 
 void Display::login(QLocalSocket *socket, const QString &user, const QString &password, const Session &session)
 {
+    if (fllm_display_value(m_state.get(),4) || m_auth->isActive()) {
+        // A second client cannot replace the original attempt's response socket.
+        LoginFailure::call(2,seat()->name(),QStringLiteral("Another authentication or session is still in progress."));
+        m_socketServer->publishFailure();
+        emit loginFailed(socket);
+        return;
+    }
     m_socket = socket;
 
     // the PLASMALOGIN user has special privileges that skip password checking so that we can load the greeter
@@ -238,62 +250,44 @@ void Display::login(QLocalSocket *socket, const QString &user, const QString &pa
 
 bool Display::startAuth(const QString &user, const QString &password, const Session &session)
 {
-    qDebug() << "start auth" << "user" << session.isValid() << session.exec();
+    qDebug() << "start auth" << "valid session" << session.isValid();
 
-    if (m_auth->isActive()) {
-        qWarning() << "Existing authentication ongoing, aborting";
-        LoginFailure::call(2, seat()->name(), QStringLiteral("Another authentication or session is still in progress."));
+    const QString filename=session.isValid()?session.fileName():QString();
+    const QString command=session.isValid()?session.exec():QString();
+    const auto validation=fllm_display_prepare(m_state.get(),m_auth->isActive(),session.isValid(),!session.xdgSessionType().isEmpty(),!command.isEmpty());
+    if (validation!=1) LoginFailure::call(0,seat()->name(),password);
+    if (validation) {
+        QString failure;
+        switch(validation) {
+        case 1: failure=QStringLiteral("Another authentication or session is still in progress."); break;
+        case 2: failure=QStringLiteral("Invalid session: %1").arg(filename); break;
+        case 3: failure=QStringLiteral("Missing session type: %1").arg(filename); break;
+        default: failure=QStringLiteral("Missing session command: %1").arg(filename); break;
+        }
+        LoginFailure::call(2,seat()->name(),failure);
         m_socketServer->publishFailure();
         emit loginFailed(m_socket);
         return false;
     }
-
-    m_passPhrase = password;
-    LoginFailure::call(0, seat()->name(), password);
-
-    // sanity check
-    if (!session.isValid()) {
-        qCritical() << "Invalid session" << session.fileName();
-        LoginFailure::call(2, seat()->name(), QStringLiteral("Invalid session: %1").arg(session.fileName()));
-        m_socketServer->publishFailure();
-        emit loginFailed(m_socket);
-        return false;
-    }
-
-    if (session.xdgSessionType().isEmpty()) {
-        qCritical() << "Failed to find XDG session type for session" << session.fileName();
-        LoginFailure::call(2, seat()->name(), QStringLiteral("Missing session type: %1").arg(session.fileName()));
-        m_socketServer->publishFailure();
-        emit loginFailed(m_socket);
-        return false;
-    }
-    if (session.exec().isEmpty()) {
-        qCritical() << "Failed to find command for session" << session.fileName();
-        LoginFailure::call(2, seat()->name(), QStringLiteral("Missing session command: %1").arg(session.fileName()));
-        m_socketServer->publishFailure();
-        emit loginFailed(m_socket);
-        return false;
-    }
-
-    m_reuseSessionId = QString();
-
-    m_reuseActivated = false;
+    const auto attempt=fllm_display_value(m_state.get(),2);
+    setStateText(0,password);
+    QPointer<Display> original(this);
     QString reuseError;
-    m_reuseSessionId = seat()->reusableSessionId(user, session.xdgSessionType(), &reuseError);
+    const auto reuse=seat()->reusableSessionId(user,session.xdgSessionType(),&reuseError);
+    if (!original || !fllm_display_current(m_state.get(),attempt)) return false;
     if (!reuseError.isEmpty()) {
-        LoginFailure::call(2, seat()->name(), reuseError);
+        fllm_display_prepared(m_state.get(),attempt,false);
+        LoginFailure::call(2,seat()->name(),reuseError);
         m_socketServer->publishFailure();
         emit loginFailed(m_socket);
         return false;
     }
-
-    // save session desktop file name, we'll use it to set the
-    // last session later, in slotAuthenticationFinished()
-    m_sessionName = session.fileName();
+    setStateText(2,reuse);
+    setStateText(1,filename);
 
     m_sessionTerminalId = {m_terminalId.tty(), m_terminalId.ttyFd().duplicate()};
 
-    if (m_reuseSessionId.isEmpty() && m_greeter->isRunning()) {
+    if (stateText(2).isEmpty() && m_greeter->isRunning()) {
         // Create a new VT when we need to have another compositor running
         if (seat()->canTTY()) {
             m_sessionTerminalId = VirtualTerminal::setUpNewVt();
@@ -301,7 +295,7 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
     }
 
     // some information
-    qDebug() << "Session" << m_sessionName << "selected, command:" << session.exec() << "for VT" << m_sessionTerminalId.tty() << session.xdgSessionType();
+    qDebug() << "Session" << stateText(1) << "selected, command:" << session.exec() << "for VT" << m_sessionTerminalId.tty() << session.xdgSessionType();
 
     QProcessEnvironment env;
     env.insert(QStringLiteral("PATH"), PlasmaLogin::config()->defaultPath());
@@ -319,8 +313,11 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
     }
     env.insert(QStringLiteral("XDG_SESSION_DESKTOP"), session.desktopNames());
 
+    if (!fllm_display_prepared(m_state.get(),attempt,true)) return false;
     m_auth->setUser(user);
-    m_auth->setSession(m_reuseSessionId.isEmpty() ? session.exec() : QString());
+    if (!original || !fllm_display_current(m_state.get(),attempt)) return false;
+    m_auth->setSession(stateText(2).isEmpty() ? session.exec() : QString());
+    if (!original || !fllm_display_current(m_state.get(),attempt)) return false;
     m_auth->insertEnvironment(env);
     m_auth->start();
 
@@ -329,6 +326,9 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
 
 void Display::slotAuthenticationFinished(const QString &user, bool success)
 {
+    const auto attempt=fllm_display_authenticated(m_state.get(),success);
+    if (!attempt) return;
+    QPointer<Display> original(this);
     if (m_auth->autologin() && !success) {
         handleAutologinFailure();
         return;
@@ -337,28 +337,32 @@ void Display::slotAuthenticationFinished(const QString &user, bool success)
     if (success) {
         qDebug() << "Authentication for user " << user << " successful";
 
-        if (!m_reuseSessionId.isNull()) {
+        if (!stateText(2).isEmpty()) {
             auto failure = seat()->revalidateReuse(user);
-            if (failure.isEmpty()) failure = seat()->activateSession(m_reuseSessionId);
+            if (!original || !fllm_display_current(m_state.get(),attempt)) return;
+            if (failure.isEmpty()) failure = seat()->activateSession(stateText(2));
+            if (!original || !fllm_display_current(m_state.get(),attempt)) return;
             if (!failure.isEmpty()) {
                 LoginFailure::call(2, seat()->name(), failure);
                 m_socketServer->publishFailure();
-                emit loginFailed(m_socket);
-                m_socket = nullptr;
+                const auto socket=m_socket;
+                m_socket=nullptr;
+                emit loginFailed(socket);
                 return;
             }
-            m_reuseActivated = true;
-            qInfo() << "Authenticated reuse of existing desktop" << m_reuseSessionId;
+            if (!fllm_display_activated(m_state.get(),attempt)) return;
+            qInfo() << "Authenticated reuse of existing desktop" << stateText(2);
         }
 
-        if (m_socket) {
-            emit loginSucceeded(m_socket);
-        }
-    } else if (m_socket) {
+        const auto socket=m_socket;
+        m_socket=nullptr;
+        if (socket) emit loginSucceeded(socket);
+    } else {
+        const auto socket=m_socket;
+        m_socket=nullptr;
         qDebug() << "Authentication for user " << user << " failed";
-        emit loginFailed(m_socket);
+        if (socket) emit loginFailed(socket);
     }
-    m_socket = nullptr;
 }
 
 void Display::slotAuthInfo(const QString &message, Auth::Info info)
@@ -397,26 +401,17 @@ void Display::slotHelperFinished(Auth::HelperExitStatus status)
     // we want to avoid greeter from restarting when an authentication
     // error happens (in this case we want to show the message from the
     // greeter
-    const auto cleanup = fllm_reuse_cleanup(!m_reuseSessionId.isEmpty(), m_reuseActivated);
-    if (cleanup == 1) {
-        stop();
-    } else if (cleanup == 0) {
-        // An authentication-only reuse attempt never starts a new desktop.
-        // Keep the current greeter on failed authentication/revalidation.
-        m_reuseSessionId.clear();
-    } else if (status != Auth::HELPER_AUTH_ERROR) {
-        stop();
-    }
+    if (fllm_display_helper_finished(m_state.get(),int(status))) stop();
 }
 
 void Display::slotRequestChanged()
 {
     if (m_auth->request()->prompts().length() == 1) {
-        m_auth->request()->prompts()[0]->setResponse(qPrintable(m_passPhrase));
+        m_auth->request()->prompts()[0]->setResponse(qPrintable(stateText(0)));
         m_auth->request()->done();
     } else if (m_auth->request()->prompts().length() == 2) {
         m_auth->request()->prompts()[0]->setResponse(qPrintable(m_auth->user()));
-        m_auth->request()->prompts()[1]->setResponse(qPrintable(m_passPhrase));
+        m_auth->request()->prompts()[1]->setResponse(qPrintable(stateText(0)));
         m_auth->request()->done();
     }
 }
@@ -428,8 +423,11 @@ void Display::slotSessionStarted(bool success)
         LoginFailure::call(2, seat()->name(), QStringLiteral("The session process could not be started. No additional startup error was supplied."));
         m_socketServer->publishFailure();
     }
-    if (success) {
-        QTimer::singleShot(5000, m_greeter, &Greeter::stop);
+    const auto attempt=fllm_display_session_started(m_state.get(),success);
+    if (attempt) {
+        QTimer::singleShot(5000,this,[this,attempt] {
+            if (fllm_display_cleanup_timer(m_state.get(),attempt)) m_greeter->stop();
+        });
     }
 }
 }

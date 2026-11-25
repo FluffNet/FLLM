@@ -61,4 +61,5 @@ install(TARGETS fllm DESTINATION "${CMAKE_INSTALL_BINDIR}")
 
 if(BUILD_TESTING)
     add_subdirectory(${CMAKE_SOURCE_DIR}/tests/seat-watcher ${CMAKE_CURRENT_BINARY_DIR}/seat-tests)
+    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/display-lifetime ${CMAKE_CURRENT_BINARY_DIR}/display-tests)
 endif()

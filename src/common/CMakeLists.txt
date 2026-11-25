@@ -32,7 +32,7 @@ add_custom_command(OUTPUT "${failure_library}"
     COMMAND "${FLLM_FAILURE_RUSTC}" --edition=2021 --crate-type=staticlib
         -C opt-level=2 -C panic=abort -C relocation-model=pic
         "${CMAKE_CURRENT_SOURCE_DIR}/login_failure.rs" -o "${failure_library}"
-    DEPENDS login_failure.rs greeter_lifecycle.rs session_reuse.rs VERBATIM)
+    DEPENDS login_failure.rs greeter_lifecycle.rs session_reuse.rs display_state.rs VERBATIM)
 add_custom_target(fllm-failure-build DEPENDS "${failure_library}")
 add_library(fllm-failure STATIC IMPORTED GLOBAL)
 set_target_properties(fllm-failure PROPERTIES IMPORTED_LOCATION "${failure_library}")
@@ -44,7 +44,7 @@ if(BUILD_TESTING)
     add_custom_command(OUTPUT "${failure_tests}"
         COMMAND "${FLLM_FAILURE_RUSTC}" --edition=2021 --test
             "${CMAKE_CURRENT_SOURCE_DIR}/login_failure.rs" -o "${failure_tests}"
-        DEPENDS login_failure.rs greeter_lifecycle.rs session_reuse.rs VERBATIM)
+        DEPENDS login_failure.rs greeter_lifecycle.rs session_reuse.rs display_state.rs VERBATIM)
     add_custom_target(fllm-failure-tests ALL DEPENDS "${failure_tests}")
     add_test(NAME login-failure-report COMMAND "${failure_tests}")
 endif()

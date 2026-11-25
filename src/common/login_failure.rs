@@ -1,5 +1,6 @@
 mod greeter_lifecycle;
 mod session_reuse;
+mod display_state;
 // SPDX-FileCopyrightText: 2026 FluffNet LLC
 // SPDX-License-Identifier: GPL-2.0-or-later
 use std::{

@@ -21,41 +21,40 @@
 namespace PLASMALOGIN
 {
 SocketWriter::SocketWriter(QLocalSocket *socket)
-    : socket(socket)
+    : output(&data,QIODevice::WriteOnly)
+    , socket(socket)
 {
-    output = new QDataStream(&data, QIODevice::WriteOnly);
 }
 
 SocketWriter::~SocketWriter()
 {
+    if (!socket || socket->state()!=QLocalSocket::ConnectedState) return;
     socket->write(data);
-    socket->flush();
-
-    delete output;
+    if (socket) socket->flush();
 }
 
 SocketWriter &SocketWriter::operator<<(const quint32 &u)
 {
-    *output << u;
+    output << u;
 
     return *this;
 }
 
 SocketWriter &SocketWriter::operator<<(const qint64 &value)
 {
-    *output << value;
+    output << value;
     return *this;
 }
 
 SocketWriter &SocketWriter::operator<<(const QString &s)
 {
-    *output << s;
+    output << s;
 
     return *this;
 }
 
 // SocketWriter &SocketWriter::operator << (const Session &s) {
-//     *output << s;
+//     output << s;
 
 //     return *this;
 // }
