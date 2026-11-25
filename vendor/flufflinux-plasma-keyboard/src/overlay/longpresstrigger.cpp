@@ -27,9 +27,9 @@ LongPressTrigger::LongPressTrigger(QObject *parent)
     // requiring a restart.
     connect(PlasmaKeyboardSettings::self(), &PlasmaKeyboardSettings::enabledLocalesChanged, this, &LongPressTrigger::reloadMap);
 
-    m_holdThresholdMs = PlasmaKeyboardSettings::self()->diacriticsHoldThresholdMs();
+    fllm_hold_threshold(m_hold.get(),PlasmaKeyboardSettings::self()->diacriticsHoldThresholdMs());
     connect(PlasmaKeyboardSettings::self(), &PlasmaKeyboardSettings::diacriticsHoldThresholdMsChanged, this, [this]() {
-        m_holdThresholdMs = PlasmaKeyboardSettings::self()->diacriticsHoldThresholdMs();
+        fllm_hold_threshold(m_hold.get(),PlasmaKeyboardSettings::self()->diacriticsHoldThresholdMs());
     });
 }
 
@@ -58,44 +58,24 @@ OverlayTriggerResult LongPressTrigger::processEvent(OverlayInputEvent eventType,
 {
     Q_UNUSED(controller)
 
+    static_assert(Qt::Key_Backspace==0x01000003 && Qt::Key_Delete==0x01000007);
+    static_assert(uint32_t(OverlayInputEvent::KeyPress)==0 && uint32_t(OverlayInputEvent::TimerExpired)==4);
+    static_assert(uint32_t(OverlayAction::OpenOverlay)==1 && uint32_t(OverlayAction::StartTimer)==5);
+    const auto keyText=keyEvent?keyEvent->text():QString();
+    const auto lookup=eventType==OverlayInputEvent::KeyPress?keyText:text;
+    const auto mods=keyEvent?keyEvent->modifiers():Qt::KeyboardModifiers();
+    const FllmHoldInput input{uint32_t(eventType),keyEvent?keyEvent->key():0,keyEvent!=nullptr,!keyText.isEmpty(),
+        fllm_accent_hold_allowed(mods.testFlag(Qt::AltModifier),bool(mods&~(Qt::AltModifier|Qt::ShiftModifier)),keyEvent&&keyEvent->isAutoRepeat()),
+        !lookup.isEmpty()&&fllm_diacritics_count(m_diacriticsMap.get(),lookup.at(0).toLower().unicode())!=0};
+    const auto decision=fllm_hold_event(m_hold.get(),&input);
     OverlayTriggerResult result;
-
-    switch (eventType) {
-    case OverlayInputEvent::KeyPress: {
-        if (!keyEvent || !shouldHandleKey(keyEvent)) {
-            return result;
-        }
-
-        // Request timer start for long-press detection.
-        // Consume the raw key event to prevent it from being forwarded via
-        // wl_keyboard, which would trigger client-side auto-repeat. Instead,
-        // the controller commits the base character immediately via
-        // commit_string (no repeat) and retracts it if the overlay opens.
-        fllm_hold_transition(m_hold.get(), 0, true, false);
-        result.action = OverlayAction::StartTimer;
-        result.consumeEvent = true;
-        result.pendingText = keyEvent->text();
-        result.pendingNativeScanCode = keyEvent->nativeScanCode();
-        result.timerDurationMs = m_holdThresholdMs;
-
-        // qCDebug(PlasmaKeyboard) << "LongPressTrigger: Requesting timer for" << text << "duration" << m_holdThresholdMs << "ms";
-        break;
+    result.action=OverlayAction(decision.action);
+    result.consumeEvent=decision.consume;
+    result.timerDurationMs=decision.duration;
+    if(result.action==OverlayAction::StartTimer) {
+        result.pendingText=keyText;
+        result.pendingNativeScanCode=keyEvent->nativeScanCode();
     }
-
-    case OverlayInputEvent::TimerExpired: {
-        if (fllm_hold_transition(m_hold.get(), 1, false, !candidates(text).isEmpty()) == 2) {
-            result.action = OverlayAction::OpenOverlay;
-        }
-        break;
-    }
-
-    case OverlayInputEvent::KeyRelease:
-    case OverlayInputEvent::PreeditChanged:
-    case OverlayInputEvent::TextCommitted:
-        // These are handled by the controller
-        break;
-    }
-
     return result;
 }
 
@@ -128,34 +108,6 @@ QStringList LongPressTrigger::candidates(const QString &baseText) const
     }
 
     return result;
-}
-
-bool LongPressTrigger::shouldHandleKey(const QKeyEvent *event) const
-{
-    if (!event) {
-        return false;
-    }
-
-    // Never treat backspace/delete as diacritics candidates
-    if (event->key() == Qt::Key_Backspace || event->key() == Qt::Key_Delete) {
-        return false;
-    }
-
-    if (event->text().isEmpty()) {
-        return false;
-    }
-
-    // Translate Qt modifiers for the Rust shortcut policy. AltGr is excluded.
-    const Qt::KeyboardModifiers mods = event->modifiers();
-    if (!fllm_accent_hold_allowed(mods.testFlag(Qt::AltModifier),
-                                  bool(mods & ~(Qt::AltModifier | Qt::ShiftModifier)),
-                                  event->isAutoRepeat())) {
-        return false;
-    }
-
-    // Check if we have diacritics for this character
-    const QChar baseChar = event->text().at(0).toLower();
-    return fllm_diacritics_count(m_diacriticsMap.get(),baseChar.unicode()) != 0;
 }
 
 #include "moc_longpresstrigger.cpp"

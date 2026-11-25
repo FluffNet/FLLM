@@ -336,7 +336,7 @@ pub unsafe extern "C" fn fllm_overlay_action(
         5 => {
             plan.stop_hold = fllm_overlay_start(p, input.pending, input.scan);
             plan.text = p.text.clone();
-            plan.duration = input.duration.max(0);
+            plan.duration = input.duration; // Qt retains its native timer interval handling.
             plan.commit_base = input.input_available && !plan.text.is_empty();
             if plan.commit_base {
                 fllm_overlay_credit(p);

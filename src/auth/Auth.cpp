@@ -129,7 +129,7 @@ public:
     void messageReceived(HelperChannel *, QByteArray);
 public slots:
     void childExited(int exitCode, QProcess::ExitStatus exitStatus);
-    void childError(QProcess::ProcessError error);
+    void childError(QProcess::ProcessError error, const QString &details);
     void requestFinished();
 
 public:
@@ -203,7 +203,17 @@ Auth::Private::Private(Auth *parent)
     connect(child,&QProcess::readyReadStandardOutput,this,drain);
     connect(child,&QProcess::readyReadStandardError,this,drain);
     connect(child, &QProcess::finished, this, &Auth::Private::childExited);
-    connect(child, &QProcess::errorOccurred, this, &Auth::Private::childError);
+    connect(child, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
+        const auto generation=id;
+        const auto details=child->errorString();
+        if(error==QProcess::FailedToStart) {
+            // Qt completes failed-start bookkeeping after this signal returns.
+            // A retry observer must not restart the QProcess inside that frame.
+            QMetaObject::invokeMethod(this,[this,generation,error,details] {
+                if(fllm_auth_run_original(run.get(),generation))childError(error,details);
+            },Qt::QueuedConnection);
+        } else childError(error,details);
+    });
     connect(request, &AuthRequest::finished, this, &Auth::Private::requestFinished);
     connect(request, &AuthRequest::promptsChanged, parent, &Auth::requestChanged);
 }
@@ -243,7 +253,7 @@ bool Auth::Private::setChannel(HelperChannel *original, qint64 generation)
         if (!self || generation != self->id) return;
         QPointer<Auth> auth(qobject_cast<Auth *>(self->parent()));
         self->retire();
-        if (auth) Q_EMIT auth->error(QStringLiteral("Auth: Incomplete or invalid helper message"), ERROR_INTERNAL);
+        if (self && auth && fllm_auth_run_original(self->run.get(),generation)) Q_EMIT auth->error(QStringLiteral("Auth: Incomplete or invalid helper message"), ERROR_INTERNAL);
     };
     return true;
 }
@@ -251,16 +261,19 @@ bool Auth::Private::setChannel(HelperChannel *original, qint64 generation)
 void Auth::Private::messageReceived(HelperChannel *original, QByteArray bytes)
 {
     QPointer<Private> self(this);
+    const auto generation=id;
     QPointer<HelperChannel> peer(original);
     QPointer<Auth> auth(qobject_cast<Auth *>(parent()));
     QDataStream stream(bytes);
     Msg message = MSG_UNKNOWN;
     stream >> message;
     auto complete = [&stream] { return stream.status() == QDataStream::Ok && stream.atEnd(); };
-    const auto invalid = [self, auth, peer] {
-        if (self) self->retire();
+    const auto invalid = [self, auth, peer, generation] {
+        if (!self || !fllm_auth_run_original(self->run.get(),generation)) return;
+        self->retire();
+        if (!self || !fllm_auth_run_original(self->run.get(),generation)) return;
         if (peer) peer->close();
-        if (auth) Q_EMIT auth->error(QStringLiteral("Auth: Incomplete or invalid helper message"), ERROR_INTERNAL);
+        if (self && auth && fllm_auth_run_original(self->run.get(),generation)) Q_EMIT auth->error(QStringLiteral("Auth: Incomplete or invalid helper message"), ERROR_INTERNAL);
     };
     if (stream.status() != QDataStream::Ok) { invalid(); return; }
     if (!fllm_auth_run_accepts(run.get(), id, message == ERROR || message == INFO)) return;
@@ -287,9 +300,9 @@ void Auth::Private::messageReceived(HelperChannel *original, QByteArray bytes)
         QString userValue; stream >> userValue;
         if (!complete()) { invalid(); return; }
         if (!userValue.isEmpty()) auth->setUser(userValue);
-        if (!self) return;
+        if (!self || !fllm_auth_run_original(run.get(),generation)) return;
         Q_EMIT auth->authentication(userValue, !userValue.isEmpty());
-        if (self && peer && !userValue.isEmpty() && fllm_auth_run_accepts(run.get(), id, false)) {
+        if (self && peer && channel==peer && !userValue.isEmpty() && fllm_auth_run_accepts(run.get(), generation, false)) {
             SafeDataStream reply(peer->socket); reply << AUTHENTICATED << environment.toQt(); reply.send();
             if (reply.status() != QDataStream::Ok) invalid();
         }
@@ -299,7 +312,7 @@ void Auth::Private::messageReceived(HelperChannel *original, QByteArray bytes)
         bool status = false; stream >> status;
         if (!complete()) { invalid(); return; }
         Q_EMIT auth->sessionStarted(status);
-        if (self && peer && fllm_auth_run_accepts(run.get(), id, false)) {
+        if (self && peer && channel==peer && fllm_auth_run_accepts(run.get(), generation, false)) {
             SafeDataStream reply(peer->socket); reply << SESSION_STATUS; reply.send();
             if (reply.status() != QDataStream::Ok) invalid();
         }
@@ -309,7 +322,7 @@ void Auth::Private::messageReceived(HelperChannel *original, QByteArray bytes)
         QString name; stream >> name;
         if (!complete()) { invalid(); return; }
         Q_EMIT auth->displayServerReady(name);
-        if (self && peer && fllm_auth_run_accepts(run.get(), id, false)) {
+        if (self && peer && channel==peer && fllm_auth_run_accepts(run.get(), generation, false)) {
             SafeDataStream reply(peer->socket); reply << DISPLAY_SERVER_STARTED; reply.send();
             if (reply.status() != QDataStream::Ok) invalid();
         }
@@ -322,8 +335,9 @@ void Auth::Private::messageReceived(HelperChannel *original, QByteArray bytes)
 void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
 {
     QPointer<Private> self(this);
+    const auto generation=id;
     retire();
-    if (!self) return;
+    if (!self || !fllm_auth_run_original(run.get(),generation)) return;
     // Preserve original queued diagnostics before finished reaches the login
     // dialog, but never accept queued authentication after the process exited.
     if (channel) {
@@ -331,16 +345,16 @@ void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
         // already-written kernel bytes into Qt's read buffer. Poll without
         // waiting before retiring the original socket, retaining diagnostics.
         channel->socket->waitForReadyRead(0);
-        if (!self) return;
+        if (!self || !fllm_auth_run_original(run.get(),generation)) return;
         if (channel) channel->drain();
-        if (!self) return;
+        if (!self || !fllm_auth_run_original(run.get(),generation)) return;
         if (channel) channel->close();
     }
-    if (!self) return;
+    if (!self || !fllm_auth_run_original(run.get(),generation)) return;
     if (exitStatus != QProcess::NormalExit) {
         qWarning("Auth: plasmalogin-helper (%s) crashed (signal %d)", qPrintable(child->arguments().join(QLatin1Char(' '))), exitCode);
         Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper crashed (signal %1, %2): %3").arg(exitCode).arg(QString::fromLocal8Bit(strsignal(exitCode))).arg(child->errorString()), ERROR_INTERNAL);
-        if (!self) return;
+        if (!self || !fllm_auth_run_original(run.get(),generation)) return;
         // A crashed helper's exit code is the terminating signal number, which
         // can collide with HELPER_AUTH_ERROR; report a generic error instead.
         Q_EMIT qobject_cast<Auth *>(parent())->finished(HELPER_OTHER_ERROR);
@@ -356,14 +370,15 @@ void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
     Q_EMIT qobject_cast<Auth *>(parent())->finished((Auth::HelperExitStatus)exitCode);
 }
 
-void Auth::Private::childError(QProcess::ProcessError error)
+void Auth::Private::childError(QProcess::ProcessError error, const QString &details)
 {
     QPointer<Private> self(this);
-    Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper process error %1: %2").arg(int(error)).arg(child->errorString()), ERROR_INTERNAL);
-    if (!self) return;
+    const auto generation=id;
+    Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper process error %1: %2").arg(int(error)).arg(details), ERROR_INTERNAL);
+    if (!self || !fllm_auth_run_original(run.get(),generation)) return;
     if (error == QProcess::FailedToStart) {
         retire();
-        if (!self) return;
+        if (!self || !fllm_auth_run_original(run.get(),generation)) return;
         Q_EMIT qobject_cast<Auth *>(parent())->finished(HELPER_OTHER_ERROR);
     }
 }
@@ -371,6 +386,7 @@ void Auth::Private::childError(QProcess::ProcessError error)
 void Auth::Private::requestFinished()
 {
     QPointer<Private> self(this);
+    const auto generation=id;
     if (!channel || channel->closed || !fllm_auth_run_accepts(run.get(), id, false)) {
         request->setRequest();
         return;
@@ -380,12 +396,12 @@ void Auth::Private::requestFinished()
     str << REQUEST << r;
     str.send();
     request->setRequest();
-    if (!self) return;
+    if (!self || !fllm_auth_run_original(run.get(),generation)) return;
     if (str.status() != QDataStream::Ok) {
         retire();
-        if (!self) return;
+        if (!self || !fllm_auth_run_original(run.get(),generation)) return;
         if (channel) channel->close();
-        if (!self) return;
+        if (!self || !fllm_auth_run_original(run.get(),generation)) return;
         Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Auth: Could not send the helper response"), ERROR_INTERNAL);
     }
 }
@@ -512,10 +528,11 @@ void Auth::start()
 {
     if (isActive()) return;
     QPointer<Auth> self(this);
+    const auto generation=d->id;
     d->retire();
-    if (!self) return;
+    if (!self || !fllm_auth_run_original(d->run.get(),generation)) return;
     if (d->channel) d->channel->close();
-    if (!self) return;
+    if (!self || !fllm_auth_run_original(d->run.get(),generation)) return;
     d->id = fllm_auth_run_start(d->run.get());
     if (!d->id) {
         Q_EMIT error(QStringLiteral("Auth: Could not allocate a new helper generation"), ERROR_INTERNAL);
@@ -533,8 +550,9 @@ void Auth::start()
 void Auth::stop()
 {
     QPointer<Auth> self(this);
+    const auto generation=d->id;
     d->retire();
-    if (!self) return;
+    if (!self || !fllm_auth_run_original(d->run.get(),generation)) return;
     if (d->child->state() == QProcess::NotRunning) {
         return;
     }
@@ -543,7 +561,7 @@ void Auth::stop()
 
     // wait for finished
     const auto finished = d->child->waitForFinished(5000);
-    if (self && !finished) d->child->kill();
+    if (self && fllm_auth_run_original(d->run.get(),generation) && !finished) d->child->kill();
 }
 }
 

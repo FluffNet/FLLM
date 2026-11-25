@@ -130,6 +130,30 @@ private slots:
             QVERIFY(child.isNull());
         }
     }
+    void failedStartNotificationCannotRetireAReplacementRun() {
+        Auth auth; QVERIFY(start(auth)); auth.stop();
+        QTRY_VERIFY(!auth.isActive());
+        auto *child=auth.findChild<QProcess *>(); QVERIFY(child);
+        QSignalSpy finished(&auth,&Auth::finished),authentication(&auth,&Auth::authentication);
+        bool replaced=false;
+        const auto old=generation;
+        connect(&auth,&Auth::error,this,[&] {
+            if(replaced)return;
+            replaced=true;
+            auth.start();
+        });
+        child->start(QStringLiteral("/nonexistent/fllm-fixture-helper"));
+        QTRY_VERIFY(replaced);
+        QTRY_COMPARE(child->state(),QProcess::Running);
+        generation=child->arguments().value(child->arguments().indexOf(QStringLiteral("--id"))+1).toLongLong();
+        QVERIFY(generation>old);
+        QCOMPARE(finished.count(),0);
+        QLocalSocket peer; QVERIFY(connectPeer(peer,generation));
+        QTRY_COMPARE(auth.findChildren<QLocalSocket *>().size(),1);
+        SafeDataStream writer(&peer); writer<<AUTHENTICATED<<QStringLiteral("fixture-user"); writer.send();
+        QTRY_COMPARE(authentication.count(),1);
+        auth.stop();
+    }
     void requestReplacementObserverCanDestroyOriginalAuth() {
         QPointer<Auth> auth = new Auth;
         QVERIFY(start(*auth));

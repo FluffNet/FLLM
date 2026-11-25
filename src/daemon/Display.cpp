@@ -34,7 +34,6 @@
 #include <QLocalSocket>
 #include <QTimer>
 
-#include <pwd.h>
 #include <sys/time.h>
 #include <unistd.h>
 
@@ -44,7 +43,6 @@
 #include "VirtualTerminal.h"
 #include "config.h"
 
-static int s_ttyFailures = 0;
 
 namespace PLASMALOGIN
 {
@@ -80,8 +78,7 @@ Display::Display(Seat *parent)
 
     connect(m_greeter, &Greeter::failed, this, &Display::stop);
     connect(m_greeter, &Greeter::ttyFailed, this, [this] {
-        ++s_ttyFailures;
-        if (s_ttyFailures > 5) {
+        if (fllm_daemon_tty_failed()) {
             QCoreApplication::exit(23);
         }
         // It might be the case that we are trying a tty that has been taken over by a
@@ -165,15 +162,15 @@ bool Display::start()
 
 void Display::startSocketServerAndGreeter()
 {
-    // start socket server
-    m_socketServer->start(QString());
-    // change the owner and group of the socket to avoid permission denied errors
-    struct passwd *pw = getpwnam("flufflinuxlogin");
-    if (pw) {
-        if (chown(qPrintable(m_socketServer->socketAddress()), pw->pw_uid, pw->pw_gid) == -1) {
-            qWarning() << "Failed to change owner of the socket";
-            return;
-        }
+    if(m_socketServer->socketAddress().isEmpty() && !m_socketServer->start(QString()))return;
+    std::unique_ptr<FllmDaemonSocket,decltype(&fllm_daemon_socket_free)> ownership(
+        fllm_daemon_socket_owner(rustText(m_socketServer->socketAddress())),fllm_daemon_socket_free);
+    const auto failure=qtText(fllm_daemon_socket_error(ownership.get()));
+    if(!failure.isEmpty()) {
+        qWarning()<<"Could not prepare login-manager socket:"<<failure;
+        LoginFailure::call(2,seat()->name(),failure);
+        m_socketServer->stop();
+        return;
     }
 
     m_greeter->setSocket(m_socketServer->socketAddress());

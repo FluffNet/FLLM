@@ -666,3 +666,30 @@ All eight standalone keyboard suites and all 31 full-build suites pass on dev-vm
 The full run includes 135 active Rust core tests and the actual private-Wayland
 repeat/Alt-hold/compose tests. These are isolated observations, not physical
 keyboard/touchscreen acceptance or proof that all greeter growth is fixed.
+
+### Original helper failure continuation and daemon socket ownership
+
+A real Qt failed-start observer that immediately starts a new dummy helper
+reproduced a 75-second fixture stall and loss of the replacement run. Failed
+startup notification is now delivered after Qt's original bookkeeping returns;
+Rust generation checks prevent old diagnostic/exit/stop continuations from
+retiring a new run. The original queued diagnostic versus authentication rules
+remain intact. The focused real-child/socket suite and 135 Rust core tests pass;
+no PAM or desktop code executes in this fixture.
+
+The fixed greeter socket's account lookup/ownership operation and bounded TTY
+failure count now live in Rust. Ownership is applied through an original retained
+socket descriptor; replacement regular files and symlinks are refused. A missing
+service account or ownership failure does not continue with an unusable greeter
+socket. Existing listening sockets remain reusable for greeter restart. Ordinary
+same-user kernel fixtures check retained identity and replacement refusal.
+
+The complete long-press trigger decision and threshold state now live in Rust,
+using the unchanged original Alt-hold modifier policy. Qt retains event/Unicode
+conversion and timer delivery. Plain repeat, unsupported modifiers, deletion keys,
+no-candidate cases, cancel and one-shot timer expiry retain their original rules.
+
+The combined full private build and all 31 configured suites pass, including 138
+active Rust core tests. The initial strict build refused a newly deprecated Rust
+atomic convenience API; a portable checked compare/exchange loop replaced it.
+No installed application or service was changed.

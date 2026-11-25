@@ -67,6 +67,10 @@ pub extern "C" fn fllm_auth_run_accepts(p: &Run, id: i64, diagnostic: bool) -> b
     p.accepts(id, diagnostic)
 }
 #[no_mangle]
+pub extern "C" fn fllm_auth_run_original(p: &Run, id: i64) -> bool {
+    p.id == id
+}
+#[no_mangle]
 pub extern "C" fn fllm_auth_run_retire(p: &mut Run, id: i64) {
     if id == p.id {
         p.active = false;
@@ -93,6 +97,8 @@ mod tests {
         assert!(!p.bind(first));
         let second = p.start();
         assert!(second > first);
+        assert!(!fllm_auth_run_original(&p, first));
+        assert!(fllm_auth_run_original(&p, second));
         assert!(!p.accepts(first, true));
         assert!(!p.bind(first));
         assert!(p.bind(second));

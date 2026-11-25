@@ -65,10 +65,57 @@ pub unsafe extern "C" fn fllm_candidates_set_property(
 }
 pub struct Hold {
     armed: bool,
+    threshold: i32,
 }
 #[no_mangle]
 pub extern "C" fn fllm_hold_new() -> *mut Hold {
-    Box::into_raw(Box::new(Hold { armed: false }))
+    Box::into_raw(Box::new(Hold {
+        armed: false,
+        threshold: 500,
+    }))
+}
+#[repr(C)]
+pub struct HoldInput {
+    event: u32,
+    key: i32,
+    has_key: bool,
+    has_text: bool,
+    modifier_allowed: bool,
+    candidates: bool,
+}
+#[repr(C)]
+pub struct HoldResult {
+    action: u32,
+    consume: bool,
+    duration: i32,
+}
+#[no_mangle]
+pub extern "C" fn fllm_hold_threshold(hold: &mut Hold, value: i32) {
+    hold.threshold = value;
+}
+#[no_mangle]
+pub extern "C" fn fllm_hold_event(hold: &mut Hold, input: &HoldInput) -> HoldResult {
+    // Qt key ABI values are checked by the adapter. Modifier permission is the
+    // unchanged original Rust Alt-hold policy, including normal-repeat refusal.
+    let allowed = input.has_key
+        && input.has_text
+        && input.modifier_allowed
+        && input.candidates
+        && !matches!(input.key, 0x01000003 | 0x01000007);
+    let transition = match input.event {
+        0 => fllm_hold_transition(hold, 0, allowed, false),
+        4 => fllm_hold_transition(hold, 1, false, input.candidates),
+        _ => 0,
+    };
+    HoldResult {
+        action: match transition {
+            1 => 5,
+            2 => 1,
+            _ => 0,
+        },
+        consume: transition == 1,
+        duration: if transition == 1 { hold.threshold } else { 0 },
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fllm_hold_free(p: *mut Hold) {
@@ -135,7 +182,10 @@ mod tests {
     }
     #[test]
     fn hold_cancel_expiry_and_repeat() {
-        let mut armed = Hold { armed: false };
+        let mut armed = Hold {
+            armed: false,
+            threshold: 500,
+        };
         assert_eq!(fllm_hold_transition(&mut armed, 1, false, true), 0);
         assert_eq!(fllm_hold_transition(&mut armed, 0, true, false), 1);
         assert_eq!(fllm_hold_transition(&mut armed, 1, false, true), 2);
@@ -155,5 +205,53 @@ mod tests {
                 assert_eq!(c.rows.len(), 1);
             }
         }
+    }
+    #[test]
+    fn hold_event_keeps_plain_repeat_modifiers_delete_and_timer_policy() {
+        let mut hold = Hold {
+            armed: false,
+            threshold: 500,
+        };
+        for has_key in [false, true] {
+            for has_text in [false, true] {
+                for modifier_allowed in [false, true] {
+                    for candidates in [false, true] {
+                        for key in [65, 0x01000003, 0x01000007] {
+                            fllm_hold_transition(&mut hold, 2, false, false);
+                            let input = HoldInput {
+                                event: 0,
+                                key,
+                                has_key,
+                                has_text,
+                                modifier_allowed,
+                                candidates,
+                            };
+                            let result = fllm_hold_event(&mut hold, &input);
+                            let allowed =
+                                has_key && has_text && modifier_allowed && candidates && key == 65;
+                            assert_eq!(result.action, if allowed { 5 } else { 0 });
+                            assert_eq!(result.consume, allowed);
+                            assert_eq!(result.duration, if allowed { 500 } else { 0 });
+                            let expiry = HoldInput { event: 4, ..input };
+                            assert_eq!(
+                                fllm_hold_event(&mut hold, &expiry).action,
+                                if allowed { 1 } else { 0 }
+                            );
+                            assert_eq!(fllm_hold_event(&mut hold, &expiry).action, 0);
+                        }
+                    }
+                }
+            }
+        }
+        fllm_hold_threshold(&mut hold, 750);
+        let input = HoldInput {
+            event: 0,
+            key: 65,
+            has_key: true,
+            has_text: true,
+            modifier_allowed: true,
+            candidates: true,
+        };
+        assert_eq!(fllm_hold_event(&mut hold, &input).duration, 750);
     }
 }
