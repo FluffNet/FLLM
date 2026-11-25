@@ -5,6 +5,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //! Original rootless-X11 authority file, using system Xau and kernel entropy.
 //! The original descriptor is retained; replacement paths cannot become writers.
+mod x11_runtime;
 use std::{
     ffi::{c_char, c_int, c_void, CString, OsStr, OsString},
     fs::{self, File, OpenOptions},
@@ -336,9 +337,9 @@ mod tests {
     use super::*;
     use std::{os::fd::AsRawFd, sync::atomic::AtomicU64};
     static SERIAL: AtomicU64 = AtomicU64::new(0);
-    struct Temp(PathBuf);
+    pub(super) struct Temp(pub(super) PathBuf);
     impl Temp {
-        fn new() -> Self {
+        pub(super) fn new() -> Self {
             let p = std::env::temp_dir().join(format!(
                 "fllm-xauth-{}-{}",
                 std::process::id(),

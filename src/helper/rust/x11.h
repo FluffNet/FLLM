@@ -12,3 +12,19 @@ bool fllm_xauth_setup(FllmXAuth *);
 bool fllm_xauth_add(FllmXAuth *,FllmBytes);
 bool fllm_xauth_write(FllmBytes,FllmBytes,FllmBytes);
 }
+
+struct FllmX11;
+struct FllmX11Configuration {
+    FllmBytes directory,seat,vt;
+    const FllmBytes *server; size_t server_len;
+    const FllmBytes *client; size_t client_len;
+    FllmBytes setup,stop;
+};
+extern "C" {
+FllmX11 *fllm_x11_new(const FllmX11Configuration *);
+bool fllm_x11_start(FllmX11 *);
+int fllm_x11_tick(FllmX11 *);
+void fllm_x11_stop(FllmX11 *);
+FllmBytes fllm_x11_error(const FllmX11 *);
+void fllm_x11_free(FllmX11 *);
+}

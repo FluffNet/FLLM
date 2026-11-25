@@ -24,7 +24,7 @@ set(x11_library "${CMAKE_CURRENT_BINARY_DIR}/libfllm_x11.a")
 add_custom_command(OUTPUT "${x11_library}"
     COMMAND "${FLLM_PAM_RUSTC}" --edition=2021 --crate-type=staticlib -D warnings -C opt-level=2 -C panic=abort -C relocation-model=pic
         "${CMAKE_CURRENT_SOURCE_DIR}/x11.rs" -o "${x11_library}"
-    DEPENDS x11.rs VERBATIM)
+    DEPENDS x11.rs x11_runtime.rs VERBATIM)
 add_custom_target(fllm-x11-build DEPENDS "${x11_library}")
 add_library(fllm-x11 STATIC IMPORTED GLOBAL)
 set_target_properties(fllm-x11 PROPERTIES IMPORTED_LOCATION "${x11_library}")
@@ -34,7 +34,7 @@ if(BUILD_TESTING)
     set(x11_tests "${CMAKE_CURRENT_BINARY_DIR}/fllm-x11-tests")
     add_custom_command(OUTPUT "${x11_tests}"
         COMMAND "${FLLM_PAM_RUSTC}" --edition=2021 --test -D warnings "${CMAKE_CURRENT_SOURCE_DIR}/x11.rs" -o "${x11_tests}"
-        DEPENDS x11.rs VERBATIM)
+        DEPENDS x11.rs x11_runtime.rs VERBATIM)
     add_custom_target(fllm-x11-tests ALL DEPENDS "${x11_tests}")
     add_test(NAME rust-x11-ownership COMMAND "${x11_tests}")
 endif()

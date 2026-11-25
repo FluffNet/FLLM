@@ -485,3 +485,23 @@ permissions, cookie identity, retained descriptors, replacement and invalid inpu
 The complete private dev-vm build and all 23 configured suites passed. These
 checks are not an installed Xorg login or a physical-display compatibility claim;
 X11 process/readiness supervision is still being converted separately.
+
+### Original rootless-X11 child checkpoint
+
+The existing helper now owns its server, session client, setup/stop scripts and
+readiness pipe in Rust. Qt retains KConfig command decoding, signal integration
+and timer delivery. Console stdin is inherited as before. Readiness is bounded,
+partial/malformed/closed pipes cannot start a client, setup completes before the
+client, and cancellation prevents queued readiness from becoming a launch.
+Cookie records are written before starting Xorg, then updated to its reported
+display. Only original unreaped children are signalled; normal shutdown waits
+for their observed exit and runs the existing stop script. Unconfirmed child
+termination remains an error, including the uninterruptible-kernel limitation.
+
+The first CTest run exposed an inherited CTest log descriptor. Child exec now
+marks inherited descriptors close-on-exec and passes only the server's original
+readiness writer. Seven Linux authority/process tests pass, including real
+pipes/processes with a nongraphical displayfd fixture, failed exec, EOF,
+malformation, expiry, queued cancellation, setup failure and server loss. The
+full build and all 23 suites pass. This is not a real Xorg/DRM login acceptance;
+that compatibility check remains required. Existing Wayland paths are unchanged.
