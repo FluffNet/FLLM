@@ -7,6 +7,8 @@
 
 #include <QQuickWindow>
 
+namespace KScreen { class Dpms; }
+
 class GreeterEventFilter : public QObject
 {
     Q_OBJECT
@@ -21,6 +23,8 @@ public:
 
     Q_INVOKABLE void turnOffScreens();
     Q_INVOKABLE void centerPointer();
+    Q_INVOKABLE QString memoryIncident() const;
+    Q_INVOKABLE void dismissMemoryIncident(const QString &token);
 
 Q_SIGNALS:
     void windowChanged();
@@ -33,5 +37,6 @@ protected:
     bool eventFilter(QObject *obj, QEvent *event) override;
 
 private:
+    KScreen::Dpms *m_dpms = nullptr;
     QPointer<QQuickWindow> m_window = nullptr;
 };

@@ -4,7 +4,22 @@ Description=Fluff Linux Login Manager
 PartOf=plasma-login-wayland.target
 After=plasma-login-kwin_wayland.service
 
+Wants=fllm-memory-watch.service
+StartLimitIntervalSec=10min
+StartLimitBurst=3
+
 [Service]
+Type=exec
+MemoryAccounting=yes
+MemoryHigh=1843M
+MemoryMax=2G
+MemorySwapMax=0
+OOMPolicy=kill
+Restart=on-failure
+RestartMode=direct
+RestartSec=5s
+ExecStartPost=@CMAKE_INSTALL_FULL_LIBEXECDIR@/fllm-memory-supervisor start greeter
+ExecStopPost=@CMAKE_INSTALL_FULL_LIBEXECDIR@/fllm-memory-supervisor stop greeter
 # Recreated render threads can retain freed allocations in separate arenas.
 # Match the wallpaper's allocator policy; this does not cap live memory.
 Environment=MALLOC_ARENA_MAX=2

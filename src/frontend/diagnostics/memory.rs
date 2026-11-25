@@ -103,3 +103,49 @@ pub extern "C" fn fllm_memory_event(phase: u32, output: u64, controls: i32, scre
     }
     #[test] fn quiet_timer_does_not_log_forever() { let mut b=Budget::default(); assert!(!b.admit(4,60_000)); assert!(b.admit(0,60_000)); assert!(!b.admit(4,120_000)); }
 }
+
+mod incident;
+
+// Qt receives only locally constructed ASCII component/state/invocation tokens.
+#[no_mangle]
+pub unsafe extern "C" fn fllm_pending_incident(buffer: *mut u8, capacity: usize) -> usize {
+    for component in incident::COMPONENTS {
+        if let Some(token) = incident::pending(component) {
+            if token.len() <= capacity && !buffer.is_null() {
+                unsafe { std::ptr::copy_nonoverlapping(token.as_ptr(), buffer, token.len()) };
+                return token.len();
+            }
+        }
+    }
+    0
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn fllm_dismiss_incident(buffer: *const u8, length: usize) {
+    if buffer.is_null() || length > 64 { return; }
+    let bytes = unsafe { std::slice::from_raw_parts(buffer, length) };
+    let Ok(token) = std::str::from_utf8(bytes) else { return };
+    let parts: Vec<_> = token.split('/').collect();
+    if let [component, state, id] = parts.as_slice() {
+        if incident::COMPONENTS.contains(component) && incident::valid_id(id) {
+            let field = match *state {
+                "warning" => "warning-ack",
+                "oom" | "restarted" => "oom-ack",
+                _ => return,
+            };
+            if let Err(e) = incident::write(component, field, id) {
+                eprintln!("FLLM memory notification acknowledgement failed: {e}");
+            }
+        }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn fllm_plain_wallpaper() -> bool {
+    incident::read("wallpaper", "oom").is_some_and(|s| incident::valid_id(&s))
+}
+
+#[no_mangle]
+pub extern "C" fn fllm_plain_greeter() -> bool {
+    incident::read("greeter", "oom").is_some_and(|s| incident::valid_id(&s))
+}

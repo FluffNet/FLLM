@@ -65,20 +65,24 @@ void GreeterEventFilter::centerPointer()
     }
 }
 
+QString GreeterEventFilter::memoryIncident() const
+{
+    unsigned char token[64];
+    const auto size = fllm_pending_incident(token, sizeof(token));
+    return QString::fromLatin1(reinterpret_cast<const char *>(token), size);
+}
+
+void GreeterEventFilter::dismissMemoryIncident(const QString &token)
+{
+    const auto bytes = token.toLatin1();
+    fllm_dismiss_incident(reinterpret_cast<const unsigned char *>(bytes.constData()), bytes.size());
+}
+
 void GreeterEventFilter::turnOffScreens()
 {
     fllm_memory_event(3, 0, -1, -1);
-    auto dpms = new KScreen::Dpms(this);
-    if (dpms->isSupported()) {
-        connect(dpms, &KScreen::Dpms::hasPendingChangesChanged, this, [dpms](bool hasPendingChanges) {
-            if (!hasPendingChanges) {
-                dpms->deleteLater();
-            }
-        });
-        dpms->switchMode(KScreen::Dpms::Off);
-    } else {
-        dpms->deleteLater();
-    }
+    if (!m_dpms) m_dpms = new KScreen::Dpms(this);
+    if (m_dpms->isSupported()) m_dpms->switchMode(KScreen::Dpms::Off);
 }
 
 bool GreeterEventFilter::eventFilter(QObject *obj, QEvent *event)

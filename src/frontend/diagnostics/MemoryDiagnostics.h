@@ -19,3 +19,7 @@ inline void timer(QObject *owner) {
     timer->start(60000);
 }
 }
+extern "C" size_t fllm_pending_incident(unsigned char *, size_t);
+extern "C" void fllm_dismiss_incident(const unsigned char *, size_t);
+extern "C" bool fllm_plain_wallpaper();
+extern "C" bool fllm_plain_greeter();

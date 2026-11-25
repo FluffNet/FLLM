@@ -71,6 +71,11 @@ public:
             createWindowForScreen(screen);
         }
     }
+    ~LoginGreeter() override
+    {
+        const auto windows = findChildren<QQuickView *>(QString(), Qt::FindDirectChildrenOnly);
+        qDeleteAll(windows);
+    }
     static void setTestModeEnabled(bool testModeEnabled);
     static bool testModeEnabled();
 
@@ -121,7 +126,7 @@ private:
         MemoryDiagnostics::track(window, 0);
         m_windows.append(window);
         window->setScreen(screen);
-        window->setColor(s_testMode ? Qt::darkGray : Qt::transparent);
+        window->setColor(s_testMode || fllm_plain_greeter() ? Qt::darkGray : Qt::transparent);
 
         // Qt can migrate a window before screenRemoved is delivered. Delete
         // the window belonging to the removed output, not its temporary host.
@@ -202,6 +207,7 @@ int main(int argc, char *argv[])
     parser.addOption(QCommandLineOption(QStringLiteral("test"), QStringLiteral("Run in test mode")));
     parser.addHelpOption();
 
+    if (fllm_plain_greeter()) qputenv("QT_QUICK_BACKEND", "software");
     QGuiApplication app(argc, argv);
 
     app.setQuitOnLastWindowClosed(false);

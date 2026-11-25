@@ -256,3 +256,18 @@ msgstr "מנהל הכניסה דיווח על שגיאה."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "אין פרטים נוספים על השגיאה."
+
+msgid "Login wallpaper memory use"
+msgstr "שימוש בזיכרון של רקע מסך הכניסה"
+
+msgid "Login screen memory use"
+msgstr "שימוש בזיכרון של מסך הכניסה"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "רכיב זה צרך זיכרון רב מדי. האזהרה לא גרמה להפעלה מחדש. מסך הכניסה זמין."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "רכיב זה נעצר עקב מחסור בזיכרון והופעל מחדש. מסך הכניסה זמין."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "רכיב זה נעצר עקב מחסור בזיכרון. טרם התקבל אישור להפעלה מחדש. מסך הכניסה זמין."

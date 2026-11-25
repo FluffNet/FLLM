@@ -98,7 +98,7 @@ void WallpaperApp::createWindowForScreen(QScreen *screen)
 
     window->setResizeMode(QQuickView::SizeRootObjectToView);
 
-    setupWallpaperPlugin(window);
+    if (!fllm_plain_wallpaper()) setupWallpaperPlugin(window);
     MemoryDiagnostics::track(window->rootObject(), 1);
     fllm_memory_event(0, diagnosticOutput, PlasmaLoginSettings::getInstance().controlsTimeout(), PlasmaLoginSettings::getInstance().screenOffTimeout());
     window->show();
@@ -142,6 +142,13 @@ void WallpaperApp::setupWallpaperPlugin(WallpaperWindow *window)
 
     window->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/kde/plasma/login/wallpaper/main.qml")));
 
+    auto *root = window->rootObject();
+    auto *wallpaperContainer = root ? root->property("wallpaperContainer").value<QQuickItem *>() : nullptr;
+    if (!wallpaperContainer) {
+        qWarning() << "Wallpaper container unavailable";
+        return;
+    }
+
     const QVariantMap properties = {{QStringLiteral("configuration"), QVariant::fromValue(config)},
                                     {QStringLiteral("pluginName"), PlasmaLoginSettings::getInstance().wallpaperPluginId()}};
     QObject *wallpaperObject = component->createWithInitialProperties(properties, window->rootContext());
@@ -151,7 +158,6 @@ void WallpaperApp::setupWallpaperPlugin(WallpaperWindow *window)
         delete wallpaperObject;
         return;
     }
-    auto wallpaperContainer = window->rootObject()->property("wallpaperContainer").value<QQuickItem *>();
 
     // Visual parenting does not transfer QObject ownership. Keep the plugin
     // and its configuration tied to this window, including output removal.
@@ -176,7 +182,7 @@ void WallpaperApp::blurScreen(const QString &screenName)
             continue;
         }
 
-        if (wallpaperWindow->screen()->name() == screenName) {
+        if (wallpaperWindow->screen() && wallpaperWindow->screen()->name() == screenName) {
             wallpaperWindow->setBlur(true);
         } else {
             wallpaperWindow->setBlur(false);

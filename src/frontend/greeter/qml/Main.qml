@@ -27,6 +27,7 @@ Item {
     property bool loginDisplay: false
     onLoginDisplayChanged: {
         Qt.callLater(showFailure);
+        if (!loginDisplay) memoryDialog.close();
         if (loginDisplay) {
             PlasmaLogin.GreeterState.loginWindow = root.Window.window;
             Qt.callLater(root.activateLoginWindow);
@@ -121,7 +122,7 @@ Item {
         }
 
         function onScreenOffRequested(): void {
-            greeterEventFilter.turnOffScreens();
+            if (root.loginDisplay) greeterEventFilter.turnOffScreens();
         }
     }
 
@@ -447,6 +448,58 @@ Item {
                 }
             }
 
+        }
+    }
+
+    // This surface exists only inside the protected login compositor.
+    Timer {
+        interval: 1500
+        repeat: true
+        running: root.loginDisplay && root.Window.window && root.Window.window.visible
+        onTriggered: {
+            if (failureDialog.visible) {
+                memoryDialog.close();
+                return;
+            }
+            const incident = greeterEventFilter.memoryIncident();
+            if (incident.length === 0) {
+                memoryDialog.close();
+            } else {
+                memoryDialog.incident = incident;
+                if (!memoryDialog.visible) memoryDialog.open();
+            }
+        }
+    }
+
+    BreezeControls.Dialog {
+        id: memoryDialog
+        objectName: "memoryIncidentDialog"
+        property string incident: ""
+        readonly property var fields: incident.split("/")
+        parent: QQC2.Overlay.overlay
+        anchors.centerIn: parent
+        width: Math.min(root.width - 32, 560)
+        modal: true
+        locale: Qt.locale(Qt.uiLanguage)
+        title: fields[0] === "wallpaper"
+            ? i18nd("plasma_login", "Login wallpaper memory use")
+            : i18nd("plasma_login", "Login screen memory use")
+        closePolicy: QQC2.Popup.NoAutoClose
+        standardButtons: QQC2.Dialog.Close
+        onOpened: standardButton(QQC2.Dialog.Close).text = Qt.binding(() => i18nd("plasma_login", "Close"))
+        onRejected: greeterEventFilter.dismissMemoryIncident(incident)
+        contentItem: QQC2.Label {
+            wrapMode: Text.Wrap
+            textFormat: Text.PlainText
+            LayoutMirroring.enabled: false
+            horizontalAlignment: Qt.application.layoutDirection === Qt.RightToLeft ? Text.AlignRight : Text.AlignLeft
+            text: {
+                switch (memoryDialog.fields[1]) {
+                case "warning": return i18nd("plasma_login", "This component used excessive memory. The warning did not trigger a restart. The login screen is available.")
+                case "restarted": return i18nd("plasma_login", "This component was stopped because of memory exhaustion and restarted. The login screen is available.")
+                default: return i18nd("plasma_login", "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available.")
+                }
+            }
         }
     }
 
