@@ -16,162 +16,19 @@
  * 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
  ***************************************************************************/
 
-#include <QDebug>
-#include <QDir>
-#include <QScopeGuard>
-#include <QStringView>
-#include <X11/Xauth.h>
-#include <limits.h>
-#include <random>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <unistd.h>
-
-#include "Constants.h"
 #include "XAuth.h"
-
-namespace PLASMALOGIN
-{
-
-XAuth::XAuth()
-{
-    m_authDir = QStringLiteral(RUNTIME_DIR);
+#include "Constants.h"
+#include <QFile>
+#include <QDebug>
+namespace PLASMALOGIN {
+static FllmBytes bytes(const QByteArray &value){return {reinterpret_cast<const unsigned char *>(value.constData()),size_t(value.size())};}
+static QByteArray copy(FllmBytes value){return QByteArray(reinterpret_cast<const char *>(value.data),qsizetype(value.len));}
+XAuth::XAuth(){const QByteArray directory(RUNTIME_DIR);m_state.reset(fllm_xauth_new(bytes(directory)));}
+QString XAuth::authDirectory() const{return QFile::decodeName(copy(fllm_xauth_field(m_state.get(),0)));}
+void XAuth::setAuthDirectory(const QString &path){const auto encoded=QFile::encodeName(path);if(!fllm_xauth_directory(m_state.get(),bytes(encoded)))qWarning()<<"Cannot change the original X11 authority directory after setup";}
+QString XAuth::authPath() const{return QFile::decodeName(copy(fllm_xauth_field(m_state.get(),1)));}
+QByteArray XAuth::cookie() const{return copy(fllm_xauth_field(m_state.get(),2));}
+void XAuth::setup(){if(!fllm_xauth_setup(m_state.get()))qFatal("Failed to create original X11 authority: %s",copy(fllm_xauth_field(m_state.get(),3)).constData());}
+bool XAuth::addCookie(const QString &display){const auto encoded=display.toUtf8();const bool result=fllm_xauth_add(m_state.get(),bytes(encoded));if(!result)qWarning()<<"X11 authority write failed:"<<copy(fllm_xauth_field(m_state.get(),3));return result;}
+bool XAuth::writeCookieToFile(const QString &display,const QString &path,QByteArray cookie){const auto number=display.toUtf8(),file=QFile::encodeName(path);return fllm_xauth_write(bytes(number),bytes(file),bytes(cookie));}
 }
-
-QString XAuth::authDirectory() const
-{
-    return m_authDir;
-}
-
-void XAuth::setAuthDirectory(const QString &path)
-{
-    if (m_setup) {
-        qWarning("Unable to set xauth directory after setup");
-        return;
-    }
-
-    m_authDir = path;
-}
-
-QString XAuth::authPath() const
-{
-    return m_authFile.fileName();
-}
-
-QByteArray XAuth::cookie() const
-{
-    return m_cookie;
-}
-
-void XAuth::setup()
-{
-    if (m_setup) {
-        return;
-    }
-
-    m_setup = true;
-
-    // Create directory if not existing
-    QDir().mkpath(m_authDir);
-
-    // Set path
-    m_authFile.setFileTemplate(m_authDir + QStringLiteral("/xauth_XXXXXX"));
-    if (!m_authFile.open()) {
-        qFatal("Failed to create xauth file");
-    }
-
-    qDebug() << "Xauthority path:" << authPath();
-
-    // Generate cookie
-    std::random_device rd;
-    std::mt19937 gen(rd());
-    std::uniform_int_distribution<> dis(0, 0xFF);
-
-    m_cookie.truncate(0);
-    m_cookie.reserve(16);
-
-    // Create a random hexadecimal number
-    for (int i = 0; i < 16; i++) {
-        m_cookie.append(dis(gen));
-    }
-}
-
-bool XAuth::addCookie(const QString &display)
-{
-    if (!m_setup) {
-        qWarning("Please setup xauth before adding a cookie");
-        return false;
-    }
-
-    return XAuth::writeCookieToFile(display, authPath(), m_cookie);
-}
-
-bool XAuth::writeCookieToFile(const QString &display, const QString &fileName, QByteArray cookie)
-{
-    qDebug() << "Writing cookie to" << fileName;
-
-    if (display.size() < 2 || display[0] != QLatin1Char(':') || cookie.size() != 16) {
-        qWarning().nospace() << "Unexpected DISPLAY='" << display << "' or cookie.size() = " << cookie.size();
-        return false;
-    }
-
-    // The file needs 0600 permissions
-    const int oldumask = umask(077);
-
-    // Truncate the file. We don't support merging like the xauth tool does.
-    FILE *const authFp = fopen(qPrintable(fileName), "wb");
-    auto error = errno;
-    umask(oldumask);
-    if (authFp == nullptr) {
-        qWarning().nospace() << "fopen() failed with errno=" << error;
-        return false;
-    }
-
-    auto fileCloser = qScopeGuard([authFp] {
-        fclose(authFp);
-    });
-    char localhost[HOST_NAME_MAX + 1] = "";
-    if (gethostname(localhost, sizeof(localhost)) < 0) {
-        strcpy(localhost, "localhost");
-    }
-
-    ::Xauth auth = {};
-    char cookieName[] = "MIT-MAGIC-COOKIE-1";
-
-    // Skip the ':'
-    QByteArray displayNumberUtf8 = QStringView{display}.mid(1).toUtf8();
-
-    auth.family = FamilyLocal;
-    auth.address = localhost;
-    auth.address_length = strlen(auth.address);
-    auth.number = displayNumberUtf8.data();
-    auth.number_length = displayNumberUtf8.size();
-    auth.name = cookieName;
-    auth.name_length = sizeof(cookieName) - 1;
-    auth.data = cookie.data();
-    auth.data_length = cookie.size();
-
-    errno = 0;
-    if (XauWriteAuth(authFp, &auth) == 0) {
-        qWarning().nospace() << "XauWriteAuth(FamilyLocal) failed with errno=" << errno;
-        return false;
-    }
-
-    // Write the same entry again, just with FamilyWild
-    auth.family = FamilyWild;
-    auth.address_length = 0;
-    errno = 0;
-    if (XauWriteAuth(authFp, &auth) == 0) {
-        qWarning().nospace() << "XauWriteAuth(FamilyWild) failed with errno=" << errno;
-        return false;
-    }
-
-    if (fflush(authFp) != 0) {
-        qWarning().nospace() << "fflush() failed with errno=" << errno;
-        return false;
-    }
-
-    return true;
-}
-
-} // namespace PLASMALOGIN

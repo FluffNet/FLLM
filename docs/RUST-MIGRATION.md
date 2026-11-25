@@ -472,3 +472,16 @@ core tests plus two explicit privileged fixtures, and 30 failure/lifecycle tests
 The initial additional D-Bus fixture build omitted its generated type include;
 that test-build configuration was corrected before the successful runs. These
 results do not establish real console hotplug, new physical login or RDP behavior.
+
+### Original X11 authority ownership checkpoint
+
+The optional existing X11 helper now retains its authority descriptor and cookie
+in Rust, using system Xau for the unchanged wire file format and kernel entropy.
+A replacement pathname cannot become the writer or be removed as the original
+file. Failed setup remains failed, descriptors are close-on-exec, and write,
+flush and close failures are checked. Only the X11 helper links this library.
+Three native Linux tests read the resulting records with system Xau and cover
+permissions, cookie identity, retained descriptors, replacement and invalid input.
+The complete private dev-vm build and all 23 configured suites passed. These
+checks are not an installed Xorg login or a physical-display compatibility claim;
+X11 process/readiness supervision is still being converted separately.

@@ -36,7 +36,7 @@ endif()
 
 add_executable(plasmalogin-helper-start-x11user HelperStartX11User.cpp xorguserhelper.cpp XAuth.cpp)
 
-target_link_libraries(plasmalogin-helper-start-x11user Qt6::Core KF6::CoreAddons PkgConfig::LIBXAU PkgConfig::LIBSYSTEMD)
+target_link_libraries(plasmalogin-helper-start-x11user fllm-x11 Qt6::Core KF6::CoreAddons PkgConfig::LIBXAU PkgConfig::LIBSYSTEMD)
 
 target_link_libraries(plasmalogin-helper-start-x11user
                       Qt6::Core
