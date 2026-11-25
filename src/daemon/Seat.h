@@ -43,7 +43,6 @@ public:
     QString reusableSessionId(const QString &user, const QString &type, QString *error, QString *pin) const;
     QString revalidateReuse(const QString &user, const QString &type, const QString &pin) const;
     QString activateSession(const QString &sessionId) const;
-    std::optional<int> vtForSession(const QString &sessionId) const;
 
 private slots:
     void displayStopped();
@@ -54,7 +53,7 @@ private:
 
     QString m_name;
 
-    bool m_firstLoginLock = false;
+    std::unique_ptr<FllmSeatPolicy,decltype(&fllm_seat_policy_free)> m_policy{fllm_seat_policy_new(),fllm_seat_policy_free};
 
     QVector<Display *> m_displays;
 };

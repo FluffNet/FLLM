@@ -18,6 +18,8 @@
 #include <QTimer>
 #include <functional>
 #include "core.h"
+#include "SessionEnvironment.h"
+#include "FileText.h"
 #include <QtCore/QUuid>
 #include <QtNetwork/QLocalServer>
 #include <QtNetwork/QLocalSocket>
@@ -135,11 +137,8 @@ public:
     QProcess *child{nullptr};
     QPointer<HelperChannel> channel;
     std::unique_ptr<FllmAuthRun, decltype(&fllm_auth_run_free)> run{fllm_auth_run_new(), fllm_auth_run_free};
-    QString sessionPath{};
-    QString user{};
-    bool autologin{false};
-    bool greeter{false};
-    QProcessEnvironment environment{};
+    std::unique_ptr<FllmAuthOptions,decltype(&fllm_auth_options_free)> options{fllm_auth_options_new(),fllm_auth_options_free};
+    SessionEnvironment environment{QProcessEnvironment()};
     qint64 id{0};
     bool destroying{false};
 };
@@ -188,26 +187,21 @@ Auth::Private::Private(Auth *parent)
     , request(new AuthRequest(parent))
     , child(new QProcess(this))
 {
-    QProcessEnvironment env = child->processEnvironment();
-    bool langEmpty = true;
-    QFile localeFile(QStringLiteral("/etc/locale.conf"));
-    if (localeFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        QTextStream in(&localeFile);
-        while (!in.atEnd()) {
-            QStringList parts = in.readLine().split(QLatin1Char('='));
-            if (parts.size() >= 2) {
-                env.insert(parts[0], parts[1]);
-                if (parts[0] == QLatin1String("LANG")) {
-                    langEmpty = false;
-                }
-            }
-        }
-        localeFile.close();
-    }
-    if (langEmpty) {
-        env.insert(QStringLiteral("LANG"), QStringLiteral("C"));
-    }
-    child->setProcessEnvironment(env);
+    SessionEnvironment locale{QProcessEnvironment()};
+    const auto path=QStringLiteral("/etc/locale.conf");
+    std::unique_ptr<FllmSettingsContent,decltype(&fllm_settings_content_free)> content(fllm_settings_content_new(rustText(path)),fllm_settings_content_free);
+    const auto text=FllmFileText::text(content.get());
+    fllm_auth_locale(locale.state(),rustText(text));
+    child->setProcessEnvironment(locale.toQt());
+    // QProcess is only the event/transport bridge. Its default output buffers
+    // have no consumer in Auth; drain them instead of accumulating a session's
+    // output until logout. ForwardedChannels remains unchanged for diagnostics.
+    const auto drain=[this] {
+        auto out=child->readAllStandardOutput();out.fill('\0');
+        auto err=child->readAllStandardError();err.fill('\0');
+    };
+    connect(child,&QProcess::readyReadStandardOutput,this,drain);
+    connect(child,&QProcess::readyReadStandardError,this,drain);
     connect(child, &QProcess::finished, this, &Auth::Private::childExited);
     connect(child, &QProcess::errorOccurred, this, &Auth::Private::childError);
     connect(request, &AuthRequest::finished, this, &Auth::Private::requestFinished);
@@ -296,7 +290,7 @@ void Auth::Private::messageReceived(HelperChannel *original, QByteArray bytes)
         if (!self) return;
         Q_EMIT auth->authentication(userValue, !userValue.isEmpty());
         if (self && peer && !userValue.isEmpty() && fllm_auth_run_accepts(run.get(), id, false)) {
-            SafeDataStream reply(peer->socket); reply << AUTHENTICATED << environment; reply.send();
+            SafeDataStream reply(peer->socket); reply << AUTHENTICATED << environment.toQt(); reply.send();
             if (reply.status() != QDataStream::Ok) invalid();
         }
         break;
@@ -431,27 +425,27 @@ void Auth::registerTypes()
 
 bool Auth::autologin() const
 {
-    return d->autologin;
+    return fllm_auth_options_flag(d->options.get(),0);
 }
 
 bool Auth::isGreeter() const
 {
-    return d->greeter;
+    return fllm_auth_options_flag(d->options.get(),1);
 }
 
-const QString &Auth::session() const
+QString Auth::session() const
 {
-    return d->sessionPath;
+    return qtText(fllm_auth_options_text(d->options.get(),0));
 }
 
-const QString &Auth::user() const
+QString Auth::user() const
 {
-    return d->user;
+    return qtText(fllm_auth_options_text(d->options.get(),1));
 }
 
 bool Auth::verbose() const
 {
-    return d->child->processChannelMode() == QProcess::ForwardedChannels;
+    return fllm_auth_options_flag(d->options.get(),2);
 }
 
 AuthRequest *Auth::request()
@@ -466,49 +460,45 @@ bool Auth::isActive() const
 
 void Auth::insertEnvironment(const QProcessEnvironment &env)
 {
-    d->environment.insert(env);
+    d->environment.merge(env);
 }
 
 void Auth::insertEnvironment(const QString &key, const QString &value)
 {
-    d->environment.insert(key, value);
+    QProcessEnvironment valueSet;valueSet.insert(key,value);d->environment.merge(valueSet);
 }
 
 void Auth::setUser(const QString &user)
 {
-    if (user != d->user) {
-        d->user = user;
+    if (fllm_auth_options_set_text(d->options.get(),1,rustText(user))) {
         Q_EMIT userChanged();
     }
 }
 
 void Auth::setAutologin(bool on)
 {
-    if (on != d->autologin) {
-        d->autologin = on;
+    if (fllm_auth_options_set_flag(d->options.get(),0,on)) {
         Q_EMIT autologinChanged();
     }
 }
 
 void Auth::setGreeter(bool on)
 {
-    if (on != d->greeter) {
-        d->greeter = on;
+    if (fllm_auth_options_set_flag(d->options.get(),1,on)) {
         Q_EMIT greeterChanged();
     }
 }
 
 void Auth::setSession(const QString &path)
 {
-    if (path != d->sessionPath) {
-        d->sessionPath = path;
+    if (fllm_auth_options_set_text(d->options.get(),0,rustText(path))) {
         Q_EMIT sessionChanged();
     }
 }
 
 void Auth::setVerbose(bool on)
 {
-    if (on != verbose()) {
+    if (fllm_auth_options_set_flag(d->options.get(),2,on)) {
         if (on) {
             d->child->setProcessChannelMode(QProcess::ForwardedChannels);
         } else {
@@ -534,21 +524,9 @@ void Auth::start()
         return;
     }
     SocketServer::instance()->helpers.insert(d->id, d);
+    fllm_auth_options_prepare(d->options.get(),rustText(SocketServer::instance()->fullServerName()),d->id);
     QStringList args;
-    args << QStringLiteral("--socket") << SocketServer::instance()->fullServerName();
-    args << QStringLiteral("--id") << QString::number(d->id);
-    if (!d->sessionPath.isEmpty()) {
-        args << QStringLiteral("--start") << d->sessionPath;
-    }
-    if (!d->user.isEmpty()) {
-        args << QStringLiteral("--user") << d->user;
-    }
-    if (d->autologin) {
-        args << QStringLiteral("--autologin");
-    }
-    if (d->greeter) {
-        args << QStringLiteral("--greeter");
-    }
+    for(size_t i=0;i<fllm_auth_options_arg_count(d->options.get());++i)args.append(qtText(fllm_auth_options_arg(d->options.get(),i)));
     d->child->start(QStringLiteral("%1/plasmalogin-helper").arg(QStringLiteral(LIBEXEC_INSTALL_DIR)), args);
 }
 

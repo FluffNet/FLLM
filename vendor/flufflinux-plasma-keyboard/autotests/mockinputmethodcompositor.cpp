@@ -609,7 +609,9 @@ private Q_SLOTS:
             QTextStream(stderr) << m_child->readAllStandardError();
         });
         connect(m_child.get(), &QProcess::readyReadStandardOutput, this, [this] {
-            QTextStream(stdout) << m_child->readAllStandardOutput();
+            const auto bytes = m_child->readAllStandardOutput();
+            m_childOutput += bytes;
+            QTextStream(stdout) << bytes;
         });
         connect(m_child.get(), &QProcess::finished, this, [this] {
             qWarning() << "child state:" << m_child->state() << "error:" << m_child->error() << m_child->errorString() << "exitStatus:" << m_child->exitStatus()
@@ -637,6 +639,10 @@ private Q_SLOTS:
 #else
         m_child->setProgram(QStringLiteral(PLASMA_KEYBOARD_BINARY_PATH));
 #endif
+        if (qEnvironmentVariableIsSet("FLLM_TEST_INPUT_LIFETIME")) {
+            m_child->setProgram(QStringLiteral(INPUT_LIFETIME_CLIENT_PATH));
+            m_child->setArguments({qEnvironmentVariable("FLLM_TEST_INPUT_LIFETIME")});
+        }
         m_child->start();
         QVERIFY2(m_child->waitForStarted(), qPrintable(m_child->errorString()));
 
@@ -1084,6 +1090,23 @@ private Q_SLOTS:
         QCOMPARE(m_child->state(), QProcess::Running);
     }
 
+    void testGrabLifetime()
+    {
+        if (!qEnvironmentVariableIsSet("FLLM_TEST_INPUT_LIFETIME")) QSKIP("Separate non-installed client fixture");
+        QSignalSpy keys(m_inputMethod->context(), &InputMethodContext::keyReceived);
+        sendKey(KEY_Z, 10);
+        QTRY_VERIFY(m_childOutput.contains("PRESS\n"));
+        QTest::qWait(100);
+        QCOMPARE(m_childOutput.count("PRESS\n"), 1);
+        QCOMPARE(m_child->state(), QProcess::Running);
+        if (qEnvironmentVariable("FLLM_TEST_INPUT_LIFETIME") == QStringLiteral("drop")) {
+            QVERIFY(m_childOutput.contains("DROPPED\n"));
+            QCOMPARE(keys.count(), 0);
+        } else {
+            QCOMPARE(keys.count(), 2);
+        }
+    }
+
     void testContextResourcesReleased()
     {
         for (int cycle = 0; cycle < 30; ++cycle) {
@@ -1164,6 +1187,7 @@ private:
     std::unique_ptr<InputMethodV1> m_inputMethod;
     std::unique_ptr<InputPanelV1> m_inputPanel;
     std::unique_ptr<QProcess> m_child;
+    QByteArray m_childOutput;
 };
 
 QTEST_MAIN(MockInputMethodCompositorTest)

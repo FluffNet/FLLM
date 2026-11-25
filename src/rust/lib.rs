@@ -5,6 +5,8 @@ mod auth_prompt;
 mod auth_frame;
 mod auth_request;
 mod auth_run;
+#[cfg(target_os = "linux")]
+mod auth_options;
 mod compose;
 mod diacritics;
 #[cfg(target_os = "linux")]
@@ -12,6 +14,7 @@ mod descriptor;
 mod emoji;
 mod greeter_keys;
 mod greeter_state;
+mod greeter_wire;
 mod greeter_process;
 mod helper_flow;
 #[cfg(target_os = "linux")]
@@ -22,6 +25,8 @@ mod session_environment;
 mod greeter_startup;
 #[cfg(target_os = "linux")]
 mod settings_files;
+#[cfg(target_os = "linux")]
+mod settings_sources;
 #[cfg(target_os = "linux")]
 mod virtual_terminal;
 #[cfg(target_os = "linux")]
@@ -50,9 +55,13 @@ mod pam_conversation;
 mod physical_keyboard;
 mod policy;
 mod preferences;
+mod settings_catalog;
+mod settings_state;
 mod sessions;
 mod session_definition;
 mod seats;
+mod daemon_policy;
+mod display_inventory;
 mod text_trigger;
 #[repr(C)]
 #[derive(Clone, Copy)]

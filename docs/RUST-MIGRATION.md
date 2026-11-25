@@ -505,3 +505,68 @@ pipes/processes with a nongraphical displayfd fixture, failed exec, EOF,
 malformation, expiry, queued cancellation, setup failure and server loss. The
 full build and all 23 suites pass. This is not a real Xorg/DRM login acceptance;
 that compatibility check remains required. Existing Wayland paths are unchanged.
+
+### Wire, settings, inventory and callback checkpoint
+
+The unchanged greeter QDataStream protocol now has a bounded incremental Rust
+reader. Partial messages cannot publish values, declared lengths are checked,
+retired channels cannot process queued login work, and Rust-owned credential
+buffers are erased on consumption/retirement. Qt keeps the local socket and
+string codec. Actual Qt-generated messages, every split boundary, null strings,
+large declarations, mixed Hebrew/English diagnostics, acknowledgement and
+observer destruction pass. This does not claim erasure of Qt/PAM-owned copies.
+
+Manager first-login/autologin selection and greeter launch environment policy
+now live in Rust. The original per-seat precedence and retained-error behavior
+are preserved. Greeter restoration separately requires the original reused
+session's confirmed removal and a known idle seat. Bus errors are not logout.
+Subscription precedes the initial read; original generation tokens reject stale
+watchers. Stock sd-login observation retains unknown on failed class/type reads
+and distinguishes ENODATA from an unknown seat. This is only startup observation,
+not authentication, reuse or physical authority. The system API semantics are
+those of [sd_seat_get_active](https://www.freedesktop.org/software/systemd/man/latest/sd_seat_get_active.html).
+The existing non-logind fallback is retained. Real seat restart/logout validation
+is still required; these new state/classification checks are isolated evidence.
+
+Public DisplayManager records now have original immutable Rust rows and tokens.
+Duplicate registration no longer grows the list, removal cannot invalidate an
+iterator, and deferred destruction of an old Qt adapter cannot unregister its
+replacement. An actual private-bus fixture verifies those cases, independent
+seat filtering, original user identity and deletion during a removal callback.
+These public records do not become logind reuse proof.
+
+KCM catalog/filter state, original wallpaper source descriptors, bounded config
+reads, helper launch options/environment, and asynchronous settings completion
+now live in Rust. KDE retains config parsing, localized metadata and Qt's original
+BOM/line-ending codec. Real Qt descriptor/BOM checks cover retained originals and
+UTF-8/16/32. Partial wallpaper read failures stop before saving; unreadable existing
+sync inputs cannot silently become a reset request. Late save completion cannot
+clear newer edits, including edits during completion callbacks; original failure
+keeps Apply pending. That completion ordering has isolated Rust tests, not a real
+privileged System Settings interaction claim.
+
+Two additional keyboard defects were reproduced with the actual client bindings
+on a private Wayland compositor: 1,000 repeated grab requests delivered one press
+1,001 times, and deleting the plugin in a key callback still forwarded that key.
+Rust now owns idempotent grab/retirement state; Qt uses guarded original object
+references and unique connections. Retired contexts reject delayed state updates.
+Both original counterexamples now pass, alongside normal repeat, Alt-hold,
+compose/dead-key, layout and repeated context-release regressions. Committed
+candidate text was also removed from optional debug output.
+
+The non-forwarded Auth child path previously kept unconsumed QProcess output
+buffers for its full lifetime. Its event adapter now drains them. A nongraphical
+Rust child writes 64 MiB of dummy stdout/stderr; the original helper-lifetime
+fixture verifies both buffers are empty and the same child remains alive until
+normal stop. Production greeter/session callers already select forwarded output,
+so this finding is not presented as the source of Harry's greeter growth.
+
+The complete dev-vm build and all 29 configured suites pass at this checkpoint.
+Initial new-test failures exposed build-directory protocol-generation collisions,
+a Rust Drop reset compile error, a shared-header include omission, and preserved
+transfer timestamps selecting stale objects. These were corrected. The final
+rolling-tree build uses refreshed copied-file timestamps; a separate fresh
+complete-source build remains part of candidate validation. Existing QML,
+translation catalogs, PAM policy files, wallpaper allocator/diagnostic settings,
+FluffSetup suppression and original desktop-reuse validation are unchanged.
+No installed service, wallet configuration or working desktop was changed.

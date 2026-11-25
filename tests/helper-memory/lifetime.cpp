@@ -5,6 +5,8 @@
 #include <QDir>
 #include <QPointer>
 #include <QProcess>
+#include <QTemporaryDir>
+#include <QFileInfo>
 #include <QLocalSocket>
 #include "../../src/auth/AuthMessages.h"
 #include "../../src/common/SafeDataStream.h"
@@ -28,6 +30,17 @@ class HelperLifetimeTest : public QObject {
     }
     static int descriptors(){return QDir(QStringLiteral("/proc/self/fd")).entryList(QDir::NoDotAndDotDot|QDir::AllEntries|QDir::System).size();}
 private slots:
+    void unconsumedOutputDoesNotAccumulateForTheOriginalLifetime() {
+        QTemporaryDir directory;QVERIFY(directory.isValid());
+        const auto marker=directory.filePath(QStringLiteral("complete"));
+        Auth auth;auth.setUser(QStringLiteral("__fllm_output_flood__"));auth.setSession(marker);
+        QVERIFY(start(auth));auto child=auth.findChild<QProcess *>();QVERIFY(child);
+        QTRY_VERIFY_WITH_TIMEOUT(QFileInfo::exists(marker),10000);
+        QCoreApplication::processEvents();
+        QCOMPARE(child->readAllStandardOutput().size(),0);
+        QCOMPARE(child->readAllStandardError().size(),0);
+        QVERIFY(auth.isActive());auth.stop();QVERIFY(!auth.isActive());
+    }
     void acceptedSocketIsOwnedAndRetiredWithOriginalAuth() {
         QLocalSocket peer;QPointer<QLocalSocket> accepted;
         {

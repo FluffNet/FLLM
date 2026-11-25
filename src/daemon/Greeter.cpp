@@ -19,6 +19,7 @@
  ***************************************************************************/
 
 #include "Greeter.h"
+#include "SessionEnvironment.h"
 
 #include "Constants.h"
 #include "DaemonApp.h"
@@ -78,43 +79,15 @@ bool Greeter::start()
         connect(m_auth, &Auth::info, this, &Greeter::authInfo);
         connect(m_auth, &Auth::error, this, &Greeter::authError);
 
-        // greeter environment
-        QProcessEnvironment env;
-        QProcessEnvironment sysenv = QProcessEnvironment::systemEnvironment();
-
-        insertEnvironmentList({QStringLiteral("LANG"),
-                               QStringLiteral("LANGUAGE"),
-                               QStringLiteral("LC_CTYPE"),
-                               QStringLiteral("LC_NUMERIC"),
-                               QStringLiteral("LC_TIME"),
-                               QStringLiteral("LC_COLLATE"),
-                               QStringLiteral("LC_MONETARY"),
-                               QStringLiteral("LC_MESSAGES"),
-                               QStringLiteral("LC_PAPER"),
-                               QStringLiteral("LC_NAME"),
-                               QStringLiteral("LC_ADDRESS"),
-                               QStringLiteral("LC_TELEPHONE"),
-                               QStringLiteral("LC_MEASUREMENT"),
-                               QStringLiteral("LC_IDENTIFICATION"),
-                               QStringLiteral("LD_LIBRARY_PATH"),
-                               QStringLiteral("QML2_IMPORT_PATH"),
-                               QStringLiteral("QT_PLUGIN_PATH"),
-                               QStringLiteral("XDG_DATA_DIRS")},
-                              sysenv,
-                              env);
-
-        env.insert(QStringLiteral("PATH"), PlasmaLogin::config()->defaultPath());
-        env.insert(QStringLiteral("XDG_SEAT"), m_display->seat()->name());
-        env.insert(QStringLiteral("XDG_SEAT_PATH"), daemonApp->displayManager()->seatPath(m_display->seat()->name()));
-        env.insert(QStringLiteral("XDG_SESSION_PATH"), daemonApp->displayManager()->sessionPath(QStringLiteral("Session%1").arg(daemonApp->newSessionId())));
-        if (m_display->seat()->name() == QLatin1String("seat0") && m_display->terminalId() > 0) {
-            env.insert(QStringLiteral("XDG_VTNR"), QString::number(m_display->terminalId()));
-        }
-        env.insert(QStringLiteral("XDG_SESSION_CLASS"), QStringLiteral("greeter"));
-        env.insert(QStringLiteral("XDG_SESSION_TYPE"), m_display->sessionType());
-        env.insert(QStringLiteral("SDDM_SOCKET"), m_socket);
-
-        m_auth->insertEnvironment(env);
+        const auto path=PlasmaLogin::config()->defaultPath();
+        const auto seat=m_display->seat()->name();
+        const auto seatPath=daemonApp->displayManager()->seatPath(seat);
+        const auto sessionPath=daemonApp->displayManager()->sessionPath(QStringLiteral("Session%1").arg(daemonApp->newSessionId()));
+        const auto kind=m_display->sessionType();
+        const FllmGreeterLaunch configuration{rustText(path),rustText(seat),rustText(seatPath),rustText(sessionPath),rustText(kind),rustText(m_socket),m_display->terminalId()};
+        SessionEnvironment env(QProcessEnvironment::systemEnvironment());
+        fllm_greeter_launch_environment(env.state(),&configuration);
+        m_auth->insertEnvironment(env.toQt());
 
         // log message
         qDebug() << "Greeter starting...";
@@ -128,15 +101,6 @@ bool Greeter::start()
 
     // return success
     return true;
-}
-
-void Greeter::insertEnvironmentList(QStringList names, QProcessEnvironment sourceEnv, QProcessEnvironment &targetEnv)
-{
-    for (QStringList::const_iterator it = names.constBegin(); it != names.constEnd(); ++it) {
-        if (sourceEnv.contains(*it)) {
-            targetEnv.insert(*it, sourceEnv.value(*it));
-        }
-    }
 }
 
 void Greeter::stop()

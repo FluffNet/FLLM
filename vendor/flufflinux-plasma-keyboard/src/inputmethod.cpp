@@ -40,7 +40,10 @@ InputMethod::InputMethod()
         Qt::QueuedConnection);
 }
 
-InputMethod::~InputMethod() = default;
+InputMethod::~InputMethod()
+{
+    if (m_activeContext) m_activeContext->retire();
+}
 
 void InputMethod::zwp_input_method_v1_activate(struct ::zwp_input_method_context_v1 *id)
 {
@@ -49,7 +52,7 @@ void InputMethod::zwp_input_method_v1_activate(struct ::zwp_input_method_context
 
 void InputMethod::zwp_input_method_v1_deactivate(struct ::zwp_input_method_context_v1 *context)
 {
-    Q_ASSERT(m_activeContext->object() == context);
+    if (!m_activeContext || m_activeContext->object() != context) return;
     setCurrentContext(nullptr);
 }
 
@@ -58,10 +61,13 @@ void InputMethod::setCurrentContext(InputMethodContext *context)
     if (m_activeContext.get() == context) {
         return;
     }
+    if (m_activeContext) m_activeContext->retire();
     m_activeContext.reset(context);
-    Q_EMIT activityChanged(m_activeContext.use_count());
-
-    if (m_activeContext)
+    const auto original = m_activeContext;
+    QPointer<InputMethod> self(this);
+    Q_EMIT activityChanged(bool(original));
+    if (!self || m_activeContext != original) return;
+    if (original)
         Q_EMIT activate();
     else
         Q_EMIT deactivate();
@@ -82,28 +88,33 @@ InputMethodContext::~InputMethodContext()
 
 void InputMethodContext::zwp_input_method_context_v1_reset()
 {
+    if (!active()) return;
     Q_EMIT reset();
 }
 
 void InputMethodContext::zwp_input_method_context_v1_commit_state(uint32_t serial)
 {
+    if (!active()) return;
     fllm_input_context_serial(m_state.get(), serial);
     Q_EMIT receivedCommit();
 }
 
 void InputMethodContext::zwp_input_method_context_v1_content_type(uint32_t hint, uint32_t purpose)
 {
+    if (!active()) return;
     fllm_input_context_content(m_state.get(), hint, purpose);
     Q_EMIT contentTypeChanged();
 }
 
 void InputMethodContext::zwp_input_method_context_v1_preferred_language(const QString &language)
 {
+    if (!active()) return;
     Q_EMIT preferredLanguageChanged(language);
 }
 
 void InputMethodContext::zwp_input_method_context_v1_surrounding_text(const QString &text, uint32_t cursor, uint32_t anchor)
 {
+    if (!active()) return;
     fllm_input_context_surrounding(m_state.get(), rustText(text), cursor, anchor);
     Q_EMIT surroundingTextChanged(text, cursor, anchor);
 }
@@ -114,6 +125,7 @@ void InputMethodContext::zwp_input_method_context_v1_invoke_action(uint32_t /*bu
 
 std::shared_ptr<Keyboard> InputMethodContext::keyboard()
 {
+    if (!active()) return {};
     if (auto existing = m_keyboard.lock()) {
         return existing;
     }
@@ -155,6 +167,7 @@ void Keyboard::keyboard_keymap(uint32_t format, int32_t fd, uint32_t size)
 
 void Keyboard::keyboard_key(uint32_t serial, uint32_t time, uint32_t key, uint32_t state)
 {
+    if (!m_parent || !m_parent->active()) return;
     // Store the serial and time from the compositor so they can be used later
     // by InputPlugin::key() for synthetic key event forwarding.
     m_parent->recordKey(serial, time);
@@ -177,6 +190,7 @@ void Keyboard::keyboard_key(uint32_t serial, uint32_t time, uint32_t key, uint32
 
     QKeyEvent keyEvent(type, qtkey, modifiers, key, sym, 0, text, isRepeat);
     keyEvent.setAccepted(false);
+    QPointer<Keyboard> self(this);
 
     if (type == QEvent::KeyPress) {
         Q_EMIT keyPressed(&keyEvent);
@@ -184,7 +198,7 @@ void Keyboard::keyboard_key(uint32_t serial, uint32_t time, uint32_t key, uint32
         Q_EMIT keyReleased(&keyEvent);
     }
 
-    if (!keyEvent.isAccepted()) {
+    if (self && m_parent && m_parent->active() && !keyEvent.isAccepted()) {
         m_parent->key(serial, time, key, state);
     }
 }
@@ -194,7 +208,7 @@ void Keyboard::keyboard_modifiers(uint32_t serial, uint32_t mods_depressed, uint
     fllm_physical_modifiers(m_state.get(), mods_depressed, mods_latched, mods_locked, group);
 
     // currently not filterable
-    m_parent->modifiers(serial, mods_depressed, mods_latched, mods_locked, group);
+    if (m_parent && m_parent->active()) m_parent->modifiers(serial, mods_depressed, mods_latched, mods_locked, group);
 }
 
 #include "moc_inputmethod_p.cpp"

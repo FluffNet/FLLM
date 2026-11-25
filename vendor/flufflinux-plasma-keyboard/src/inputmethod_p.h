@@ -8,6 +8,7 @@
 #pragma once
 
 #include <QObject>
+#include <QPointer>
 #include <QString>
 #include <QtGui/private/qxkbcommon_p.h>
 #include <QtWaylandClient/QWaylandClientExtensionTemplate>
@@ -62,6 +63,8 @@ public:
     ~InputMethodContext() override;
 
     std::shared_ptr<Keyboard> keyboard();
+    bool active() const { return fllm_input_context_active(m_state.get()); }
+    void retire() { fllm_input_context_retire(m_state.get()); }
     uint32_t value(uint32_t field) const { return fllm_input_context_value(m_state.get(), field); }
     QString text() const { return qtText(fllm_input_context_text(m_state.get())); }
     void recordKey(uint32_t serial, uint32_t time) { fllm_input_context_key(m_state.get(), serial, time); }
@@ -102,6 +105,6 @@ protected:
     void keyboard_modifiers(uint32_t serial, uint32_t mods_depressed, uint32_t mods_latched, uint32_t mods_locked, uint32_t group) override;
 
 private:
-    InputMethodContext *m_parent;
+    QPointer<InputMethodContext> m_parent;
     std::unique_ptr<FllmPhysicalKeyboard, decltype(&fllm_physical_free)> m_state{fllm_physical_new(), fllm_physical_free};
 };

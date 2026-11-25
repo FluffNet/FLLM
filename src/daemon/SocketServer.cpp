@@ -22,6 +22,7 @@
 
 #include "Messages.h"
 #include "SocketWriter.h"
+#include "GreeterWire.h"
 #include "Utils.h"
 #include "UserKeyboardConfig.h"
 #include "UserLockout.h"
@@ -94,9 +95,16 @@ void SocketServer::stop()
     // log message
     qDebug() << "Socket server stopping...";
 
-    // delete server
-    m_server->deleteLater();
+    // Retire accepted transports before any queued readyRead can start work.
+    auto *original = m_server;
     m_server = nullptr;
+    original->disconnect(this);
+    original->close();
+    for (auto *socket : original->findChildren<QLocalSocket *>()) {
+        socket->disconnect(this);
+        socket->abort();
+    }
+    original->deleteLater();
 
     // log message
     qDebug() << "Socket server stopped.";
@@ -104,83 +112,57 @@ void SocketServer::stop()
 
 void SocketServer::newConnection()
 {
-    // get pending connection
-    QLocalSocket *socket = m_server->nextPendingConnection();
-
-    // connect signals
-    connect(socket, &QLocalSocket::readyRead, this, &SocketServer::readyRead);
-    connect(socket, &QLocalSocket::disconnected, socket, &QLocalSocket::deleteLater);
+    if (!m_server || sender()!=m_server) return;
+    QPointer<SocketServer> self(this);
+    QPointer<QLocalServer> server(m_server);
+    while (self&&server&&m_server==server&&server->hasPendingConnections()) {
+        auto *socket=m_server->nextPendingConnection();
+        if(!socket)break;
+        auto *wire=new GreeterWire(socket,false);
+        connect(socket,&QLocalSocket::readyRead,this,[this,socket,wire] { readSocket(socket,wire); });
+        connect(socket,&QLocalSocket::disconnected,socket,&QLocalSocket::deleteLater);
+        if(socket->bytesAvailable())readSocket(socket,wire);
+        // Recheck guarded original objects before draining the next arrival.
+    }
 }
 
-void SocketServer::readyRead()
+void SocketServer::readSocket(QLocalSocket *socket,GreeterWire *wire)
 {
-    QLocalSocket *socket = qobject_cast<QLocalSocket *>(sender());
-
-    // check socket
-    if (!socket) {
-        return;
-    }
-
-    // input stream
-    QDataStream input(socket);
-
-    // Qt's QLocalSocket::readyRead is not designed to be called at every socket.write(),
-    // so we need to use a loop to read all the signals.
-    while (socket->bytesAvailable()) {
-        // read message
-        quint32 message;
-        input.startTransaction();
-        input >> message;
-
-        switch (GreeterMessages(message)) {
-        case GreeterMessages::Connect: {
-            if (!input.commitTransaction()) return;
-            // log message
-            qDebug() << "Message received from greeter: Connect";
-
-            // emit signal
-            emit connected();
-            SocketWriter(socket) << quint32(DaemonMessages::FailureDetails) << LoginFailure::call(4, failureSeat);
-        } break;
-        case GreeterMessages::FailureDetails: {
-            QString acknowledged;
-            input >> acknowledged;
-            if (!input.commitTransaction()) return;
-            LoginFailure::call(5, failureSeat, acknowledged);
+    QPointer<SocketServer> self(this);
+    QPointer<QLocalSocket> original(socket);
+    QPointer<GreeterWire> channel(wire);
+    while(self&&original&&channel) {
+        const int next=channel->next();
+        if(!next)return;
+        if(next<0){qWarning()<<"Malformed or oversized greeter message";original->abort();return;}
+        switch(GreeterMessages(next-1)) {
+        case GreeterMessages::Connect:
+            Q_EMIT connected();
+            if(!self||!original)return;
+            SocketWriter(original) << quint32(DaemonMessages::FailureDetails) << LoginFailure::call(4,failureSeat);
+            break;
+        case GreeterMessages::FailureDetails:
+            LoginFailure::call(5,failureSeat,channel->text(0));
             publishFailure();
-        } break;
+            break;
         case GreeterMessages::Login: {
-            // log message
-            qDebug() << "Message received from greeter: Login";
-
-            // read username, pasword etc.
-            QString user, password, filename;
-            Session session;
-            input >> user >> password >> session;
-            if (!input.commitTransaction()) return;
-
-            // emit signal
-            emit login(socket, user, password, session);
-        } break;
-        case GreeterMessages::Lockout: {
-            quint32 serial; QString username;
-            input >> serial >> username;
-            if (!input.commitTransaction()) return;
-            SocketWriter(socket) << quint32(DaemonMessages::Lockout) << serial << FllmLockout::readUser(username);
-        } break;
+            const QString user=channel->text(0);
+            QString password=channel->text(1);
+            const Session session=Session::create(Session::Type(channel->number(1)),channel->text(2));
+            Q_EMIT login(original,user,password,session);
+            password.fill(QChar(0));
+            break;
+        }
+        case GreeterMessages::Lockout:
+            SocketWriter(original) << quint32(DaemonMessages::Lockout) << quint32(channel->number(0)) << FllmLockout::readUser(channel->text(0));
+            break;
         case GreeterMessages::KeyboardConfig: {
-            quint32 serial; QString username;
-            input >> serial >> username;
-            if (!input.commitTransaction()) return;
-            auto settings = FllmKeyboard::readUser(username);
-            settings.insert(QStringLiteral("LockoutSupported"), true);
-            SocketWriter(socket) << quint32(DaemonMessages::KeyboardConfig) << serial
-                                 << QString::fromUtf8(QJsonDocument(settings).toJson(QJsonDocument::Compact));
-        } break;
-        default: {
-            input.commitTransaction();
-            // log message
-            qWarning() << "Unknown message" << message;
+            const quint32 serial=quint32(channel->number(0));
+            auto settings=FllmKeyboard::readUser(channel->text(0));
+            settings.insert(QStringLiteral("LockoutSupported"),true);
+            SocketWriter(original) << quint32(DaemonMessages::KeyboardConfig) << serial
+                << QString::fromUtf8(QJsonDocument(settings).toJson(QJsonDocument::Compact));
+            break;
         }
         }
     }

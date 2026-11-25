@@ -8,7 +8,7 @@
 use crate::{auth_prompt::Bytes, identity, Text};
 use std::{
     collections::BTreeMap,
-    ffi::{c_char, c_int, c_long, CString, OsStr},
+    ffi::{c_char, c_int, CString, OsStr},
     fs::{self, File, OpenOptions},
     io::{self, Read, Write},
     os::{
@@ -43,7 +43,8 @@ struct OpenHow {
     resolve: u64,
 }
 unsafe extern "C" {
-    fn syscall(number: c_long, ...) -> c_long;
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+    fn syscall(number: std::ffi::c_long, ...) -> std::ffi::c_long;
     fn fchownat(fd: c_int, path: *const c_char, uid: u32, gid: u32, flags: c_int) -> c_int;
     fn fcntl(fd: c_int, command: c_int, ...) -> c_int;
     fn getuid() -> u32;
@@ -86,15 +87,22 @@ fn open_beneath(parent: &File, name: &OsStr, flags: i32, mode: u64) -> io::Resul
         )
     };
     #[cfg(not(any(target_arch = "x86_64", target_arch = "aarch64")))]
-    return Err(io::Error::new(
-        io::ErrorKind::Unsupported,
-        "openat2 ABI unavailable on this architecture",
-    ));
-    if fd < 0 {
-        return Err(io::Error::last_os_error());
+    {
+        let _ = (parent, name, how);
+        return Err(io::Error::new(
+            io::ErrorKind::Unsupported,
+            "openat2 ABI unavailable on this architecture",
+        ));
     }
-    Ok(unsafe { File::from_raw_fd(fd as i32) })
+    #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+    {
+        if fd < 0 {
+            return Err(io::Error::last_os_error());
+        }
+        Ok(unsafe { File::from_raw_fd(fd as i32) })
+    }
 }
+
 fn open_directory(path: &Path) -> io::Result<File> {
     OpenOptions::new()
         .read(true)

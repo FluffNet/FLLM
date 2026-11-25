@@ -7,7 +7,7 @@ include(ECMAddTests)
 
 file(GENERATE
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/mockinputmethodcompositor_config.h
-    CONTENT "#pragma once\n#define PLASMA_KEYBOARD_BINARY_PATH \"$<TARGET_FILE:plasma-keyboard>\"\n"
+    CONTENT "#pragma once\n#define PLASMA_KEYBOARD_BINARY_PATH \"$<TARGET_FILE:plasma-keyboard>\"\n#define INPUT_LIFETIME_CLIENT_PATH \"$<TARGET_FILE:input-lifetime-client>\"\n"
 )
 
 ecm_add_test(mockinputmethodcompositor.cpp LINK_LIBRARIES
@@ -39,3 +39,9 @@ add_test(NAME text-trigger-policy COMMAND text-trigger-test)
 add_executable(input-policy-test inputpolicy.cpp)
 target_link_libraries(input-policy-test PRIVATE Qt6::Test Qt6::Gui fllm-core)
 add_test(NAME input-policy COMMAND input-policy-test)
+
+add_subdirectory(lifetime)
+add_test(NAME keyboard-grab-lifetime COMMAND mockinputmethodcompositor testGrabLifetime testContextResourcesReleased)
+set_tests_properties(keyboard-grab-lifetime PROPERTIES ENVIRONMENT "FLLM_TEST_INPUT_LIFETIME=grab")
+add_test(NAME keyboard-callback-lifetime COMMAND mockinputmethodcompositor testGrabLifetime)
+set_tests_properties(keyboard-callback-lifetime PROPERTIES ENVIRONMENT "FLLM_TEST_INPUT_LIFETIME=drop")

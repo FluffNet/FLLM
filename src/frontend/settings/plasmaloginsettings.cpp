@@ -69,83 +69,37 @@ PlasmaLoginSettings::~PlasmaLoginSettings()
 
 void PlasmaLoginSettings::getUids()
 {
-    m_minimumUid = std::numeric_limits<unsigned int>::min();
-    m_maximumUid = std::numeric_limits<unsigned int>::max();
-
-    QFile loginDefs(QStringLiteral(LOGIN_DEFS_PATH));
-    if (!loginDefs.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        qWarning() << "Failed to determine min/max uid";
-        return;
-    }
-
-    QTextStream in(&loginDefs);
-    const QStringList keys = {QStringLiteral("UID_MIN"), QStringLiteral("UID_MAX")};
-
-    while (!in.atEnd()) {
-        QString line = in.readLine().split(QLatin1Char('#')).first().simplified();
-        if (!line.isEmpty()) {
-            QStringList lineParts = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
-
-            if (lineParts.size() != 2 || !keys.contains(lineParts[0])) {
-                continue;
-            }
-
-            bool ok;
-            unsigned int value = lineParts[1].toUInt(&ok);
-            if (ok) {
-                if (lineParts[0] == QStringLiteral("UID_MIN")) {
-                    m_minimumUid = value;
-                } else {
-                    m_maximumUid = value;
-                }
-            }
-        }
-    }
+    if(!fllm_settings_catalog_ids(m_catalog.get(),rustText(QStringLiteral(LOGIN_DEFS_PATH))))
+        qWarning()<<"Failed to determine min/max uid";
 }
 
 void PlasmaLoginSettings::getWallpaperPlugins()
 {
-    const auto wallpaperPackages = KPackage::PackageLoader::self()->listPackages(QStringLiteral("Plasma/Wallpaper"));
-
-    // not all plugins are suitable for the login screen due to file access
-    QStringList allowedPlugins = {
-        QStringLiteral("org.kde.color"),
-        QStringLiteral("org.kde.image"),
-        QStringLiteral("org.kde.tiled"),
-        QStringLiteral("org.kde.haenau"),
-        QStringLiteral("org.kde.potd"),
-        QStringLiteral("org.kde.hunyango"),
-        QStringLiteral("online.knowmad.shaderwallpaper"),
-        // slideshow is explicitly not included as we only sync one file
-    };
-
-    for (auto &package : wallpaperPackages) {
-        if (!allowedPlugins.contains(package.pluginId())) {
-            continue;
-        }
-        m_availableWallpaperPlugins.append({package.name(), package.pluginId()});
+    fllm_settings_catalog_clear(m_catalog.get());
+    const auto packages=KPackage::PackageLoader::self()->listPackages(QStringLiteral("Plasma/Wallpaper"));
+    for(const auto &package:packages) {
+        const auto name=package.name(),id=package.pluginId();
+        fllm_settings_catalog_add(m_catalog.get(),rustText(name),rustText(id));
     }
-
-    QCollator collator; // TODO: This isn't even used?
-    collator.setCaseSensitivity(Qt::CaseInsensitive);
-    std::sort(m_availableWallpaperPlugins.begin(), m_availableWallpaperPlugins.end(), [](const WallpaperInfo &w1, const WallpaperInfo &w2) {
-        return w1.name < w2.name;
-    });
+    fllm_settings_catalog_sort(m_catalog.get());
 }
 
 unsigned int PlasmaLoginSettings::minimumUid() const
 {
-    return m_minimumUid;
+    return fllm_settings_catalog_uid(m_catalog.get(),false);
 }
 
 unsigned int PlasmaLoginSettings::maximumUid() const
 {
-    return m_maximumUid;
+    return fllm_settings_catalog_uid(m_catalog.get(),true);
 }
 
 QList<WallpaperInfo> PlasmaLoginSettings::availableWallpaperPlugins() const
 {
-    return m_availableWallpaperPlugins;
+    QList<WallpaperInfo> result;
+    for(size_t i=0;i<fllm_settings_catalog_count(m_catalog.get());++i)
+        result.append({qtText(fllm_settings_catalog_text(m_catalog.get(),i,false)),qtText(fllm_settings_catalog_text(m_catalog.get(),i,true))});
+    return result;
 }
 
 #include "moc_plasmaloginsettings.cpp"

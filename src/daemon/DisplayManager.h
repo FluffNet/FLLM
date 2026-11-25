@@ -21,6 +21,10 @@
 
 #include <QDBusObjectPath>
 #include <QList>
+#include <QHash>
+#include <QPointer>
+#include "core.h"
+#include <memory>
 
 namespace PLASMALOGIN
 {
@@ -41,6 +45,7 @@ class DisplayManager : public QObject
     Q_PROPERTY(QList<QDBusObjectPath> Sessions READ Sessions CONSTANT)
 public:
     DisplayManager(QObject *parent = 0);
+    ~DisplayManager() override;
 
     QString seatPath(const QString &seatName);
     QString sessionPath(const QString &sessionName);
@@ -61,8 +66,10 @@ signals:
     void SessionRemoved(ObjectPath session);
 
 private:
-    QList<DisplayManagerSeat *> m_seats;
-    QList<DisplayManagerSession *> m_sessions;
+    void add(uint32_t kind, const QString &name, const QString &seat, const QString &user);
+    void remove(uint32_t kind, const QString &name);
+    std::unique_ptr<FllmDisplayInventory,decltype(&fllm_display_inventory_free)> m_inventory{fllm_display_inventory_new(),fllm_display_inventory_free};
+    QHash<quint64,QPointer<QObject>> m_objects;
 };
 
 /***************************************************************************
@@ -76,10 +83,10 @@ class DisplayManagerSeat : public QObject
     Q_PROPERTY(bool HasGuestAccount READ HasGuestAccount CONSTANT)
     Q_PROPERTY(QList<QDBusObjectPath> Sessions READ Sessions CONSTANT)
 public:
-    DisplayManagerSeat(const QString &name, QObject *parent = 0);
+    DisplayManagerSeat(const FllmDisplayRow *row, QObject *parent);
 
-    const QString &Name() const;
-    const QString &Path() const;
+    QString Name() const;
+    QString Path() const;
 
     void SwitchToGreeter();
     void SwitchToGuest(const QString &session);
@@ -97,8 +104,7 @@ public:
     ObjectPathList Sessions();
 
 private:
-    QString m_name;
-    QString m_path;
+    std::unique_ptr<const FllmDisplayRow,decltype(&fllm_display_row_free)> m_row;
 };
 
 /***************************************************************************
@@ -111,22 +117,19 @@ class DisplayManagerSession : public QObject
     Q_PROPERTY(QDBusObjectPath Seat READ SeatPath)
     Q_PROPERTY(QString UserName READ User)
 public:
-    DisplayManagerSession(const QString &name, const QString &seat, const QString &user, QObject *parent = 0);
+    DisplayManagerSession(const FllmDisplayRow *row, QObject *parent);
 
-    const QString &Name() const;
-    const QString &Path() const;
-    const QString &Seat() const;
-    const QString &User() const;
+    QString Name() const;
+    QString Path() const;
+    QString Seat() const;
+    QString User() const;
 
     void Lock();
 
     ObjectPath SeatPath() const;
 
 private:
-    QString m_name;
-    QString m_path;
-    QString m_seat;
-    QString m_user;
+    std::unique_ptr<const FllmDisplayRow,decltype(&fllm_display_row_free)> m_row;
 };
 }
 

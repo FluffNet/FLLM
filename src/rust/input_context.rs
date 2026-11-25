@@ -6,6 +6,7 @@
 use crate::Text;
 #[derive(Default)]
 pub struct Context {
+    retired: bool,
     text: Vec<u16>,
     cursor: u32,
     anchor: u32,
@@ -25,6 +26,43 @@ impl Context {
         std::sync::atomic::compiler_fence(std::sync::atomic::Ordering::SeqCst);
     }
 }
+#[derive(Default)]
+pub struct Plugin {
+    grabbing: bool,
+}
+#[no_mangle]
+pub extern "C" fn fllm_input_plugin_new() -> *mut Plugin {
+    Box::into_raw(Box::default())
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_input_plugin_free(p: *mut Plugin) {
+    if !p.is_null() {
+        drop(Box::from_raw(p));
+    }
+}
+#[no_mangle]
+pub extern "C" fn fllm_input_plugin_grabbing(p: &Plugin) -> bool {
+    p.grabbing
+}
+#[no_mangle]
+pub extern "C" fn fllm_input_plugin_set_grabbing(p: &mut Plugin, grabbing: bool) -> bool {
+    if p.grabbing == grabbing {
+        return false;
+    }
+    p.grabbing = grabbing;
+    true
+}
+#[no_mangle]
+pub extern "C" fn fllm_input_context_active(p: &Context) -> bool {
+    !p.retired
+}
+#[no_mangle]
+pub extern "C" fn fllm_input_context_retire(p: &mut Context) {
+    p.erase();
+    let mut next = Context::default();
+    next.retired = true;
+    *p = next;
+}
 impl Drop for Context {
     fn drop(&mut self) {
         self.erase();
@@ -42,6 +80,9 @@ pub unsafe extern "C" fn fllm_input_context_free(p: *mut Context) {
 }
 #[no_mangle]
 pub extern "C" fn fllm_input_context_content(p: &mut Context, hint: u32, purpose: u32) {
+    if p.retired {
+        return;
+    }
     p.hint = hint;
     p.purpose = purpose;
 }
@@ -52,6 +93,9 @@ pub unsafe extern "C" fn fllm_input_context_surrounding(
     cursor: u32,
     anchor: u32,
 ) {
+    if p.retired {
+        return;
+    }
     let next = text.copy();
     p.erase();
     p.text = next;
@@ -60,10 +104,16 @@ pub unsafe extern "C" fn fllm_input_context_surrounding(
 }
 #[no_mangle]
 pub extern "C" fn fllm_input_context_serial(p: &mut Context, serial: u32) {
+    if p.retired {
+        return;
+    }
     p.serial = serial;
 }
 #[no_mangle]
 pub extern "C" fn fllm_input_context_key(p: &mut Context, serial: u32, time: u32) {
+    if p.retired {
+        return;
+    }
     p.key_serial = serial;
     p.key_time = time;
 }
@@ -87,6 +137,33 @@ pub extern "C" fn fllm_input_context_value(p: &Context, field: u32) -> u32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn repeated_grab_and_retired_context_cannot_reacquire_or_revive() {
+        let mut plugin = Plugin::default();
+        assert!(fllm_input_plugin_set_grabbing(&mut plugin, true));
+        for _ in 0..100_000 {
+            assert!(!fllm_input_plugin_set_grabbing(&mut plugin, true));
+        }
+        assert!(fllm_input_plugin_set_grabbing(&mut plugin, false));
+        assert!(fllm_input_plugin_set_grabbing(&mut plugin, true));
+        let mut old = Context::default();
+        unsafe {
+            fllm_input_context_surrounding(&mut old, Text::view(&[65, 66]), 2, 1);
+        }
+        fllm_input_context_retire(&mut old);
+        assert!(!fllm_input_context_active(&old));
+        unsafe {
+            fllm_input_context_surrounding(&mut old, Text::view(&[67]), 1, 0);
+        }
+        fllm_input_context_serial(&mut old, 99);
+        fllm_input_context_key(&mut old, 10, 20);
+        fllm_input_context_content(&mut old, 1, 2);
+        assert!(old.text.is_empty());
+        for field in 0..7 {
+            assert_eq!(fllm_input_context_value(&old, field), 0);
+        }
+        assert!(fllm_input_context_active(&Context::default()));
+    }
     #[test]
     fn contexts_do_not_share_text_positions_or_serials() {
         unsafe {

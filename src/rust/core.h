@@ -243,6 +243,44 @@ FllmConfigFiles *fllm_config_files_new(FllmText,FllmOpenFlags);
 void fllm_config_files_free(FllmConfigFiles *);
 FllmBytes fllm_config_files_read(FllmConfigFiles *,uint32_t);
 FllmInputContext *fllm_input_context_new();
+struct FllmAuthOptions;
+FllmAuthOptions *fllm_auth_options_new();
+void fllm_auth_options_free(FllmAuthOptions *);
+FllmText fllm_auth_options_text(const FllmAuthOptions *,size_t);
+bool fllm_auth_options_set_text(FllmAuthOptions *,size_t,FllmText);
+bool fllm_auth_options_flag(const FllmAuthOptions *,size_t);
+bool fllm_auth_options_set_flag(FllmAuthOptions *,size_t,bool);
+void fllm_auth_options_prepare(FllmAuthOptions *,FllmText,int64_t);
+size_t fllm_auth_options_arg_count(const FllmAuthOptions *);
+FllmText fllm_auth_options_arg(const FllmAuthOptions *,size_t);
+void fllm_auth_locale(FllmSessionEnvironment *,FllmText);
+struct FllmSettingsState;
+FllmSettingsState *fllm_settings_state_new();
+void fllm_settings_state_free(FllmSettingsState *);
+void fllm_settings_state_edit(FllmSettingsState *,bool);
+bool fllm_settings_state_force(const FllmSettingsState *);
+uint64_t fllm_settings_state_begin(FllmSettingsState *);
+uint32_t fllm_settings_state_finish(FllmSettingsState *,uint64_t,bool);
+bool fllm_settings_state_ack_current(const FllmSettingsState *,uint64_t);
+struct FllmDisplayInventory;
+struct FllmDisplayRow;
+FllmDisplayInventory *fllm_display_inventory_new();
+void fllm_display_inventory_free(FllmDisplayInventory *);
+const FllmDisplayRow *fllm_display_inventory_add(FllmDisplayInventory *,uint32_t,FllmText,FllmText,FllmText);
+const FllmDisplayRow *fllm_display_inventory_remove(FllmDisplayInventory *,uint32_t,FllmText);
+void fllm_display_row_free(const FllmDisplayRow *);
+uint64_t fllm_display_row_token(const FllmDisplayRow *);
+FllmText fllm_display_row_text(const FllmDisplayRow *,size_t);
+size_t fllm_display_inventory_count(const FllmDisplayInventory *);
+FllmText fllm_display_inventory_path(const FllmDisplayInventory *,size_t,uint32_t,FllmText);
+const FllmDisplayRow *fllm_display_path_new(FllmText,bool);
+struct FllmInputPlugin;
+FllmInputPlugin *fllm_input_plugin_new();
+void fllm_input_plugin_free(FllmInputPlugin *);
+bool fllm_input_plugin_grabbing(const FllmInputPlugin *);
+bool fllm_input_plugin_set_grabbing(FllmInputPlugin *,bool);
+bool fllm_input_context_active(const FllmInputContext *);
+void fllm_input_context_retire(FllmInputContext *);
 void fllm_input_context_free(FllmInputContext *);
 void fllm_input_context_content(FllmInputContext *,uint32_t,uint32_t);
 void fllm_input_context_surrounding(FllmInputContext *,FllmText,uint32_t,uint32_t);
@@ -358,3 +396,74 @@ int64_t fllm_faillock_remaining(const unsigned char *,size_t,uint64_t,uint32_t,u
 }
 inline FllmText rustText(const QString &s) { return {reinterpret_cast<const char16_t *>(s.utf16()),size_t(s.size())}; }
 inline QString qtText(FllmText s) { return QString::fromUtf16(s.data,qsizetype(s.len)); }
+
+struct FllmGreeterWire;
+extern "C" {
+FllmGreeterWire *fllm_greeter_wire_new(bool);
+void fllm_greeter_wire_free(FllmGreeterWire *);
+bool fllm_greeter_wire_feed(FllmGreeterWire *,FllmBytes);
+int32_t fllm_greeter_wire_next(FllmGreeterWire *);
+size_t fllm_greeter_wire_room(const FllmGreeterWire *);
+FllmText fllm_greeter_wire_text(const FllmGreeterWire *,size_t);
+int64_t fllm_greeter_wire_number(const FllmGreeterWire *,uint32_t);
+}
+
+struct FllmManagerPolicy;
+struct FllmSeatPolicy;
+struct FllmAutoLogin {
+    bool first,per_seat,global_relogin,seat_relogin,retained_failure;
+    FllmText global_user,global_session,seat_user,seat_session;
+};
+extern "C" {
+FllmManagerPolicy *fllm_manager_policy_new();
+void fllm_manager_policy_free(FllmManagerPolicy *);
+int32_t fllm_manager_policy_session(FllmManagerPolicy *);
+int32_t fllm_manager_policy_boot(const FllmManagerPolicy *);
+bool fllm_manager_policy_observe_boot(FllmManagerPolicy *,bool,uint64_t);
+FllmSeatPolicy *fllm_seat_policy_new();
+void fllm_seat_policy_free(FllmSeatPolicy *);
+bool fllm_seat_policy_first(FllmSeatPolicy *);
+void fllm_seat_policy_autologin(FllmSeatPolicy *,const FllmAutoLogin *);
+FllmText fllm_seat_policy_text(const FllmSeatPolicy *,uint32_t);
+}
+
+struct FllmGreeterLaunch {
+    FllmText path,seat,seat_path,session_path,kind,socket; int32_t vt;
+};
+extern "C" void fllm_greeter_launch_environment(FllmSessionEnvironment *,const FllmGreeterLaunch *);
+
+struct FllmSettingsCatalog;
+extern "C" {
+FllmSettingsCatalog *fllm_settings_catalog_new();
+void fllm_settings_catalog_free(FllmSettingsCatalog *);
+bool fllm_settings_catalog_ids(FllmSettingsCatalog *,FllmText);
+uint32_t fllm_settings_catalog_uid(const FllmSettingsCatalog *,bool);
+void fllm_settings_catalog_clear(FllmSettingsCatalog *);
+void fllm_settings_catalog_add(FllmSettingsCatalog *,FllmText,FllmText);
+void fllm_settings_catalog_sort(FllmSettingsCatalog *);
+size_t fllm_settings_catalog_count(const FllmSettingsCatalog *);
+FllmText fllm_settings_catalog_text(const FllmSettingsCatalog *,size_t,bool);
+}
+
+struct FllmSettingsSources;
+struct FllmSettingsContent;
+extern "C" {
+FllmSettingsSources *fllm_settings_sources_new(FllmText);
+void fllm_settings_sources_free(FllmSettingsSources *);
+FllmText fllm_settings_sources_error(const FllmSettingsSources *);
+size_t fllm_settings_sources_count(const FllmSettingsSources *);
+FllmText fllm_settings_sources_name(const FllmSettingsSources *,size_t);
+int32_t fllm_settings_sources_descriptor(const FllmSettingsSources *,size_t);
+FllmSettingsContent *fllm_settings_content_new(FllmText);
+FllmText fllm_settings_content_error(const FllmSettingsContent *);
+FllmBytes fllm_settings_content_bytes(const FllmSettingsContent *);
+void fllm_settings_content_free(FllmSettingsContent *);
+}
+
+extern "C" {
+int32_t fllm_seat_policy_startup(FllmSeatPolicy *,int32_t);
+uint64_t fllm_seat_policy_wait(FllmSeatPolicy *,FllmText);
+void fllm_seat_policy_removed(FllmSeatPolicy *,uint64_t,FllmText);
+void fllm_seat_policy_probe(FllmSeatPolicy *,uint64_t,bool);
+bool fllm_seat_policy_resume(FllmSeatPolicy *,uint64_t,int32_t,bool);
+}

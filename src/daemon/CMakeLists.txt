@@ -62,4 +62,24 @@ install(TARGETS fllm DESTINATION "${CMAKE_INSTALL_BINDIR}")
 if(BUILD_TESTING)
     add_subdirectory(${CMAKE_SOURCE_DIR}/tests/seat-watcher ${CMAKE_CURRENT_BINARY_DIR}/seat-tests)
     add_subdirectory(${CMAKE_SOURCE_DIR}/tests/display-lifetime ${CMAKE_CURRENT_BINARY_DIR}/display-tests)
+    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/display-inventory ${CMAKE_CURRENT_BINARY_DIR}/inventory-tests)
+endif()
+# Keep systemd's login observation in the daemon only, not the keyboard/UI core.
+set(active_desktop_library "${CMAKE_CURRENT_BINARY_DIR}/libfllm_active_desktop.a")
+add_custom_command(OUTPUT "${active_desktop_library}"
+    COMMAND "${FLLM_CORE_RUSTC}" --edition=2021 --crate-type=staticlib -D warnings -C opt-level=2 -C panic=abort -C relocation-model=pic
+        "${CMAKE_CURRENT_SOURCE_DIR}/active_desktop.rs" -o "${active_desktop_library}"
+    DEPENDS active_desktop.rs VERBATIM)
+add_custom_target(fllm-active-desktop-build DEPENDS "${active_desktop_library}")
+add_library(fllm-active-desktop STATIC IMPORTED GLOBAL)
+set_target_properties(fllm-active-desktop PROPERTIES IMPORTED_LOCATION "${active_desktop_library}")
+add_dependencies(fllm-active-desktop fllm-active-desktop-build)
+target_link_libraries(fllm fllm-active-desktop PkgConfig::LIBSYSTEMD)
+if(BUILD_TESTING)
+    set(active_desktop_tests "${CMAKE_CURRENT_BINARY_DIR}/active-desktop-tests")
+    add_custom_command(OUTPUT "${active_desktop_tests}"
+        COMMAND "${FLLM_CORE_RUSTC}" --edition=2021 --test -D warnings "${CMAKE_CURRENT_SOURCE_DIR}/active_desktop.rs" -o "${active_desktop_tests}"
+        DEPENDS active_desktop.rs VERBATIM)
+    add_custom_target(fllm-active-desktop-tests ALL DEPENDS "${active_desktop_tests}")
+    add_test(NAME active-desktop-observation COMMAND "${active_desktop_tests}")
 endif()

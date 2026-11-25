@@ -65,7 +65,6 @@ private:
 
     Auth *m_auth{nullptr};
 
-    static void insertEnvironmentList(QStringList names, QProcessEnvironment sourceEnv, QProcessEnvironment &targetEnv);
 };
 }
 

@@ -20,7 +20,8 @@
 #include <QCoreApplication>
 #include <QtCore>
 
-#include <optional>
+#include "core.h"
+#include <memory>
 
 #define daemonApp DaemonApp::instance()
 
@@ -53,9 +54,7 @@ public slots:
 private:
     static DaemonApp *self;
 
-    int m_lastSessionId{0};
-
-    std::optional<bool> m_isFirstBoot;
+    std::unique_ptr<FllmManagerPolicy,decltype(&fllm_manager_policy_free)> m_policy{fllm_manager_policy_new(),fllm_manager_policy_free};
 
     DisplayManager *m_displayManager{nullptr};
     SeatManager *m_seatManager{nullptr};

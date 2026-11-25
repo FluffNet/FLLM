@@ -32,3 +32,6 @@ target_link_libraries(settings
 if(BUILD_TESTING)
     add_subdirectory(${CMAKE_SOURCE_DIR}/tests/settings-models ${CMAKE_CURRENT_BINARY_DIR}/model-tests)
 endif()
+if(BUILD_TESTING)
+    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/settings-sources ${CMAKE_CURRENT_BINARY_DIR}/source-tests)
+endif()

@@ -275,3 +275,112 @@ mod tests {
         }
     }
 }
+
+#[repr(C)]
+pub struct GreeterLaunch {
+    path: Text,
+    seat: Text,
+    seat_path: Text,
+    session_path: Text,
+    kind: Text,
+    socket: Text,
+    vt: i32,
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_greeter_launch_environment(p: &mut Environment, c: &GreeterLaunch) {
+    // Preserve the original manager-to-greeter allowlist. Never forward the
+    // manager's complete environment or a prior desktop's DISPLAY/PAM values.
+    const ALLOWED: [&str; 18] = [
+        "LANG",
+        "LANGUAGE",
+        "LC_CTYPE",
+        "LC_NUMERIC",
+        "LC_TIME",
+        "LC_COLLATE",
+        "LC_MONETARY",
+        "LC_MESSAGES",
+        "LC_PAPER",
+        "LC_NAME",
+        "LC_ADDRESS",
+        "LC_TELEPHONE",
+        "LC_MEASUREMENT",
+        "LC_IDENTIFICATION",
+        "LD_LIBRARY_PATH",
+        "QML2_IMPORT_PATH",
+        "QT_PLUGIN_PATH",
+        "XDG_DATA_DIRS",
+    ];
+    p.values
+        .retain(|key, _| ALLOWED.iter().any(|name| key == &text(name)));
+    for (key, value) in [
+        ("PATH", c.path),
+        ("XDG_SEAT", c.seat),
+        ("XDG_SEAT_PATH", c.seat_path),
+        ("XDG_SESSION_PATH", c.session_path),
+        ("XDG_SESSION_TYPE", c.kind),
+        ("SDDM_SOCKET", c.socket),
+    ] {
+        p.set(key, &value.copy());
+    }
+    p.set("XDG_SESSION_CLASS", &text("greeter"));
+    if c.seat.copy() == text("seat0") && c.vt > 0 {
+        p.set("XDG_VTNR", &text(&c.vt.to_string()));
+    }
+}
+#[cfg(test)]
+mod launch_tests {
+    use super::*;
+    #[test]
+    fn original_greeter_allowlist_excludes_desktop_and_authentication_environment() {
+        let mut p = unsafe { Box::from_raw(crate::session_environment::fllm_session_env_new()) };
+        for name in [
+            "LANG",
+            "LC_ALL",
+            "DISPLAY",
+            "XAUTHORITY",
+            "PAM_AUTHTOK",
+            "RANDOM_VALUE",
+            "QT_PLUGIN_PATH",
+        ] {
+            p.set(name, &text("original"));
+        }
+        let (path, seat, seat_path, session_path, kind, socket) = (
+            text("/usr/bin"),
+            text("seat0"),
+            text("/seat/0"),
+            text("/session/7"),
+            text("wayland"),
+            text("private"),
+        );
+        let c = GreeterLaunch {
+            path: Text::view(&path),
+            seat: Text::view(&seat),
+            seat_path: Text::view(&seat_path),
+            session_path: Text::view(&session_path),
+            kind: Text::view(&kind),
+            socket: Text::view(&socket),
+            vt: 7,
+        };
+        unsafe { fllm_greeter_launch_environment(&mut p, &c) };
+        assert_eq!(p.get("LANG"), text("original"));
+        assert_eq!(p.get("QT_PLUGIN_PATH"), text("original"));
+        for name in [
+            "LC_ALL",
+            "DISPLAY",
+            "XAUTHORITY",
+            "PAM_AUTHTOK",
+            "RANDOM_VALUE",
+        ] {
+            assert!(p.get(name).is_empty());
+        }
+        assert_eq!(p.get("XDG_VTNR"), text("7"));
+        assert_eq!(p.get("XDG_SESSION_CLASS"), text("greeter"));
+        let other = text("seat1");
+        let c = GreeterLaunch {
+            seat: Text::view(&other),
+            ..c
+        };
+        unsafe { fllm_greeter_launch_environment(&mut p, &c) };
+        assert!(p.get("XDG_VTNR").is_empty());
+    }
+}

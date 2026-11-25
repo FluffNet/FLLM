@@ -172,7 +172,7 @@ void OverlayController::commitText(const QString &text)
         return;
     }
 
-    qCDebug(PlasmaKeyboard) << "Committing overlay selection:" << text;
+    qCDebug(PlasmaKeyboard) << "Committing overlay selection";
 
     if (m_inputPlugin) {
         // The base character (pendingText()) is still present in the text field —
