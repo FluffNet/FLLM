@@ -25,6 +25,7 @@
 #include <QDBusContext>
 #include <QDBusMessage>
 #include <QDBusPendingReply>
+#include <QPointer>
 
 #include "LogindDBusTypes.h"
 #include <Login1Manager.h>
@@ -122,17 +123,26 @@ void SeatManager::switchToGreeter(const QString &name)
         return;
     }
 
+    QPointer<SeatManager> original(this);
+    QPointer<Seat> originalSeat(m_seats.value(name));
+    const auto current=[original,originalSeat,name] {
+        return original && originalSeat && original->m_seats.value(name)==originalSeat;
+    };
     // Switch to existing greeter session if available
     if (Logind::isAvailable()) {
         OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
         auto reply = manager.ListSessions();
         reply.waitForFinished();
 
-        const auto info = reply.value();
+        if(!current())return;
         for (const SessionInfo &s : reply.value()) {
-            if (s.userName == QLatin1String("flufflinuxlogin")) {
+            if (fllm_seat_greeter_user(rustText(s.userName))) {
                 OrgFreedesktopLogin1SessionInterface session(Logind::serviceName(), s.sessionPath.path(), QDBusConnection::systemBus());
-                if (session.service() == QLatin1String("plasmalogin-greeter") && session.seat().name == name) {
+                const auto service=session.service();
+                if(!current())return;
+                const auto seat=session.seat().name;
+                if(!current())return;
+                if (fllm_seat_greeter_match(rustText(service),rustText(seat),rustText(name))) {
                     session.Activate();
                     return;
                 }
@@ -141,7 +151,8 @@ void SeatManager::switchToGreeter(const QString &name)
     }
 
     // switch to greeter
-    auto display = m_seats.value(name)->createDisplay();
+    if(!current())return;
+    auto display = originalSeat->createDisplay();
     display->start();
 }
 

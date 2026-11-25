@@ -538,3 +538,10 @@ void fllm_overlay_action_free(FllmOverlayActionPlan *);
 FllmText fllm_overlay_action_text(const FllmOverlayActionPlan *);
 int32_t fllm_overlay_action_value(const FllmOverlayActionPlan *,uint32_t);
 }
+
+extern "C" {
+bool fllm_seat_greeter_user(FllmText);
+bool fllm_seat_greeter_match(FllmText,FllmText,FllmText);
+bool fllm_seat_tty_fallback(FllmText,bool);
+bool fllm_seat_activate(FllmText,void *,bool (*)(void *,uint32_t));
+}

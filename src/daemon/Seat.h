@@ -22,6 +22,7 @@
 #include <QObject>
 #include <QVector>
 #include <optional>
+#include <functional>
 
 namespace PLASMALOGIN
 {
@@ -42,7 +43,7 @@ public:
     VirtualTerminal::Terminal availableVt() const;
     QString reusableSessionId(const QString &user, const QString &type, QString *error, QString *pin) const;
     QString revalidateReuse(const QString &user, const QString &type, const QString &pin) const;
-    QString activateSession(const QString &sessionId) const;
+    QString activateSession(const QString &sessionId, const std::function<bool()> &current) const;
 
 private slots:
     void displayStopped();

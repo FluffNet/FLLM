@@ -128,16 +128,28 @@ QString Seat::revalidateReuse(const QString &user, const QString &type, const QS
     return {};
 }
 
-QString Seat::activateSession(const QString &sessionId) const
+QString Seat::activateSession(const QString &sessionId, const std::function<bool()> &current) const
 {
     OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
-    auto unlock = manager.UnlockSession(sessionId);
-    unlock.waitForFinished();
-    if (unlock.isError()) return unlock.error().name() + QStringLiteral(": ") + unlock.error().message();
-    auto activate = manager.ActivateSession(sessionId);
-    activate.waitForFinished();
-    if (activate.isError()) return activate.error().name() + QStringLiteral(": ") + activate.error().message();
-    return {};
+    struct Call {
+        QPointer<const Seat> seat;
+        OrgFreedesktopLogin1ManagerInterface *manager;
+        QString id, error;
+        std::function<bool()> current;
+    } call{this,&manager,sessionId,{},current};
+    const bool success=fllm_seat_activate(rustText(sessionId),&call,[](void *opaque,uint32_t step) {
+        auto &call=*static_cast<Call *>(opaque);
+        if(!step) {
+            if(call.seat && call.current())return true;
+            call.error=QStringLiteral("The original login attempt ended before desktop activation completed.");
+            return false;
+        }
+        auto reply=step==1?call.manager->UnlockSession(call.id):call.manager->ActivateSession(call.id);
+        reply.waitForFinished();
+        if(reply.isError())call.error=reply.error().name()+QStringLiteral(": ")+reply.error().message();
+        return !reply.isError();
+    });
+    return success ? QString() : (call.error.isEmpty()?QStringLiteral("No verified desktop was selected for activation."):call.error);
 }
 
 Display *Seat::createDisplay()
@@ -249,7 +261,7 @@ bool Seat::canTTY()
         }
     }
 
-    return m_name.compare(QStringLiteral("seat0"), Qt::CaseInsensitive) == 0 && access(VirtualTerminal::defaultVtPath, F_OK) == 0;
+    return fllm_seat_tty_fallback(rustText(m_name),access(VirtualTerminal::defaultVtPath,F_OK)==0);
 }
 
 bool Seat::tryLockFirstLogin()

@@ -304,3 +304,127 @@ mod restoration_tests {
         assert!(fllm_seat_policy_resume(&mut s, next, 0, true));
     }
 }
+
+// These decisions retain the existing local-login policy. They do not discover
+// desktops or replace the independently validated original reuse pin.
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seat_greeter_user(user: Text) -> bool {
+    user.copy() == "flufflinuxlogin".encode_utf16().collect::<Vec<_>>()
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seat_greeter_match(
+    service: Text,
+    seat: Text,
+    requested: Text,
+) -> bool {
+    service.copy() == "plasmalogin-greeter".encode_utf16().collect::<Vec<_>>()
+        && seat.copy() == requested.copy()
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seat_tty_fallback(seat: Text, accessible: bool) -> bool {
+    accessible && String::from_utf16(&seat.copy()).is_ok_and(|s| s.eq_ignore_ascii_case("seat0"))
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seat_activate(
+    session: Text,
+    context: *mut std::ffi::c_void,
+    step: unsafe extern "C" fn(*mut std::ffi::c_void, u32) -> bool,
+) -> bool {
+    if session.len == 0 {
+        return false;
+    }
+    // 0 rechecks the original Qt objects and authenticated attempt. No Rust
+    // state/reference is held across a potentially reentrant native bus call.
+    for action in [1, 2] {
+        if !step(context, 0) || !step(context, action) || !step(context, 0) {
+            return false;
+        }
+    }
+    true
+}
+#[cfg(test)]
+mod activation_tests {
+    use super::*;
+    #[derive(Default)]
+    struct Fixture {
+        calls: Vec<u32>,
+        live: bool,
+        fail: u32,
+        retire: u32,
+    }
+    unsafe extern "C" fn call(p: *mut std::ffi::c_void, action: u32) -> bool {
+        let f = &mut *p.cast::<Fixture>();
+        if action == 0 {
+            return f.live;
+        }
+        f.calls.push(action);
+        if f.retire == action {
+            f.live = false;
+        }
+        f.fail != action
+    }
+    fn run(f: &mut Fixture) -> bool {
+        let session: Vec<_> = "original".encode_utf16().collect();
+        unsafe { fllm_seat_activate(Text::view(&session), (f as *mut Fixture).cast(), call) }
+    }
+    #[test]
+    fn activation_cannot_continue_after_original_attempt_retires() {
+        for live in [false, true] {
+            for retire in [0, 1, 2] {
+                for fail in [0, 1, 2] {
+                    let mut f = Fixture {
+                        live,
+                        retire,
+                        fail,
+                        ..Default::default()
+                    };
+                    assert_eq!(run(&mut f), live && retire == 0 && fail == 0);
+                    assert_eq!(
+                        f.calls,
+                        if !live {
+                            vec![]
+                        } else if fail == 1 || retire == 1 {
+                            vec![1]
+                        } else {
+                            vec![1, 2]
+                        }
+                    );
+                }
+            }
+        }
+    }
+    #[test]
+    fn greeter_selection_preserves_account_service_seat_and_fallback_rules() {
+        fn text(s: &str) -> Vec<u16> {
+            s.encode_utf16().collect()
+        }
+        unsafe {
+            for user in ["flufflinuxlogin", "Flufflinuxlogin", "root", ""] {
+                assert_eq!(
+                    fllm_seat_greeter_user(Text::view(&text(user))),
+                    user == "flufflinuxlogin"
+                );
+            }
+            for service in ["plasmalogin-greeter", "fnrdp-host-session", ""] {
+                for seat in ["seat0", "seat1", ""] {
+                    assert_eq!(
+                        fllm_seat_greeter_match(
+                            Text::view(&text(service)),
+                            Text::view(&text(seat)),
+                            Text::view(&text("seat0"))
+                        ),
+                        service == "plasmalogin-greeter" && seat == "seat0"
+                    );
+                }
+            }
+            for seat in ["seat0", "SEAT0", "seat1", ""] {
+                for exists in [false, true] {
+                    assert_eq!(
+                        fllm_seat_tty_fallback(Text::view(&text(seat)), exists),
+                        exists && (seat == "seat0" || seat == "SEAT0")
+                    );
+                }
+            }
+        }
+    }
+}

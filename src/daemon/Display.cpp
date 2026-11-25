@@ -333,7 +333,9 @@ void Display::slotAuthenticationFinished(const QString &user, bool success)
         if (!stateText(2).isEmpty()) {
             auto failure = seat()->revalidateReuse(user,stateText(5),stateText(4));
             if (!original || !fllm_display_current(m_state.get(),attempt)) return;
-            if (failure.isEmpty()) failure = seat()->activateSession(stateText(2));
+            if (failure.isEmpty()) failure = seat()->activateSession(stateText(2),[original,attempt] {
+                return original && fllm_display_current(original->m_state.get(),attempt);
+            });
             if (!original || !fllm_display_current(m_state.get(),attempt)) return;
             if (!failure.isEmpty()) {
                 LoginFailure::call(2, seat()->name(), failure);

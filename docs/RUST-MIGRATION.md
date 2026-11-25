@@ -190,14 +190,17 @@ runs use pre-migration images and must be reported separately from Rust results.
 
 ## Remaining conversion and acceptance work
 
-- Keyboard trigger data/settings policy, remaining overlay orchestration and
-  input-protocol/query/IME event policy, KCM behavior.
-- Remaining greeter settings/UI orchestration and framework adapter review.
-- Manager/seat/display/session policy and authentication coordination.
-- Original child session process/credential-drop orchestration and remaining helper/framework adapter review.
-- Startup, settings authorization and persistence policy.
-- Fresh final-source builds, licensing/source archive, real login/restart/logout,
-  keyboard/RTL UI acceptance and final-candidate endurance measurements.
+The earlier keyboard, settings, manager, seat, helper, startup and privileged
+file-operation batches are now implemented in Rust. The remaining C++ review is
+about native Qt/KDE/Wayland effects, QObject lifetime and configuration/variant
+conversion; do not count a renamed adapter as migrated application policy.
+
+- Finish the Qt-effect boundary audit and remove any remaining application
+  decisions that can safely move without changing native framework behavior.
+- Fresh final-source builds, corresponding source/license packaging and
+  AddressSanitizer checks of reentrant native adapters.
+- Real login/logout and reuse acceptance on dev-vm, plus final-candidate keyboard,
+  RTL UI and endurance measurements. These are required before install readiness.
 
 Do not describe this checkpoint as a full Rust port or ready to install. Slow
 remaining greeter growth, the recurring physical-output trigger, Intel/i915
@@ -714,3 +717,19 @@ The complete dev-vm build and all 33 configured CTest suites pass, including the
 new real KCM and event-filter fixtures. The Rust core has 144 active tests and two
 explicit root-only tests excluded from the ordinary run. Physical input feel and
 an installed real login with the fully migrated helper remain pending.
+
+
+### Original seat actions
+
+The existing greeter account/service/seat selection, fallback TTY eligibility
+and ordered unlock/activate policy now run in Rust. Qt retains generated logind
+calls and checks the original authenticated attempt before and after each call.
+A cancellation during unlock cannot continue into activation. Greeter switching
+also retains its original seat object across blocking discovery rather than
+using a replacement seat. Original-desktop inventory/pins and post-authentication
+revalidation are unchanged; this grants no new session-association authority.
+
+The complete private build and all 33 suites pass, including 146 active Rust core
+tests. Injected action failures and retirement at each boundary preserve ordering
+and prevent later calls. These action tests are isolated; they do not constitute
+a physical unlock, activation or RDP trial.

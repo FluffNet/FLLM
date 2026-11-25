@@ -26,7 +26,7 @@ QString Seat::reusableSessionId(const QString &,const QString &,QString *error,Q
     ++lookups; if(duringLookup)duringLookup(); *error=QStringLiteral("fixture unavailable inventory");return {};
 }
 QString Seat::revalidateReuse(const QString &,const QString &,const QString &) const{qFatal("fixture cannot authorize reuse");}
-QString Seat::activateSession(const QString &) const{qFatal("fixture cannot activate");}
+QString Seat::activateSession(const QString &,const std::function<bool()> &) const{qFatal("fixture cannot activate");}
 void Seat::displayStopped(){qFatal("fixture cannot restart a display");}
 Greeter::Greeter(Display *display):QObject(display),m_display(display){}
 Greeter::~Greeter()=default;
