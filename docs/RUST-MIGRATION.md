@@ -693,3 +693,24 @@ The combined full private build and all 31 configured suites pass, including 138
 active Rust core tests. The initial strict build refused a newly deprecated Rust
 atomic convenience API; a portable checked compare/exchange loop replaced it.
 No installed application or service was changed.
+
+### Keyboard settings and greeter event policy
+
+Keyboard settings values, defaults, locale ordering, dirty revisions and immutable
+save snapshots now live in Rust. KDE retains native config serialization and QML
+property notifications. A completed save cannot clear an edit made during that
+save, and a failed save remains dirty. The previous keyboard KCM's separate
+`m_saveNeeded` value was never updated. The actual KCM fixture now verifies all
+six settings, Hebrew/Japanese locale ordering, save/reload and a reentrant edit
+through the real KConfig singleton in an isolated configuration directory.
+
+Keyboard layout discovery also uses Rust while retaining KDE's standard-path
+order and the existing Qt-layout override. Greeter input classification and the
+literal-only mock login rule moved to Rust. Native QObject guards cover event
+observers that destroy the filter immediately; submitted mock passwords are no
+longer written to its debug log. This does not change real authentication.
+
+The complete dev-vm build and all 33 configured CTest suites pass, including the
+new real KCM and event-filter fixtures. The Rust core has 144 active tests and two
+explicit root-only tests excluded from the ordinary run. Physical input feel and
+an installed real login with the fully migrated helper remain pending.

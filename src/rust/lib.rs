@@ -14,6 +14,7 @@ mod descriptor;
 mod emoji;
 mod greeter_keys;
 mod greeter_state;
+mod greeter_events;
 mod greeter_wire;
 mod greeter_process;
 mod helper_flow;
@@ -36,6 +37,7 @@ mod input_policy;
 mod keyboard;
 mod keyboard_controller;
 mod keyboard_runtime;
+mod keyboard_settings;
 mod layout_profile;
 #[cfg(target_os = "linux")]
 mod lockout;

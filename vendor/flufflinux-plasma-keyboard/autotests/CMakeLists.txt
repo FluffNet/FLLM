@@ -45,3 +45,5 @@ add_test(NAME keyboard-grab-lifetime COMMAND mockinputmethodcompositor testGrabL
 set_tests_properties(keyboard-grab-lifetime PROPERTIES ENVIRONMENT "FLLM_TEST_INPUT_LIFETIME=grab")
 add_test(NAME keyboard-callback-lifetime COMMAND mockinputmethodcompositor testGrabLifetime)
 set_tests_properties(keyboard-callback-lifetime PROPERTIES ENVIRONMENT "FLLM_TEST_INPUT_LIFETIME=drop")
+
+add_subdirectory(settings)

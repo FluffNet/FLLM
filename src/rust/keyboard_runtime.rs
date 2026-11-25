@@ -91,3 +91,87 @@ mod tests {
         }
     }
 }
+
+// KDE supplies standard-location precedence; Rust performs the existing first
+// directory selection. No fallback overwrites a caller's layout path.
+pub struct LayoutPath(Vec<u16>);
+#[no_mangle]
+pub unsafe extern "C" fn fllm_keyboard_layout_path(
+    paths: *const Text,
+    count: usize,
+    use_qt: bool,
+    greeter: bool,
+) -> *mut LayoutPath {
+    let mut result = Vec::new();
+    if !use_qt && count != 0 {
+        for path in std::slice::from_raw_parts(paths, count) {
+            let Ok(base) = String::from_utf16(&path.copy()) else {
+                continue;
+            };
+            let name = format!(
+                "{base}/plasma/keyboard/{}",
+                if greeter {
+                    "greeter-layouts"
+                } else {
+                    "layouts"
+                }
+            );
+            if std::path::Path::new(&name).is_dir() {
+                result = name.encode_utf16().collect();
+                break;
+            }
+        }
+    }
+    Box::into_raw(Box::new(LayoutPath(result)))
+}
+#[no_mangle]
+pub extern "C" fn fllm_keyboard_layout_text(p: &LayoutPath) -> Text {
+    Text::view(&p.0)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_keyboard_layout_free(p: *mut LayoutPath) {
+    if !p.is_null() {
+        drop(Box::from_raw(p));
+    }
+}
+#[cfg(test)]
+mod layout_tests {
+    use super::*;
+    #[test]
+    fn original_location_precedence_role_and_override() {
+        let root = std::env::temp_dir().join(format!("fllm-layout-path-{}", std::process::id()));
+        let first = root.join("first");
+        let second = root.join("second");
+        std::fs::create_dir_all(first.join("plasma/keyboard/layouts")).unwrap();
+        std::fs::create_dir_all(second.join("plasma/keyboard/greeter-layouts")).unwrap();
+        let a: Vec<_> = first.to_str().unwrap().encode_utf16().collect();
+        let b: Vec<_> = second.to_str().unwrap().encode_utf16().collect();
+        let paths = [Text::view(&a), Text::view(&b)];
+        unsafe {
+            let normal = Box::from_raw(fllm_keyboard_layout_path(paths.as_ptr(), 2, false, false));
+            let greeter = Box::from_raw(fllm_keyboard_layout_path(paths.as_ptr(), 2, false, true));
+            assert_eq!(
+                String::from_utf16(&normal.0).unwrap(),
+                first.join("plasma/keyboard/layouts").to_str().unwrap()
+            );
+            assert_eq!(
+                String::from_utf16(&greeter.0).unwrap(),
+                second
+                    .join("plasma/keyboard/greeter-layouts")
+                    .to_str()
+                    .unwrap()
+            );
+            assert!(
+                Box::from_raw(fllm_keyboard_layout_path(paths.as_ptr(), 2, true, false))
+                    .0
+                    .is_empty()
+            );
+            assert!(
+                Box::from_raw(fllm_keyboard_layout_path(std::ptr::null(), 0, false, false))
+                    .0
+                    .is_empty()
+            );
+        }
+        std::fs::remove_dir_all(root).unwrap();
+    }
+}

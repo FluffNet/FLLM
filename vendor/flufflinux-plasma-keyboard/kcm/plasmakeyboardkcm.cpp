@@ -10,8 +10,11 @@
 #include "../src/layoutpathhelper.h"
 
 #include <qqml.h>
+#include <QPointer>
 
+#ifndef FLLM_KEYBOARD_SETTINGS_TEST
 K_PLUGIN_CLASS_WITH_JSON(PlasmaKeyboardKcm, "kcm_plasmakeyboard.json")
+#endif
 
 PlasmaKeyboardKcm::PlasmaKeyboardKcm(QObject *parent, const KPluginMetaData &metaData)
     : KQuickManagedConfigModule(parent, metaData)
@@ -31,171 +34,67 @@ PlasmaKeyboardKcm::PlasmaKeyboardKcm(QObject *parent, const KPluginMetaData &met
     load();
 }
 
-bool PlasmaKeyboardKcm::soundEnabled() const
-{
-    return m_soundEnabled;
+bool PlasmaKeyboardKcm::soundEnabled() const {return fllm_keyboard_settings_value(m_state.get(),0);}
+void PlasmaKeyboardKcm::setSoundEnabled(bool value) {if(fllm_keyboard_settings_set(m_state.get(),0,value))notify(1u<<0);}
+bool PlasmaKeyboardKcm::vibrationEnabled() const {return fllm_keyboard_settings_value(m_state.get(),1);}
+void PlasmaKeyboardKcm::setVibrationEnabled(bool value) {if(fllm_keyboard_settings_set(m_state.get(),1,value))notify(1u<<1);}
+bool PlasmaKeyboardKcm::keyboardNavigationEnabled() const {return fllm_keyboard_settings_value(m_state.get(),2);}
+void PlasmaKeyboardKcm::setKeyboardNavigationEnabled(bool value) {if(fllm_keyboard_settings_set(m_state.get(),2,value))notify(1u<<2);}
+bool PlasmaKeyboardKcm::autoCapitalizationEnabled() const {return fllm_keyboard_settings_value(m_state.get(),3);}
+void PlasmaKeyboardKcm::setAutoCapitalizationEnabled(bool value) {if(fllm_keyboard_settings_set(m_state.get(),3,value))notify(1u<<3);}
+bool PlasmaKeyboardKcm::diacriticsPopupEnabled() const {return fllm_keyboard_settings_value(m_state.get(),4);}
+void PlasmaKeyboardKcm::setDiacriticsPopupEnabled(bool value) {if(fllm_keyboard_settings_set(m_state.get(),4,value))notify(1u<<4);}
+int PlasmaKeyboardKcm::diacriticsHoldThresholdMs() const {return fllm_keyboard_settings_value(m_state.get(),5);}
+void PlasmaKeyboardKcm::setDiacriticsHoldThresholdMs(int value) {if(fllm_keyboard_settings_set(m_state.get(),5,value))notify(1u<<5);}
+QStringList PlasmaKeyboardKcm::enabledLocales() const {
+    QStringList result;
+    for(size_t i=0;i<fllm_keyboard_settings_locale_count(m_state.get());++i)result.append(qtText(fllm_keyboard_settings_locale_at(m_state.get(),i)));
+    return result;
 }
-
-void PlasmaKeyboardKcm::setSoundEnabled(bool soundEnabled)
-{
-    if (soundEnabled == m_soundEnabled) {
-        return;
-    }
-
-    m_soundEnabled = soundEnabled;
-    Q_EMIT soundEnabledChanged();
-
-    setNeedsSave(true);
+void PlasmaKeyboardKcm::enableLocale(const QString &locale) {if(fllm_keyboard_settings_locale(m_state.get(),rustText(locale),true))notify(1u<<6);}
+void PlasmaKeyboardKcm::disableLocale(const QString &locale) {if(fllm_keyboard_settings_locale(m_state.get(),rustText(locale),false))notify(1u<<6);}
+bool PlasmaKeyboardKcm::isSaveNeeded() const {return fllm_keyboard_settings_dirty(m_state.get());}
+void PlasmaKeyboardKcm::notify(uint32_t mask) {
+    const QPointer<PlasmaKeyboardKcm> self(this);
+    if(mask&(1u<<0))Q_EMIT soundEnabledChanged();
+    if(!self)return;
+    if(mask&(1u<<1))Q_EMIT vibrationEnabledChanged();
+    if(!self)return;
+    if(mask&(1u<<2))Q_EMIT keyboardNavigationEnabledChanged();
+    if(!self)return;
+    if(mask&(1u<<3))Q_EMIT autoCapitalizationEnabledChanged();
+    if(!self)return;
+    if(mask&(1u<<4))Q_EMIT diacriticsPopupEnabledChanged();
+    if(!self)return;
+    if(mask&(1u<<5))Q_EMIT diacriticsHoldThresholdMsChanged();
+    if(!self)return;
+    if(mask&(1u<<6))Q_EMIT enabledLocalesChanged();
+    if(self)setNeedsSave(fllm_keyboard_settings_dirty(m_state.get()));
 }
-
-bool PlasmaKeyboardKcm::vibrationEnabled() const
-{
-    return m_vibrationEnabled;
+void PlasmaKeyboardKcm::load() {
+    const auto settings=PlasmaKeyboardSettings::self();
+    const int32_t values[]={settings->soundEnabled(),settings->vibrationEnabled(),settings->keyboardNavigationEnabled(),settings->autoCapitalizationEnabled(),settings->diacriticsPopupEnabled(),settings->diacriticsHoldThresholdMs()};
+    const auto locales=settings->enabledLocales();
+    QList<FllmText> names;for(const auto &name:locales)names.append(rustText(name));
+    notify(fllm_keyboard_settings_load(m_state.get(),values,names.constData(),size_t(names.size())));
 }
-
-void PlasmaKeyboardKcm::setVibrationEnabled(bool vibrationEnabled)
-{
-    if (vibrationEnabled == m_vibrationEnabled) {
-        return;
-    }
-
-    m_vibrationEnabled = vibrationEnabled;
-    Q_EMIT vibrationEnabledChanged();
-
-    setNeedsSave(true);
+void PlasmaKeyboardKcm::save() {
+    const QPointer<PlasmaKeyboardKcm> self(this);
+    std::unique_ptr<FllmKeyboardSettingsSnapshot,decltype(&fllm_keyboard_settings_snapshot_free)> original(fllm_keyboard_settings_snapshot(m_state.get()),fllm_keyboard_settings_snapshot_free);
+    const auto settings=PlasmaKeyboardSettings::self();
+    QStringList locales;
+    for(size_t i=0;i<fllm_keyboard_settings_snapshot_count(original.get());++i)locales.append(qtText(fllm_keyboard_settings_snapshot_locale(original.get(),i)));
+    settings->setSoundEnabled(fllm_keyboard_settings_snapshot_value(original.get(),0));
+    settings->setVibrationEnabled(fllm_keyboard_settings_snapshot_value(original.get(),1));
+    settings->setKeyboardNavigationEnabled(fllm_keyboard_settings_snapshot_value(original.get(),2));
+    settings->setAutoCapitalizationEnabled(fllm_keyboard_settings_snapshot_value(original.get(),3));
+    settings->setDiacriticsPopupEnabled(fllm_keyboard_settings_snapshot_value(original.get(),4));
+    settings->setDiacriticsHoldThresholdMs(fllm_keyboard_settings_snapshot_value(original.get(),5));
+    settings->setEnabledLocales(locales);
+    const bool success=settings->save();
+    if(self)setNeedsSave(fllm_keyboard_settings_saved(m_state.get(),original.get(),success));
 }
-
-QStringList PlasmaKeyboardKcm::enabledLocales() const
-{
-    return m_enabledLocales;
-}
-
-void PlasmaKeyboardKcm::enableLocale(const QString &locale)
-{
-    if (m_enabledLocales.contains(locale)) {
-        return;
-    }
-
-    m_enabledLocales.append(locale);
-    Q_EMIT enabledLocalesChanged();
-
-    setNeedsSave(true);
-}
-
-void PlasmaKeyboardKcm::disableLocale(const QString &locale)
-{
-    if (!m_enabledLocales.contains(locale)) {
-        return;
-    }
-
-    m_enabledLocales.removeAll(locale);
-    Q_EMIT enabledLocalesChanged();
-
-    setNeedsSave(true);
-}
-
-bool PlasmaKeyboardKcm::keyboardNavigationEnabled() const
-{
-    return m_keyboardNavigationEnabled;
-}
-
-void PlasmaKeyboardKcm::setKeyboardNavigationEnabled(bool keyboardNavigationEnabled)
-{
-    if (keyboardNavigationEnabled == m_keyboardNavigationEnabled) {
-        return;
-    }
-
-    m_keyboardNavigationEnabled = keyboardNavigationEnabled;
-    Q_EMIT keyboardNavigationEnabledChanged();
-
-    setNeedsSave(true);
-}
-
-bool PlasmaKeyboardKcm::autoCapitalizationEnabled() const
-{
-    return m_autoCapitalizationEnabled;
-}
-
-void PlasmaKeyboardKcm::setAutoCapitalizationEnabled(bool autoCapitalizationEnabled)
-{
-    if (autoCapitalizationEnabled == m_autoCapitalizationEnabled) {
-        return;
-    }
-
-    m_autoCapitalizationEnabled = autoCapitalizationEnabled;
-    Q_EMIT autoCapitalizationEnabledChanged();
-
-    setNeedsSave(true);
-}
-
-bool PlasmaKeyboardKcm::diacriticsPopupEnabled() const
-{
-    return m_diacriticsPopupEnabled;
-}
-
-void PlasmaKeyboardKcm::setDiacriticsPopupEnabled(bool enabled)
-{
-    if (enabled == m_diacriticsPopupEnabled) {
-        return;
-    }
-
-    m_diacriticsPopupEnabled = enabled;
-    Q_EMIT diacriticsPopupEnabledChanged();
-
-    setNeedsSave(true);
-}
-
-int PlasmaKeyboardKcm::diacriticsHoldThresholdMs() const
-{
-    return m_diacriticsHoldThresholdMs;
-}
-
-void PlasmaKeyboardKcm::setDiacriticsHoldThresholdMs(int thresholdMs)
-{
-    if (thresholdMs == m_diacriticsHoldThresholdMs) {
-        return;
-    }
-
-    m_diacriticsHoldThresholdMs = thresholdMs;
-    Q_EMIT diacriticsHoldThresholdMsChanged();
-
-    setNeedsSave(true);
-}
-
-bool PlasmaKeyboardKcm::isSaveNeeded() const
-{
-    return m_saveNeeded;
-}
-
-void PlasmaKeyboardKcm::load()
-{
-    setSoundEnabled(PlasmaKeyboardSettings::self()->soundEnabled());
-    setVibrationEnabled(PlasmaKeyboardSettings::self()->vibrationEnabled());
-
-    m_enabledLocales = PlasmaKeyboardSettings::self()->enabledLocales();
-    Q_EMIT enabledLocalesChanged();
-    setKeyboardNavigationEnabled(PlasmaKeyboardSettings::self()->keyboardNavigationEnabled());
-    setAutoCapitalizationEnabled(PlasmaKeyboardSettings::self()->autoCapitalizationEnabled());
-    setDiacriticsPopupEnabled(PlasmaKeyboardSettings::self()->diacriticsPopupEnabled());
-    setDiacriticsHoldThresholdMs(PlasmaKeyboardSettings::self()->diacriticsHoldThresholdMs());
-
-    setNeedsSave(false);
-}
-
-void PlasmaKeyboardKcm::save()
-{
-    PlasmaKeyboardSettings::self()->setSoundEnabled(m_soundEnabled);
-    PlasmaKeyboardSettings::self()->setVibrationEnabled(m_vibrationEnabled);
-    PlasmaKeyboardSettings::self()->setEnabledLocales(m_enabledLocales);
-    PlasmaKeyboardSettings::self()->setKeyboardNavigationEnabled(m_keyboardNavigationEnabled);
-    PlasmaKeyboardSettings::self()->setAutoCapitalizationEnabled(m_autoCapitalizationEnabled);
-    PlasmaKeyboardSettings::self()->setDiacriticsPopupEnabled(m_diacriticsPopupEnabled);
-    PlasmaKeyboardSettings::self()->setDiacriticsHoldThresholdMs(m_diacriticsHoldThresholdMs);
-    PlasmaKeyboardSettings::self()->save();
-
-    setNeedsSave(false);
-}
-
+#ifndef FLLM_KEYBOARD_SETTINGS_TEST
 #include "plasmakeyboardkcm.moc"
-
+#endif
 #include "moc_plasmakeyboardkcm.cpp"

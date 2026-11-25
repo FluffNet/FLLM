@@ -11,6 +11,8 @@
 #include <KQuickManagedConfigModule>
 
 #include "plasmakeyboardsettings.h"
+#include "core.h"
+#include <memory>
 
 class PlasmaKeyboardKcm : public KQuickManagedConfigModule
 {
@@ -65,16 +67,6 @@ Q_SIGNALS:
     void diacriticsHoldThresholdMsChanged();
 
 private:
-    bool m_soundEnabled = false;
-    bool m_vibrationEnabled = true;
-    bool m_keyboardNavigationEnabled = false;
-    bool m_autoCapitalizationEnabled = true;
-    bool m_diacriticsPopupEnabled = true;
-    int m_diacriticsHoldThresholdMs = 600;
-
-    bool m_saveNeeded = false;
-
-    QStringList m_enabledLocales;
-
-    PlasmaKeyboardSettings *m_settings = nullptr;
+    void notify(uint32_t mask);
+    std::unique_ptr<FllmKeyboardSettings,decltype(&fllm_keyboard_settings_free)> m_state{fllm_keyboard_settings_new(),fllm_keyboard_settings_free};
 };

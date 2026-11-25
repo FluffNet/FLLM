@@ -8,7 +8,8 @@
 
 #pragma once
 
-#include <QDir>
+#include "core.h"
+#include <memory>
 #include <QStandardPaths>
 
 /**
@@ -22,24 +23,10 @@
  */
 inline void initLayoutsPath()
 {
-    // PLASMA_KEYBOARD_USE_QT_LAYOUTS - whether to use Qt's builtin keyboard layouts rather than our own.
-    const bool useQtLayouts = qEnvironmentVariableIntValue("PLASMA_KEYBOARD_USE_QT_LAYOUTS") != 0;
-
-    if (!useQtLayouts) {
-        // Set QT_VIRTUALKEYBOARD_LAYOUT_PATH to our own keyboard layouts provided in this repository.
-
-        // Loop over all "/usr/share" paths and check if layouts folder exists
-        const QStringList locations = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
-        for (const QString &basePath : locations) {
-            QString layoutsDir = basePath + (qEnvironmentVariableIntValue("FLLM_GREETER_KEYBOARD") == 1
-                ? QStringLiteral("/plasma/keyboard/greeter-layouts") : QStringLiteral("/plasma/keyboard/layouts"));
-
-            // Check if path exists
-            if (QDir(layoutsDir).exists()) {
-                // Set path for Qt to search for layouts
-                qputenv("QT_VIRTUALKEYBOARD_LAYOUT_PATH", layoutsDir.toUtf8());
-                break;
-            }
-        }
-    }
+    const auto locations=QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
+    QList<FllmText> paths;for(const auto &path:locations)paths.append(rustText(path));
+    std::unique_ptr<FllmKeyboardLayoutPath,decltype(&fllm_keyboard_layout_free)> selected(
+        fllm_keyboard_layout_path(paths.constData(),size_t(paths.size()),qEnvironmentVariableIntValue("PLASMA_KEYBOARD_USE_QT_LAYOUTS")!=0,qEnvironmentVariableIntValue("FLLM_GREETER_KEYBOARD")==1),fllm_keyboard_layout_free);
+    const auto path=qtText(fllm_keyboard_layout_text(selected.get()));
+    if(!path.isEmpty())qputenv("QT_VIRTUALKEYBOARD_LAYOUT_PATH",path.toUtf8());
 }
