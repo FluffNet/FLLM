@@ -40,10 +40,7 @@ InputMethod::InputMethod()
         Qt::QueuedConnection);
 }
 
-InputMethod::~InputMethod()
-{
-    if (m_activeContext) m_activeContext->retire();
-}
+InputMethod::~InputMethod() = default;
 
 void InputMethod::zwp_input_method_v1_activate(struct ::zwp_input_method_context_v1 *id)
 {
@@ -52,7 +49,7 @@ void InputMethod::zwp_input_method_v1_activate(struct ::zwp_input_method_context
 
 void InputMethod::zwp_input_method_v1_deactivate(struct ::zwp_input_method_context_v1 *context)
 {
-    if (!m_activeContext || m_activeContext->object() != context) return;
+    Q_ASSERT(m_activeContext->object() == context);
     setCurrentContext(nullptr);
 }
 
@@ -61,13 +58,10 @@ void InputMethod::setCurrentContext(InputMethodContext *context)
     if (m_activeContext.get() == context) {
         return;
     }
-    if (m_activeContext) m_activeContext->retire();
     m_activeContext.reset(context);
-    const auto original = m_activeContext;
-    QPointer<InputMethod> self(this);
-    Q_EMIT activityChanged(bool(original));
-    if (!self || m_activeContext != original) return;
-    if (original)
+    Q_EMIT activityChanged(m_activeContext.use_count());
+
+    if (m_activeContext)
         Q_EMIT activate();
     else
         Q_EMIT deactivate();
@@ -88,34 +82,32 @@ InputMethodContext::~InputMethodContext()
 
 void InputMethodContext::zwp_input_method_context_v1_reset()
 {
-    if (!active()) return;
     Q_EMIT reset();
 }
 
 void InputMethodContext::zwp_input_method_context_v1_commit_state(uint32_t serial)
 {
-    if (!active()) return;
-    fllm_input_context_serial(m_state.get(), serial);
+    m_latestSerial = serial;
     Q_EMIT receivedCommit();
 }
 
 void InputMethodContext::zwp_input_method_context_v1_content_type(uint32_t hint, uint32_t purpose)
 {
-    if (!active()) return;
-    fllm_input_context_content(m_state.get(), hint, purpose);
+    m_contentHint = InputPlugin::ContentHint(hint);
+    m_contentPurpose = InputPlugin::ContentPurpose(purpose);
     Q_EMIT contentTypeChanged();
 }
 
 void InputMethodContext::zwp_input_method_context_v1_preferred_language(const QString &language)
 {
-    if (!active()) return;
     Q_EMIT preferredLanguageChanged(language);
 }
 
 void InputMethodContext::zwp_input_method_context_v1_surrounding_text(const QString &text, uint32_t cursor, uint32_t anchor)
 {
-    if (!active()) return;
-    fllm_input_context_surrounding(m_state.get(), rustText(text), cursor, anchor);
+    m_text = text;
+    m_cursor = cursor;
+    m_anchor = anchor;
     Q_EMIT surroundingTextChanged(text, cursor, anchor);
 }
 
@@ -125,7 +117,6 @@ void InputMethodContext::zwp_input_method_context_v1_invoke_action(uint32_t /*bu
 
 std::shared_ptr<Keyboard> InputMethodContext::keyboard()
 {
-    if (!active()) return {};
     if (auto existing = m_keyboard.lock()) {
         return existing;
     }
@@ -140,6 +131,7 @@ Keyboard::Keyboard(::wl_keyboard *keyboard, InputMethodContext *parent)
     : wl_keyboard(keyboard)
     , m_parent(parent)
 {
+    mXkbContext.reset(xkb_context_new(XKB_CONTEXT_NO_FLAGS));
 }
 
 Keyboard::~Keyboard()
@@ -158,30 +150,44 @@ Keyboard::~Keyboard()
 
 void Keyboard::keyboard_keymap(uint32_t format, int32_t fd, uint32_t size)
 {
-    // Rust takes ownership of the received descriptor on every path. Qt keeps
-    // only the system key-symbol conversion bridge and no XKB allocation.
-    if (fllm_physical_load(m_state.get(), format, fd, size))
-        QXkbCommon::verifyHasLatinLayout(static_cast<xkb_keymap *>(fllm_physical_map(m_state.get())));
+    mKeymapFormat = format;
+    if (format != WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1) {
+        close(fd);
+        return;
+    }
 
+    char *map_str = static_cast<char *>(mmap(nullptr, size, PROT_READ, MAP_PRIVATE, fd, 0));
+    if (map_str == MAP_FAILED) {
+        close(fd);
+        return;
+    }
+
+    mXkbKeymap.reset(xkb_keymap_new_from_string(mXkbContext.get(), map_str, XKB_KEYMAP_FORMAT_TEXT_V1, XKB_KEYMAP_COMPILE_NO_FLAGS));
+    QXkbCommon::verifyHasLatinLayout(mXkbKeymap.get());
+
+    munmap(map_str, size);
+    close(fd);
+
+    if (mXkbKeymap)
+        mXkbState.reset(xkb_state_new(mXkbKeymap.get()));
+    else
+        mXkbState.reset(nullptr);
 }
 
 void Keyboard::keyboard_key(uint32_t serial, uint32_t time, uint32_t key, uint32_t state)
 {
-    if (!m_parent || !m_parent->active()) return;
     // Store the serial and time from the compositor so they can be used later
     // by InputPlugin::key() for synthetic key event forwarding.
-    m_parent->recordKey(serial, time);
+    m_parent->m_lastKeyboardSerial = serial;
+    m_parent->m_lastKeyboardTime = time;
 
-    xkb_keysym_t sym = 0;
-    if (!fllm_physical_key(m_state.get(), key, &sym)) {
-        m_parent->key(serial, time, key, state);
-        return;
-    }
-    const auto code = key + 8; // checked by Rust before conversion
-    auto *xkbState = static_cast<xkb_state *>(fllm_physical_state(m_state.get()));
-    auto modifiers = QXkbCommon::modifiers(xkbState);
-    int qtkey = QXkbCommon::keysymToQtKey(sym, modifiers, xkbState, code);
-    QString text = QXkbCommon::lookupString(xkbState, code);
+    auto code = key + 8; // map to wl_keyboard::keymap_format::keymap_format_xkb_v1
+
+    xkb_keysym_t sym = xkb_state_key_get_one_sym(mXkbState.get(), code);
+
+    auto modifiers = QXkbCommon::modifiers(mXkbState.get());
+    int qtkey = QXkbCommon::keysymToQtKey(sym, modifiers, mXkbState.get(), code);
+    QString text = QXkbCommon::lookupString(mXkbState.get(), code);
 
     // wl_keyboard::key_state: 0 = released, 1 = pressed, 2 = repeated (since v10).
     // Repeated is semantically a press with auto-repeat.
@@ -190,7 +196,6 @@ void Keyboard::keyboard_key(uint32_t serial, uint32_t time, uint32_t key, uint32
 
     QKeyEvent keyEvent(type, qtkey, modifiers, key, sym, 0, text, isRepeat);
     keyEvent.setAccepted(false);
-    QPointer<Keyboard> self(this);
 
     if (type == QEvent::KeyPress) {
         Q_EMIT keyPressed(&keyEvent);
@@ -198,17 +203,17 @@ void Keyboard::keyboard_key(uint32_t serial, uint32_t time, uint32_t key, uint32
         Q_EMIT keyReleased(&keyEvent);
     }
 
-    if (self && m_parent && m_parent->active() && !keyEvent.isAccepted()) {
+    if (!keyEvent.isAccepted()) {
         m_parent->key(serial, time, key, state);
     }
 }
 
 void Keyboard::keyboard_modifiers(uint32_t serial, uint32_t mods_depressed, uint32_t mods_latched, uint32_t mods_locked, uint32_t group)
 {
-    fllm_physical_modifiers(m_state.get(), mods_depressed, mods_latched, mods_locked, group);
+    xkb_state_update_mask(mXkbState.get(), mods_depressed, mods_latched, mods_locked, 0, 0, group);
 
     // currently not filterable
-    if (m_parent && m_parent->active()) m_parent->modifiers(serial, mods_depressed, mods_latched, mods_locked, group);
+    m_parent->modifiers(serial, mods_depressed, mods_latched, mods_locked, group);
 }
 
 #include "moc_inputmethod_p.cpp"

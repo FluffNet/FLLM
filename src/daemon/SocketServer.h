@@ -26,7 +26,6 @@
 
 class QLocalServer;
 class QLocalSocket;
-class GreeterWire;
 
 namespace PLASMALOGIN
 {
@@ -46,7 +45,7 @@ public:
 
 private slots:
     void newConnection();
-    void readSocket(QLocalSocket *,GreeterWire *);
+    void readyRead();
 
 public slots:
     void informationMessage(QLocalSocket *socket, const QString &message);

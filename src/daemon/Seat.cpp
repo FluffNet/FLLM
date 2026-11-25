@@ -19,7 +19,6 @@
  ***************************************************************************/
 
 #include "Seat.h"
-#include "Identity.h"
 #include "ActiveDesktop.h"
 #include "ReuseInventory.h"
 
@@ -31,7 +30,6 @@
 #include <QDBusConnectionInterface>
 #include <QFile>
 #include <QTimer>
-#include <QPointer>
 
 #include "Constants.h"
 #include "config.h"
@@ -55,37 +53,25 @@ Seat::Seat(const QString &name, QObject *parent)
     : QObject(parent)
     , m_name(name)
 {
-    QPointer<Display> display=createDisplay();
-    if(!Logind::isAvailable()) {
-        fllm_seat_policy_startup(m_policy.get(),0);
+    auto display = createDisplay();
+    if (activeDesktopSession(m_name).isEmpty()) {
         setupAutoLogin(display);
-        if(display)display->start();
-        return;
+        display->start();
+    } else {
+        // Starting KWin on an inactive VT can leave it without DRM outputs.
+        // Keep the new manager ready, but wait until the existing desktop ends
+        // before starting its compositor. Do not autologin again after upgrade.
+        auto manager = new OrgFreedesktopLogin1ManagerInterface(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus(), this);
+        connect(manager, &OrgFreedesktopLogin1ManagerInterface::SessionRemoved, this,
+                [this, display, manager](const QString &, const QDBusObjectPath &) {
+                    if (activeDesktopSession(m_name).isEmpty()) {
+                        manager->disconnect(this);
+                        manager->deleteLater();
+                        display->start();
+                    }
+                });
+        qInfo() << "Waiting for the active desktop to end before starting the greeter on" << m_name;
     }
-    auto manager=new OrgFreedesktopLogin1ManagerInterface(Logind::serviceName(),Logind::managerPath(),QDBusConnection::systemBus(),this);
-    auto inspect=[this,display,manager] {
-        if(!display)return;
-        const int action=fllm_seat_policy_startup(m_policy.get(),activeDesktopState(m_name));
-        if(!action)return;
-        manager->disconnect(this);
-        manager->deleteLater();
-        QPointer<Seat> self(this);
-        if(action==1)setupAutoLogin(display);
-        if(self&&display)display->start();
-    };
-    // Subscribe before inspecting, so logout between startup and subscription
-    // cannot leave the replacement manager waiting forever.
-    connect(manager,&OrgFreedesktopLogin1ManagerInterface::SessionRemoved,this,
-        [inspect](const QString &,const QDBusObjectPath &){inspect();});
-    inspect();
-}
-
-Seat::~Seat()
-{
-    // Pending bus callbacks cannot recreate a display while this seat retires.
-    for(auto child:children())child->disconnect(this);
-    m_displays.clear();
-    while(!children().isEmpty())delete children().first();
 }
 
 const QString &Seat::name() const
@@ -93,63 +79,95 @@ const QString &Seat::name() const
     return m_name;
 }
 
-VirtualTerminal::Terminal Seat::availableVt() const
+bool Seat::isTtyInUse(const QString &tty) const
 {
-    const bool observed=Logind::isAvailable();
-    int32_t fd=-1;
-    const auto number=fllm_vt_available(PLASMALOGIN_INITIAL_VT,observed,&fd);
-    return number<0 ? VirtualTerminal::Terminal{} : VirtualTerminal::Terminal{number,FileDescriptor(fd)};
+    if (!Logind::isAvailable()) {
+        return false;
+    }
+
+    OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
+    auto reply = manager.ListSessions();
+    reply.waitForFinished();
+
+    const auto info = reply.value();
+    for (const SessionInfo &sessionInfo : info) {
+        OrgFreedesktopLogin1SessionInterface session(Logind::serviceName(), sessionInfo.sessionPath.path(), QDBusConnection::systemBus());
+        if (tty == session.tTY() && session.state() != QLatin1String("closing")) {
+            qDebug() << "tty" << tty << "already in use by" << session.user().path.path() << session.state() << session.display() << session.desktop()
+                     << session.vTNr();
+            return true;
+        }
+    }
+
+    return false;
 }
 
-QString Seat::reusableSessionId(const QString &user, const QString &type, QString *error, QString *pin) const
+VirtualTerminal::Terminal Seat::availableVt() const
 {
-    pin->clear();
-    const Identity account(user);
+    if (!isTtyInUse(QStringLiteral("tty%1").arg(PLASMALOGIN_INITIAL_VT))) {
+        return VirtualTerminal::openVt(PLASMALOGIN_INITIAL_VT);
+    }
+
+    const auto vt = VirtualTerminal::currentVt();
+    if (vt > 0 && !isTtyInUse(QStringLiteral("tty%1").arg(vt))) {
+        return VirtualTerminal::openVt(vt);
+    }
+
+    return VirtualTerminal::setUpNewVt();
+}
+
+QString Seat::reusableSessionId(const QString &user, const QString &type, QString *error)
+{
+    m_reusePin.clear();
+    m_reuseType = type;
+    const auto account = getpwnam(user.toUtf8().constData());
     if (!account) { *error = QStringLiteral("Cannot resolve the login account."); return {}; }
-    const auto uid = account.uid();
-    const auto originalSeat=m_name;
+    const auto uid = account->pw_uid;
     const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
-        user, uid, originalSeat, type);
+        user, uid, m_name, type);
     *error = inventory.error;
-    *pin = inventory.pin;
+    m_reusePin = inventory.pin;
     return inventory.id;
 }
 
-QString Seat::revalidateReuse(const QString &user, const QString &type, const QString &pin) const
+QString Seat::revalidateReuse(const QString &user)
 {
-    const Identity account(user);
+    const auto account = getpwnam(user.toUtf8().constData());
     if (!account) return QStringLiteral("Cannot resolve the login account.");
-    const auto originalSeat=m_name;
     const auto inventory = readReuseInventory(QDBusConnection::systemBus(), Logind::serviceName(),
-        user, account.uid(), originalSeat, type, pin);
+        user, account->pw_uid, m_name, m_reuseType, m_reusePin);
     if (!inventory.error.isEmpty()) return inventory.error;
-    if (inventory.id.isEmpty() || !fllm_reuse_same(pin.toUtf8().constData(), inventory.pin.toUtf8().constData()))
+    if (inventory.id.isEmpty() || !fllm_reuse_same(m_reusePin.toUtf8().constData(), inventory.pin.toUtf8().constData()))
         return QStringLiteral("The selected desktop ended or changed during authentication. Please try again.");
     return {};
 }
 
-QString Seat::activateSession(const QString &sessionId, const std::function<bool()> &current) const
+QString Seat::activateSession(const QString &sessionId) const
 {
     OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
-    struct Call {
-        QPointer<const Seat> seat;
-        OrgFreedesktopLogin1ManagerInterface *manager;
-        QString id, error;
-        std::function<bool()> current;
-    } call{this,&manager,sessionId,{},current};
-    const bool success=fllm_seat_activate(rustText(sessionId),&call,[](void *opaque,uint32_t step) {
-        auto &call=*static_cast<Call *>(opaque);
-        if(!step) {
-            if(call.seat && call.current())return true;
-            call.error=QStringLiteral("The original login attempt ended before desktop activation completed.");
-            return false;
-        }
-        auto reply=step==1?call.manager->UnlockSession(call.id):call.manager->ActivateSession(call.id);
-        reply.waitForFinished();
-        if(reply.isError())call.error=reply.error().name()+QStringLiteral(": ")+reply.error().message();
-        return !reply.isError();
-    });
-    return success ? QString() : (call.error.isEmpty()?QStringLiteral("No verified desktop was selected for activation."):call.error);
+    auto unlock = manager.UnlockSession(sessionId);
+    unlock.waitForFinished();
+    if (unlock.isError()) return unlock.error().name() + QStringLiteral(": ") + unlock.error().message();
+    auto activate = manager.ActivateSession(sessionId);
+    activate.waitForFinished();
+    if (activate.isError()) return activate.error().name() + QStringLiteral(": ") + activate.error().message();
+    return {};
+}
+
+std::optional<int> Seat::vtForSession(const QString &sessionId) const
+{
+    if (sessionId.isEmpty()) {
+        return std::nullopt;
+    }
+
+    OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
+    if (!manager.isValid()) {
+        return std::nullopt;
+    }
+
+    auto sessionPath = manager.GetSession(sessionId);
+    OrgFreedesktopLogin1SessionInterface session(Logind::serviceName(), sessionPath.value().path(), QDBusConnection::systemBus());
+    return QStringView(session.tTY()).mid(3).toInt(); // we need to convert ttyN to N
 }
 
 Display *Seat::createDisplay()
@@ -171,57 +189,61 @@ void Seat::setupAutoLogin(Display *display)
 {
     PlasmaLogin::config()->load();
 
-    const bool first=tryLockFirstLogin();
-    const auto group=PlasmaLogin::config()->config()->group(QStringLiteral("Autologin"));
-    const bool perSeat=group.hasGroup(m_name);
-    const auto seat=group.group(m_name);
-    const auto globalUser=PlasmaLogin::config()->autologinUser(),globalSession=PlasmaLogin::config()->autologinSession();
-    const auto seatUser=seat.readEntry("User",QString()),seatSession=seat.readEntry("Session",QString());
-    const FllmAutoLogin selection{first,perSeat,PlasmaLogin::config()->autologinRelogin(),
-        seat.readEntry("Relogin",PlasmaLogin::config()->autologinRelogin()),!LoginFailure::call(4,m_name).isEmpty(),
-        rustText(globalUser),rustText(globalSession),rustText(seatUser),rustText(seatSession)};
-    fllm_seat_policy_autologin(m_policy.get(),&selection);
-    const auto user=qtText(fllm_seat_policy_text(m_policy.get(),0));
-    const auto session=qtText(fllm_seat_policy_text(m_policy.get(),1));
-    display->setAutoLogin(user,session);
+    // Per-seat autologin overrides the global [Autologin] keys for a dedicated seat.
+    // Resolve it here, after the configuration has been reloaded, rather than caching it
+    // in Display's constructor.
+    QString autologinUser;
+    QString autologinSession;
+    const bool firstLogin = tryLockFirstLogin();
+    const KConfigGroup autologinGroup = PlasmaLogin::config()->config()->group(QStringLiteral("Autologin"));
+    if (autologinGroup.hasGroup(m_name)) {
+        const KConfigGroup seatGroup = autologinGroup.group(m_name);
+        if (seatGroup.readEntry("Relogin", PlasmaLogin::config()->autologinRelogin()) || firstLogin) {
+            autologinUser = seatGroup.readEntry("User", QString());
+            autologinSession = seatGroup.readEntry("Session", QString());
+            if (autologinUser.isEmpty()) {
+                qWarning() << "Per-seat autologin: seat" << m_name << "is configured to autologin but names no User; it will be greeted.";
+            } else {
+                qInfo() << "Per-seat autologin: seat" << m_name << "configured for user" << autologinUser << "session" << autologinSession;
+            }
+        } else {
+            qDebug() << "Per-seat autologin: seat" << m_name << "has a config subgroup but Relogin is off and this is not the first login; it will be greeted.";
+        }
+    } else if (PlasmaLogin::config()->autologinRelogin() || firstLogin) {
+        autologinUser = PlasmaLogin::config()->autologinUser();
+        autologinSession = PlasmaLogin::config()->autologinSession();
+    }
+    // Retained failure requires an explicit user attempt, never another autologin.
+    if (!LoginFailure::call(4, m_name).isEmpty()) autologinUser.clear();
+    display->setAutoLogin(autologinUser, autologinSession);
 }
 
 void Seat::displayStopped()
 {
     Display *display = qobject_cast<Display *>(sender());
-    if(!display||!m_displays.contains(display))return;
-    const auto retained=display->reuseSessionId();
     std::optional<int> nextVt;
+    nextVt = vtForSession(display->reuseSessionId());
 
     // remove display from list
     m_displays.removeAll(display);
     // delete display
     display->deleteLater();
 
-    if(!retained.isEmpty()) {
-        const auto generation=fllm_seat_policy_wait(m_policy.get(),rustText(retained));
-        if(!generation)return;
-        auto manager=new OrgFreedesktopLogin1ManagerInterface(Logind::serviceName(),Logind::managerPath(),QDBusConnection::systemBus(),this);
-        auto resume=[this,manager,generation] {
-            if(!fllm_seat_policy_resume(m_policy.get(),generation,activeDesktopState(m_name),m_displays.isEmpty()))return;
+    if (!display->reuseSessionId().isEmpty()) {
+        // Do not create a replacement greeter (and switch its VT) over the
+        // authenticated desktop. Subscribe before checking for logout.
+        const auto retained = display->reuseSessionId();
+        auto manager = new OrgFreedesktopLogin1ManagerInterface(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus(), this);
+        auto resumeGreeter = [this, manager] {
             manager->disconnect(this);
             manager->deleteLater();
-            createDisplay()->start();
+            if (m_displays.isEmpty() && activeDesktopSession(m_name).isEmpty()) createDisplay()->start();
         };
-        connect(manager,&OrgFreedesktopLogin1ManagerInterface::SessionRemoved,this,
-            [this,generation,resume](const QString &id,const QDBusObjectPath &) {
-                fllm_seat_policy_removed(m_policy.get(),generation,rustText(id));
-                resume();
-            });
-        QPointer<Seat> self(this);
-        QPointer<OrgFreedesktopLogin1ManagerInterface> original(manager);
-        auto check=manager->GetSession(retained);
+        connect(manager, &OrgFreedesktopLogin1ManagerInterface::SessionRemoved, this,
+                [retained, resumeGreeter](const QString &id, const QDBusObjectPath &) { if (id == retained) resumeGreeter(); });
+        auto check = manager->GetSession(retained);
         check.waitForFinished();
-        if(!self||!original)return;
-        const bool missing=check.isError()&&check.error().name()==QLatin1String("org.freedesktop.login1.NoSuchSession");
-        fllm_seat_policy_probe(m_policy.get(),generation,missing);
-        if(check.isError()&&!missing)qWarning()<<"Retained desktop observation unavailable:"<<check.error().name()<<check.error().message();
-        resume();
+        if (check.isError()) resumeGreeter();
         return;
     }
 
@@ -261,14 +283,19 @@ bool Seat::canTTY()
         }
     }
 
-    return fllm_seat_tty_fallback(rustText(m_name),access(VirtualTerminal::defaultVtPath,F_OK)==0);
+    return m_name.compare(QStringLiteral("seat0"), Qt::CaseInsensitive) == 0 && access(VirtualTerminal::defaultVtPath, F_OK) == 0;
 }
 
 bool Seat::tryLockFirstLogin()
 {
-    // Claim before the potentially reentrant bus read; never give this seat a
-    // second first-login token, even when the original read was unavailable.
-    return fllm_seat_policy_first(m_policy.get())&&daemonApp->isFirstBoot();
+    // One first-login token per seat, so each seat independently gets its
+    // first-boot login; the machine-global soft-reboot check stays on the
+    // daemon (isFirstBoot).
+    if (m_firstLoginLock) {
+        return false;
+    }
+    m_firstLoginLock = true;
+    return daemonApp->isFirstBoot();
 }
 }
 

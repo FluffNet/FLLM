@@ -19,20 +19,11 @@ add_library(settings STATIC
     models/usermodel.cpp models/usermodel.h
 )
 set_property(TARGET settings PROPERTY POSITION_INDEPENDENT_CODE ON)
-target_include_directories(settings PRIVATE "${CMAKE_SOURCE_DIR}/src/common")
 
 kconfig_add_kcfg_files(settings GENERATE_MOC plasmaloginsettingsbase.kcfgc)
 target_link_libraries(settings
-    fllm-core
     Qt6::Quick
     KF6::ConfigQml
     KF6::I18n
     KF6::Package
 )
-
-if(BUILD_TESTING)
-    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/settings-models ${CMAKE_CURRENT_BINARY_DIR}/model-tests)
-endif()
-if(BUILD_TESTING)
-    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/settings-sources ${CMAKE_CURRENT_BINARY_DIR}/source-tests)
-endif()

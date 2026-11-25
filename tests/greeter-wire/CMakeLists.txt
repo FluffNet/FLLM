@@ -1,5 +1,0 @@
-add_executable(greeter-wire-test probe.cpp ../../src/frontend/greeter/backend/GreeterProxy.cpp)
-target_include_directories(greeter-wire-test PRIVATE "${CMAKE_SOURCE_DIR}/src/frontend/greeter/backend")
-target_link_libraries(greeter-wire-test PRIVATE plasmalogin-common Qt6::Test)
-add_test(NAME greeter-wire COMMAND greeter-wire-test)
-set_tests_properties(greeter-wire PROPERTIES TIMEOUT 20)

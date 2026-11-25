@@ -19,7 +19,6 @@
 
 #include "GreeterProxy.h"
 #include "SocketWriter.h"
-#include "GreeterWire.h"
 
 #include <QDebug>
 #include <QJsonDocument>
@@ -34,7 +33,6 @@ public:
     bool lockoutSupported = false;
     SessionModel *sessionModel{nullptr};
     QLocalSocket *socket{nullptr};
-    GreeterWire *wire{nullptr};
 };
 
 GreeterProxy::GreeterProxy(QObject *parent)
@@ -42,7 +40,6 @@ GreeterProxy::GreeterProxy(QObject *parent)
     , d(new GreeterProxyPrivate())
 {
     d->socket = new QLocalSocket(this);
-    d->wire = new GreeterWire(d->socket,true);
     // connect signals
     connect(d->socket, &QLocalSocket::connected, this, &GreeterProxy::connected);
     connect(d->socket, &QLocalSocket::disconnected, this, &GreeterProxy::disconnected);
@@ -57,7 +54,6 @@ GreeterProxy::GreeterProxy(QObject *parent)
 
 GreeterProxy::~GreeterProxy()
 {
-    d->socket->disconnect(this);
     delete d;
 }
 bool GreeterProxy::isConnected() const
@@ -121,31 +117,64 @@ void GreeterProxy::error()
 
 void GreeterProxy::readyRead()
 {
-    QPointer<GreeterProxy> self(this);
-    QPointer<QLocalSocket> original(d->socket);
-    QPointer<GreeterWire> channel(d->wire);
-    while(self&&original&&channel) {
-        const int next=channel->next();
-        if(!next)return;
-        if(next<0) {
-            original->abort();
-            if(!self)return;
-            m_failureDetails=QStringLiteral("Login-manager connection returned a malformed or oversized message.");
+    // input stream
+    QDataStream input(d->socket);
+
+    while (input.device()->bytesAvailable()) {
+        // read message
+        quint32 message;
+        input.startTransaction();
+        input >> message;
+
+        switch (DaemonMessages(message)) {
+        case DaemonMessages::LoginSucceeded: {
+            if (!input.commitTransaction()) return;
+            // log message
+            qDebug() << "Message received from daemon: LoginSucceeded";
+
+            // emit signal
+            emit loginSucceeded();
+        } break;
+        case DaemonMessages::FailureDetails: {
+            QString details;
+            input >> details;
+            if (!input.commitTransaction()) return;
+            m_failureDetails = details;
             Q_EMIT failureDetailsChanged();
-            return;
-        }
-        switch(DaemonMessages(next-1)) {
-        case DaemonMessages::LoginSucceeded: Q_EMIT loginSucceeded();break;
-        case DaemonMessages::LoginFailed: Q_EMIT loginFailed();break;
-        case DaemonMessages::FailureDetails:
-            m_failureDetails=channel->text(0);Q_EMIT failureDetailsChanged();break;
-        case DaemonMessages::InformationMessage: Q_EMIT informationMessage(channel->text(0));break;
-        case DaemonMessages::Lockout: Q_EMIT lockoutReceived(quint32(channel->number(0)),channel->number(1));break;
+        } break;
+        case DaemonMessages::LoginFailed: {
+            if (!input.commitTransaction()) return;
+            // log message
+            qDebug() << "Message received from daemon: LoginFailed";
+
+            // emit signal
+            emit loginFailed();
+        } break;
+        case DaemonMessages::InformationMessage: {
+            QString message;
+            input >> message;
+            if (!input.commitTransaction()) return;
+
+            qDebug() << "Information Message received from daemon: " << message;
+            emit informationMessage(message);
+        } break;
+        case DaemonMessages::Lockout: {
+            quint32 serial; qint64 remaining;
+            input >> serial >> remaining;
+            if (!input.commitTransaction()) return;
+            emit lockoutReceived(serial, remaining);
+        } break;
         case DaemonMessages::KeyboardConfig: {
-            const auto settings=channel->text(0);
-            d->lockoutSupported=QJsonDocument::fromJson(settings.toUtf8()).object().value(QStringLiteral("LockoutSupported")).toBool();
-            Q_EMIT keyboardConfigReceived(quint32(channel->number(0)),settings);
-            break;
+            quint32 serial; QString settings;
+            input >> serial >> settings;
+            if (!input.commitTransaction()) return;
+            d->lockoutSupported = QJsonDocument::fromJson(settings.toUtf8()).object().value(QStringLiteral("LockoutSupported")).toBool();
+            emit keyboardConfigReceived(serial, settings);
+        } break;
+        default: {
+            input.commitTransaction();
+            // log message
+            qWarning() << "Unknown message received from daemon.";
         }
         }
     }

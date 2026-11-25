@@ -8,8 +8,6 @@
 #pragma once
 
 #include "plasmaloginsettingsbase.h"
-#include "core.h"
-#include <memory>
 
 struct WallpaperInfo {
     Q_PROPERTY(QString name MEMBER name CONSTANT)
@@ -43,5 +41,7 @@ private:
     void getUids();
     void getWallpaperPlugins();
 
-    std::unique_ptr<FllmSettingsCatalog,decltype(&fllm_settings_catalog_free)> m_catalog{fllm_settings_catalog_new(),fllm_settings_catalog_free};
+    unsigned int m_minimumUid;
+    unsigned int m_maximumUid;
+    QList<WallpaperInfo> m_availableWallpaperPlugins;
 };

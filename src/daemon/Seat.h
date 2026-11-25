@@ -22,7 +22,6 @@
 #include <QObject>
 #include <QVector>
 #include <optional>
-#include <functional>
 
 namespace PLASMALOGIN
 {
@@ -34,26 +33,29 @@ class Seat : public QObject
     Q_DISABLE_COPY(Seat)
 public:
     explicit Seat(const QString &name, QObject *parent = 0);
-    ~Seat() override;
 
     const QString &name() const;
     Display *createDisplay();
     bool canTTY();
     bool tryLockFirstLogin();
     VirtualTerminal::Terminal availableVt() const;
-    QString reusableSessionId(const QString &user, const QString &type, QString *error, QString *pin) const;
-    QString revalidateReuse(const QString &user, const QString &type, const QString &pin) const;
-    QString activateSession(const QString &sessionId, const std::function<bool()> &current) const;
+    QString reusableSessionId(const QString &user, const QString &type, QString *error);
+    QString revalidateReuse(const QString &user);
+    QString activateSession(const QString &sessionId) const;
+    std::optional<int> vtForSession(const QString &sessionId) const;
 
 private slots:
     void displayStopped();
 
 private:
+    bool isTtyInUse(const QString &tty) const;
     void setupAutoLogin(Display *display);
 
     QString m_name;
+    QString m_reusePin;
+    QString m_reuseType;
 
-    std::unique_ptr<FllmSeatPolicy,decltype(&fllm_seat_policy_free)> m_policy{fllm_seat_policy_new(),fllm_seat_policy_free};
+    bool m_firstLoginLock = false;
 
     QVector<Display *> m_displays;
 };

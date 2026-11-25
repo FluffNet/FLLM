@@ -1,7 +1,6 @@
 // SPDX-FileCopyrightText: 2026 FluffNet LLC
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "LockoutController.h"
-#include "core.h"
 #include "backend/GreeterProxy.h"
 LockoutController::LockoutController(PLASMALOGIN::GreeterProxy *proxy, QObject *parent)
     : QObject(parent), m_proxy(proxy)
@@ -12,7 +11,9 @@ LockoutController::LockoutController(PLASMALOGIN::GreeterProxy *proxy, QObject *
     connect(&m_tick, &QTimer::timeout, this, &LockoutController::changed);
     if (!proxy) return;
     connect(proxy, &PLASMALOGIN::GreeterProxy::lockoutReceived, this, [this](quint32 serial, qint64 seconds) {
-        if (!fllm_lockout_receive(m_state.get(), serial, seconds)) return;
+        if (serial != m_serial) return;
+        m_remaining = seconds;
+        m_received.restart();
         m_tick.start();
         emit changed();
     });
@@ -20,26 +21,29 @@ LockoutController::LockoutController(PLASMALOGIN::GreeterProxy *proxy, QObject *
     connect(proxy, &PLASMALOGIN::GreeterProxy::loginFailed, this, &LockoutController::refresh);
     connect(proxy, &PLASMALOGIN::GreeterProxy::daemonConnected, this, &LockoutController::refresh);
     connect(proxy, &PLASMALOGIN::GreeterProxy::socketDisconnected, this, [this] {
-        fllm_lockout_disconnect(m_state.get());
+        ++m_serial;
+        m_remaining = -2;
         m_tick.stop();
         emit changed();
     });
 }
 void LockoutController::selectUser(const QString &username)
 {
-    const bool selected = fllm_lockout_select(m_state.get(), rustText(username));
+    ++m_serial;
+    m_user = username;
+    m_remaining = -2;
     m_tick.stop();
     m_poll.stop();
     emit changed();
-    if (selected && m_proxy) { refresh(); m_poll.start(); }
+    if (!username.isEmpty() && m_proxy) { refresh(); m_poll.start(); }
 }
 void LockoutController::refresh()
 {
-    uint32_t serial = 0;
-    if (fllm_lockout_request(m_state.get(), m_proxy && m_proxy->isConnected(), &serial))
-        m_proxy->requestLockout(serial, qtText(fllm_lockout_user(m_state.get())));
+    if (m_proxy && m_proxy->isConnected() && !m_user.isEmpty()) m_proxy->requestLockout(++m_serial, m_user);
 }
 qint64 LockoutController::remaining() const
 {
-    return fllm_lockout_remaining(m_state.get());
+    // Expire stale snapshots if the backend stops responding.
+    if (!m_received.isValid() || m_received.elapsed() > 15000) return -2;
+    return m_remaining > 0 ? qMax(qint64(0), m_remaining - m_received.elapsed() / 1000) : m_remaining;
 }

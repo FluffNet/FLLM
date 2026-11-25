@@ -9,8 +9,26 @@
 #include <QAbstractListModel>
 #include <QUrl>
 
-#include "core.h"
-#include <memory>
+struct User {
+    QString name;
+    QString realName;
+    QString icon;
+    QString homeDir;
+    bool needsPassword;
+    int uid;
+    int gid;
+
+    User(QString name, QString realName, QString icon, QString homeDir, bool needsPassword, int uid, int gid)
+        : name(std::move(name))
+        , realName(std::move(realName))
+        , icon(std::move(icon))
+        , homeDir(std::move(homeDir))
+        , needsPassword(needsPassword)
+        , uid(uid)
+        , gid(gid)
+    {
+    }
+};
 
 class UserModel : public QAbstractListModel
 {
@@ -43,5 +61,5 @@ public:
 private:
     void populate();
 
-    std::unique_ptr<FllmUsers, decltype(&fllm_users_free)> m_users{nullptr,fllm_users_free};
+    QList<User> m_users;
 };

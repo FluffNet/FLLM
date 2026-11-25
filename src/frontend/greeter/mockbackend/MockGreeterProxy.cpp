@@ -6,7 +6,6 @@
  */
 
 #include "MockGreeterProxy.h"
-#include "core.h"
 
 #include <QCoreApplication>
 #include <QDebug>
@@ -20,7 +19,7 @@ MockGreeterProxy::MockGreeterProxy()
 
 void MockGreeterProxy::login(const QString &user, const QString &password, const PLASMALOGIN::SessionType sessionType, const QString &sessionFileName) const
 {
-    bool const success = fllm_mock_login(size_t(user.size()),rustText(password));
+    bool const success = (!user.isEmpty() && password == s_mockPassword);
 
     QString sessionTypeName;
     switch (sessionType) {
@@ -32,7 +31,7 @@ void MockGreeterProxy::login(const QString &user, const QString &password, const
         break;
     }
 
-    qDebug().nospace() << "Login " << (success ? "success" : "failure") << " with user " << user << ", session " << sessionTypeName
+    qDebug().nospace() << "Login " << (success ? "success" : "failure") << " with user " << user << ", password " << password << ", session " << sessionTypeName
                        << " " << sessionFileName;
 
     if (success) {

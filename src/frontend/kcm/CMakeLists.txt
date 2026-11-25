@@ -17,8 +17,6 @@ target_link_libraries(kcm_plasmalogin PRIVATE
     KF6::Service
 )
 
-target_include_directories(kcm_plasmalogin PRIVATE "${CMAKE_SOURCE_DIR}/src/common")
-
 add_subdirectory(auth)
 
 ki18n_install(po)

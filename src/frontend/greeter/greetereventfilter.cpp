@@ -16,7 +16,6 @@
 #include <QtWaylandClient/private/qwayland-pointer-warp-v1.h>
 
 #include "greetereventfilter.h"
-#include "core.h"
 #include "MemoryDiagnostics.h"
 
 GreeterEventFilter::GreeterEventFilter(QObject *parent)
@@ -85,18 +84,33 @@ void GreeterEventFilter::turnOffScreens()
 bool GreeterEventFilter::eventFilter(QObject *obj, QEvent *event)
 {
     Q_UNUSED(obj)
-    static_assert(QEvent::MouseButtonPress==2 && QEvent::MouseButtonRelease==3 && QEvent::MouseMove==5);
-    static_assert(QEvent::KeyPress==6 && QEvent::Wheel==31 && QEvent::TouchBegin==194 && QEvent::TouchEnd==196);
-    static_assert(Qt::Key_Escape==0x01000000);
-    const auto action=fllm_greeter_event(event->type(),event->type()==QEvent::KeyPress?static_cast<QKeyEvent *>(event)->key():0);
-    const QPointer<GreeterEventFilter> self(this);
-    if(action&1)Q_EMIT interaction();
-    if(!self)return true;
-    if(action&2)Q_EMIT keyPressed();
-    if(!self)return true;
-    if(action&4) {
-        turnOffScreens();
-        if(self)Q_EMIT escapeKeyPressed();
+
+    switch (event->type()) {
+    case QEvent::MouseMove:
+    case QEvent::MouseButtonPress:
+    case QEvent::MouseButtonRelease:
+    case QEvent::TouchBegin:
+    case QEvent::TouchEnd:
+    case QEvent::Wheel:
+        Q_EMIT interaction();
+        break;
+    default:
+        break;
     }
-    return action&8;
+
+    if (event->type() == QEvent::KeyPress) {
+        auto *keyEvent = static_cast<QKeyEvent *>(event);
+
+        if (keyEvent->key() == Qt::Key_Escape) {
+            turnOffScreens();
+            Q_EMIT escapeKeyPressed();
+
+            return true;
+        } else {
+            // Any other key -> wake greeter
+            Q_EMIT keyPressed();
+        }
+    }
+
+    return QObject::eventFilter(obj, event);
 }

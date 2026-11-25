@@ -8,6 +8,9 @@
 
 #include <KUser>
 
+#include <pwd.h>
+#include <unistd.h>
+
 #include "plasmaloginsettings.h"
 
 #include "usermodel.h"
@@ -21,35 +24,34 @@ UserModel::UserModel(QObject *parent)
 
 int UserModel::rowCount(const QModelIndex &parent) const
 {
-    return parent.isValid() || !m_users ? 0 : int(fllm_users_count(m_users.get()));
+    return parent.isValid() ? 0 : m_users.count();
 }
 
 QVariant UserModel::data(const QModelIndex &index, int role) const
 {
-    if (index.row() < 0 || index.row() >= rowCount()) {
+    if (index.row() < 0 || index.row() >= m_users.count()) {
         return {};
     }
 
-    const auto text = [&](uint32_t field) { return qtText(fllm_users_text(m_users.get(),size_t(index.row()),field)); };
-    const auto value = [&](uint32_t field) { return fllm_users_value(m_users.get(),size_t(index.row()),field); };
+    User user = m_users[index.row()];
 
     switch (role) {
     case Qt::DisplayRole:
-        return text(4);
+        return user.realName.isEmpty() ? user.name : user.realName;
     case UserModel::NameRole:
-        return text(0);
+        return user.name;
     case UserModel::RealNameRole:
-        return text(1);
+        return user.realName;
     case UserModel::IconRole:
-        return text(2);
+        return user.icon;
     case UserModel::HomeDirRole:
-        return text(3);
+        return user.homeDir;
     case UserModel::NeedsPasswordRole:
-        return bool(value(2));
+        return user.needsPassword;
     case UserModel::UidRole:
-        return int(value(0));
+        return user.uid;
     case UserModel::GidRole:
-        return int(value(1));
+        return user.gid;
     }
 
     return {};
@@ -74,7 +76,7 @@ int UserModel::indexOfData(const QVariant &data, int role) const
         return -1;
     }
 
-    for (int i = 0; i < rowCount(); ++i) {
+    for (int i = 0; i < m_users.count(); ++i) {
         if (UserModel::data(index(i, 0), role) == data) {
             return i;
         }
@@ -87,14 +89,53 @@ void UserModel::populate()
 {
     beginResetModel();
 
-    m_users.reset(fllm_users_new(PlasmaLoginSettings::getInstance().minimumUid(),PlasmaLoginSettings::getInstance().maximumUid()));
+    m_users.clear();
+
+    QStringList validShells;
+    setusershell();
+    while (const char *shell = getusershell()) {
+        validShells.append(QString::fromUtf8(shell));
+    }
+    endusershell();
+
     for (const KUser &user : KUser::allUsers()) {
-        if (!user.isValid()) continue;
-        const auto name=user.loginName(), realName=user.property(KUser::UserProperty::FullName).toString();
-        const auto icon=user.faceIconPath(), home=user.homeDir(), shell=user.shell();
-        const FllmUserRow row{rustText(name),rustText(realName),rustText(icon),rustText(home),rustText(shell),
-                              user.userId().nativeId(),user.groupId().nativeId(),user.isValid()};
-        fllm_users_offer(m_users.get(),&row);
+        if (!user.isValid()) {
+            qWarning() << "Invalid user";
+            continue;
+        }
+
+        const K_UID uid = user.userId().nativeId();
+        const K_GID gid = user.groupId().nativeId();
+
+        // Filter out users that cannot log in
+        const QString shell = user.shell();
+        const QString shellName = shell.section('/', -1);
+        // Non-login shells may also be listed by getusershell().
+        const bool cannotLogin = shell.isEmpty() || shellName == "nologin" || shellName == "false" || !validShells.contains(shell);
+        
+        // Consider UID ranges (homed range from systemd: HOME_UID_MIN, HOME_UID_MAX)
+        const bool inLogindDefRange = (uid >= PlasmaLoginSettings::getInstance().minimumUid() && uid <= PlasmaLoginSettings::getInstance().maximumUid());
+        const bool inHomedRange = (uid >= 60001 && uid <= 60513);
+        
+        if (cannotLogin || (!inLogindDefRange && !inHomedRange)) {
+            continue;
+        }
+
+        struct passwd *pw = getpwuid(uid);
+        if (!pw) {
+            qWarning() << "Failed to determine if user requires password for login";
+            continue;
+        }
+        const bool needsPassword = strcmp(pw->pw_passwd, "") != 0;
+
+        QString icon = user.faceIconPath();
+        if (icon.isEmpty()) {
+            icon = QStringLiteral("qrc:/qt/qml/org/kde/plasma/login/.face.icon");
+        } else {
+            icon.prepend(QStringLiteral("file://"));
+        }
+
+        m_users << User(user.loginName(), user.property(KUser::UserProperty::FullName).toString(), icon, user.homeDir(), needsPassword, uid, gid);
     }
 
     endResetModel();

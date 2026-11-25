@@ -20,8 +20,6 @@
 #include <QDBusObjectPath>
 #include <QHash>
 #include <QObject>
-#include "core.h"
-#include <memory>
 
 namespace PLASMALOGIN
 {
@@ -37,7 +35,6 @@ public:
     {
     }
 
-    ~SeatManager() override;
     void initialize();
     void createSeat(const QString &name);
     void removeSeat(const QString &name);
@@ -53,9 +50,6 @@ private Q_SLOTS:
     void logindSeatRemoved(const QString &name, const QDBusObjectPath &objectPath);
 
 private:
-    void disposeSeat(const QString &,Seat *,uint64_t);
-    void addSystemSeat(const QString &,const QDBusObjectPath &,bool);
-    std::unique_ptr<FllmSeats,decltype(&fllm_seats_free)> m_state{fllm_seats_new(),fllm_seats_free};
     QHash<QString, Seat *> m_seats; // these will exist only for graphical seats
     QHash<QString, LogindSeat *> m_systemSeats; // these will exist for all seats
 };

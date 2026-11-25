@@ -21,7 +21,6 @@
 
 #include <QDataStream>
 #include <QLocalSocket>
-#include <QPointer>
 
 #include "Session.h"
 
@@ -41,8 +40,8 @@ public:
 
 private:
     QByteArray data;
-    QDataStream output;
-    QPointer<QLocalSocket> socket;
+    QDataStream *output;
+    QLocalSocket *socket;
 };
 }
 

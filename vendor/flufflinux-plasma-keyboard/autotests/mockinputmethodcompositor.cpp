@@ -11,7 +11,6 @@
 #include <QProcess>
 #include <QProcessEnvironment>
 #include <QSignalSpy>
-#include <QScopeGuard>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QWindow>
@@ -106,20 +105,6 @@ public:
     {
         // evdev/us Mod1 is the Alt modifier in the fixture keymap.
         send_modifiers(++m_serial, pressed ? (1u << 3) : 0, 0, 0, 0);
-    }
-    void setShiftAlt(bool pressed)
-    {
-        send_modifiers(++m_serial, pressed ? ((1u << 3) | 1u) : 0, 0, 0, 0);
-    }
-
-    void sendInvalidKeymap()
-    {
-        const QByteArray data("malformed map without a terminator");
-        const int fd = createAnonymousKeymapFile(data.size());
-        QVERIFY(fd >= 0);
-        QCOMPARE(write(fd, data.constData(), data.size()), data.size());
-        send_keymap(WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1, fd, data.size());
-        close(fd);
     }
 
     bool keymapped() const
@@ -234,7 +219,6 @@ Q_SIGNALS:
     void commitStringChanged(const QString &commitString);
     void keysymReceived(uint32_t sym, uint32_t state);
     void keyReceived(uint32_t key, uint32_t state);
-    void deletionReceived(int32_t index, uint32_t length);
 
 protected:
     void zwp_input_method_context_v1_destroy(Resource *resource) override
@@ -259,7 +243,6 @@ protected:
     {
         Q_UNUSED(resource);
         qInfo() << "delete_surrounding_text" << index << length;
-        Q_EMIT deletionReceived(index,length);
     }
 
     void zwp_input_method_context_v1_keysym(Resource *resource, uint32_t serial, uint32_t time, uint32_t sym, uint32_t state, uint32_t modifiers) override
@@ -616,9 +599,7 @@ private Q_SLOTS:
             QTextStream(stderr) << m_child->readAllStandardError();
         });
         connect(m_child.get(), &QProcess::readyReadStandardOutput, this, [this] {
-            const auto bytes = m_child->readAllStandardOutput();
-            m_childOutput += bytes;
-            QTextStream(stdout) << bytes;
+            QTextStream(stdout) << m_child->readAllStandardOutput();
         });
         connect(m_child.get(), &QProcess::finished, this, [this] {
             qWarning() << "child state:" << m_child->state() << "error:" << m_child->error() << m_child->errorString() << "exitStatus:" << m_child->exitStatus()
@@ -626,7 +607,6 @@ private Q_SLOTS:
         });
         auto env = QProcessEnvironment::systemEnvironment();
         env.insert(u"WAYLAND_DISPLAY"_s, m_socketPath);
-        env.insert(u"QT_QPA_PLATFORM"_s, u"wayland"_s);
         env.insert(u"QT_QUICK_BACKEND"_s, u"software"_s); // Without this plasma-keyboard explodes on alpine for some reason
         m_child->setProcessEnvironment(env);
 
@@ -646,10 +626,6 @@ private Q_SLOTS:
 #else
         m_child->setProgram(QStringLiteral(PLASMA_KEYBOARD_BINARY_PATH));
 #endif
-        if (qEnvironmentVariableIsSet("FLLM_TEST_INPUT_LIFETIME")) {
-            m_child->setProgram(QStringLiteral(INPUT_LIFETIME_CLIENT_PATH));
-            m_child->setArguments({qEnvironmentVariable("FLLM_TEST_INPUT_LIFETIME")});
-        }
         m_child->start();
         QVERIFY2(m_child->waitForStarted(), qPrintable(m_child->errorString()));
 
@@ -848,38 +824,6 @@ private Q_SLOTS:
         QCOMPARE(commitStringSpy.first().first().toString(), QStringLiteral("à"));
     }
 
-    void testMultibyteBaseReplacement()
-    {
-        setKeymap("gb");
-        const auto restore = qScopeGuard([this] {
-            m_inputMethod->context()->keyboard()->setShiftAlt(false);
-            setKeymap("us");
-        });
-        auto *context = m_inputMethod->context();
-        QSignalSpy overlays(m_inputPanel.get(), &InputPanelV1::overlayPanelRequested);
-        QSignalSpy commits(context, &InputMethodContext::commitStringChanged);
-        QSignalSpy deletions(context, &InputMethodContext::deletionReceived);
-        QStringList order;
-        QObject subscription;
-        connect(context, &InputMethodContext::deletionReceived, &subscription, [&order] { order.append("delete"); });
-        connect(context, &InputMethodContext::commitStringChanged, &subscription, [&order] { order.append("commit"); });
-
-        context->keyboard()->setShiftAlt(true);
-        sendKey(KEY_3, 2000);
-        context->keyboard()->setShiftAlt(false);
-        QTRY_COMPARE(commits.count(), 1);
-        QCOMPARE(commits.first().first().toString(), QStringLiteral("£"));
-        QVERIFY(overlays.count() || overlays.wait());
-        QVERIFY(deletions.isEmpty());
-        sendKey(KEY_1, 10);
-        QTRY_COMPARE(commits.count(), 2);
-        QCOMPARE(commits.last().first().toString(), QStringLiteral("$"));
-        QCOMPARE(deletions.count(), 1);
-        QCOMPARE(deletions.first().at(0).toInt(), -2);
-        QCOMPARE(deletions.first().at(1).toUInt(), 2u);
-        QCOMPARE(order, QStringList({"commit", "delete", "commit"}));
-    }
-
     /** Test that a short press of a key does not trigger the overlay panel and commits the expected character. */
     void testShortPressDoesNotShowOverlayPanel()
     {
@@ -955,25 +899,6 @@ private Q_SLOTS:
      * intermediate keys must be consumed and not forwarded to the compositor;
      * only the composed result should arrive via commit_string.
      */
-    void testComposeDuringPendingAltHold()
-    {
-        QSignalSpy commits(m_inputMethod->context(), &InputMethodContext::commitStringChanged);
-        auto *keyboard = m_inputMethod->context()->keyboard();
-        keyboard->setAlt(true);
-        keyboard->sendKey(KEY_A, WL_KEYBOARD_KEY_STATE_PRESSED);
-        wl_display_flush_clients(m_compositor->display());
-        QTRY_COMPARE(commits.count(), 1);
-        QCOMPARE(commits.first().first().toString(), QStringLiteral("a"));
-        keyboard->setAlt(false);
-        sendKey(KEY_COMPOSE, 10);
-        sendKey(KEY_T, 10);
-        sendKey(KEY_M, 10);
-        QTRY_COMPARE(commits.count(), 2);
-        QCOMPARE(commits.last().first().toString(), QStringLiteral("™"));
-        keyboard->sendKey(KEY_A, WL_KEYBOARD_KEY_STATE_RELEASED);
-        wl_display_flush_clients(m_compositor->display());
-    }
-
     void testComposeSequence()
     {
         // Skip if no XKB compose table is available for the current locale.
@@ -1108,44 +1033,6 @@ private Q_SLOTS:
         QCOMPARE(keySpy.at(last).at(1).toUInt(), static_cast<uint32_t>(WL_KEYBOARD_KEY_STATE_RELEASED));
     }
 
-    void testInvalidMapThenRecovery()
-    {
-        auto *context = m_inputMethod->context();
-        auto keyboard = context->keyboard();
-        QVERIFY(keyboard);
-        keyboard->sendInvalidKeymap();
-        keyboard->setAlt(false); // modifiers must also tolerate missing state
-        wl_display_flush_clients(m_compositor->display());
-        QSignalSpy keys(context, &InputMethodContext::keyReceived);
-        sendKey(KEY_A, 10);
-        QTRY_VERIFY(keys.count() >= 2);
-        QCOMPARE(m_child->state(), QProcess::Running);
-        setKeymap("us");
-        wl_display_flush_clients(m_compositor->display());
-        QTest::qWait(100);
-        keys.clear();
-        sendKey(KEY_Z, 10);
-        QTRY_VERIFY(keys.count() >= 2);
-        QCOMPARE(m_child->state(), QProcess::Running);
-    }
-
-    void testGrabLifetime()
-    {
-        if (!qEnvironmentVariableIsSet("FLLM_TEST_INPUT_LIFETIME")) QSKIP("Separate non-installed client fixture");
-        QSignalSpy keys(m_inputMethod->context(), &InputMethodContext::keyReceived);
-        sendKey(KEY_Z, 10);
-        QTRY_VERIFY(m_childOutput.contains("PRESS\n"));
-        QTest::qWait(100);
-        QCOMPARE(m_childOutput.count("PRESS\n"), 1);
-        QCOMPARE(m_child->state(), QProcess::Running);
-        if (qEnvironmentVariable("FLLM_TEST_INPUT_LIFETIME") == QStringLiteral("drop")) {
-            QVERIFY(m_childOutput.contains("DROPPED\n"));
-            QCOMPARE(keys.count(), 0);
-        } else {
-            QCOMPARE(keys.count(), 2);
-        }
-    }
-
     void testContextResourcesReleased()
     {
         for (int cycle = 0; cycle < 30; ++cycle) {
@@ -1226,7 +1113,6 @@ private:
     std::unique_ptr<InputMethodV1> m_inputMethod;
     std::unique_ptr<InputPanelV1> m_inputPanel;
     std::unique_ptr<QProcess> m_child;
-    QByteArray m_childOutput;
 };
 
 QTEST_MAIN(MockInputMethodCompositorTest)

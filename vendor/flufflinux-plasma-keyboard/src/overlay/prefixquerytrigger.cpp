@@ -7,6 +7,7 @@
 
 #include "prefixquerytrigger.h"
 
+#include "logging.h"
 
 #include <KLocalizedString>
 
@@ -35,19 +36,42 @@ OverlayTriggerResult PrefixQueryTrigger::processEvent(OverlayInputEvent eventTyp
     Q_UNUSED(keyEvent)
     Q_UNUSED(controller)
 
-    const auto decision=fllm_text_trigger_event(m_state.get(),uint32_t(eventType),rustText(text),keyEvent!=nullptr,keyEvent?keyEvent->key():0,
-        [](uint16_t character){return QChar(character).isSpace();});
     OverlayTriggerResult result;
-    result.action=OverlayAction(decision.action);
-    result.consumeEvent=decision.consume;
-    result.deleteBeforeCursor=decision.deletion;
-    result.query=qtText(decision.text);
+
+    switch (eventType) {
+    case OverlayInputEvent::PreeditChanged:
+    case OverlayInputEvent::TextCommitted: {
+        // Look for prefix pattern in text
+        const QString query = extractQuery(text);
+        if (!query.isEmpty() && query.length() >= m_minQueryLength) {
+            m_currentQuery = query;
+            m_active = true;
+            result.action = OverlayAction::OpenOverlay;
+            result.query = query;
+            // qCDebug(PlasmaKeyboard) << "PrefixQueryTrigger: Detected query" << query;
+        } else if (m_active && query.isEmpty()) {
+            // Prefix was removed, close overlay
+            m_active = false;
+            m_currentQuery.clear();
+            result.action = OverlayAction::CloseOverlay;
+        }
+        break;
+    }
+
+    case OverlayInputEvent::KeyPress:
+    case OverlayInputEvent::KeyRelease:
+    case OverlayInputEvent::TimerExpired:
+        // Not used for prefix query trigger
+        break;
+    }
+
     return result;
 }
 
 void PrefixQueryTrigger::reset()
 {
-    fllm_text_trigger_reset(m_state.get());
+    m_active = false;
+    m_currentQuery.clear();
 }
 
 bool PrefixQueryTrigger::isEnabled() const
@@ -65,8 +89,50 @@ QStringList PrefixQueryTrigger::candidates(const QString &baseText) const
     return {};
 }
 
-void PrefixQueryTrigger::setPrefix(QChar prefix) { fllm_text_trigger_set(m_state.get(),0,prefix.unicode()); }
-QChar PrefixQueryTrigger::prefix() const { return QChar(ushort(fllm_text_trigger_get(m_state.get(),0))); }
-void PrefixQueryTrigger::setMinQueryLength(int length) { fllm_text_trigger_set(m_state.get(),1,length); }
-int PrefixQueryTrigger::minQueryLength() const { return fllm_text_trigger_get(m_state.get(),1); }
+void PrefixQueryTrigger::setPrefix(QChar prefix)
+{
+    m_prefix = prefix;
+}
+
+QChar PrefixQueryTrigger::prefix() const
+{
+    return m_prefix;
+}
+
+void PrefixQueryTrigger::setMinQueryLength(int length)
+{
+    m_minQueryLength = length;
+}
+
+int PrefixQueryTrigger::minQueryLength() const
+{
+    return m_minQueryLength;
+}
+
+QString PrefixQueryTrigger::extractQuery(const QString &text) const
+{
+    // Find the last occurrence of the prefix
+    const int prefixPos = text.lastIndexOf(m_prefix);
+    if (prefixPos < 0) {
+        return {};
+    }
+
+    // Extract everything after the prefix until space or end
+    const int queryStart = prefixPos + 1;
+    if (queryStart >= text.length()) {
+        return {};
+    }
+
+    QString query;
+    for (int i = queryStart; i < text.length(); ++i) {
+        const QChar c = text.at(i);
+        if (c.isSpace()) {
+            break;
+        }
+        query += c;
+    }
+
+    return query;
+}
+
 #include "moc_prefixquerytrigger.cpp"

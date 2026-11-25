@@ -8,7 +8,6 @@
 #pragma once
 
 #include <QObject>
-#include <QPointer>
 #include <QString>
 #include <QtGui/private/qxkbcommon_p.h>
 #include <QtWaylandClient/QWaylandClientExtensionTemplate>
@@ -18,7 +17,6 @@
 #include <qwayland-wayland.h>
 
 #include "inputplugin.h"
-#include "core.h"
 
 class InputMethodContext;
 class Keyboard;
@@ -63,11 +61,14 @@ public:
     ~InputMethodContext() override;
 
     std::shared_ptr<Keyboard> keyboard();
-    bool active() const { return fllm_input_context_active(m_state.get()); }
-    void retire() { fllm_input_context_retire(m_state.get()); }
-    uint32_t value(uint32_t field) const { return fllm_input_context_value(m_state.get(), field); }
-    QString text() const { return qtText(fllm_input_context_text(m_state.get())); }
-    void recordKey(uint32_t serial, uint32_t time) { fllm_input_context_key(m_state.get(), serial, time); }
+    QString m_text;
+    uint32_t m_cursor = 0;
+    uint32_t m_anchor = 0;
+    uint32_t m_latestSerial = 0;
+    uint32_t m_lastKeyboardSerial = 0;
+    uint32_t m_lastKeyboardTime = 0;
+    InputPlugin::ContentHint m_contentHint = InputPlugin::content_hint_none;
+    InputPlugin::ContentPurpose m_contentPurpose = InputPlugin::content_purpose_normal;
 
 Q_SIGNALS:
     void reset();
@@ -85,7 +86,6 @@ private:
     void zwp_input_method_context_v1_preferred_language(const QString &language) override;
 
     std::weak_ptr<Keyboard> m_keyboard;
-    std::unique_ptr<FllmInputContext, decltype(&fllm_input_context_free)> m_state{fllm_input_context_new(), fllm_input_context_free};
 };
 
 class Keyboard : public QObject, public QtWayland::wl_keyboard
@@ -105,6 +105,9 @@ protected:
     void keyboard_modifiers(uint32_t serial, uint32_t mods_depressed, uint32_t mods_latched, uint32_t mods_locked, uint32_t group) override;
 
 private:
-    QPointer<InputMethodContext> m_parent;
-    std::unique_ptr<FllmPhysicalKeyboard, decltype(&fllm_physical_free)> m_state{fllm_physical_new(), fllm_physical_free};
+    InputMethodContext *m_parent;
+    uint32_t mKeymapFormat = WL_KEYBOARD_KEYMAP_FORMAT_XKB_V1;
+    QXkbCommon::ScopedXKBContext mXkbContext;
+    QXkbCommon::ScopedXKBKeymap mXkbKeymap;
+    QXkbCommon::ScopedXKBState mXkbState;
 };

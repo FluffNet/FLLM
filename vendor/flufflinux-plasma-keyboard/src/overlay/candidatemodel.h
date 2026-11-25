@@ -6,8 +6,6 @@
 */
 
 #pragma once
-#include "core.h"
-#include <memory>
 
 #include <QAbstractListModel>
 #include <qqmlintegration.h>
@@ -89,5 +87,15 @@ Q_SIGNALS:
     void triggerIdChanged();
 
 private:
-    std::unique_ptr<FllmCandidates, decltype(&fllm_candidates_free)> m_state{fllm_candidates_new(), fllm_candidates_free};
+    struct Candidate {
+        QString display;
+        QString insertText;
+        QString description;
+        QString category;
+        QStringList keywords;
+    };
+
+    QList<Candidate> m_candidates;
+    QString m_query;
+    QString m_triggerId;
 };

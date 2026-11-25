@@ -15,31 +15,117 @@
  ***************************************************************************/
 
 #include "Session.h"
-#include <KSharedConfig>
+
+#include <KConfig>
 #include <KConfigGroup>
 #include <QFile>
-#include <QStandardPaths>
-namespace PLASMALOGIN {
-Session::Session():Session(WaylandSession,QString()){}
-Session::Session(Type type,const QString &name):m_state(fllm_session_definition_new(uint32_t(type),rustText(name)),fllm_session_definition_free){}
-Session Session::create(Type type,const QString &name) {
-    Session result(type,name);
-    const auto lookup=result.text(0);
-    if(lookup.isEmpty())return Session();
-    const auto path=QStandardPaths::locate(QStandardPaths::GenericDataLocation,lookup);
-    if(path.isEmpty()||!QFile::exists(path))return Session();
-    const auto config=KSharedConfig::openConfig(path,KConfig::SimpleConfig);
-    const auto group=config->group(QStringLiteral("Desktop Entry"));
-    const auto filename=config->name(),label=group.readEntry(QStringLiteral("Name")),command=group.readEntry(QStringLiteral("Exec")),desktops=group.readEntry(QStringLiteral("DesktopNames"));
-    if(!fllm_session_definition_load(result.m_state.get(),rustText(filename),rustText(label),rustText(command),rustText(desktops)))return Session();
-    return result;
+
+namespace PLASMALOGIN
+{
+
+Session Session::create(Type type, const QString &name)
+{
+    QString fileName = name;
+    if (!name.endsWith(".desktop")) {
+        fileName = name + QStringLiteral(".desktop");
+    }
+
+    QString filePath;
+    switch (type) {
+    case Session::X11Session:
+        filePath = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("/xsessions/") + fileName);
+        break;
+    case Session::WaylandSession:
+        filePath = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("/wayland-sessions/") + fileName);
+        break;
+    default:
+        filePath = QString();
+        break;
+    }
+    if (!filePath.isEmpty() && QFile::exists(filePath)) {
+        auto config = KSharedConfig::openConfig(filePath, KConfig::SimpleConfig);
+        return Session(type, config);
+    } else {
+        return Session();
+    }
 }
-bool Session::isValid() const{return m_state && fllm_session_definition_value(m_state.get(),0);}
-Session::Type Session::type() const{return m_state ? Type(fllm_session_definition_value(m_state.get(),1)) : WaylandSession;}
-QString Session::name() const{return text(1);}
-QString Session::fileName() const{return text(2);}
-QString Session::desktopSession() const{return text(2);}
-QString Session::xdgSessionType() const{return text(5);}
-QString Session::exec() const{return text(3);}
-QString Session::desktopNames() const{return text(4);}
+
+Session::Session()
+    : Session(WaylandSession, KSharedConfigPtr())
+{
+}
+
+Session::Session(Type type, KSharedConfigPtr desktopFile)
+    : m_type(type)
+    , m_desktopFile(desktopFile)
+{
+}
+
+bool Session::isValid() const
+{
+    return m_desktopFile;
+}
+
+Session::Type Session::type() const
+{
+    return m_type;
+}
+
+QString Session::name() const
+{
+    Q_ASSERT(isValid());
+    if (!isValid()) {
+        return QString();
+    }
+    return m_desktopFile->group(QStringLiteral("Desktop Entry")).readEntry(QStringLiteral("Name"));
+}
+
+QString Session::fileName() const
+{
+    Q_ASSERT(isValid());
+    if (!isValid()) {
+        return QString();
+    }
+    return m_desktopFile->name();
+}
+
+QString Session::desktopSession() const
+{
+    Q_ASSERT(isValid());
+    if (!isValid()) {
+        return QString();
+    }
+    return m_desktopFile->name();
+}
+
+QString Session::xdgSessionType() const
+{
+    switch (m_type) {
+    case WaylandSession:
+        return QStringLiteral("wayland");
+    case X11Session:
+        return QStringLiteral("x11");
+    default:
+        return QString();
+    }
+}
+
+QString Session::exec() const
+{
+    Q_ASSERT(isValid());
+    if (!isValid()) {
+        return QString();
+    }
+    return m_desktopFile->group(QStringLiteral("Desktop Entry")).readEntry(QStringLiteral("Exec"));
+}
+
+QString Session::desktopNames() const
+{
+    Q_ASSERT(isValid());
+    if (!isValid()) {
+        return QString();
+    }
+    return m_desktopFile->group(QStringLiteral("Desktop Entry")).readEntry(QStringLiteral("DesktopNames"));
+}
+
 } // namespace PLASMALOGIN

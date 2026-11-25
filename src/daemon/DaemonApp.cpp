@@ -82,15 +82,18 @@ SeatManager *DaemonApp::seatManager() const
 
 int DaemonApp::newSessionId()
 {
-    const int id=fllm_manager_policy_session(m_policy.get());
-    if(id<0)qFatal("Manager session identifier space exhausted");
-    return id;
+    return m_lastSessionId++;
 }
 
 bool DaemonApp::isFirstBoot()
 {
-    const int cached=fllm_manager_policy_boot(m_policy.get());
-    if(cached>=0)return cached;
+    // Whether this boot is a first boot (no soft reboot since power-on) is a
+    // machine-global fact that cannot change while the daemon runs, so resolve
+    // it once and cache the answer — including the "treat as first boot" error
+    // paths, which must stay sticky too.
+    if (m_isFirstBoot.has_value()) {
+        return m_isFirstBoot.value();
+    }
 
     QDBusMessage msg = QDBusMessage::createMethodCall(QStringLiteral("org.freedesktop.systemd1"),
                                                       QStringLiteral("/org/freedesktop/systemd1"),
@@ -101,19 +104,32 @@ bool DaemonApp::isFirstBoot()
 
     const QDBusMessage reply = QDBusConnection::systemBus().call(msg);
 
-    bool valid=false;
-    quint64 count=0;
-    if(reply.type()==QDBusMessage::ReplyMessage&&reply.arguments().size()==1
-        &&reply.arguments().first().metaType()==QMetaType::fromType<QDBusVariant>()) {
-        count=qvariant_cast<QDBusVariant>(reply.arguments().first()).variant().toULongLong(&valid);
+    if (reply.type() == QDBusMessage::ErrorMessage) {
+        qWarning() << "DBus error:" << reply.errorName() << "-" << reply.errorMessage();
+        m_isFirstBoot = true;
+        return m_isFirstBoot.value();
     }
-    if(!valid)qWarning()<<"Could not read SoftRebootsCount:"<<reply.errorName()<<reply.errorMessage();
-    return fllm_manager_policy_observe_boot(m_policy.get(),valid,count);
+
+    const QVariant soft_reboot_count = qvariant_cast<QDBusVariant>(reply.arguments().at(0)).variant();
+    if (!soft_reboot_count.isValid()) {
+        qWarning() << "DBus variant is invalid:" << reply;
+        m_isFirstBoot = true;
+        return m_isFirstBoot.value();
+    }
+
+    m_isFirstBoot = soft_reboot_count.toUInt() == 0;
+    return m_isFirstBoot.value();
 };
 }
 
 int main(int argc, char **argv)
 {
+    QStringList arguments;
+
+    for (int i = 0; i < argc; i++) {
+        arguments << QString::fromLocal8Bit(argv[i]);
+    }
+
     // create application
     PLASMALOGIN::DaemonApp app(argc, argv);
 

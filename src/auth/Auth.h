@@ -76,8 +76,8 @@ public:
     bool autologin() const;
     bool isGreeter() const;
     bool verbose() const;
-    QString user() const;
-    QString session() const;
+    const QString &user() const;
+    const QString &session() const;
     AuthRequest *request();
     /**
      * True if an authentication or session is in progress

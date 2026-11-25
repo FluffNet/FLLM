@@ -14,8 +14,6 @@
 #include <KQuickManagedConfigModule>
 
 #include "plasmaloginsettings.h"
-#include "core.h"
-#include <memory>
 #include "wallpaperintegration.h"
 
 class UserModel;
@@ -63,7 +61,6 @@ public Q_SLOTS:
     void defaults() override;
     void updateState();
     void forceUpdateState();
-    void configurationEdited();
 
 Q_SIGNALS:
     void errorOccurred(const QString &untranslatedMessage);
@@ -92,5 +89,5 @@ private:
 
     WallpaperSettings *m_wallpaperSettings;
     QString m_currentWallpaper;
-    std::unique_ptr<FllmSettingsState,decltype(&fllm_settings_state_free)> m_state{fllm_settings_state_new(),fllm_settings_state_free};
+    bool m_forceUpdateState = false;
 };

@@ -19,9 +19,7 @@
 #define PLASMALOGIN_XAUTH_H
 
 #include <QString>
-#include "core.h"
-#include "rust/x11.h"
-#include <memory>
+#include <QTemporaryFile>
 
 namespace PLASMALOGIN
 {
@@ -43,8 +41,10 @@ public:
     static bool writeCookieToFile(const QString &display, const QString &fileName, QByteArray cookie);
 
 private:
-    std::unique_ptr<FllmXAuth,decltype(&fllm_xauth_free)> m_state{nullptr,fllm_xauth_free};
-
+    bool m_setup = false;
+    QString m_authDir;
+    QTemporaryFile m_authFile;
+    QByteArray m_cookie;
 };
 
 } // namespace PLASMALOGIN

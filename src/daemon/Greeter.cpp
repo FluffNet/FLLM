@@ -19,7 +19,6 @@
  ***************************************************************************/
 
 #include "Greeter.h"
-#include "SessionEnvironment.h"
 
 #include "Constants.h"
 #include "DaemonApp.h"
@@ -43,7 +42,6 @@ Greeter::Greeter(Display *parent)
 
 Greeter::~Greeter()
 {
-    if (m_auth) disconnect(m_auth, nullptr, this, nullptr);
     stop();
 }
 
@@ -54,9 +52,10 @@ void Greeter::setSocket(const QString &socket)
 
 bool Greeter::start()
 {
-    const auto generation = fllm_greeter_process_begin(m_state.get());
-    if (!generation) return false;
-    m_generation = generation;
+    // check flag
+    if (m_started) {
+        return false;
+    }
 
     QString greeterCommand = QStandardPaths::findExecutable(QStringLiteral("startplasma-login-wayland"));
     // allow overriding for test setups.
@@ -64,8 +63,6 @@ bool Greeter::start()
 
     if (greeterCommand.isEmpty()) {
         qCritical("Could not find greeter");
-        fllm_greeter_process_finished(m_state.get(), generation);
-        return false;
     }
 
     Q_ASSERT(m_display);
@@ -79,15 +76,43 @@ bool Greeter::start()
         connect(m_auth, &Auth::info, this, &Greeter::authInfo);
         connect(m_auth, &Auth::error, this, &Greeter::authError);
 
-        const auto path=PlasmaLogin::config()->defaultPath();
-        const auto seat=m_display->seat()->name();
-        const auto seatPath=daemonApp->displayManager()->seatPath(seat);
-        const auto sessionPath=daemonApp->displayManager()->sessionPath(QStringLiteral("Session%1").arg(daemonApp->newSessionId()));
-        const auto kind=m_display->sessionType();
-        const FllmGreeterLaunch configuration{rustText(path),rustText(seat),rustText(seatPath),rustText(sessionPath),rustText(kind),rustText(m_socket),m_display->terminalId()};
-        SessionEnvironment env(QProcessEnvironment::systemEnvironment());
-        fllm_greeter_launch_environment(env.state(),&configuration);
-        m_auth->insertEnvironment(env.toQt());
+        // greeter environment
+        QProcessEnvironment env;
+        QProcessEnvironment sysenv = QProcessEnvironment::systemEnvironment();
+
+        insertEnvironmentList({QStringLiteral("LANG"),
+                               QStringLiteral("LANGUAGE"),
+                               QStringLiteral("LC_CTYPE"),
+                               QStringLiteral("LC_NUMERIC"),
+                               QStringLiteral("LC_TIME"),
+                               QStringLiteral("LC_COLLATE"),
+                               QStringLiteral("LC_MONETARY"),
+                               QStringLiteral("LC_MESSAGES"),
+                               QStringLiteral("LC_PAPER"),
+                               QStringLiteral("LC_NAME"),
+                               QStringLiteral("LC_ADDRESS"),
+                               QStringLiteral("LC_TELEPHONE"),
+                               QStringLiteral("LC_MEASUREMENT"),
+                               QStringLiteral("LC_IDENTIFICATION"),
+                               QStringLiteral("LD_LIBRARY_PATH"),
+                               QStringLiteral("QML2_IMPORT_PATH"),
+                               QStringLiteral("QT_PLUGIN_PATH"),
+                               QStringLiteral("XDG_DATA_DIRS")},
+                              sysenv,
+                              env);
+
+        env.insert(QStringLiteral("PATH"), PlasmaLogin::config()->defaultPath());
+        env.insert(QStringLiteral("XDG_SEAT"), m_display->seat()->name());
+        env.insert(QStringLiteral("XDG_SEAT_PATH"), daemonApp->displayManager()->seatPath(m_display->seat()->name()));
+        env.insert(QStringLiteral("XDG_SESSION_PATH"), daemonApp->displayManager()->sessionPath(QStringLiteral("Session%1").arg(daemonApp->newSessionId())));
+        if (m_display->seat()->name() == QLatin1String("seat0") && m_display->terminalId() > 0) {
+            env.insert(QStringLiteral("XDG_VTNR"), QString::number(m_display->terminalId()));
+        }
+        env.insert(QStringLiteral("XDG_SESSION_CLASS"), QStringLiteral("greeter"));
+        env.insert(QStringLiteral("XDG_SESSION_TYPE"), m_display->sessionType());
+        env.insert(QStringLiteral("SDDM_SOCKET"), m_socket);
+
+        m_auth->insertEnvironment(env);
 
         // log message
         qDebug() << "Greeter starting...";
@@ -103,23 +128,56 @@ bool Greeter::start()
     return true;
 }
 
+void Greeter::insertEnvironmentList(QStringList names, QProcessEnvironment sourceEnv, QProcessEnvironment &targetEnv)
+{
+    for (QStringList::const_iterator it = names.constBegin(); it != names.constEnd(); ++it) {
+        if (sourceEnv.contains(*it)) {
+            targetEnv.insert(*it, sourceEnv.value(*it));
+        }
+    }
+}
+
 void Greeter::stop()
 {
-    if (!fllm_greeter_process_stop(m_state.get())) return;
+    // check flag
+    if (!m_started) {
+        return;
+    }
+
+    // log message
     qDebug() << "Greeter stopping...";
-    if (m_auth) m_auth->stop();
+    m_auth->stop();
+}
+
+void Greeter::finished()
+{
+    // check flag
+    if (!m_started) {
+        return;
+    }
+
+    // reset flag
+    m_started = false;
+
+    // log message
+    qDebug() << "Greeter stopped.";
+
+    // clean up
+    if (m_process) {
+        m_process->deleteLater();
+        m_process = nullptr;
+    }
 }
 
 void Greeter::onRequestChanged()
 {
-    if (sender() == m_auth && fllm_greeter_process_accepts(m_state.get(), m_generation))
-        m_auth->request()->setFinishAutomatically(true);
+    m_auth->request()->setFinishAutomatically(true);
 }
 
 void Greeter::onSessionStarted(bool success)
 {
-    if (sender() != m_auth || !fllm_greeter_process_accepts(m_state.get(), m_generation)) return;
-    fllm_greeter_process_started(m_state.get(), m_generation, success);
+    // set flag
+    m_started = success;
 
     // log message
     if (success) {
@@ -131,7 +189,8 @@ void Greeter::onSessionStarted(bool success)
 
 void Greeter::onHelperFinished(Auth::HelperExitStatus status)
 {
-    if (sender() != m_auth || !fllm_greeter_process_finished(m_state.get(), m_generation)) return;
+    // reset flag
+    m_started = false;
 
     // log message
     qDebug() << "Greeter stopped." << status;
@@ -151,7 +210,21 @@ void Greeter::onHelperFinished(Auth::HelperExitStatus status)
 
 bool Greeter::isRunning() const
 {
-    return m_auth && fllm_greeter_process_accepts(m_state.get(), m_generation) && m_auth->isActive();
+    return (m_process && m_process->state() == QProcess::Running) || (m_auth && m_auth->isActive());
+}
+
+void Greeter::onReadyReadStandardError()
+{
+    if (m_process) {
+        qDebug() << "Greeter errors:" << m_process->readAllStandardError().constData();
+    }
+}
+
+void Greeter::onReadyReadStandardOutput()
+{
+    if (m_process) {
+        qDebug() << "Greeter output:" << m_process->readAllStandardOutput().constData();
+    }
 }
 
 void Greeter::authInfo(const QString &message, Auth::Info info)

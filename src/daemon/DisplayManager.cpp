@@ -25,6 +25,8 @@
 
 const QString DISPLAYMANAGER_SERVICE = QStringLiteral("org.freedesktop.DisplayManager");
 const QString DISPLAYMANAGER_PATH = QStringLiteral("/org/freedesktop/DisplayManager");
+const QString DISPLAYMANAGER_SEAT_PATH = QStringLiteral("/org/freedesktop/DisplayManager/Seat");
+const QString DISPLAYMANAGER_SESSION_PATH = QStringLiteral("/org/freedesktop/DisplayManager/Session");
 
 namespace PLASMALOGIN
 {
@@ -40,73 +42,108 @@ DisplayManager::DisplayManager(QObject *parent)
     connection.registerObject(DISPLAYMANAGER_PATH, this);
 }
 
-DisplayManager::~DisplayManager()
+QString DisplayManager::seatPath(const QString &seatName)
 {
-    // Destroy registered Qt adapters before their original Rust inventory.
-    const auto objects=m_objects;
-    m_objects.clear();
-    for(auto object:objects) delete object.data();
+    return DISPLAYMANAGER_SEAT_PATH + seatName.mid(4);
 }
 
-QString DisplayManager::seatPath(const QString &name)
+QString DisplayManager::sessionPath(const QString &sessionName)
 {
-    std::unique_ptr<const FllmDisplayRow,decltype(&fllm_display_row_free)> row(fllm_display_path_new(rustText(name),true),fllm_display_row_free);
-    return qtText(fllm_display_row_text(row.get(),1));
+    return DISPLAYMANAGER_SESSION_PATH + sessionName.mid(7);
 }
-QString DisplayManager::sessionPath(const QString &name)
-{
-    std::unique_ptr<const FllmDisplayRow,decltype(&fllm_display_row_free)> row(fllm_display_path_new(rustText(name),false),fllm_display_row_free);
-    return qtText(fllm_display_row_text(row.get(),1));
-}
+
 ObjectPathList DisplayManager::Seats() const
 {
-    ObjectPathList result;
-    for(size_t i=0;i<fllm_display_inventory_count(m_inventory.get());++i) {
-        const auto path=qtText(fllm_display_inventory_path(m_inventory.get(),i,0,rustText(QString())));
-        if(!path.isEmpty())result.append(ObjectPath(path));
+    ObjectPathList seats;
+
+    for (DisplayManagerSeat *seat : m_seats) {
+        seats << ObjectPath(seat->Path());
     }
-    return result;
+
+    return seats;
 }
+
 ObjectPathList DisplayManager::Sessions(DisplayManagerSeat *seat) const
 {
-    ObjectPathList result;
-    const auto name=seat?seat->Name():QString();
-    for(size_t i=0;i<fllm_display_inventory_count(m_inventory.get());++i) {
-        const auto path=qtText(fllm_display_inventory_path(m_inventory.get(),i,1,rustText(name)));
-        if(!path.isEmpty())result.append(ObjectPath(path));
-    }
-    return result;
-}
-void DisplayManager::add(uint32_t kind,const QString &name,const QString &seat,const QString &user)
-{
-    const auto row=fllm_display_inventory_add(m_inventory.get(),kind,rustText(name),rustText(seat),rustText(user));
-    if(!row)return;
-    const auto token=fllm_display_row_token(row);
-    const auto path=qtText(fllm_display_row_text(row,1));
-    QObject *object=kind==0?static_cast<QObject *>(new DisplayManagerSeat(row,this)):static_cast<QObject *>(new DisplayManagerSession(row,this));
-    m_objects.insert(token,object);
-    if(kind==0)Q_EMIT SeatAdded(ObjectPath(path));
-    else Q_EMIT SessionAdded(ObjectPath(path));
-}
-void DisplayManager::remove(uint32_t kind,const QString &name)
-{
-    std::unique_ptr<const FllmDisplayRow,decltype(&fllm_display_row_free)> row(fllm_display_inventory_remove(m_inventory.get(),kind,rustText(name)),fllm_display_row_free);
-    if(!row)return;
-    const auto path=qtText(fllm_display_row_text(row.get(),1));
-    const auto original=m_objects.take(fllm_display_row_token(row.get()));
-    QDBusConnection::systemBus().unregisterObject(path);
-    if(original)original->deleteLater();
-    if(kind==0)Q_EMIT SeatRemoved(ObjectPath(path));
-    else Q_EMIT SessionRemoved(ObjectPath(path));
-}
-void DisplayManager::AddSeat(const QString &name){add(0,name,{},{});}
-void DisplayManager::RemoveSeat(const QString &name){remove(0,name);}
-void DisplayManager::AddSession(const QString &name,const QString &seat,const QString &user){add(1,name,seat,user);}
-void DisplayManager::RemoveSession(const QString &name){remove(1,name);}
+    ObjectPathList sessions;
 
-DisplayManagerSeat::DisplayManagerSeat(const FllmDisplayRow *row, QObject *parent)
+    for (DisplayManagerSession *session : m_sessions) {
+        if (seat == nullptr || seat->Name() == session->Seat()) {
+            sessions << ObjectPath(session->Path());
+        }
+    }
+
+    return sessions;
+}
+
+void DisplayManager::AddSeat(const QString &name)
+{
+    // create seat object
+    DisplayManagerSeat *seat = new DisplayManagerSeat(name, this);
+
+    // add to the list
+    m_seats << seat;
+
+    // emit signal
+    emit SeatAdded(ObjectPath(seat->Path()));
+}
+
+void DisplayManager::RemoveSeat(const QString &name)
+{
+    // find seat
+    for (DisplayManagerSeat *seat : m_seats) {
+        if (seat->Name() == name) {
+            // remove from list
+            m_seats.removeAll(seat);
+
+            // get object path
+            ObjectPath path = ObjectPath(seat->Path());
+
+            // delete seat
+            seat->deleteLater();
+
+            // emit signal
+            emit SeatRemoved(path);
+        }
+    }
+}
+
+void DisplayManager::AddSession(const QString &name, const QString &seat, const QString &user)
+{
+    // create session object
+    DisplayManagerSession *session = new DisplayManagerSession(name, seat, user, this);
+
+    // add to the list
+    m_sessions << session;
+
+    // emit signal
+    emit SessionAdded(ObjectPath(session->Path()));
+}
+
+void DisplayManager::RemoveSession(const QString &name)
+{
+    // find session
+    for (DisplayManagerSession *session : m_sessions) {
+        if (session->Name() == name) {
+            // remove from list
+            m_sessions.removeAll(session);
+
+            // get object path
+            ObjectPath path = ObjectPath(session->Path());
+
+            // delete session
+            session->deleteLater();
+
+            // emit signal
+            emit SessionRemoved(path);
+        }
+    }
+}
+
+DisplayManagerSeat::DisplayManagerSeat(const QString &name, QObject *parent)
     : QObject(parent)
-    , m_row(row,fllm_display_row_free)
+    , m_name(name)
+    , m_path(DISPLAYMANAGER_SEAT_PATH + name.mid(4))
 {
     // create adaptor
     new SeatAdaptor(this);
@@ -114,22 +151,22 @@ DisplayManagerSeat::DisplayManagerSeat(const FllmDisplayRow *row, QObject *paren
     // register object
     QDBusConnection connection = QDBusConnection::systemBus();
     connection.registerService(DISPLAYMANAGER_SERVICE);
-    connection.registerObject(Path(), this);
+    connection.registerObject(m_path, this);
 }
 
-QString DisplayManagerSeat::Name() const
+const QString &DisplayManagerSeat::Name() const
 {
-    return qtText(fllm_display_row_text(m_row.get(),0));
+    return m_name;
 }
 
-QString DisplayManagerSeat::Path() const
+const QString &DisplayManagerSeat::Path() const
 {
-    return qtText(fllm_display_row_text(m_row.get(),1));
+    return m_path;
 }
 
 void DisplayManagerSeat::SwitchToGreeter()
 {
-    daemonApp->seatManager()->switchToGreeter(Name());
+    daemonApp->seatManager()->switchToGreeter(m_name);
 }
 
 void DisplayManagerSeat::SwitchToGuest(const QString & /*session*/)
@@ -152,9 +189,12 @@ ObjectPathList DisplayManagerSeat::Sessions()
     return daemonApp->displayManager()->Sessions(this);
 }
 
-DisplayManagerSession::DisplayManagerSession(const FllmDisplayRow *row, QObject *parent)
+DisplayManagerSession::DisplayManagerSession(const QString &name, const QString &seat, const QString &user, QObject *parent)
     : QObject(parent)
-    , m_row(row,fllm_display_row_free)
+    , m_name(name)
+    , m_path(DISPLAYMANAGER_SESSION_PATH + name.mid(7))
+    , m_seat(seat)
+    , m_user(user)
 {
     // create adaptor
     new SessionAdaptor(this);
@@ -162,22 +202,22 @@ DisplayManagerSession::DisplayManagerSession(const FllmDisplayRow *row, QObject 
     // register object
     QDBusConnection connection = QDBusConnection::systemBus();
     connection.registerService(DISPLAYMANAGER_SERVICE);
-    connection.registerObject(Path(), this);
+    connection.registerObject(m_path, this);
 }
 
-QString DisplayManagerSession::Name() const
+const QString &DisplayManagerSession::Name() const
 {
-    return qtText(fllm_display_row_text(m_row.get(),0));
+    return m_name;
 }
 
-QString DisplayManagerSession::Path() const
+const QString &DisplayManagerSession::Path() const
 {
-    return qtText(fllm_display_row_text(m_row.get(),1));
+    return m_path;
 }
 
-QString DisplayManagerSession::Seat() const
+const QString &DisplayManagerSession::Seat() const
 {
-    return qtText(fllm_display_row_text(m_row.get(),2));
+    return m_seat;
 }
 
 void DisplayManagerSession::Lock()
@@ -187,12 +227,12 @@ void DisplayManagerSession::Lock()
 
 ObjectPath DisplayManagerSession::SeatPath() const
 {
-    return ObjectPath(qtText(fllm_display_row_text(m_row.get(),4)));
+    return ObjectPath(DISPLAYMANAGER_SEAT_PATH + m_seat.mid(4));
 }
 
-QString DisplayManagerSession::User() const
+const QString &DisplayManagerSession::User() const
 {
-    return qtText(fllm_display_row_text(m_row.get(),3));
+    return m_user;
 }
 }
 

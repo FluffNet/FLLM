@@ -8,7 +8,6 @@
 
 #include "inputplugin.h"
 #include "inputmethod_p.h"
-#include <QPointer>
 
 InputPlugin::InputPlugin(InputMethod *inputMethod)
 {
@@ -17,21 +16,22 @@ InputPlugin::InputPlugin(InputMethod *inputMethod)
         if (m_context) {
             disconnect(m_context.get(), nullptr, this, nullptr);
         }
-        if (m_keyboard) disconnect(m_keyboard.get(), nullptr, this, nullptr);
         m_keyboard.reset();
         m_context = inputMethod->activeContext();
-        if (m_context) {
-            connect(m_context.get(), &InputMethodContext::receivedCommit, this, &InputPlugin::receivedCommit);
-            connect(m_context.get(), &InputMethodContext::surroundingTextChanged, this, &InputPlugin::surroundingTextChanged);
-            connect(m_context.get(), &InputMethodContext::contentTypeChanged, this, &InputPlugin::contentTypeChanged);
-            connect(m_context.get(), &InputMethodContext::reset, this, &InputPlugin::resetRequested);
-            connect(m_context.get(), &InputMethodContext::preferredLanguageChanged, this, &InputPlugin::preferredLanguageChanged);
-            if (fllm_input_plugin_grabbing(m_state.get())) setGrabbingInternal();
-        }
-        const auto original = m_context;
-        QPointer<InputPlugin> self(this);
         Q_EMIT contextChanged();
-        if (self && m_context == original) Q_EMIT surroundingTextChanged();
+        Q_EMIT surroundingTextChanged();
+        if (!m_context) {
+            return;
+        }
+
+        connect(m_context.get(), &InputMethodContext::receivedCommit, this, &InputPlugin::receivedCommit);
+        connect(m_context.get(), &InputMethodContext::surroundingTextChanged, this, &InputPlugin::surroundingTextChanged);
+        connect(m_context.get(), &InputMethodContext::contentTypeChanged, this, &InputPlugin::contentTypeChanged);
+        connect(m_context.get(), &InputMethodContext::reset, this, &InputPlugin::resetRequested);
+        connect(m_context.get(), &InputMethodContext::preferredLanguageChanged, this, &InputPlugin::preferredLanguageChanged);
+        if (m_grabbing) {
+            setGrabbingInternal();
+        }
     });
 }
 
@@ -41,7 +41,7 @@ InputPlugin::~InputPlugin()
 
 void InputPlugin::setGrabbing(bool grabbing)
 {
-    if (!fllm_input_plugin_set_grabbing(m_state.get(), grabbing)) return;
+    m_grabbing = grabbing;
     if (m_context && grabbing) {
         setGrabbingInternal();
     }
@@ -53,15 +53,15 @@ void InputPlugin::setGrabbing(bool grabbing)
 
 void InputPlugin::setPreEditString(const QString &text)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
-    m_context->preedit_string(m_context->value(2), text, text);
+    m_context->preedit_string(m_context->m_latestSerial, text, text);
 }
 
 void InputPlugin::moveCursor(int cusorPosition, int anchorPosition)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
     m_context->cursor_position(cusorPosition, anchorPosition);
@@ -69,7 +69,7 @@ void InputPlugin::moveCursor(int cusorPosition, int anchorPosition)
 
 void InputPlugin::setPreEditCursor(int cursorPosition)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
     m_context->preedit_cursor(cursorPosition);
@@ -77,7 +77,7 @@ void InputPlugin::setPreEditCursor(int cursorPosition)
 
 void InputPlugin::setPreEditStyle(int startPosition, int length, int style)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
     m_context->preedit_styling(startPosition, length, style);
@@ -85,7 +85,7 @@ void InputPlugin::setPreEditStyle(int startPosition, int length, int style)
 
 void InputPlugin::deleteSurroundingText(int index, int length)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
     m_context->delete_surrounding_text(index, length);
@@ -93,79 +93,74 @@ void InputPlugin::deleteSurroundingText(int index, int length)
 
 void InputPlugin::commit(const QString &text)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
-    m_context->commit_string(m_context->value(2), text);
+    m_context->commit_string(m_context->m_latestSerial, text);
 }
 
 void InputPlugin::keysym(uint timestamp, uint sym, KeyState state, uint modifiers)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
-    m_context->keysym(m_context->value(2), timestamp, sym, state, modifiers);
+    m_context->keysym(m_context->m_latestSerial, timestamp, sym, state, modifiers);
 }
 
 void InputPlugin::key(KeyState state, quint32 scancode)
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return;
     }
-    m_context->key(m_context->value(3), m_context->value(4), scancode, static_cast<uint32_t>(state));
+    m_context->key(m_context->m_lastKeyboardSerial, m_context->m_lastKeyboardTime, scancode, static_cast<uint32_t>(state));
 }
 
 InputPlugin::ContentHint InputPlugin::contentHint() const
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return InputPlugin::content_hint_none;
     }
-    return InputPlugin::ContentHint(m_context->value(5));
+    return m_context->m_contentHint;
 }
 
 InputPlugin::ContentPurpose InputPlugin::contentPurpose() const
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return InputPlugin::content_purpose_normal;
     }
-    return InputPlugin::ContentPurpose(m_context->value(6));
+    return m_context->m_contentPurpose;
 }
 
 QString InputPlugin::surroundingText() const
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return QString();
     }
-    return m_context->text();
+    return m_context->m_text;
 }
 
 uint32_t InputPlugin::cursorPos() const
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return 0;
     }
-    return m_context->value(0);
+    return m_context->m_cursor;
 }
 
 uint32_t InputPlugin::anchorPos() const
 {
-    if (!m_context || !m_context->active()) {
+    if (!m_context) {
         return 0;
     }
-    return m_context->value(1);
-}
-
-bool InputPlugin::hasContext() const
-{
-    return m_context && m_context->active();
+    return m_context->m_anchor;
 }
 
 void InputPlugin::setGrabbingInternal()
 {
-    if (!m_context || !m_context->active() || m_keyboard) return;
+    Q_ASSERT(m_context);
     m_keyboard = m_context->keyboard();
-    connect(m_keyboard.get(), &Keyboard::keyPressed, this, &InputPlugin::keyPressed, Qt::UniqueConnection);
-    connect(m_keyboard.get(), &Keyboard::keyReleased, this, &InputPlugin::keyReleased, Qt::UniqueConnection);
+    connect(m_keyboard.get(), &Keyboard::keyPressed, this, &InputPlugin::keyPressed);
+    connect(m_keyboard.get(), &Keyboard::keyReleased, this, &InputPlugin::keyReleased);
 }
 
 #include "moc_inputplugin.cpp"

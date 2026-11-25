@@ -11,7 +11,6 @@
 #include <QKeyEvent>
 #include <QObject>
 #include <memory>
-#include "core.h"
 
 class InputMethod;
 class Keyboard;
@@ -86,7 +85,10 @@ public:
     uint32_t cursorPos() const;
     uint32_t anchorPos() const;
     QString surroundingText() const;
-    bool hasContext() const;
+    bool hasContext() const
+    {
+        return m_context.get();
+    }
 
 Q_SIGNALS:
     void contextChanged();
@@ -111,7 +113,7 @@ protected:
 private:
     void setGrabbingInternal();
 
-    std::unique_ptr<FllmInputPlugin, decltype(&fllm_input_plugin_free)> m_state{fllm_input_plugin_new(), fllm_input_plugin_free};
+    bool m_grabbing = false;
     std::shared_ptr<Keyboard> m_keyboard;
     std::shared_ptr<InputMethodContext> m_context = nullptr;
 };

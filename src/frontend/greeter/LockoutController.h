@@ -2,9 +2,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 #include <QObject>
+#include <QElapsedTimer>
 #include <QTimer>
-#include "core.h"
-#include <memory>
 namespace PLASMALOGIN { class GreeterProxy; }
 class LockoutController : public QObject
 {
@@ -19,6 +18,9 @@ signals:
 private:
     void refresh();
     PLASMALOGIN::GreeterProxy *m_proxy;
-    std::unique_ptr<FllmLockoutState, decltype(&fllm_lockout_state_free)> m_state{fllm_lockout_state_new(), fllm_lockout_state_free};
+    QString m_user;
+    quint32 m_serial = 0;
+    qint64 m_remaining = -2;
+    QElapsedTimer m_received;
     QTimer m_poll, m_tick;
 };

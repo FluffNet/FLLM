@@ -5,18 +5,15 @@ ecm_qt_declare_logging_category(startplasma_SRCS HEADER debug.h IDENTIFIER PLASM
 
 add_executable(startplasma-login-wayland startplasma.cpp ${startplasma_SRCS})
 target_link_libraries(startplasma-login-wayland PRIVATE
-    fllm-core fllm-failure ${CMAKE_DL_LIBS} pthread m
+    fllm-failure ${CMAKE_DL_LIBS} pthread m
     Qt::Core
     Qt::DBus
-    KF6::CoreAddons
     KF6::ConfigCore
     KF6::ConfigGui
     KF6::DBusAddons
     KF6::Package
     PW::KLookAndFeel
 )
-
-target_include_directories(startplasma-login-wayland PRIVATE "${CMAKE_SOURCE_DIR}/src/common")
 
 kconfig_target_kcfg_file(startplasma-login-wayland
     FILE lookandfeelsettings.kcfg

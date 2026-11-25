@@ -17,7 +17,8 @@
 #include "MainConfigLoader.h"
 #include "Constants.h"
 
-#include "ConfigSources.h"
+#include <QDir>
+#include <QFileInfo>
 
 MainConfig *PlasmaLogin::config()
 {
@@ -26,8 +27,25 @@ MainConfig *PlasmaLogin::config()
         return s_instance;
     }
     auto cfg = std::make_unique<KConfig>(QStringLiteral(CONFIG_FILE), KConfig::NoGlobals);
-    const auto sources = configurationSources(QStringLiteral(SYSTEM_CONFIG_DIR))
-        + configurationSources(QStringLiteral(CONFIG_DIR));
+    QStringList sources;
+    if (!QStringLiteral(SYSTEM_CONFIG_DIR).isEmpty()) {
+        QDir sysDir(QStringLiteral(SYSTEM_CONFIG_DIR));
+        if (sysDir.exists()) {
+            const auto dirFiles = sysDir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware);
+            for (const QFileInfo &fi : dirFiles) {
+                sources << fi.absoluteFilePath();
+            }
+        }
+    }
+    if (!QStringLiteral(CONFIG_DIR).isEmpty()) {
+        QDir cfgDir(QStringLiteral(CONFIG_DIR));
+        if (cfgDir.exists()) {
+            const auto dirFiles = cfgDir.entryInfoList(QDir::Files | QDir::NoDotAndDotDot, QDir::LocaleAware);
+            for (const QFileInfo &fi : dirFiles) {
+                sources << fi.absoluteFilePath();
+            }
+        }
+    }
     cfg->addConfigSources(sources);
     s_instance = new MainConfig(std::move(cfg));
     return s_instance;

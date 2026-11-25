@@ -26,8 +26,6 @@
 #include "Auth.h"
 #include "Session.h"
 #include "VirtualTerminal.h"
-#include "core.h"
-#include <memory>
 
 class QLocalSocket;
 
@@ -52,7 +50,7 @@ public:
     QString sessionType() const;
     QString reuseSessionId() const
     {
-        return fllm_display_value(m_state.get(),1) ? stateText(2) : QString();
+        return m_reuseActivated ? m_reuseSessionId : QString();
     }
 
     Seat *seat() const;
@@ -63,6 +61,7 @@ public slots:
     void stop();
 
     void login(QLocalSocket *socket, const QString &user, const QString &password, const Session &session);
+    void displayServerStarted();
 
 signals:
     void stopped();
@@ -76,16 +75,18 @@ private:
     void startSocketServerAndGreeter();
     bool handleAutologinFailure();
 
-    void queueGreeterStart();
-    QString stateText(uint32_t field) const { return qtText(fllm_display_text(m_state.get(),field)); }
-    void setStateText(uint32_t field,const QString &value) { fllm_display_set_text(m_state.get(),field,rustText(value)); }
-    std::unique_ptr<FllmDisplayState,decltype(&fllm_display_free)> m_state{fllm_display_new(),fllm_display_free};
+    bool m_started{false};
 
     VirtualTerminal::Terminal m_terminalId;
     VirtualTerminal::Terminal m_sessionTerminalId;
 
+    QString m_passPhrase;
+    QString m_sessionName;
+    QString m_reuseSessionId;
+    bool m_reuseActivated{false};
 
     Session m_autologinSession;
+    QString m_autologinUser;
 
     Auth *m_auth{nullptr};
     Seat *m_seat{nullptr};

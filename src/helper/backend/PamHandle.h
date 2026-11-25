@@ -12,8 +12,6 @@
 #include <QtCore/QObject>
 #include <QtCore/QProcessEnvironment>
 #include <security/pam_appl.h>
-#include "../rust/pam.h"
-#include <memory>
 
 namespace PLASMALOGIN
 {
@@ -24,7 +22,7 @@ class PamBackend;
  * Almost everything is left the same except the following things:
  *
  * Mainly, state returns - if you call pam_start, pam_open_session and then
- * pam_start again, the new start is refused; each wrapper owns only its original transaction
+ * pam_start again, the session will get closed and the conversation closed
  *
  * You don't need to pass PAM_SILENT to every call if you want PAM to be quiet.
  * You can set the flag globally by using the \ref setSilence method.
@@ -50,11 +48,6 @@ public:
      * \sa openSession
      */
     bool isOpen() const;
-    bool loginStart(const QString &user, bool greeter, bool automatic);
-    bool loginAuthenticate();
-    bool loginOpen(const QString &tty, const QString &display, const QProcessEnvironment &environment);
-    bool loginCleanup();
-    uint32_t loginErrorKind() const;
 
     /**
      * pam_set_item - set and update PAM informations
@@ -185,8 +178,12 @@ private:
      */
     static int converse(int n, const struct pam_message **msg, struct pam_response **resp, void *data);
 
-    std::unique_ptr<FllmPam, decltype(&fllm_pam_free)> m_state;
-    bool call(uint32_t operation, int flags, const char *name);
+    int m_silent{0}; ///< flag mask for silence of the contained calls
+
+    struct pam_conv m_conv; ///< the current conversation
+    pam_handle_t *m_handle{nullptr}; ///< the actual PAM handle
+    int m_result{0}; ///< PAM result
+    bool m_open{false}; ///< whether the session is open
 };
 }
 

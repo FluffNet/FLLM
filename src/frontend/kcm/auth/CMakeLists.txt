@@ -5,7 +5,3 @@ target_link_libraries(kcmplasmalogin_authhelper settings KF6::AuthCore KF6::Conf
 
 kauth_install_helper_files(kcmplasmalogin_authhelper org.kde.kcontrol.kcmplasmalogin root)
 install(TARGETS kcmplasmalogin_authhelper DESTINATION ${KAUTH_HELPER_INSTALL_DIR})
-
-if(BUILD_TESTING)
-    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/settings-files ${CMAKE_CURRENT_BINARY_DIR}/file-tests)
-endif()

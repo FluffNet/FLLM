@@ -6,8 +6,6 @@
 */
 
 #pragma once
-#include "core.h"
-#include <memory>
 
 #include "overlaycontroller.h"
 #include "overlaytrigger.h"
@@ -53,8 +51,14 @@ public:
     void reloadMap();
 
 private:
-    /** Map of base characters to their diacritic variants. */
-    std::unique_ptr<FllmDiacritics, decltype(&fllm_diacritics_free)> m_diacriticsMap{nullptr,fllm_diacritics_free};
+    /**
+     * Checks if the key event should be considered for long-press diacritics.
+     */
+    bool shouldHandleKey(const QKeyEvent *event) const;
 
-    std::unique_ptr<FllmHold, decltype(&fllm_hold_free)> m_hold{fllm_hold_new(), fllm_hold_free};
+    /** Map of base characters to their diacritic variants. */
+    QHash<QChar, QStringList> m_diacriticsMap;
+
+    int m_holdThresholdMs = 500;
+    bool m_timerStarted = false;
 };

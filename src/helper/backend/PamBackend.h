@@ -11,8 +11,6 @@
 
 #include "AuthMessages.h"
 #include "Constants.h"
-#include "core.h"
-#include <memory>
 
 #include <QtCore/QObject>
 
@@ -27,14 +25,23 @@ class PamData
 {
 public:
     PamData();
-    FllmPamData *state() { return m_state.get(); }
 
-    Request getRequest() const;
-    bool completeRequest(const Request &request);
+    bool insertPrompt(const struct pam_message *msg, bool predict = true);
+    Auth::Info handleInfo(const struct pam_message *msg, bool predict);
+
+    const Request &getRequest() const;
+    void completeRequest(const Request &request);
+
+    QByteArray getResponse(const struct pam_message *msg);
 
 private:
-    std::unique_ptr<FllmPamData, decltype(&fllm_pam_data_free)> m_state;
+    AuthPrompt::Type detectPrompt(const struct pam_message *msg) const;
 
+    const Prompt &findPrompt(const struct pam_message *msg) const;
+    Prompt &findPrompt(const struct pam_message *msg);
+
+    bool m_sent{false};
+    Request m_currentRequest{};
 };
 
 class PamBackend : public QObject

@@ -19,13 +19,11 @@
 
 #include "DaemonApp.h"
 #include "Seat.h"
-#include "LogindSeat.h"
 
 #include <QDBusConnection>
 #include <QDBusContext>
 #include <QDBusMessage>
 #include <QDBusPendingReply>
-#include <QPointer>
 
 #include "LogindDBusTypes.h"
 #include <Login1Manager.h>
@@ -34,19 +32,79 @@
 namespace PLASMALOGIN
 {
 
-SeatManager::~SeatManager()
+class LogindSeat : public QObject
 {
-    // Child display teardown may process events. Keep Rust alive, reject new
-    // registrations, and destroy pending bus watchers before releasing its state.
-    fllm_seats_shutdown(m_state.get());
-    m_seats.clear();
-    m_systemSeats.clear();
-    while (!children().isEmpty()) delete children().first();
+    Q_OBJECT
+public:
+    LogindSeat(const QString &name, const QDBusObjectPath &objectPath);
+    QString name() const;
+    bool canGraphical() const;
+Q_SIGNALS:
+    void canGraphicalChanged(bool);
+private Q_SLOTS:
+    void propertiesChanged(const QString &interface, const QVariantMap &changedProperties, const QStringList &invalidatedProperties);
+
+private:
+    QString m_name;
+    bool m_canGraphical;
+};
+
+LogindSeat::LogindSeat(const QString &name, const QDBusObjectPath &objectPath)
+    : m_name(name)
+    , m_canGraphical(false)
+{
+    QDBusConnection::systemBus().connect(Logind::serviceName(),
+                                         objectPath.path(),
+                                         QStringLiteral("org.freedesktop.DBus.Properties"),
+                                         QStringLiteral("PropertiesChanged"),
+                                         this,
+                                         SLOT(propertiesChanged(QString, QVariantMap, QStringList)));
+
+    auto canGraphicalMsg =
+        QDBusMessage::createMethodCall(Logind::serviceName(), objectPath.path(), QStringLiteral("org.freedesktop.DBus.Properties"), QStringLiteral("Get"));
+    canGraphicalMsg << Logind::seatIfaceName() << QStringLiteral("CanGraphical");
+
+    QDBusPendingReply<QVariant> reply = QDBusConnection::systemBus().asyncCall(canGraphicalMsg);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(reply);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, reply, watcher]() {
+        watcher->deleteLater();
+        if (!reply.isValid()) {
+            return;
+        }
+
+        bool value = reply.value().toBool();
+        if (value != m_canGraphical) {
+            m_canGraphical = value;
+            emit canGraphicalChanged(m_canGraphical);
+        }
+    });
+}
+
+bool LogindSeat::canGraphical() const
+{
+    return m_canGraphical;
+}
+
+QString LogindSeat::name() const
+{
+    return m_name;
+}
+
+void LogindSeat::propertiesChanged(const QString &interface, const QVariantMap &changedProperties, const QStringList &invalidatedProperties)
+{
+    Q_UNUSED(invalidatedProperties);
+    if (interface != Logind::seatIfaceName()) {
+        return;
+    }
+
+    if (changedProperties.contains(QStringLiteral("CanGraphical"))) {
+        m_canGraphical = changedProperties[QStringLiteral("CanGraphical")].toBool();
+        emit canGraphicalChanged(m_canGraphical);
+    }
 }
 
 void SeatManager::initialize()
 {
-    if (!fllm_seats_initialize(m_state.get())) return;
     if (!Logind::isAvailable()) {
         // if we don't have logind/CK2, just create a single seat immediately and don't do any other connections
         createSeat(QStringLiteral("seat0"));
@@ -54,33 +112,27 @@ void SeatManager::initialize()
     }
 
     auto logind = new OrgFreedesktopLogin1ManagerInterface(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus(), this);
-    connect(logind, &OrgFreedesktopLogin1ManagerInterface::SeatNew, this, &SeatManager::logindSeatAdded);
-    connect(logind, &OrgFreedesktopLogin1ManagerInterface::SeatRemoved, this, &SeatManager::logindSeatRemoved);
-    connect(logind, &OrgFreedesktopLogin1ManagerInterface::SecureAttentionKey, this, &SeatManager::logindSecureAttentionKey);
-
     QDBusPendingReply<NamedSeatPathList> reply = logind->ListSeats();
 
-    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(reply, this);
+    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(reply);
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, reply]() {
         watcher->deleteLater();
         const auto seats = reply.value();
         for (const NamedSeatPath &seat : seats) {
-            addSystemSeat(seat.name, seat.path, true);
+            logindSeatAdded(seat.name, seat.path);
         }
-        fllm_seats_snapshot_end(m_state.get());
     });
 
-
+    connect(logind, &OrgFreedesktopLogin1ManagerInterface::SeatNew, this, &SeatManager::logindSeatAdded);
+    connect(logind, &OrgFreedesktopLogin1ManagerInterface::SeatRemoved, this, &SeatManager::logindSeatRemoved);
+    connect(logind, &OrgFreedesktopLogin1ManagerInterface::SecureAttentionKey, this, &SeatManager::logindSecureAttentionKey);
 }
 
 void SeatManager::createSeat(const QString &name)
 {
-    const auto token=fllm_seats_begin(m_state.get(),rustText(name));
-    if (!token) return;
     // create a seat
     Seat *seat = new Seat(name, this);
 
-    if (!fllm_seats_matches(m_state.get(),rustText(name),token)) { disposeSeat(name,seat,token); return; }
     // add to the list
     m_seats.insert(name, seat);
 
@@ -90,7 +142,6 @@ void SeatManager::createSeat(const QString &name)
 
 void SeatManager::removeSeat(const QString &name)
 {
-    const auto token=fllm_seats_end(m_state.get(),rustText(name));
     // check if seat exists
     if (!m_seats.contains(name)) {
         return;
@@ -100,20 +151,10 @@ void SeatManager::removeSeat(const QString &name)
     Seat *seat = m_seats.take(name);
 
     // delete seat
-    disposeSeat(name,seat,token);
+    seat->deleteLater();
 
     // emit signal
     emit seatRemoved(name);
-}
-
-void SeatManager::disposeSeat(const QString &name,Seat *seat,uint64_t token)
-{
-    // QObject::destroyed follows the Seat's explicit child teardown. The current
-    // graphical state is rechecked in Rust; an old callback cannot end a new seat.
-    connect(seat,&QObject::destroyed,this,[this,name,token] {
-        if(fllm_seats_drained(m_state.get(),rustText(name),token))createSeat(name);
-    });
-    seat->deleteLater();
 }
 
 void SeatManager::switchToGreeter(const QString &name)
@@ -123,26 +164,17 @@ void SeatManager::switchToGreeter(const QString &name)
         return;
     }
 
-    QPointer<SeatManager> original(this);
-    QPointer<Seat> originalSeat(m_seats.value(name));
-    const auto current=[original,originalSeat,name] {
-        return original && originalSeat && original->m_seats.value(name)==originalSeat;
-    };
     // Switch to existing greeter session if available
     if (Logind::isAvailable()) {
         OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
         auto reply = manager.ListSessions();
         reply.waitForFinished();
 
-        if(!current())return;
+        const auto info = reply.value();
         for (const SessionInfo &s : reply.value()) {
-            if (fllm_seat_greeter_user(rustText(s.userName))) {
+            if (s.userName == QLatin1String("flufflinuxlogin")) {
                 OrgFreedesktopLogin1SessionInterface session(Logind::serviceName(), s.sessionPath.path(), QDBusConnection::systemBus());
-                const auto service=session.service();
-                if(!current())return;
-                const auto seat=session.seat().name;
-                if(!current())return;
-                if (fllm_seat_greeter_match(rustText(service),rustText(seat),rustText(name))) {
+                if (session.service() == QLatin1String("plasmalogin-greeter") && session.seat().name == name) {
                     session.Activate();
                     return;
                 }
@@ -151,8 +183,7 @@ void SeatManager::switchToGreeter(const QString &name)
     }
 
     // switch to greeter
-    if(!current())return;
-    auto display = originalSeat->createDisplay();
+    auto display = m_seats.value(name)->createDisplay();
     display->start();
 }
 
@@ -162,32 +193,29 @@ void PLASMALOGIN::SeatManager::logindSecureAttentionKey(const QString &name, con
     daemonApp->seatManager()->switchToGreeter(name);
 }
 
-void SeatManager::logindSeatAdded(const QString &name,const QDBusObjectPath &path)
+void PLASMALOGIN::SeatManager::logindSeatAdded(const QString &name, const QDBusObjectPath &objectPath)
 {
-    addSystemSeat(name,path,false);
-}
-void SeatManager::addSystemSeat(const QString &name,const QDBusObjectPath &path,bool snapshot)
-{
-    const auto token=fllm_seats_add(m_state.get(),rustText(name),rustText(path.path()),snapshot);
-    if (!token) return;
-    if (auto old=m_systemSeats.take(name)) {
-        old->disconnect(this);
-        old->deleteLater();
-        removeSeat(name);
-    }
-    auto node=new LogindSeat(m_state.get(),token,name,path.path(),QDBusConnection::systemBus(),Logind::serviceName(),Logind::seatIfaceName(),this);
-    connect(node,&LogindSeat::canGraphicalChanged,this,[this,node](bool graphical){
-        if (graphical)createSeat(node->name()); else removeSeat(node->name());
+    auto logindSeat = new LogindSeat(name, objectPath);
+    connect(logindSeat, &LogindSeat::canGraphicalChanged, this, [this, logindSeat]() {
+        if (logindSeat->canGraphical()) {
+            createSeat(logindSeat->name());
+        } else {
+            removeSeat(logindSeat->name());
+        }
     });
-    m_systemSeats.insert(name,node);
-}
-void SeatManager::logindSeatRemoved(const QString &name,const QDBusObjectPath &path)
-{
-    if (!fllm_seats_remove(m_state.get(),rustText(name),rustText(path.path()))) return;
-    delete m_systemSeats.take(name);
-    removeSeat(name);
+
+    m_systemSeats.insert(name, logindSeat);
 }
 
+void PLASMALOGIN::SeatManager::logindSeatRemoved(const QString &name, const QDBusObjectPath &objectPath)
+{
+    Q_UNUSED(objectPath);
+    auto logindSeat = m_systemSeats.take(name);
+    delete logindSeat;
+    removeSeat(name);
 }
+}
+
+#include "SeatManager.moc"
 
 #include "moc_SeatManager.cpp"

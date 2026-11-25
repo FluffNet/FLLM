@@ -8,8 +8,6 @@
 #pragma once
 
 #include "overlaytrigger.h"
-#include "core.h"
-#include <memory>
 
 /**
  * Trigger that activates an emoji picker when a prefix pattern is typed.
@@ -54,5 +52,13 @@ public:
     int minQueryLength() const;
 
 private:
-    std::unique_ptr<FllmTextTrigger,decltype(&fllm_text_trigger_free)> m_state{fllm_text_trigger_new(true),fllm_text_trigger_free};
+    /**
+     * Extract query from text (characters after the prefix).
+     */
+    QString extractQuery(const QString &text) const;
+
+    QChar m_prefix = u':';
+    int m_minQueryLength = 2;
+    QString m_currentQuery;
+    bool m_active = false;
 };

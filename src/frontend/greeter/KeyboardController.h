@@ -7,8 +7,6 @@
 #include <QVariantList>
 #include <QElapsedTimer>
 #include <QPointer>
-#include "core.h"
-#include <memory>
 namespace PLASMALOGIN { class GreeterProxy; }
 class QShortcut;
 class KeyboardController : public QObject
@@ -26,15 +24,15 @@ class KeyboardController : public QObject
 public:
     void setLoginDisplay(const QString &name);
     Q_INVOKABLE void requestVirtualKeyboard(bool visible);
-    bool virtualKeyboardVisible() const { return state(13); }
+    bool virtualKeyboardVisible() const { return m_virtualKeyboardVisible; }
     explicit KeyboardController(PLASMALOGIN::GreeterProxy *proxy, QObject *parent = nullptr);
     QVariantList displaySetups() const { return m_displaySetups; }
-    bool localeResolved() const { return state(12); }
-    QString dateLocale() const { return text(2); }
-    bool ready() const { return state(7); }
-    QString error() const { return text(1); }
-    QVariantList layouts() const { return ready() ? m_layouts : QVariantList{}; }
-    int activeIndex() const { return int(state(3)); }
+    bool localeResolved() const { return m_localeResolved; }
+    QString dateLocale() const { return m_dateLocale; }
+    bool ready() const { return m_ready; }
+    QString error() const { return m_error; }
+    QVariantList layouts() const { return m_ready ? m_layouts : QVariantList{}; }
+    int activeIndex() const { return m_active; }
     QString shortCode() const;
     Q_INVOKABLE void selectUser(const QString &user);
     Q_INVOKABLE void switchLayout(int index);
@@ -49,19 +47,25 @@ private slots:
     void layoutListChanged();
     void layoutChanged(uint index);
 private:
-    std::unique_ptr<FllmKeyboardController, decltype(&fllm_keyboard_controller_free)> m_state{fllm_keyboard_controller_new(),fllm_keyboard_controller_free};
-    uint32_t state(uint32_t field) const { return fllm_keyboard_controller_value(m_state.get(),field); }
-    QString text(uint32_t field) const { return qtText(fllm_keyboard_controller_text(m_state.get(),field)); }
+    QString m_loginDisplay;
+    bool m_virtualKeyboardVisible = false;
     void syncVirtualKeyboard();
     void applyNext();
     void fail(const QString &reason);
     QJsonObject systemDefaults();
     bool validate(QJsonObject &profile, QVariantList &layouts);
     void installShortcuts(const QJsonObject &actions);
-    QPointer<PLASMALOGIN::GreeterProxy> m_proxy;
+    PLASMALOGIN::GreeterProxy *m_proxy;
+    QString m_user, m_error, m_dateLocale;
     QStringList m_languages;
+    quint32 m_serial = 0, m_pendingSerial = 0, m_applyingSerial = 0;
+    bool m_fallbackAttempted = false;
+    bool m_localeResolved = false;
+    bool m_connected = false, m_ready = false, m_pending = false, m_applying = false, m_confirming = false;
     QJsonObject m_profile, m_appliedProfile;
     QVariantList m_layouts, m_displaySetups;
+    int m_active = 0;
+    int m_last = 0;
     QList<QPointer<QShortcut>> m_shortcuts;
     QTimer m_timeout;
     QElapsedTimer m_elapsed;

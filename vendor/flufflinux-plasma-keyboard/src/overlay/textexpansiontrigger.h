@@ -8,9 +8,8 @@
 #pragma once
 
 #include "overlaytrigger.h"
-#include "core.h"
-#include <memory>
 
+#include <QHash>
 
 /**
  * Trigger that expands typed abbreviations into full text.
@@ -69,5 +68,13 @@ public:
     Qt::Key triggerKey() const;
 
 private:
-    std::unique_ptr<FllmTextTrigger,decltype(&fllm_text_trigger_free)> m_state{fllm_text_trigger_new(false),fllm_text_trigger_free};
+    /**
+     * Check if the text ends with any known abbreviation.
+     */
+    QString findMatchingAbbreviation(const QString &text) const;
+
+    QHash<QString, QString> m_expansions;
+    bool m_requiresTriggerKey = true;
+    Qt::Key m_triggerKey = Qt::Key_Tab;
+    QString m_pendingAbbreviation;
 };

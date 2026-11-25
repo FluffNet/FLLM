@@ -1,31 +1,60 @@
 // Modified by FluffNet LLC, 2026-10-30.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "UserKeyboardConfig.h"
-#include "core.h"
-#include <memory>
 #include <KConfig>
 #include <KConfigGroup>
+#include <QFile>
 #include <QLocale>
 #include <QJsonArray>
 #include <QJsonDocument>
+#include <QSet>
+#include <limits>
+#include <QRegularExpression>
 #include <QTemporaryFile>
 #include <fcntl.h>
+#include <pwd.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 namespace FllmKeyboard {
+static QByteArray readOwnedFile(int directory, const char *name, uid_t uid, qint64 limit)
+{
+    const int fd = openat(directory, name, O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
+    if (fd < 0) return {};
+    struct stat info{};
+    if (fstat(fd, &info) != 0 || !S_ISREG(info.st_mode) || info.st_uid != uid || info.st_size > limit) {
+        close(fd); return {};
+    }
+    QFile file;
+    if (!file.open(fd, QIODevice::ReadOnly, QFileDevice::AutoCloseHandle)) { close(fd); return {}; }
+    const auto contents = file.read(limit + 1);
+    return contents.size() > limit ? QByteArray{} : contents;
+}
 QJsonObject parse(const QByteArray &contents)
 {
-    if (!fllm_keyboard_ini_valid({reinterpret_cast<const unsigned char *>(contents.constData()),size_t(contents.size())})) return {};
+    if (contents.size() > 65536 || contents.contains('\0')) return {};
+    // Reject malformed INI rather than accepting a partially parsed layout set.
+    for (const QByteArray &line : contents.split('\n')) {
+        const auto text = line.trimmed();
+        if (text.isEmpty() || text.startsWith('#') || text.startsWith(';')) continue;
+        if (text.startsWith('[') ? !text.endsWith(']') : !text.contains('=')) return {};
+    }
     QTemporaryFile file;
     if (!file.open() || file.write(contents) != contents.size() || !file.flush()) return {};
     KConfig config(file.fileName(), KConfig::SimpleConfig);
     KConfigGroup group(&config, "Layout");
     if (!group.readEntry("Use", false)) return {};
     QJsonObject result;
-    const auto layout = group.readEntry("LayoutList", QString()), variants = group.readEntry("VariantList", QString());
-    const auto model = group.readEntry("Model", QString()), options = group.readEntry("Options", QString());
-    if (!fllm_keyboard_fields_valid(rustText(layout),rustText(variants),rustText(model),rustText(options))) return {};
-    result.insert("LayoutList",layout); result.insert("VariantList",variants);
-    result.insert("Model",model); result.insert("Options",options);
+    const QRegularExpression token(QStringLiteral("^[a-zA-Z0-9_:+,.-]*$"));
+    for (const char *key : {"LayoutList", "VariantList", "Model", "Options"}) {
+        const QString value = group.readEntry(key, QString());
+        if (value.size() > 1024 || !token.match(value).hasMatch() || value.contains("..")) return {};
+        result.insert(QString::fromLatin1(key), value);
+    }
+    const auto layouts = result["LayoutList"].toString().split(',');
+    if (layouts.isEmpty() || layouts.size() > 32 || layouts.contains(QString())) return {};
+    const auto variants = result["VariantList"].toString().split(',');
+    if (variants.size() > layouts.size()) return {};
     // KDE defines the default as the first layout in the ordered list. Do not
     // import LayoutDefaultGlobal (the last-used desktop session state).
     result.insert("ResetOldOptions", group.readEntry("ResetOldOptions", false));
@@ -44,39 +73,51 @@ QJsonArray parseDisplaySetups(const QByteArray &contents)
         if (object["name"] == "setups") setups = object["data"].toArray();
     }
     if (outputs.size() > 64 || setups.size() > 128) return {};
-    QStringList connectors;
-    for (const auto &output : outputs) connectors.append(output.toObject()["connectorName"].toString());
-    QList<FllmText> names;
-    for (const auto &name : std::as_const(connectors)) names.append(rustText(name));
     for (const auto &entry : setups) {
-        QList<FllmOutput> rows;
-        for (const auto &value : entry.toObject()["outputs"].toArray()) {
+        const auto setup = entry.toObject();
+        QJsonArray names;
+        QSet<QString> seen;
+        QString primary;
+        int priority = std::numeric_limits<int>::max();
+        bool valid = true;
+        for (const auto &value : setup["outputs"].toArray()) {
             const auto output = value.toObject();
-            rows.append({output["outputIndex"].toInt(-1),output["priority"].toInt(-1),output["enabled"].isBool() ? int(output["enabled"].toBool()) : -1});
+            if (!output["enabled"].isBool()) { valid = false; break; }
+            if (!output["enabled"].toBool()) continue;
+            const int index = output["outputIndex"].toInt(-1);
+            const int rank = output["priority"].toInt(-1);
+            if (index < 0 || index >= outputs.size() || rank < 0) { valid = false; break; }
+            const auto name = outputs[index].toObject()["connectorName"].toString();
+            if (name.isEmpty() || name.size() > 128 || name.contains(QChar::Null) || seen.contains(name)) { valid = false; break; }
+            seen.insert(name);
+            names.append(name);
+            if (rank < priority) { primary = name; priority = rank; }
         }
-        const std::unique_ptr<FllmSavedSetup, decltype(&fllm_saved_setup_free)> setup(
-            fllm_saved_setup_new(names.constData(),size_t(names.size()),rows.constData(),size_t(rows.size())),fllm_saved_setup_free);
-        if (!setup) continue;
-        QJsonArray enabled;
-        for (size_t i=0;i<fllm_saved_setup_count(setup.get());++i) enabled.append(qtText(fllm_saved_setup_name(setup.get(),i,false)));
-        result.append(QJsonObject{{"outputs",enabled},{"primary",qtText(fllm_saved_setup_name(setup.get(),0,true))}});
+        if (valid && !primary.isEmpty()) result.append(QJsonObject{{"outputs", names}, {"primary", primary}});
     }
     return result;
 }
 
 QJsonObject readUser(const QString &username)
 {
-    const std::unique_ptr<FllmConfigFiles, decltype(&fllm_config_files_free)> files(
-        fllm_config_files_new(rustText(username), {O_DIRECTORY, O_NOFOLLOW, O_CLOEXEC, O_NONBLOCK}), fllm_config_files_free);
-    if (!files) return {};
-    auto read = [&](uint32_t field) {
-        const auto bytes = fllm_config_files_read(files.get(), field);
-        return QByteArray(reinterpret_cast<const char *>(bytes.data), qsizetype(bytes.len));
-    };
-    auto profile = parse(read(0));
-    const auto shortcuts = profile.isEmpty() ? QByteArray{} : read(1);
-    const auto localeContents = read(2);
-    const auto displaySetups = parseDisplaySetups(read(3));
+    if (username.isEmpty() || username.size() > 256 || username.contains(QChar::Null)) return {};
+    const QByteArray login = username.toUtf8();
+    passwd entry{}; passwd *found = nullptr;
+    QByteArray buffer(65536, '\0');
+    if (getpwnam_r(login.constData(), &entry, buffer.data(), buffer.size(), &found) != 0 || !found || entry.pw_uid == 0) return {};
+    // No caller-supplied paths. Follow neither a symlink home nor .config/file
+    // symlinks; reject FIFOs/devices and cap reads even if the file grows.
+    const int home = open(entry.pw_dir, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    if (home < 0) return {};
+    const int directory = openat(home, ".config", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+    close(home);
+    if (directory < 0) return {};
+    auto profile = parse(readOwnedFile(directory, "kxkbrc", entry.pw_uid, 65536));
+    // KDE stores custom layout actions separately from XKB group-switch options.
+    const auto shortcuts = profile.isEmpty() ? QByteArray{} : readOwnedFile(directory, "kglobalshortcutsrc", entry.pw_uid, 262144);
+    const auto localeContents = readOwnedFile(directory, "plasma-localerc", entry.pw_uid, 65536);
+    const auto displaySetups = parseDisplaySetups(readOwnedFile(directory, "kwinoutputconfig.json", entry.pw_uid, 262144));
+    close(directory);
     if (!displaySetups.isEmpty()) profile.insert("DisplaySetups", displaySetups);
     QTemporaryFile localeFile;
     QString dateLocale;
@@ -88,14 +129,22 @@ QJsonObject readUser(const QString &username)
         const KConfigGroup translations(&localeConfig, "Translations");
         const auto preference = translations.readEntry("LANGUAGE",
             formats.readEntry("LC_MESSAGES", formats.readEntry("LANG", QString())));
-        const std::unique_ptr<FllmLanguages, decltype(&fllm_languages_free)> requested(
-            fllm_languages_new(rustText(preference)),fllm_languages_free);
-        for (size_t i = 0; i < fllm_languages_count(requested.get()); ++i)
-            languages.append(qtText(fllm_languages_name(requested.get(),i)));
+        const QRegularExpression languageToken(QStringLiteral("^[A-Za-z][A-Za-z0-9_@.-]{0,79}$"));
+        const auto requested = preference.split(':', Qt::SkipEmptyParts);
+        if (requested.size() <= 16) {
+            for (auto language : requested) {
+                if (!languageToken.match(language).hasMatch()) { languages = {}; break; }
+                language.remove(QRegularExpression(QStringLiteral("\\.[^@]*")));
+                if (language == "C" || language == "POSIX") language = "en_US";
+                languages.append(language);
+            }
+        }
         const auto name = formats.readEntry("LC_TIME", formats.readEntry("LANG", QString()));
-        if (fllm_locale_token_valid(rustText(name))) {
+        const QRegularExpression validLocale(QStringLiteral("^[A-Za-z][A-Za-z0-9_.@-]{0,79}$"));
+        if (validLocale.match(name).hasMatch()) {
             const QLocale locale(name);
-            if (fllm_date_locale_supported(rustText(name),locale.language() != QLocale::C)) dateLocale = locale.name();
+            if (locale.language() != QLocale::C || name == "C" || name == "C.UTF-8" || name == "POSIX")
+                dateLocale = locale.name();
         }
     }
     QTemporaryFile file;
@@ -105,8 +154,12 @@ QJsonObject readUser(const QString &username)
         const KConfigGroup group(&config, "KDE Keyboard Layout Switcher");
         QJsonObject actions;
         for (const auto &key : group.keyList()) {
+            if (actions.size() >= 34) break;
+            if (key != QStringLiteral("Switch to Next Keyboard Layout")
+                && key != QStringLiteral("Switch to Last-Used Keyboard Layout")
+                && !key.startsWith(QStringLiteral("Switch keyboard layout to "))) continue;
             const auto value = group.readEntry(key, QStringList{});
-            if (!value.isEmpty() && fllm_shortcut_entry_allowed(rustText(key),rustText(value.first()),size_t(actions.size())))
+            if (key.size() <= 256 && !value.isEmpty() && value.first().size() <= 256)
                 actions.insert(key, value.first());
         }
         profile.insert("Shortcuts", actions);

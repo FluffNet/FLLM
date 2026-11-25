@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 #include <QObject>
+#include <QElapsedTimer>
 #include <QDBusContext>
 #include <QStringList>
-#include "core.h"
-#include <memory>
+#include <xkbcommon/xkbcommon.h>
+#include <xkbcommon/xkbcommon-compose.h>
 
 class GreeterLayout : public QObject, protected QDBusContext {
     Q_OBJECT
@@ -24,17 +25,17 @@ public:
     explicit GreeterLayout(bool enabled, QObject *parent = nullptr);
     ~GreeterLayout() override;
     QStringList emojiGroups() const { return m_emojiGroups; }
-    QStringList names() const;
-    uint active() const { return fllm_greeter_value(m_state.get(), 0); }
+    QStringList names() const { return m_ready ? m_names : QStringList{}; }
+    uint active() const { return m_active; }
     Q_INVOKABLE void switchLayout(uint index);
     void setPanelVisible(bool visible);
-    bool panelRequested() const { return fllm_greeter_value(m_state.get(), 5); }
-    QString displayName() const { return qtText(fllm_greeter_text(m_state.get(), 0, 0)); }
-    bool enabled() const { return fllm_greeter_value(m_state.get(), 3); }
-    bool ready() const { return fllm_greeter_value(m_state.get(), 4); }
-    uint revision() const { return fllm_greeter_value(m_state.get(), 1); }
-    QString activeLayout() const { return qtText(fllm_greeter_text(m_state.get(), 1, 0)); }
-    QString activeName() const { return qtText(fllm_greeter_text(m_state.get(), 2, 0)); }
+    bool panelRequested() const { return m_panelRequested; }
+    QString displayName() const { return m_displayName; }
+    bool enabled() const { return m_enabled; }
+    bool ready() const { return m_ready; }
+    uint revision() const { return m_revision; }
+    QString activeLayout() const { return m_layoutIds.value(int(m_active)); }
+    QString activeName() const { return m_names.value(int(m_active)); }
     Q_INVOKABLE int keycode(const QString &name) const;
     Q_INVOKABLE QString label(const QString &name, bool shift);
     Q_INVOKABLE QString typeKey(int code, bool shift);
@@ -58,7 +59,15 @@ Q_SIGNALS:
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
 private:
-    QStringList m_emojiGroups;
-    std::unique_ptr<FllmGreeterState, decltype(&fllm_greeter_state_free)> m_state;
-    bool notifyPanel(uint32_t changes);
+    QElapsedTimer m_activityTimer;
+    void modifiers(bool shift);
+    bool m_enabled, m_ready = false, m_panelVisible = false, m_panelRequested = false;
+    uint m_serial = 0, m_active = 0, m_revision = 0;
+    QString m_profile, m_sender, m_displayName;
+    QStringList m_names, m_emojiGroups, m_layoutIds;
+    xkb_context *m_context = nullptr;
+    xkb_keymap *m_keymap = nullptr;
+    xkb_state *m_state = nullptr;
+    xkb_compose_table *m_table = nullptr;
+    xkb_compose_state *m_compose = nullptr;
 };

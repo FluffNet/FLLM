@@ -1,5 +1,4 @@
 include(CheckLibraryExists)
-add_subdirectory(rust)
 
 include_directories(
     "${CMAKE_SOURCE_DIR}/src/auth"
@@ -26,17 +25,13 @@ target_link_libraries(plasmalogin-helper
                       KF6::ConfigGui
                       PkgConfig::LIBSYSTEMD)
 
-target_link_libraries(plasmalogin-helper fllm-pam ${PAM_LIBRARIES})
+target_link_libraries(plasmalogin-helper ${PAM_LIBRARIES})
 
 install(TARGETS plasmalogin-helper RUNTIME DESTINATION "${CMAKE_INSTALL_LIBEXECDIR}")
 
-if(BUILD_TESTING)
-    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/helper-memory ${CMAKE_CURRENT_BINARY_DIR}/memory-tests)
-endif()
-
 add_executable(plasmalogin-helper-start-x11user HelperStartX11User.cpp xorguserhelper.cpp XAuth.cpp)
 
-target_link_libraries(plasmalogin-helper-start-x11user fllm-x11 Qt6::Core KF6::CoreAddons PkgConfig::LIBXAU PkgConfig::LIBSYSTEMD)
+target_link_libraries(plasmalogin-helper-start-x11user Qt6::Core KF6::CoreAddons PkgConfig::LIBXAU PkgConfig::LIBSYSTEMD)
 
 target_link_libraries(plasmalogin-helper-start-x11user
                       Qt6::Core

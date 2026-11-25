@@ -12,11 +12,6 @@
 #include <QList>
 #include <QTemporaryDir>
 #include <QTextStream>
-#include <QBuffer>
-#include <QMetaProperty>
-#include <QPointer>
-#include "core.h"
-#include <memory>
 
 #include <KAuth/ExecuteJob>
 #include <KConfigLoader>
@@ -36,8 +31,6 @@
 #include "wallpapersettings.h"
 
 #include "kcm.h"
-
-#include "FileText.h"
 
 K_PLUGIN_FACTORY_WITH_JSON(PlasmaLoginKcmFactory, "kcm_plasmalogin.json", registerPlugin<PlasmaLoginKcm>(); registerPlugin<PlasmaLoginData>();)
 
@@ -64,18 +57,6 @@ PlasmaLoginKcm::PlasmaLoginKcm(QObject *parent, const KPluginMetaData &data)
 
     connect(&PlasmaLoginSettings::getInstance(), &PlasmaLoginSettings::WallpaperPluginIdChanged, m_wallpaperSettings, &WallpaperSettings::loadWallpaperConfig);
     connect(m_wallpaperSettings, &WallpaperSettings::currentWallpaperChanged, this, &PlasmaLoginKcm::currentWallpaperChanged);
-    // Generated KDE property notifications are the bridge; revisions and
-    // completion ownership live in Rust, including edits while KAuth is pending.
-    auto &settings=PlasmaLoginSettings::getInstance();
-    const auto slot=metaObject()->method(metaObject()->indexOfSlot("configurationEdited()"));
-    for(int i=0;i<settings.metaObject()->propertyCount();++i) {
-        const auto property=settings.metaObject()->property(i);
-        if(property.hasNotifySignal())connect(&settings,property.notifySignal(),this,slot,Qt::UniqueConnection);
-    }
-    connect(m_wallpaperSettings,&WallpaperSettings::currentWallpaperChanged,this,[this] {
-        configurationEdited();
-        if(auto map=wallpaperConfiguration())connect(map,&KConfigPropertyMap::valueChanged,this,&PlasmaLoginKcm::configurationEdited,Qt::UniqueConnection);
-    });
 }
 
 void PlasmaLoginKcm::load()
@@ -133,9 +114,7 @@ void PlasmaLoginKcm::save()
         // Copy the original image to somewhere the greeter can read it
         const QUrl imageUri = QUrl(imageWallpaperGroup.group("General").readEntry("Image")).adjusted(QUrl::StripTrailingSlash);
         if (imageUri.isLocalFile()) {
-            const auto wallpapers=syncWallpaper(imageUri);
-            if(wallpapers.isEmpty())return;
-            args.insert(wallpapers);
+            args.insert(syncWallpaper(imageUri));
 
             QUrl adjustedUri = QUrl();
             adjustedUri.setScheme(QStringLiteral("file"));
@@ -156,12 +135,14 @@ void PlasmaLoginKcm::save()
     // Read our temporary saved config into auth helper args
     QString config;
     if (configHasContent) {
-        std::unique_ptr<FllmSettingsContent,decltype(&fllm_settings_content_free)> content(fllm_settings_content_new(rustText(tempFileName)),fllm_settings_content_free);
-        if(fllm_settings_content_error(content.get()).len) {
+        QFile tempFile(tempFileName);
+        if (!tempFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
             Q_EMIT errorOccurred(QString::fromUtf8(kli18n("Unable to save settings because the config could not be opened.").untranslatedText()));
             return;
         }
-        config=FllmFileText::text(content.get());
+
+        QTextStream in(&tempFile);
+        config = in.readAll();
     }
 
     args[QStringLiteral("config")] = config;
@@ -170,42 +151,61 @@ void PlasmaLoginKcm::save()
     saveAction.setHelperId(QStringLiteral("org.kde.kcontrol.kcmplasmalogin"));
     saveAction.setArguments(args);
 
-    const auto token=fllm_settings_state_begin(m_state.get());
-    if(!token)return;
     auto job = saveAction.execute();
-    connect(job,&QObject::destroyed,this,[this,token] {
-        if(fllm_settings_state_finish(m_state.get(),token,false))setNeedsSave(true);
-    });
-    connect(job, &KJob::result, this, [this, job,token] {
-        const auto result=fllm_settings_state_finish(m_state.get(),token,job->error()==0);
-        if(!result)return;
-        QPointer<PlasmaLoginKcm> self(this);
+    connect(job, &KJob::result, this, [this, job] {
         if (job->error()) {
             Q_EMIT errorOccurred(job->errorString());
         } else {
-            settingsChanged();
-            if(self)Q_EMIT isDefaultsWallpaperChanged();
+            updateState();
         }
-        if(self)setNeedsSave(result!=1||!fllm_settings_state_ack_current(m_state.get(),token));
+        // Clarify enable or disable the Apply button.
+        this->setNeedsSave(job->error());
     });
     job->start();
 }
 
 QVariantMap PlasmaLoginKcm::syncWallpaper(const QUrl &imageUri)
 {
-    const auto path=imageUri.toLocalFile();
-    std::unique_ptr<FllmSettingsSources,decltype(&fllm_settings_sources_free)> sources(fllm_settings_sources_new(rustText(path)),fllm_settings_sources_free);
-    const auto error=qtText(fllm_settings_sources_error(sources.get()));
-    if(!error.isEmpty()) { Q_EMIT errorOccurred(error);return {}; }
-    QVariantMap result;
-    QStringList names;
-    for(size_t i=0;i<fllm_settings_sources_count(sources.get());++i) {
-        const auto name=qtText(fllm_settings_sources_name(sources.get(),i));
-        names.append(name);
-        result[QStringLiteral("_fd_")+name]=QVariant::fromValue(QDBusUnixFileDescriptor(fllm_settings_sources_descriptor(sources.get(),i)));
+    const QString baseName = imageUri.fileName();
+    const QString imagePath = imageUri.toLocalFile();
+
+    if (imagePath.isEmpty()) {
+        return {};
     }
-    result.insert(QStringLiteral("wallpapers"),names);
-    return result;
+
+    QVariantMap wallpaperArgs;
+    QStringList files;
+
+    // We open the file and pass an FD so the root helper knows our user can read the contents
+    auto addFile = [&wallpaperArgs, &files](const QString &relativePath, const QString &fullPath) {
+        files.append(relativePath);
+        QFile imageFile(fullPath);
+        if (imageFile.open(QIODevice::ReadOnly)) {
+            // There's a silly quirk in KAuth that we can only pass FDs on the top level of the QVariantMap as it's handled specially
+            // Hence one entry for the list of files, then one entry per file descriptor.
+            wallpaperArgs["_fd_" + relativePath] = QVariant::fromValue(QDBusUnixFileDescriptor(imageFile.handle()));
+        } else {
+            qWarning() << "Could not read file" << fullPath;
+        }
+    };
+
+    QFileInfo fileInfo(imagePath);
+    if (fileInfo.isDir()) {
+        // special case, it's a package
+        addFile(baseName + "/metadata.json", imagePath + "/metadata.json");
+        QDir imagesDir(imagePath + "/contents/images");
+        for (const QString &imageFileName : imagesDir.entryList(QDir::Files)) {
+            addFile(baseName + "/contents/images/" + imageFileName, imagePath + "/contents/images/" + imageFileName);
+        }
+        QDir darkImagesDir(imagePath + "/contents/images_dark");
+        for (const QString &imageFileName : darkImagesDir.entryList(QDir::Files)) {
+            addFile(baseName + "/contents/images_dark/" + imageFileName, imagePath + "/contents/images_dark/" + imageFileName);
+        }
+    } else {
+        addFile(baseName, imagePath);
+    }
+    wallpaperArgs.insert("wallpapers", files);
+    return wallpaperArgs;
 }
 
 void PlasmaLoginKcm::synchronizeSettings()
@@ -219,16 +219,16 @@ void PlasmaLoginKcm::synchronizeSettings()
 
     QVariantMap args;
 
-    QString readError;
-    auto addConfigFile = [&args,&readError](const QString &path, const QString &key) {
+    auto addConfigFile = [&args](const QString &path, const QString &key) {
         if (path.isEmpty()) {
             return;
         }
 
-        std::unique_ptr<FllmSettingsContent,decltype(&fllm_settings_content_free)> content(fllm_settings_content_new(rustText(path)),fllm_settings_content_free);
-        const auto error=qtText(fllm_settings_content_error(content.get()));
-        if(error.isEmpty())args[key]=FllmFileText::text(content.get());
-        else if(readError.isEmpty())readError=path+QStringLiteral(": ")+error;
+        QFile file(path);
+        if (file.open(QFile::ReadOnly | QFile::Text)) {
+            QTextStream in(&file);
+            args[key] = in.readAll();
+        }
     };
 
     addConfigFile(QStandardPaths::locate(QStandardPaths::GenericConfigLocation, QStringLiteral("kdeglobals")), QStringLiteral("kdeglobals"));
@@ -244,12 +244,10 @@ void PlasmaLoginKcm::synchronizeSettings()
 
     const QString fontconfigPath = QStandardPaths::locate(QStandardPaths::GenericConfigLocation, QStringLiteral("fontconfig"), QStandardPaths::LocateDirectory);
     if (!fontconfigPath.isEmpty()) {
-        addConfigFile(QStandardPaths::locate(QStandardPaths::GenericConfigLocation,QStringLiteral("fontconfig/fonts.conf")), QStringLiteral("fontconfig/fonts.conf"));
+        addConfigFile(fontconfigPath + QStringLiteral("/fonts.conf"), QStringLiteral("fontconfig/fonts.conf"));
     }
 
     addConfigFile(QStandardPaths::locate(QStandardPaths::GenericConfigLocation, QStringLiteral("kxkbrc")), QStringLiteral("kxkbrc"));
-
-    if(!readError.isEmpty()) { Q_EMIT errorOccurred(readError); return; }
 
     KAuth::Action syncAction(QStringLiteral("org.kde.kcontrol.kcmplasmalogin.sync"));
     syncAction.setHelperId(QStringLiteral("org.kde.kcontrol.kcmplasmalogin"));
@@ -298,26 +296,21 @@ void PlasmaLoginKcm::defaults()
 
 void PlasmaLoginKcm::updateState()
 {
-    fllm_settings_state_edit(m_state.get(),false);
+    m_forceUpdateState = false;
     settingsChanged();
     Q_EMIT isDefaultsWallpaperChanged();
 }
 
 void PlasmaLoginKcm::forceUpdateState()
 {
-    fllm_settings_state_edit(m_state.get(),true);
+    m_forceUpdateState = true;
     settingsChanged();
     Q_EMIT isDefaultsWallpaperChanged();
 }
 
-void PlasmaLoginKcm::configurationEdited()
-{
-    fllm_settings_state_edit(m_state.get(),fllm_settings_state_force(m_state.get()));
-}
-
 bool PlasmaLoginKcm::isSaveNeeded() const
 {
-    return fllm_settings_state_force(m_state.get()) || m_wallpaperSettings->isSaveNeeded();
+    return m_forceUpdateState || m_wallpaperSettings->isSaveNeeded();
 }
 
 bool PlasmaLoginKcm::isDefaults() const

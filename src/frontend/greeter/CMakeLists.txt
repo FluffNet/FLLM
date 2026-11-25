@@ -82,7 +82,3 @@ install(TARGETS plasma-login-greeter DESTINATION ${KDE_INSTALL_LIBEXECDIR})
 
 ecm_install_configured_files(INPUT plasma-login.service.in DESTINATION ${KDE_INSTALL_SYSTEMDUSERUNITDIR})
 ki18n_install(po)
-
-if(BUILD_TESTING)
-    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/greeter-events ${CMAKE_CURRENT_BINARY_DIR}/event-tests)
-endif()

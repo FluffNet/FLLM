@@ -12,26 +12,6 @@
 class ShortcutLifetimeTest : public QObject {
     Q_OBJECT
 private slots:
-    void selectionObserverMayDestroyOriginal() {
-        QPointer<KeyboardController> controller=new KeyboardController(nullptr);
-        connect(controller,&KeyboardController::changed,this,[&]{delete controller.data();});
-        controller->selectUser("fixture");
-        QVERIFY(!controller);
-    }
-    void replacedLanguageCallbackCannotMarkNewSelectionResolved() {
-        KeyboardController controller(nullptr);
-        QVERIFY(fllm_keyboard_controller_select(controller.m_state.get(),rustText(QStringLiteral("original"))));
-        const auto serial=controller.state(0);
-        connect(&controller,&KeyboardController::languageRequested,this,[&]{
-            QVERIFY(fllm_keyboard_controller_select(controller.m_state.get(),rustText(QStringLiteral("replacement"))));
-            controller.m_profile={{"DateLocale","replacement-locale"}};
-        });
-        controller.receive(serial,R"({"Languages":["he"],"DateLocale":"he_IL","LayoutList":"il","Model":"pc104","ResetOldOptions":true})");
-        QVERIFY(!controller.localeResolved());
-        QVERIFY(controller.dateLocale().isEmpty());
-        QCOMPARE(controller.m_profile.value("DateLocale").toString(),"replacement-locale");
-        QVERIFY(!controller.ready());
-    }
     void windowLossThenReconfiguration() {
         KeyboardController controller(nullptr);
         for (int cycle = 0; cycle < 30; ++cycle) {
