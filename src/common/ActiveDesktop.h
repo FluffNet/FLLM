@@ -3,6 +3,7 @@
 #pragma once
 #include <QString>
 extern "C" int fllm_active_desktop_state(const char *seat);
+extern "C" int fllm_vt_available(int,bool,int *);
 namespace PLASMALOGIN {
 inline int activeDesktopState(const QString &seat) {
     const auto name=seat.toUtf8();

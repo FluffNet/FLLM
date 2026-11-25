@@ -16,6 +16,7 @@ private Q_SLOTS:
     void propertiesChanged(const QString &,const QVariantMap &,const QStringList &);
 private:
     void read();
+    void sendRead(uint64_t);
     void apply(uint64_t,const QVariant &);
     FllmSeats *const m_state;
     const uint64_t m_token;

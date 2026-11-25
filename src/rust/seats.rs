@@ -9,6 +9,8 @@ struct Row {
     path: Vec<u16>,
     token: u64,
     revision: u64,
+    in_flight: u64,
+    refresh: bool,
     graphical: bool,
 }
 #[derive(Default)]
@@ -55,6 +57,8 @@ impl Seats {
                 path,
                 token,
                 revision: 0,
+                in_flight: 0,
+                refresh: false,
                 graphical: false,
             },
         );
@@ -93,6 +97,44 @@ impl Seats {
                 0
             }
         }
+    }
+    fn request(&mut self, name: &[u16], token: u64) -> u64 {
+        let revision = self.read(name, token);
+        if revision == 0 {
+            return 0;
+        }
+        let r = self.row(name, token).unwrap();
+        if r.in_flight != 0 {
+            r.refresh = true;
+            return 0;
+        }
+        r.in_flight = revision;
+        r.refresh = false;
+        revision
+    }
+    fn complete(&mut self, name: &[u16], token: u64, revision: u64) -> u64 {
+        let Some(r) = self.row(name, token) else {
+            return 0;
+        };
+        if revision == 0 || r.in_flight != revision {
+            return 0;
+        }
+        r.in_flight = 0;
+        if !std::mem::take(&mut r.refresh) {
+            return 0;
+        }
+        r.in_flight = r.revision;
+        r.in_flight
+    }
+    fn observed(&mut self, name: &[u16], token: u64, value: bool) -> i32 {
+        let revision = self.read(name, token);
+        if revision == 0 {
+            return -1;
+        }
+        // A complete newer notification supersedes a queued refresh. The old
+        // outstanding call still drains, but cannot overwrite this observation.
+        self.row(name, token).unwrap().refresh = false;
+        self.update(name, token, revision, value)
     }
     fn update(&mut self, name: &[u16], token: u64, revision: u64, value: bool) -> i32 {
         if revision == 0 && self.read(name, token) == 0 {
@@ -173,6 +215,39 @@ pub unsafe extern "C" fn fllm_seats_remove(p: &mut Seats, name: Text, path: Text
 #[no_mangle]
 pub unsafe extern "C" fn fllm_seats_read(p: &mut Seats, name: Text, token: u64) -> u64 {
     p.read(&name.copy(), token)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_request(p: &mut Seats, name: Text, token: u64) -> u64 {
+    p.request(&name.copy(), token)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_complete(
+    p: &mut Seats,
+    name: Text,
+    token: u64,
+    revision: u64,
+) -> u64 {
+    p.complete(&name.copy(), token, revision)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_pending(
+    p: &mut Seats,
+    name: Text,
+    token: u64,
+    revision: u64,
+) -> bool {
+    revision != 0
+        && p.row(&name.copy(), token)
+            .is_some_and(|r| r.in_flight == revision)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_observed(
+    p: &mut Seats,
+    name: Text,
+    token: u64,
+    value: bool,
+) -> i32 {
+    p.observed(&name.copy(), token, value)
 }
 #[no_mangle]
 pub unsafe extern "C" fn fllm_seats_update(
@@ -321,5 +396,39 @@ mod tests {
         assert_eq!(s.add(text("seat0"), text("/seat"), false), 0);
         assert_eq!(s.begin(text("seat0")), 0);
         assert!(!s.remove(&text("seat0"), &text("/seat")));
+    }
+}
+
+#[cfg(test)]
+mod polling_tests {
+    use super::*;
+    #[test]
+    fn burst_coalesces_without_applying_old_or_replaced_reply() {
+        let name: Vec<_> = "seat0".encode_utf16().collect();
+        let path: Vec<_> = "/seat".encode_utf16().collect();
+        let mut p = Seats::default();
+        let token = p.add(name.clone(), path.clone(), false);
+        let original = p.request(&name, token);
+        for _ in 0..10_000 {
+            assert_eq!(p.request(&name, token), 0);
+        }
+        assert_eq!(p.update(&name, token, original, true), -1);
+        let refresh = p.complete(&name, token, original);
+        assert!(refresh > original);
+        assert_eq!(p.complete(&name, token, original), 0);
+        assert_eq!(p.update(&name, token, refresh, true), 2);
+        assert_eq!(p.complete(&name, token, refresh), 0);
+        let next = p.request(&name, token);
+        assert_eq!(p.request(&name, token), 0);
+        assert_eq!(p.observed(&name, token, false), 1);
+        assert_eq!(p.complete(&name, token, next), 0);
+        assert_eq!(p.update(&name, token, next, true), -1);
+        let old = p.request(&name, token);
+        p.remove(&name, &path);
+        let replacement = p.add(name.clone(), path, false);
+        assert_ne!(token, replacement);
+        assert_eq!(p.complete(&name, token, old), 0);
+        assert_eq!(p.observed(&name, token, true), -1);
+        assert_ne!(p.request(&name, replacement), 0);
     }
 }

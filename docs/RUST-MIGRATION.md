@@ -620,3 +620,32 @@ original desktop discovery, PAM policy, wallet behavior or VT ownership.
 
 The complete private dev-vm build and all 31 configured suites pass. Both ongoing
 output-loss runs are separate frozen images; neither uses this later batch.
+
+
+### Bounded seat refresh and original terminal selection
+
+A private D-Bus stress fixture reproduced 1,001 simultaneously retained property
+watchers after 1,000 invalidations while the first reply was withheld. Rust now
+permits one original read and one coalesced refresh. New complete property
+notifications supersede the queued refresh; stale/replaced replies still cannot
+alter the current seat. The same 2,000-event regression now passes with at most
+one pending watcher, alongside generation replacement and destruction tests.
+This is daemon-side bounded retention, not evidence of Harry's greeter source.
+
+Terminal selection now uses Rust's stock sd-login adapter and the existing Rust
+VT implementation. Initial/current/new-VT preference is preserved. Missing TTY
+metadata is distinct from a failed read; incomplete enumeration, stale sessions
+or unreadable state cannot declare an existing terminal free. The original
+closing-session filter remains. This observational allocation path is separate
+from original-desktop reuse validation and grants no new unlock/protection
+authority. The API ownership/absence rules follow systemd's
+[session list](https://www.freedesktop.org/software/systemd/man/latest/sd_get_sessions.html)
+and [session metadata](https://www.freedesktop.org/software/systemd/man/latest/sd_session_get_state.html)
+documentation. Read-only live probes perform no VT open, activation or login.
+
+The full private build and all 31 CTest suites pass, including 132 active Rust
+core tests. The standalone observation binary also passes its read-only/unknown
+state/allocation-policy fixtures. An omitted private Wayland-data build prefix
+and a Rust callback type error were corrected before the successful build.
+The original reuse policy, translated QML, package service settings and wallet
+behavior remain unchanged. No installed service was changed.

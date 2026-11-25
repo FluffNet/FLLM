@@ -48,7 +48,6 @@ private slots:
     void displayStopped();
 
 private:
-    bool isTtyInUse(const QString &tty) const;
     void setupAutoLogin(Display *display);
 
     QString m_name;

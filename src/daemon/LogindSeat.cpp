@@ -5,6 +5,7 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QDBusVariant>
+#include <QPointer>
 namespace PLASMALOGIN {
 LogindSeat::LogindSeat(FllmSeats *state,uint64_t token,const QString &name,const QString &path,const QDBusConnection &bus,const QString &service,const QString &interface,QObject *parent)
     :QObject(parent),m_state(state),m_token(token),m_name(name),m_path(path),m_bus(bus),m_service(service),m_interface(interface)
@@ -13,15 +14,21 @@ LogindSeat::LogindSeat(FllmSeats *state,uint64_t token,const QString &name,const
 }
 void LogindSeat::read()
 {
-    const auto revision=fllm_seats_read(m_state,rustText(m_name),m_token);
-    if(!revision)return;
+    sendRead(fllm_seats_request(m_state,rustText(m_name),m_token));
+}
+void LogindSeat::sendRead(uint64_t revision)
+{
+    if(!fllm_seats_pending(m_state,rustText(m_name),m_token,revision))return;
     auto message=QDBusMessage::createMethodCall(m_service,m_path,QStringLiteral("org.freedesktop.DBus.Properties"),QStringLiteral("Get"));
     message<<m_interface<<QStringLiteral("CanGraphical");
     auto watcher=new QDBusPendingCallWatcher(m_bus.asyncCall(message),this);
     connect(watcher,&QDBusPendingCallWatcher::finished,this,[this,watcher,revision]{
         const QDBusPendingReply<QDBusVariant> reply=*watcher;
         watcher->deleteLater();
+        const auto next=fllm_seats_complete(m_state,rustText(m_name),m_token,revision);
+        QPointer<LogindSeat> original(this);
         if(!reply.isError())apply(revision,reply.value().variant());
+        if(original&&next)sendRead(next);
     });
 }
 void LogindSeat::apply(uint64_t revision,const QVariant &value)
@@ -35,10 +42,10 @@ void LogindSeat::propertiesChanged(const QString &interface,const QVariantMap &c
     if(interface!=m_interface)return;
     const auto name=QStringLiteral("CanGraphical");
     if(changed.contains(name)) {
-        // Invalidate earlier reads even if the replacement value is malformed.
-        fllm_seats_read(m_state,rustText(m_name),m_token);
-        if(changed.value(name).metaType().id()==QMetaType::Bool)apply(0,changed.value(name));
-        else read();
+        if(changed.value(name).metaType().id()==QMetaType::Bool) {
+            const auto change=fllm_seats_observed(m_state,rustText(m_name),m_token,changed.value(name).toBool());
+            if(change>0)Q_EMIT canGraphicalChanged(change==2);
+        } else read();
     } else if(invalidated.contains(name))read();
 }
 }

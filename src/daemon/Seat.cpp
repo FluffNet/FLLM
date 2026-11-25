@@ -93,41 +93,12 @@ const QString &Seat::name() const
     return m_name;
 }
 
-bool Seat::isTtyInUse(const QString &tty) const
-{
-    if (!Logind::isAvailable()) {
-        return false;
-    }
-
-    OrgFreedesktopLogin1ManagerInterface manager(Logind::serviceName(), Logind::managerPath(), QDBusConnection::systemBus());
-    auto reply = manager.ListSessions();
-    reply.waitForFinished();
-
-    const auto info = reply.value();
-    for (const SessionInfo &sessionInfo : info) {
-        OrgFreedesktopLogin1SessionInterface session(Logind::serviceName(), sessionInfo.sessionPath.path(), QDBusConnection::systemBus());
-        if (tty == session.tTY() && session.state() != QLatin1String("closing")) {
-            qDebug() << "tty" << tty << "already in use by" << session.user().path.path() << session.state() << session.display() << session.desktop()
-                     << session.vTNr();
-            return true;
-        }
-    }
-
-    return false;
-}
-
 VirtualTerminal::Terminal Seat::availableVt() const
 {
-    if (!isTtyInUse(QStringLiteral("tty%1").arg(PLASMALOGIN_INITIAL_VT))) {
-        return VirtualTerminal::openVt(PLASMALOGIN_INITIAL_VT);
-    }
-
-    const auto vt = VirtualTerminal::currentVt();
-    if (vt > 0 && !isTtyInUse(QStringLiteral("tty%1").arg(vt))) {
-        return VirtualTerminal::openVt(vt);
-    }
-
-    return VirtualTerminal::setUpNewVt();
+    const bool observed=Logind::isAvailable();
+    int32_t fd=-1;
+    const auto number=fllm_vt_available(PLASMALOGIN_INITIAL_VT,observed,&fd);
+    return number<0 ? VirtualTerminal::Terminal{} : VirtualTerminal::Terminal{number,FileDescriptor(fd)};
 }
 
 QString Seat::reusableSessionId(const QString &user, const QString &type, QString *error, QString *pin) const

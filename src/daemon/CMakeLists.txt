@@ -78,8 +78,9 @@ target_link_libraries(fllm fllm-active-desktop PkgConfig::LIBSYSTEMD)
 if(BUILD_TESTING)
     set(active_desktop_tests "${CMAKE_CURRENT_BINARY_DIR}/active-desktop-tests")
     add_custom_command(OUTPUT "${active_desktop_tests}"
-        COMMAND "${FLLM_CORE_RUSTC}" --edition=2021 --test -D warnings "${CMAKE_CURRENT_SOURCE_DIR}/active_desktop.rs" -o "${active_desktop_tests}"
+        COMMAND "${FLLM_CORE_RUSTC}" --edition=2021 --test -D warnings "${CMAKE_CURRENT_SOURCE_DIR}/active_desktop.rs" -L "${CMAKE_BINARY_DIR}/src/rust" -l static=fllm_core -l xkbcommon -l z -o "${active_desktop_tests}"
         DEPENDS active_desktop.rs VERBATIM)
     add_custom_target(fllm-active-desktop-tests ALL DEPENDS "${active_desktop_tests}")
+    add_dependencies(fllm-active-desktop-tests fllm-core-build)
     add_test(NAME active-desktop-observation COMMAND "${active_desktop_tests}")
 endif()
