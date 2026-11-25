@@ -417,3 +417,28 @@ installed login test. The initial fixture did not compile because of a Qt/X11
 name collision and a private Session constructor; those test-only mistakes were
 corrected using the actual public session loader. Real console acceptance remains
 outstanding and installed services remain unchanged.
+
+### Greeter startup policy continuation
+
+The greeter entry keeps stock KDE configuration, look-and-feel and activation
+APIs, with startup sequencing, locale/keyboard environment policy, activation
+filtering, directory creation and environment ownership in Rust. The original
+systemctl stop-job completion safeguard is called unchanged before replacement
+startup and on shutdown. SIGTERM is now delivered through KDE's existing event
+bridge instead of calling Qt directly from a native signal handler. Unused
+inherited startup helpers and declarations were removed; no targets or wrappers
+used by the user's Plasma desktop were changed.
+
+The shared environment adapter is now used by both the original PAM helper and
+greeter entry. It preserves PAM/wallet-related variables, existing empty-key
+semantics, UTF-16/UTF-8 strings, locale fallback and the exact shell/confinement
+filters. KDE's activation job supplies only a finished notification, not a success
+result; this port does not claim stronger underlying service confirmation.
+
+The full dev-vm application build and all 21 suites pass. There are 104 active Rust
+core tests plus two explicitly ignored root fixtures, and 29 failure/startup
+lifecycle tests. Actual Qt comparisons cover original environment conversion and
+filter/drop behavior; isolated Rust ordering checks cover preparation failure,
+cancellation and cleanup after an event-loop failure. No installed greeter startup
+or desktop login is claimed by these fixtures. An initial visibility-edit compile
+failure was corrected before this successful build.

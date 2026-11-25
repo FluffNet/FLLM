@@ -11,16 +11,16 @@ pub struct Entry {
     value: Text,
 }
 pub struct Environment {
-    values: BTreeMap<Vec<u16>, Vec<u16>>,
-    scratch: Vec<u16>,
+    pub(crate) values: BTreeMap<Vec<u16>, Vec<u16>>,
+    pub(crate) scratch: Vec<u16>,
 }
 impl Environment {
-    fn get(&self, key: &str) -> &[u16] {
+    pub(crate) fn get(&self, key: &str) -> &[u16] {
         self.values
             .get(&key.encode_utf16().collect::<Vec<_>>())
             .map_or(&[], Vec::as_slice)
     }
-    fn set(&mut self, key: &str, value: &[u16]) {
+    pub(crate) fn set(&mut self, key: &str, value: &[u16]) {
         self.values
             .insert(key.encode_utf16().collect(), value.to_vec());
     }

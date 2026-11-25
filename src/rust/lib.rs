@@ -19,6 +19,8 @@ mod identity;
 #[cfg(target_os = "linux")]
 mod session_environment;
 #[cfg(target_os = "linux")]
+mod greeter_startup;
+#[cfg(target_os = "linux")]
 mod settings_files;
 #[cfg(target_os = "linux")]
 mod virtual_terminal;

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 FluffNet LLC
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include <QtTest>
-#include "../../src/helper/backend/SessionEnvironment.h"
+#include "../../src/common/SessionEnvironment.h"
 #include "../../src/auth/AuthMessages.h"
 #include "../../src/common/Identity.h"
 #include <unistd.h>
@@ -9,6 +9,20 @@ using namespace PLASMALOGIN;
 class EnvironmentTest : public QObject {
     Q_OBJECT
 private slots:
+    void startupFiltersMatchOriginalQtPolicy() {
+        const QStringList names={QStringLiteral("_"),QStringLiteral("SHELL"),QStringLiteral("SHLVL"),QStringLiteral("SHLVL2"),QStringLiteral("SHLV"),QStringLiteral("SNAP"),QStringLiteral("SNAP_NAME"),QStringLiteral("SNAPPY"),QStringLiteral("DISPLAY"),QStringLiteral("XAUTHORITY"),QStringLiteral("WAYLAND_DISPLAY"),QStringLiteral("WAYLAND_SOCKET"),QStringLiteral("XDG_RUNTIME_DIR"),QStringLiteral("XDG_"),QStringLiteral("XDG"),QStringLiteral("PAM_KWALLET5_LOGIN"),QStringLiteral("LANG"),QStringLiteral("עברית")};
+        QProcessEnvironment original,expected;
+        for(const auto &key:names){original.insert(key,QStringLiteral("שלום=日本語🙂"));}
+        expected=original;
+        for(const auto &key:names)if(key==QStringLiteral("_")||key==QStringLiteral("SHELL")||key.startsWith(QStringLiteral("SHLVL"))||key==QStringLiteral("SNAP")||key.startsWith(QStringLiteral("SNAP_")))expected.remove(key);
+        SessionEnvironment actual(original);fllm_startup_filter(actual.state());QCOMPARE(actual.toQt(),expected);
+        for(const auto &key:names){
+            SessionEnvironment missing(QProcessEnvironment{});
+            const bool session=key==QStringLiteral("DISPLAY")||key==QStringLiteral("XAUTHORITY")||key==QStringLiteral("WAYLAND_DISPLAY")||key==QStringLiteral("WAYLAND_SOCKET")||key.startsWith(QStringLiteral("XDG_"));
+            QCOMPARE(fllm_startup_drop(missing.state(),rustText(key)),session);
+            QCOMPARE(fllm_startup_drop(actual.state(),rustText(key)),false);
+        }
+    }
     void originalItemPolicyAndQtConversion() {
         for (const auto &vt : {QString(), QStringLiteral("7"), QStringLiteral(" -2 "), QStringLiteral("bad"), QStringLiteral("2147483648")}) {
             for (const auto &type : {QStringLiteral("wayland"), QStringLiteral("x11")}) {

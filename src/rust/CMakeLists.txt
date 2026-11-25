@@ -3,7 +3,7 @@ set(core_library "${CMAKE_CURRENT_BINARY_DIR}/libfllm_core.a")
 add_custom_command(OUTPUT "${core_library}"
     COMMAND "${FLLM_CORE_RUSTC}" --edition=2021 --crate-type=staticlib -C opt-level=2 -C panic=abort -C relocation-model=pic
         "${CMAKE_CURRENT_SOURCE_DIR}/lib.rs" -o "${core_library}"
-    DEPENDS lib.rs keyboard.rs keyboard_controller.rs input_context.rs input_policy.rs overlay.rs compose.rs diacritics.rs policy.rs preferences.rs sessions.rs seats.rs physical_keyboard.rs lockout.rs lockout_state.rs layout_profile.rs identity.rs session_environment.rs settings_files.rs virtual_terminal.rs session_launch.rs user_files.rs users.rs emoji.rs greeter_keys.rs greeter_state.rs greeter_process.rs helper_flow.rs pam_responses.rs pam_conversation.rs auth_prompt.rs auth_frame.rs auth_request.rs auth_run.rs descriptor.rs text_trigger.rs VERBATIM)
+    DEPENDS lib.rs keyboard.rs keyboard_controller.rs input_context.rs input_policy.rs overlay.rs compose.rs diacritics.rs policy.rs preferences.rs sessions.rs seats.rs physical_keyboard.rs lockout.rs lockout_state.rs layout_profile.rs identity.rs session_environment.rs greeter_startup.rs settings_files.rs virtual_terminal.rs session_launch.rs user_files.rs users.rs emoji.rs greeter_keys.rs greeter_state.rs greeter_process.rs helper_flow.rs pam_responses.rs pam_conversation.rs auth_prompt.rs auth_frame.rs auth_request.rs auth_run.rs descriptor.rs text_trigger.rs VERBATIM)
 add_custom_target(fllm-core-build DEPENDS "${core_library}")
 add_library(fllm-core STATIC IMPORTED GLOBAL)
 set_target_properties(fllm-core PROPERTIES IMPORTED_LOCATION "${core_library}")
@@ -14,7 +14,7 @@ if(BUILD_TESTING)
     set(core_tests "${CMAKE_CURRENT_BINARY_DIR}/fllm-core-tests")
     add_custom_command(OUTPUT "${core_tests}"
         COMMAND "${FLLM_CORE_RUSTC}" --edition=2021 --test -D warnings "${CMAKE_CURRENT_SOURCE_DIR}/lib.rs" -o "${core_tests}"
-        DEPENDS lib.rs keyboard.rs keyboard_controller.rs input_context.rs input_policy.rs overlay.rs compose.rs diacritics.rs policy.rs preferences.rs sessions.rs seats.rs physical_keyboard.rs lockout.rs lockout_state.rs layout_profile.rs identity.rs session_environment.rs settings_files.rs virtual_terminal.rs session_launch.rs user_files.rs users.rs emoji.rs greeter_keys.rs greeter_state.rs greeter_process.rs helper_flow.rs pam_responses.rs pam_conversation.rs auth_prompt.rs auth_frame.rs auth_request.rs auth_run.rs descriptor.rs text_trigger.rs VERBATIM)
+        DEPENDS lib.rs keyboard.rs keyboard_controller.rs input_context.rs input_policy.rs overlay.rs compose.rs diacritics.rs policy.rs preferences.rs sessions.rs seats.rs physical_keyboard.rs lockout.rs lockout_state.rs layout_profile.rs identity.rs session_environment.rs greeter_startup.rs settings_files.rs virtual_terminal.rs session_launch.rs user_files.rs users.rs emoji.rs greeter_keys.rs greeter_state.rs greeter_process.rs helper_flow.rs pam_responses.rs pam_conversation.rs auth_prompt.rs auth_frame.rs auth_request.rs auth_run.rs descriptor.rs text_trigger.rs VERBATIM)
     add_custom_target(fllm-core-tests ALL DEPENDS "${core_tests}")
     add_test(NAME rust-application-core COMMAND "${core_tests}")
 endif()

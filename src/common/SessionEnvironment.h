@@ -10,6 +10,7 @@ namespace PLASMALOGIN {
 class SessionEnvironment {
     std::unique_ptr<FllmSessionEnvironment, decltype(&fllm_session_env_free)> m_value{fllm_session_env_new(), fllm_session_env_free};
 public:
+    FllmSessionEnvironment *state() const { return m_value.get(); }
     explicit SessionEnvironment(const QProcessEnvironment &value) { merge(value); }
     void merge(const QProcessEnvironment &value) {
         const auto keys = value.keys();

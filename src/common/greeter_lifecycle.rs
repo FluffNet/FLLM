@@ -104,3 +104,104 @@ mod tests {
         assert_eq!(calls, 1);
     }
 }
+
+// Qt supplies only framework operations, in the fixed order owned here. The
+// original stop-job completion boundary above remains mandatory before start.
+fn startup(mut phase: impl FnMut(u32) -> i32, mut lifecycle: impl FnMut(bool) -> bool) -> i32 {
+    for operation in 0..5 {
+        if phase(6) != 0 || phase(operation) != 0 {
+            return 1;
+        }
+    }
+    if phase(6) != 0 || !lifecycle(true) {
+        return 1;
+    }
+    if phase(6) == 0 {
+        phase(5);
+    }
+    if lifecycle(false) {
+        0
+    } else {
+        1
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_greeter_startup_run(
+    context: *mut std::ffi::c_void,
+    phase: unsafe extern "C" fn(*mut std::ffi::c_void, u32) -> i32,
+) -> i32 {
+    startup(
+        |op| phase(context, op),
+        |start| fllm_greeter_lifecycle(start),
+    )
+}
+#[cfg(test)]
+mod startup_tests {
+    use super::*;
+    use std::cell::RefCell;
+    #[test]
+    fn original_environment_and_completed_stop_precede_start_and_cleanup() {
+        let trace = RefCell::new(Vec::new());
+        assert_eq!(
+            startup(
+                |op| {
+                    if op != 6 {
+                        trace.borrow_mut().push(op)
+                    }
+                    0
+                },
+                |start| {
+                    trace.borrow_mut().push(if start { 10 } else { 11 });
+                    true
+                }
+            ),
+            0
+        );
+        assert_eq!(*trace.borrow(), [0, 1, 2, 3, 4, 10, 5, 11]);
+    }
+    #[test]
+    fn preparation_failure_and_cancellation_never_start_units() {
+        for fail in 0..5 {
+            let mut units = 0;
+            assert_eq!(
+                startup(
+                    |op| i32::from(op == fail),
+                    |_| {
+                        units += 1;
+                        true
+                    }
+                ),
+                1
+            );
+            assert_eq!(units, 0);
+        }
+        let mut units = 0;
+        assert_eq!(
+            startup(
+                |op| i32::from(op == 6),
+                |_| {
+                    units += 1;
+                    true
+                }
+            ),
+            1
+        );
+        assert_eq!(units, 0);
+    }
+    #[test]
+    fn event_loop_failure_still_waits_for_original_cleanup() {
+        let mut units = Vec::new();
+        assert_eq!(
+            startup(
+                |op| if op == 5 { -1 } else { 0 },
+                |start| {
+                    units.push(start);
+                    !start || units.len() == 1
+                }
+            ),
+            0
+        );
+        assert_eq!(units, [true, false]);
+        assert_eq!(startup(|_| 0, |start| start), 1);
+    }
+}
