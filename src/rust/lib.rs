@@ -49,6 +49,7 @@ mod physical_keyboard;
 mod policy;
 mod preferences;
 mod sessions;
+mod seats;
 mod text_trigger;
 #[repr(C)]
 #[derive(Clone, Copy)]

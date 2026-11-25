@@ -1,0 +1,276 @@
+// SPDX-FileCopyrightText: 2013 Abdurrahman AVCI <abdurrahmanavci@gmail.com>
+// SPDX-FileCopyrightText: 2026 FluffNet LLC
+// SPDX-License-Identifier: GPL-2.0-or-later
+//! Single original seat registration and asynchronous property revisions.
+//! Seat availability is not desktop/authentication/physical-safety authority.
+use crate::Text;
+use std::collections::{BTreeMap, BTreeSet};
+struct Row {
+    path: Vec<u16>,
+    token: u64,
+    revision: u64,
+    graphical: bool,
+}
+#[derive(Default)]
+pub struct Seats {
+    next: u64,
+    initialized: bool,
+    stopped: bool,
+    snapshot_complete: bool,
+    observed: BTreeSet<Vec<u16>>,
+    system: BTreeMap<Vec<u16>, Row>,
+    active: BTreeMap<Vec<u16>, u64>,
+}
+impl Seats {
+    fn token(&mut self) -> u64 {
+        match self.next.checked_add(1) {
+            Some(n) => {
+                self.next = n;
+                n
+            }
+            None => 0,
+        }
+    }
+    fn add(&mut self, name: Vec<u16>, path: Vec<u16>, snapshot: bool) -> u64 {
+        if self.stopped {
+            return 0;
+        }
+        if snapshot && self.observed.contains(&name) {
+            return 0;
+        }
+        if !snapshot && !self.snapshot_complete {
+            self.observed.insert(name.clone());
+        }
+        if self.system.get(&name).is_some_and(|r| r.path == path) {
+            return 0;
+        }
+        let token = self.token();
+        if token == 0 {
+            return 0;
+        }
+        self.system.insert(
+            name,
+            Row {
+                path,
+                token,
+                revision: 0,
+                graphical: false,
+            },
+        );
+        token
+    }
+    fn remove(&mut self, name: &[u16], path: &[u16]) -> bool {
+        if self.stopped {
+            return false;
+        }
+        if !self.snapshot_complete {
+            self.observed.insert(name.to_vec());
+        }
+        if self.system.get(name).is_some_and(|r| r.path == path) {
+            self.system.remove(name);
+            true
+        } else {
+            false
+        }
+    }
+    fn row(&mut self, name: &[u16], token: u64) -> Option<&mut Row> {
+        self.system
+            .get_mut(name)
+            .filter(|r| r.token == token && token != 0)
+    }
+    fn read(&mut self, name: &[u16], token: u64) -> u64 {
+        let Some(r) = self.row(name, token) else {
+            return 0;
+        };
+        match r.revision.checked_add(1) {
+            Some(n) => {
+                r.revision = n;
+                n
+            }
+            None => {
+                r.token = 0;
+                0
+            }
+        }
+    }
+    fn update(&mut self, name: &[u16], token: u64, revision: u64, value: bool) -> i32 {
+        if revision == 0 && self.read(name, token) == 0 {
+            return -1;
+        }
+        let Some(r) = self.row(name, token) else {
+            return -1;
+        };
+        if revision != 0 && revision != r.revision {
+            return -1;
+        }
+        if r.graphical == value {
+            return 0;
+        }
+        r.graphical = value;
+        if value {
+            2
+        } else {
+            1
+        }
+    }
+    fn begin(&mut self, name: Vec<u16>) -> u64 {
+        if self.stopped {
+            return 0;
+        }
+        if self.active.contains_key(&name) {
+            return 0;
+        }
+        let token = self.token();
+        if token != 0 {
+            self.active.insert(name, token);
+        }
+        token
+    }
+}
+#[no_mangle]
+pub extern "C" fn fllm_seats_new() -> *mut Seats {
+    Box::into_raw(Box::new(Seats::default()))
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_free(p: *mut Seats) {
+    if !p.is_null() {
+        drop(Box::from_raw(p));
+    }
+}
+#[no_mangle]
+pub extern "C" fn fllm_seats_initialize(p: &mut Seats) -> bool {
+    !p.stopped && !std::mem::replace(&mut p.initialized, true)
+}
+#[no_mangle]
+pub extern "C" fn fllm_seats_shutdown(p: &mut Seats) {
+    p.stopped = true;
+    p.initialized = true;
+    p.snapshot_complete = true;
+    p.observed.clear();
+    p.system.clear();
+    p.active.clear();
+}
+#[no_mangle]
+pub extern "C" fn fllm_seats_snapshot_end(p: &mut Seats) {
+    p.observed.clear();
+    p.snapshot_complete = true;
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_add(
+    p: &mut Seats,
+    name: Text,
+    path: Text,
+    snapshot: bool,
+) -> u64 {
+    p.add(name.copy(), path.copy(), snapshot)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_remove(p: &mut Seats, name: Text, path: Text) -> bool {
+    p.remove(&name.copy(), &path.copy())
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_read(p: &mut Seats, name: Text, token: u64) -> u64 {
+    p.read(&name.copy(), token)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_update(
+    p: &mut Seats,
+    name: Text,
+    token: u64,
+    revision: u64,
+    value: bool,
+) -> i32 {
+    p.update(&name.copy(), token, revision, value)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_begin(p: &mut Seats, name: Text) -> u64 {
+    p.begin(name.copy())
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_matches(p: &Seats, name: Text, token: u64) -> bool {
+    token != 0 && p.active.get(&name.copy()) == Some(&token)
+}
+#[no_mangle]
+pub unsafe extern "C" fn fllm_seats_end(p: &mut Seats, name: Text) -> bool {
+    p.active.remove(&name.copy()).is_some()
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn text(s: &str) -> Vec<u16> {
+        s.encode_utf16().collect()
+    }
+    #[test]
+    fn enumeration_cannot_recreate_removed_or_replace_newer_seats() {
+        let mut s = Seats::default();
+        let name = text("seat0");
+        let old = text("/old");
+        let new = text("/new");
+        assert!(!s.remove(&name, &old));
+        assert_eq!(s.add(name.clone(), old.clone(), true), 0);
+        let generation = s.add(name.clone(), new.clone(), false);
+        assert_ne!(generation, 0);
+        assert_eq!(s.add(name.clone(), old.clone(), true), 0);
+        assert!(!s.remove(&name, &old));
+        assert_eq!(s.system[&name].token, generation);
+        assert_eq!(s.add(name, new, false), 0);
+    }
+    #[test]
+    fn property_notification_retires_older_initial_reply_and_repeated_values() {
+        let mut s = Seats::default();
+        let name = text("seat0");
+        let g = s.add(name.clone(), text("/seat"), false);
+        let r = s.read(&name, g);
+        assert_eq!(s.update(&name, g, 0, true), 2);
+        assert_eq!(s.update(&name, g, r, false), -1);
+        assert_eq!(s.update(&name, g, 0, true), 0);
+        let newer = s.read(&name, g);
+        assert_eq!(s.update(&name, g, newer, false), 1);
+        assert_eq!(s.update(&name, g, newer, false), 0);
+    }
+    #[test]
+    fn changed_paths_and_late_removed_generations_cannot_change_new_seat() {
+        let mut s = Seats::default();
+        let name = text("seat0");
+        let old = s.add(name.clone(), text("/old"), false);
+        let r = s.read(&name, old);
+        let new = s.add(name.clone(), text("/new"), false);
+        assert_ne!(new, old);
+        assert_eq!(s.update(&name, old, r, true), -1);
+        assert_eq!(s.update(&name, new, 0, true), 2);
+    }
+    #[test]
+    fn duplicate_creation_and_removed_pending_constructor_have_exact_tokens() {
+        let mut s = Seats::default();
+        let name = text("seat0");
+        let first = s.begin(name.clone());
+        assert_ne!(first, 0);
+        assert_eq!(s.begin(name.clone()), 0);
+        s.active.remove(&name);
+        let second = s.begin(name.clone());
+        assert_ne!(first, second);
+        assert_eq!(s.active[&name], second);
+        s.next = u64::MAX;
+        assert_eq!(s.begin(text("seat1")), 0);
+    }
+    #[test]
+    fn shutdown_and_completed_snapshot_do_not_retain_churn_or_revive() {
+        let mut s = Seats::default();
+        fllm_seats_snapshot_end(&mut s);
+        for n in 0..10000 {
+            let name = text(&format!("seat{n}"));
+            let path = text(&format!("/seat/{n}"));
+            let token = s.add(name.clone(), path.clone(), false);
+            assert_ne!(token, 0);
+            assert_eq!(s.update(&name, token, 0, true), 2);
+            assert!(s.remove(&name, &path));
+        }
+        assert!(s.system.is_empty());
+        assert!(s.observed.is_empty());
+        fllm_seats_shutdown(&mut s);
+        assert!(!fllm_seats_initialize(&mut s));
+        assert_eq!(s.add(text("seat0"), text("/seat"), false), 0);
+        assert_eq!(s.begin(text("seat0")), 0);
+        assert!(!s.remove(&text("seat0"), &text("/seat")));
+    }
+}

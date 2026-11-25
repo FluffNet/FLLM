@@ -1,0 +1,5 @@
+add_executable(seat-watcher-test probe.cpp ../../src/daemon/LogindSeat.cpp ../../src/daemon/LogindSeat.h)
+target_include_directories(seat-watcher-test PRIVATE ../../src/daemon)
+target_link_libraries(seat-watcher-test PRIVATE Qt6::Test Qt6::DBus fllm-core)
+add_test(NAME seat-watcher COMMAND seat-watcher-test)
+set_tests_properties(seat-watcher PROPERTIES TIMEOUT 20)

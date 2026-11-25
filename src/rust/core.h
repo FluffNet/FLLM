@@ -45,6 +45,20 @@ struct pam_response;
 struct FllmConfigEntry { FllmText name; FllmBytes content; };
 struct FllmWallpaperEntry { FllmText name; int32_t descriptor; };
 extern "C" {
+struct FllmSeats;
+FllmSeats *fllm_seats_new();
+void fllm_seats_free(FllmSeats *);
+void fllm_seats_shutdown(FllmSeats *);
+bool fllm_seats_initialize(FllmSeats *);
+void fllm_seats_snapshot_end(FllmSeats *);
+uint64_t fllm_seats_add(FllmSeats *,FllmText,FllmText,bool);
+bool fllm_seats_remove(FllmSeats *,FllmText,FllmText);
+uint64_t fllm_seats_read(FllmSeats *,FllmText,uint64_t);
+int32_t fllm_seats_update(FllmSeats *,FllmText,uint64_t,uint64_t,bool);
+uint64_t fllm_seats_begin(FllmSeats *,FllmText);
+bool fllm_seats_matches(const FllmSeats *,FllmText,uint64_t);
+bool fllm_seats_end(FllmSeats *,FllmText);
+
 struct FllmSessionLaunch;
 struct FllmSessionLaunchConfiguration {
     FllmText kind,session_class; FllmBytes username; const FllmBytes *namespaces; size_t namespace_count;

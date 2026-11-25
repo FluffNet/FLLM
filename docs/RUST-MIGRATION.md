@@ -360,3 +360,32 @@ The frozen `42e019d3` original-desktop race fixture passed all eight private-bus
 cases again, including unchanged pin after an unrelated disappearing session.
 Its endurance run predates this session/VT checkpoint and remains in progress.
 Real console login, VT switching, logout and RDP acceptance are still outstanding.
+
+### Seat observer continuation
+
+Rust now owns original seat registrations, duplicate suppression, asynchronous
+property revisions, active-creation tokens and shutdown retirement. The minimal
+Qt D-Bus observer subscribes before reading, parents pending watchers to their
+original node, rejects non-boolean values and re-reads invalidated properties.
+Initial inventory cannot recreate a seat removed by a newer event, and an old
+path-removal or property reply cannot change its replacement. The original
+manager still owns the existing Seat/Display objects; this does not add another
+launcher or change desktop-reuse authorization.
+
+The inspected prior code could create a fresh Seat for a repeated true
+CanGraphical notification, overwrite an existing map entry, and leave the older
+QObject/desktop resources alive. Pending property/list watchers and system-seat
+objects also lacked lifetime parents. Duplicate creation now refuses, and explicit
+manager teardown retires Rust state before destroying its Qt children while Rust
+is still alive. Temporary tombstones are discarded after initial enumeration;
+10,000 simulated distinct seat add/remove events leave no retained rows.
+
+The actual private-bus fixture passes delayed initial replies, duplicate property
+notifications, invalidation refresh, malformed values, retired generations and
+pending-watcher destruction. The first fixture used Qt's same-connection shortcut,
+which cannot supply the intended delayed reply; it is retained as failed fixture
+evidence and was corrected to use separate actual bus connections. No real seat,
+VT, PAM session or desktop was created by that fixture. All 20 configured suites pass in the final full dev-vm build; no physical
+seat-hotplug compatibility claim is made. This fixes a concrete ownership defect but is not evidence that it caused
+Harry's slow growth. Remaining Seat/Display sequencing still needs migration and
+real-login/cleanup acceptance.

@@ -18,6 +18,8 @@ set(DAEMON_SOURCES
     Greeter.cpp
     ReuseInventory.cpp
     Seat.cpp
+    LogindSeat.cpp
+    LogindSeat.h
     SeatManager.cpp
     SocketServer.cpp
 )
@@ -56,3 +58,7 @@ target_link_libraries(fllm
                       PkgConfig::LIBSYSTEMD)
 
 install(TARGETS fllm DESTINATION "${CMAKE_INSTALL_BINDIR}")
+
+if(BUILD_TESTING)
+    add_subdirectory(${CMAKE_SOURCE_DIR}/tests/seat-watcher ${CMAKE_CURRENT_BINARY_DIR}/seat-tests)
+endif()
