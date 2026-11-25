@@ -236,3 +236,18 @@ msgstr "Nag-ulat ng error ang tagapamahala ng pag-sign in."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Walang karagdagang detalye ng error."
+
+msgid "Login wallpaper memory use"
+msgstr "Paggamit ng memorya ng wallpaper sa pag-login"
+
+msgid "Login screen memory use"
+msgstr "Paggamit ng memorya ng screen sa pag-login"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Gumamit ng labis na memorya ang bahaging ito. Hindi ito muling sinimulan dahil sa babala. Magagamit ang screen sa pag-login."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Inihinto ang bahaging ito dahil naubos ang memorya. Muli itong sinimulan. Magagamit ang screen sa pag-login."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Inihinto ang bahaging ito dahil naubos ang memorya. Hindi pa kumpirmado kung muli itong sinimulan. Magagamit ang screen sa pag-login."

@@ -236,3 +236,18 @@ msgstr "Umphathi wokungena uxele impazamo."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Azikho ezinye iinkcukacha zempazamo."
+
+msgid "Login wallpaper memory use"
+msgstr "Ukusetyenziswa kwememori ngumfanekiso ongasemva wesikrini sokungena"
+
+msgid "Login screen memory use"
+msgstr "Ukusetyenziswa kwememori sisikrini sokungena"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Eli candelo lisebenzise imemori eninzi kakhulu. Isilumkiso asibangelanga ukuba liqaliswe kwakhona. Isikrini sokungena siyafumaneka."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Eli candelo liye lamiswa ngenxa yokuphela kwememori. Liqaliswe kwakhona. Isikrini sokungena siyafumaneka."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Eli candelo liye lamiswa ngenxa yokuphela kwememori. Akukaqinisekiswa ukuba liqaliswe kwakhona. Isikrini sokungena siyafumaneka."

@@ -259,3 +259,18 @@ msgstr "Менеджер входу повідомив про помилку."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Додаткові відомості про помилку відсутні."
+
+msgid "Login wallpaper memory use"
+msgstr "Використання пам’яті тлом екрана входу"
+
+msgid "Login screen memory use"
+msgstr "Використання пам’яті екраном входу"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Цей компонент використав забагато пам’яті. Попередження не спричинило перезапуску. Екран входу доступний."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Компонент зупинено через вичерпання пам’яті. Його перезапущено. Екран входу доступний."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Компонент зупинено через вичерпання пам’яті. Перезапуск не підтверджено. Екран входу доступний."

@@ -236,3 +236,18 @@ msgstr "I pūrongo te kaiwhakahaere takiuru i tētahi hapa."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Kāore he taipitopito hapa anō e wātea ana."
+
+msgid "Login wallpaper memory use"
+msgstr "Te whakamahinga pūmahara a te whakaahua papamuri takiuru"
+
+msgid "Login screen memory use"
+msgstr "Te whakamahinga pūmahara a te mata takiuru"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "He nui rawa te pūmahara i whakamahia e tēnei wāhanga. Kāore te whakatūpato i tīmata anō i te wāhanga. Kei te wātea te mata takiuru."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "I whakamutua tēnei wāhanga nā te paunga o te pūmahara. Kua tīmatahia anō. Kei te wātea te mata takiuru."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "I whakamutua tēnei wāhanga nā te paunga o te pūmahara. Kāore anō kia whakaūngia kua tīmatahia anō. Kei te wātea te mata takiuru."

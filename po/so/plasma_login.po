@@ -236,3 +236,18 @@ msgstr "Maamulaha gelitaanka ayaa sheegay khalad."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Faahfaahin dheeraad ah oo khaladka ah lama hayo."
+
+msgid "Login wallpaper memory use"
+msgstr "Isticmaalka xusuusta ee sawirka asalka shaashadda gelitaanka"
+
+msgid "Login screen memory use"
+msgstr "Isticmaalka xusuusta ee shaashadda gelitaanka"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Qaybtani waxay isticmaashay xusuus xad-dhaaf ah. Digniintu ma keenin in dib loo bilaabo. Shaashadda gelitaanka waa la isticmaali karaa."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Qaybtan waa la joojiyey sababtoo ah xusuustu way dhammaatay. Dib ayaa loo bilaabay. Shaashadda gelitaanka waa la isticmaali karaa."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Qaybtan waa la joojiyey sababtoo ah xusuustu way dhammaatay. Lama xaqiijin in dib loo bilaabay. Shaashadda gelitaanka waa la isticmaali karaa."

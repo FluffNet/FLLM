@@ -258,3 +258,18 @@ msgstr "Управник пријаве пријавио је грешку."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Нема додатних детаља грешке."
+
+msgid "Login wallpaper memory use"
+msgstr "Потрошња меморије позадине екрана за пријаву"
+
+msgid "Login screen memory use"
+msgstr "Потрошња меморије екрана за пријаву"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Ова компонента је користила превише меморије. Упозорење није изазвало поновно покретање. Екран за пријаву је доступан."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Компонента је заустављена јер је понестало меморије. Поново је покренута. Екран за пријаву је доступан."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Компонента је заустављена јер је понестало меморије. Поновно покретање није потврђено. Екран за пријаву је доступан."

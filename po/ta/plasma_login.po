@@ -259,3 +259,18 @@ msgstr "உள்நுழைவு மேலாளர் பிழையை அ
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "கூடுதல் பிழை விவரங்கள் இல்லை."
+
+msgid "Login wallpaper memory use"
+msgstr "உள்நுழைவுப் பின்னணிப் படத்தின் நினைவகப் பயன்பாடு"
+
+msgid "Login screen memory use"
+msgstr "உள்நுழைவுத் திரையின் நினைவகப் பயன்பாடு"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "இந்தக் கூறு அளவுக்கு அதிகமான நினைவகத்தைப் பயன்படுத்தியது. எச்சரிக்கை காரணமாக இது மறுதொடக்கம் செய்யப்படவில்லை. உள்நுழைவுத் திரையைப் பயன்படுத்தலாம்."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "நினைவகம் தீர்ந்ததால் இந்தக் கூறு நிறுத்தப்பட்டது. இது மீண்டும் தொடங்கப்பட்டது. உள்நுழைவுத் திரையைப் பயன்படுத்தலாம்."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "நினைவகம் தீர்ந்ததால் இந்தக் கூறு நிறுத்தப்பட்டது. இது மீண்டும் தொடங்கப்பட்டதா என்பது உறுதிசெய்யப்படவில்லை. உள்நுழைவுத் திரையைப் பயன்படுத்தலாம்."

@@ -236,3 +236,18 @@ msgstr "لاگ اِن منتظم نے غلطی دسی۔"
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "غلطی دیاں ہور تفصیلاں دستیاب نہیں۔"
+
+msgid "Login wallpaper memory use"
+msgstr "لاگ اِن دی پچھوکڑ تصویر دی میموری ورتوں"
+
+msgid "Login screen memory use"
+msgstr "لاگ اِن سکرین دی میموری ورتوں"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ایس حصے نے لوڑ توں ودھ میموری ورتی۔ چتاونی نال ایہہ مُڑ شروع نہیں ہویا۔ لاگ اِن سکرین ورتی جا سکدی اے۔"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "میموری مُک جان کرکے ایس حصے نوں روک دِتا گیا۔ ایہنوں مُڑ شروع کیتا گیا اے۔ لاگ اِن سکرین ورتی جا سکدی اے۔"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "میموری مُک جان کرکے ایس حصے نوں روک دِتا گیا۔ ایہدے مُڑ شروع ہون دی تصدیق نہیں ہوئی۔ لاگ اِن سکرین ورتی جا سکدی اے۔"

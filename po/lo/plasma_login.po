@@ -234,3 +234,18 @@ msgstr "ຕົວຈັດການເຂົ້າລະບົບລາຍງາ
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "ບໍ່ມີລາຍລະອຽດຂໍ້ຜິດພາດເພີ່ມເຕີມ."
+
+msgid "Login wallpaper memory use"
+msgstr "ການໃຊ້ໜ່ວຍຄວາມຈຳຂອງພາບພື້ນຫຼັງໜ້າເຂົ້າສູ່ລະບົບ"
+
+msgid "Login screen memory use"
+msgstr "ການໃຊ້ໜ່ວຍຄວາມຈຳຂອງໜ້າເຂົ້າສູ່ລະບົບ"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ສ່ວນປະກອບນີ້ໃຊ້ໜ່ວຍຄວາມຈຳຫຼາຍເກີນໄປ. ການແຈ້ງເຕືອນບໍ່ໄດ້ເຮັດໃຫ້ມັນເລີ່ມໃໝ່. ໜ້າເຂົ້າສູ່ລະບົບພ້ອມໃຊ້ງານ."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "ສ່ວນປະກອບນີ້ຖືກຢຸດເພາະໜ່ວຍຄວາມຈຳໝົດ. ມັນໄດ້ເລີ່ມໃໝ່ແລ້ວ. ໜ້າເຂົ້າສູ່ລະບົບພ້ອມໃຊ້ງານ."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "ສ່ວນປະກອບນີ້ຖືກຢຸດເພາະໜ່ວຍຄວາມຈຳໝົດ. ຍັງບໍ່ມີການຢືນຢັນວ່າມັນໄດ້ເລີ່ມໃໝ່. ໜ້າເຂົ້າສູ່ລະບົບພ້ອມໃຊ້ງານ."

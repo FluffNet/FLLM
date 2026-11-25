@@ -236,3 +236,18 @@ msgstr "Upravitelj prijave prijavio je grešku."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Nema dodatnih detalja greške."
+
+msgid "Login wallpaper memory use"
+msgstr "Potrošnja memorije pozadine za prijavu"
+
+msgid "Login screen memory use"
+msgstr "Potrošnja memorije ekrana za prijavu"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Ova komponenta je koristila previše memorije. Upozorenje nije izazvalo ponovno pokretanje. Ekran za prijavu je dostupan."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Ova komponenta je zaustavljena jer je ponestalo memorije. Ponovo je pokrenuta. Ekran za prijavu je dostupan."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Ova komponenta je zaustavljena jer je ponestalo memorije. Ponovno pokretanje nije potvrđeno. Ekran za prijavu je dostupan."

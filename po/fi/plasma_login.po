@@ -259,3 +259,18 @@ msgstr "Kirjautumisenhallinta ilmoitti virheestä."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Muita virhetietoja ei ole saatavilla."
+
+msgid "Login wallpaper memory use"
+msgstr "Kirjautumistaustakuvan muistinkäyttö"
+
+msgid "Login screen memory use"
+msgstr "Kirjautumisnäytön muistinkäyttö"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Tämä osa käytti liikaa muistia. Varoitus ei aiheuttanut uudelleenkäynnistystä. Kirjautumisnäyttö on käytettävissä."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Tämä osa pysäytettiin muistin loppumisen vuoksi. Se käynnistettiin uudelleen. Kirjautumisnäyttö on käytettävissä."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Tämä osa pysäytettiin muistin loppumisen vuoksi. Uudelleenkäynnistystä ei ole vahvistettu. Kirjautumisnäyttö on käytettävissä."

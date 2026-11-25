@@ -235,3 +235,18 @@ msgstr "កម្មវិធីគ្រប់គ្រងការចូលប
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "មិនមានព័ត៌មានលម្អិតបន្ថែមអំពីកំហុសទេ។"
+
+msgid "Login wallpaper memory use"
+msgstr "ការប្រើអង្គចងចាំរបស់រូបផ្ទៃខាងក្រោយនៃអេក្រង់ចូល"
+
+msgid "Login screen memory use"
+msgstr "ការប្រើអង្គចងចាំរបស់អេក្រង់ចូល"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "សមាសភាគនេះបានប្រើអង្គចងចាំច្រើនពេក។ ការព្រមាននេះមិនបានបណ្ដាលឱ្យវាចាប់ផ្ដើមឡើងវិញទេ។ អាចប្រើអេក្រង់ចូលបាន។"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "សមាសភាគនេះត្រូវបានបញ្ឈប់ ដោយសារអស់អង្គចងចាំ។ វាត្រូវបានចាប់ផ្ដើមឡើងវិញ។ អាចប្រើអេក្រង់ចូលបាន។"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "សមាសភាគនេះត្រូវបានបញ្ឈប់ ដោយសារអស់អង្គចងចាំ។ មិនទាន់មានការបញ្ជាក់ថាវាបានចាប់ផ្ដើមឡើងវិញទេ។ អាចប្រើអេក្រង់ចូលបាន។"

@@ -259,3 +259,18 @@ msgstr "Thuairiscigh an bainisteoir logála isteach earráid."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Níl aon sonraí breise faoin earráid ar fáil."
+
+msgid "Login wallpaper memory use"
+msgstr "Úsáid cuimhne chúlra an scáileáin logála isteach"
+
+msgid "Login screen memory use"
+msgstr "Úsáid cuimhne an scáileáin logála isteach"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "D’úsáid an chomhpháirt seo an iomarca cuimhne. Níor atosaíodh í de bharr an rabhaidh. Tá an scáileán logála isteach ar fáil."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Stopadh an chomhpháirt seo toisc gur ídíodh an chuimhne. Atosaíodh í. Tá an scáileán logála isteach ar fáil."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Stopadh an chomhpháirt seo toisc gur ídíodh an chuimhne. Níl sé deimhnithe gur atosaíodh í. Tá an scáileán logála isteach ar fáil."

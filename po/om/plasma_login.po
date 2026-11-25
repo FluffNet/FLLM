@@ -236,3 +236,18 @@ msgstr "Bulchaan seensaa dogoggora gabaase."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Bal'inni dogoggoraa dabalataa hin jiru."
+
+msgid "Login wallpaper memory use"
+msgstr "Fayyadama yaadannoo suuraa duubbee iskiriinii seensaa"
+
+msgid "Login screen memory use"
+msgstr "Fayyadama yaadannoo iskiriinii seensaa"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Qaamni kun yaadannoo garmalee fayyadame. Akeekkachiisni akka inni deebi’ee jalqabu hin goone. Iskiriiniin seensaa ni argama."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Yaadannoon waan dhumeef qaamni kun dhaabame. Deebi’ee jalqabameera. Iskiriiniin seensaa ni argama."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Yaadannoon waan dhumeef qaamni kun dhaabame. Deebi’ee jalqabamuun isaa hin mirkanoofne. Iskiriiniin seensaa ni argama."

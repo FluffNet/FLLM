@@ -236,3 +236,18 @@ msgstr "Sisselogimishaldur teatas veast."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Täiendavad veaandmed puuduvad."
+
+msgid "Login wallpaper memory use"
+msgstr "Sisselogimiskuva tausta mälukasutus"
+
+msgid "Login screen memory use"
+msgstr "Sisselogimiskuva mälukasutus"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "See komponent kasutas liiga palju mälu. Hoiatus ei põhjustanud taaskäivitust. Sisselogimiskuva on saadaval."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "See komponent peatati, sest mälu sai otsa. See käivitati uuesti. Sisselogimiskuva on saadaval."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "See komponent peatati, sest mälu sai otsa. Taaskäivitamist pole kinnitatud. Sisselogimiskuva on saadaval."

@@ -236,3 +236,18 @@ msgstr "පිවිසුම් කළමනාකරු දෝෂයක් ව
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "අමතර දෝෂ විස්තර නොමැත."
+
+msgid "Login wallpaper memory use"
+msgstr "පිවිසුම් තිරයේ පසුබිම් රූපයේ මතක භාවිතය"
+
+msgid "Login screen memory use"
+msgstr "පිවිසුම් තිරයේ මතක භාවිතය"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "මෙම සංරචකය අධික ලෙස මතකය භාවිත කළේය. අනතුරු ඇඟවීම නිසා එය නැවත ආරම්භ වූයේ නැත. පිවිසුම් තිරය භාවිත කළ හැකිය."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "මතකය අවසන් වූ නිසා මෙම සංරචකය නවත්වන ලදී. එය නැවත ආරම්භ කරන ලදී. පිවිසුම් තිරය භාවිත කළ හැකිය."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "මතකය අවසන් වූ නිසා මෙම සංරචකය නවත්වන ලදී. එය නැවත ආරම්භ වූ බව තහවුරු කර නැත. පිවිසුම් තිරය භාවිත කළ හැකිය."

@@ -236,3 +236,18 @@ msgstr "Administruesi i hyrjes raportoi një gabim."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Nuk ka hollësi të tjera për gabimin."
+
+msgid "Login wallpaper memory use"
+msgstr "Përdorimi i memories nga sfondi i hyrjes"
+
+msgid "Login screen memory use"
+msgstr "Përdorimi i memories nga ekrani i hyrjes"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Ky komponent përdori tepër memorie. Paralajmërimi nuk shkaktoi rinisje. Ekrani i hyrjes është i disponueshëm."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Ky komponent u ndal sepse mbaroi memoria. Ai u rinis. Ekrani i hyrjes është i disponueshëm."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Ky komponent u ndal sepse mbaroi memoria. Rinisja ende nuk është konfirmuar. Ekrani i hyrjes është i disponueshëm."

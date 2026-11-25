@@ -261,3 +261,18 @@ msgstr "El gestor de inicio de sesión informó de un error."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "No hay más detalles disponibles sobre el error."
+
+msgid "Login wallpaper memory use"
+msgstr "Uso de memoria del fondo de la pantalla de inicio de sesión"
+
+msgid "Login screen memory use"
+msgstr "Uso de memoria de la pantalla de inicio de sesión"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Este componente utilizó demasiada memoria. La advertencia no provocó un reinicio. La pantalla de inicio de sesión está disponible."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "El componente se detuvo porque se agotó la memoria. Se ha reiniciado. La pantalla de inicio de sesión está disponible."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "El componente se detuvo porque se agotó la memoria. No se ha confirmado que se haya reiniciado. La pantalla de inicio de sesión está disponible."

@@ -234,3 +234,18 @@ msgstr "Onye njikwa nbanye kọrọ njehie."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Enweghị nkọwa njehie ndị ọzọ."
+
+msgid "Login wallpaper memory use"
+msgstr "Ojiji ebe nchekwa nke onyonyo ndabere ihuenyo nbanye"
+
+msgid "Login screen memory use"
+msgstr "Ojiji ebe nchekwa nke ihuenyo nbanye"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Akụkụ a jiri ebe nchekwa karịrị akarị. Ịdọ aka ná ntị emeghị ka a malitegharịa ya. Ihuenyo nbanye dị njikere."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "A kwụsịrị akụkụ a n'ihi na ebe nchekwa agwụla. A malitegharịrị ya. Ihuenyo nbanye dị njikere."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "A kwụsịrị akụkụ a n'ihi na ebe nchekwa agwụla. A kabatabeghị na a malitegharịrị ya. Ihuenyo nbanye dị njikere."

@@ -237,3 +237,18 @@ msgstr "Ο διαχειριστής σύνδεσης ανέφερε σφάλμα
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Δεν υπάρχουν επιπλέον λεπτομέρειες σφάλματος."
+
+msgid "Login wallpaper memory use"
+msgstr "Χρήση μνήμης από το φόντο της οθόνης σύνδεσης"
+
+msgid "Login screen memory use"
+msgstr "Χρήση μνήμης από την οθόνη σύνδεσης"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Αυτό το στοιχείο χρησιμοποίησε υπερβολική μνήμη. Η προειδοποίηση δεν προκάλεσε επανεκκίνηση. Η οθόνη σύνδεσης είναι διαθέσιμη."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Το στοιχείο σταμάτησε λόγω εξάντλησης της μνήμης. Έγινε επανεκκίνησή του. Η οθόνη σύνδεσης είναι διαθέσιμη."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Το στοιχείο σταμάτησε λόγω εξάντλησης της μνήμης. Δεν έχει επιβεβαιωθεί η επανεκκίνησή του. Η οθόνη σύνδεσης είναι διαθέσιμη."

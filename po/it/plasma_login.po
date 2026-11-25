@@ -260,3 +260,18 @@ msgstr "Il gestore degli accessi ha segnalato un errore."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Non sono disponibili ulteriori dettagli sull’errore."
+
+msgid "Login wallpaper memory use"
+msgstr "Uso della memoria dello sfondo di accesso"
+
+msgid "Login screen memory use"
+msgstr "Uso della memoria della schermata di accesso"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Questo componente ha utilizzato troppa memoria. L’avviso non ha causato un riavvio. La schermata di accesso è disponibile."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Il componente è stato arrestato perché la memoria era esaurita. È stato riavviato. La schermata di accesso è disponibile."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Il componente è stato arrestato perché la memoria era esaurita. Il riavvio non è stato confermato. La schermata di accesso è disponibile."

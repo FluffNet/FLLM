@@ -236,3 +236,18 @@ msgstr "লগইন পৰিচালকে ত্ৰুটি জনালে
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "ত্ৰুটিৰ অতিৰিক্ত বিৱৰণ উপলব্ধ নহয়।"
+
+msgid "Login wallpaper memory use"
+msgstr "প্ৰৱেশৰ পটভূমিৰ মেমৰিৰ ব্যৱহাৰ"
+
+msgid "Login screen memory use"
+msgstr "প্ৰৱেশ পৰ্দাৰ মেমৰিৰ ব্যৱহাৰ"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "এই উপাদানটোৱে অত্যধিক মেমৰি ব্যৱহাৰ কৰিছিল। সতৰ্কবাণীটোৰ বাবে ইয়াক পুনৰ আৰম্ভ কৰা হোৱা নাছিল। প্ৰৱেশ পৰ্দা উপলব্ধ।"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "মেমৰি শেষ হোৱাৰ বাবে এই উপাদানটো বন্ধ কৰা হৈছিল। ইয়াক পুনৰ আৰম্ভ কৰা হৈছে। প্ৰৱেশ পৰ্দা উপলব্ধ।"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "মেমৰি শেষ হোৱাৰ বাবে এই উপাদানটো বন্ধ কৰা হৈছিল। ইয়াক পুনৰ আৰম্ভ কৰা বুলি নিশ্চিত হোৱা নাই। প্ৰৱেশ পৰ্দা উপলব্ধ।"

@@ -236,3 +236,18 @@ msgstr "Kidhibiti cha kuingia kimeripoti hitilafu."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Hakuna maelezo ya ziada ya hitilafu."
+
+msgid "Login wallpaper memory use"
+msgstr "Matumizi ya kumbukumbu ya picha ya usuli ya skrini ya kuingia"
+
+msgid "Login screen memory use"
+msgstr "Matumizi ya kumbukumbu ya skrini ya kuingia"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Kijenzi hiki kilitumia kumbukumbu nyingi kupita kiasi. Onyo halikusababisha kijenzi kuanzishwa upya. Skrini ya kuingia inapatikana."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Kijenzi hiki kilisimamishwa kwa sababu kumbukumbu iliisha. Kimeanzishwa upya. Skrini ya kuingia inapatikana."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Kijenzi hiki kilisimamishwa kwa sababu kumbukumbu iliisha. Bado haijathibitishwa kuwa kimeanzishwa upya. Skrini ya kuingia inapatikana."

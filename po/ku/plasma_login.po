@@ -236,3 +236,18 @@ msgstr "Rêvebirê têketinê çewtiyek ragihand."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Hûrguliyên zêdetir ên çewtiyê tune ne."
+
+msgid "Login wallpaper memory use"
+msgstr "Bikaranîna bîrê ya paşxaneya têketinê"
+
+msgid "Login screen memory use"
+msgstr "Bikaranîna bîrê ya ekrana têketinê"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Vê pêkhateyê pir zêde bîr bikar anî. Hişyarî nebû sedema destpêkirina ji nû ve. Ekrana têketinê amade ye."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Ji ber ku bîr qediya, ev pêkhate hat rawestandin. Ew ji nû ve hat destpêkirin. Ekrana têketinê amade ye."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Ji ber ku bîr qediya, ev pêkhate hat rawestandin. Destpêkirina wê ya ji nû ve nehatiye piştrastkirin. Ekrana têketinê amade ye."

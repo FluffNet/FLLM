@@ -236,3 +236,18 @@ msgstr "लगइन प्रबन्धकले त्रुटि जना
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "त्रुटिको थप विवरण उपलब्ध छैन।"
+
+msgid "Login wallpaper memory use"
+msgstr "लगइन पृष्ठभूमिको मेमोरी प्रयोग"
+
+msgid "Login screen memory use"
+msgstr "लगइन पर्दाको मेमोरी प्रयोग"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "यो अंशले अत्यधिक मेमोरी प्रयोग गर्‍यो। चेतावनीका कारण यो पुनः सुरु भएन। लगइन पर्दा उपलब्ध छ।"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "मेमोरी सकिएकाले यो अंश रोकियो। यसलाई पुनः सुरु गरियो। लगइन पर्दा उपलब्ध छ।"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "मेमोरी सकिएकाले यो अंश रोकियो। यो पुनः सुरु भएको पुष्टि भएको छैन। लगइन पर्दा उपलब्ध छ।"

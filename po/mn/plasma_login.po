@@ -236,3 +236,18 @@ msgstr "Нэвтрэх менежер алдаа мэдээллээ."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Алдааны нэмэлт мэдээлэл алга."
+
+msgid "Login wallpaper memory use"
+msgstr "Нэвтрэх дэлгэцийн дэвсгэр зургийн санах ойн хэрэглээ"
+
+msgid "Login screen memory use"
+msgstr "Нэвтрэх дэлгэцийн санах ойн хэрэглээ"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Энэ бүрэлдэхүүн хэсэг хэт их санах ой ашигласан. Анхааруулга нь дахин эхлүүлэхэд хүргээгүй. Нэвтрэх дэлгэц ашиглах боломжтой."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Санах ой дууссан тул энэ бүрэлдэхүүн хэсгийг зогсоосон. Үүнийг дахин эхлүүлсэн. Нэвтрэх дэлгэц ашиглах боломжтой."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Санах ой дууссан тул энэ бүрэлдэхүүн хэсгийг зогсоосон. Дахин эхлүүлсэн эсэх нь баталгаажаагүй байна. Нэвтрэх дэлгэц ашиглах боломжтой."

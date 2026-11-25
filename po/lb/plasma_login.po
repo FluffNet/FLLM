@@ -236,3 +236,18 @@ msgstr "Den Umeldungsmanager huet e Feeler gemellt."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Keng weider Feelerdetailer verfügbar."
+
+msgid "Login wallpaper memory use"
+msgstr "Späicherverbrauch vum Hannergrond vum Umeldungsbildschierm"
+
+msgid "Login screen memory use"
+msgstr "Späicherverbrauch vum Umeldungsbildschierm"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Dës Komponent huet ze vill Späicher verbraucht. D'Warnung huet keen Neistart ausgeléist. Den Umeldungsbildschierm ass verfügbar."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Dës Komponent gouf gestoppt, well kee Späicher méi fräi war. Si gouf nei gestart. Den Umeldungsbildschierm ass verfügbar."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Dës Komponent gouf gestoppt, well kee Späicher méi fräi war. Et gouf net bestätegt, datt si nei gestart gouf. Den Umeldungsbildschierm ass verfügbar."

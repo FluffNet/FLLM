@@ -236,3 +236,18 @@ msgstr "Кіру менеджері қате туралы хабарлады."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Қате туралы қосымша мәліметтер жоқ."
+
+msgid "Login wallpaper memory use"
+msgstr "Кіру экраны фонының жадты пайдалануы"
+
+msgid "Login screen memory use"
+msgstr "Кіру экранының жадты пайдалануы"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Бұл құрамдас тым көп жад пайдаланды. Ескерту оның қайта іске қосылуына себеп болған жоқ. Кіру экраны қолжетімді."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Жад таусылғандықтан, бұл құрамдас тоқтатылды. Ол қайта іске қосылды. Кіру экраны қолжетімді."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Жад таусылғандықтан, бұл құрамдас тоқтатылды. Қайта іске қосылғаны расталған жоқ. Кіру экраны қолжетімді."

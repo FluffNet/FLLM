@@ -236,3 +236,18 @@ msgstr "ଲଗଇନ୍ ପରିଚାଳକ ତ୍ରୁଟି ଜଣାଇଲ
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "ଅତିରିକ୍ତ ତ୍ରୁଟି ବିବରଣୀ ଉପଲବ୍ଧ ନାହିଁ।"
+
+msgid "Login wallpaper memory use"
+msgstr "ଲଗଇନ୍ ପୃଷ୍ଠଭୂମିର ମେମୋରି ବ୍ୟବହାର"
+
+msgid "Login screen memory use"
+msgstr "ଲଗଇନ୍ ପରଦାର ମେମୋରି ବ୍ୟବହାର"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ଏହି ଉପାଦାନ ଅତ୍ୟଧିକ ମେମୋରି ବ୍ୟବହାର କରିଥିଲା। ଚେତାବନୀ ଯୋଗୁଁ ଏହା ପୁଣି ଆରମ୍ଭ ହୋଇନଥିଲା। ଲଗଇନ୍ ପରଦା ଉପଲବ୍ଧ ଅଛି।"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "ମେମୋରି ଶେଷ ହେବାରୁ ଏହି ଉପାଦାନକୁ ବନ୍ଦ କରାଗଲା। ଏହାକୁ ପୁଣି ଆରମ୍ଭ କରାଗଲା। ଲଗଇନ୍ ପରଦା ଉପଲବ୍ଧ ଅଛି।"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "ମେମୋରି ଶେଷ ହେବାରୁ ଏହି ଉପାଦାନକୁ ବନ୍ଦ କରାଗଲା। ଏହା ପୁଣି ଆରମ୍ଭ ହୋଇଥିବା ନିଶ୍ଚିତ ହୋଇନାହିଁ। ଲଗଇନ୍ ପରଦା ଉପଲବ୍ଧ ଅଛି।"

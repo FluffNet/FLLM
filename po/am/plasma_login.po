@@ -234,3 +234,18 @@ msgstr "የመግቢያ አስተዳዳሪው ስህተት ሪፖርት አድ�
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "ተጨማሪ የስህተት ዝርዝሮች የሉም።"
+
+msgid "Login wallpaper memory use"
+msgstr "የመግቢያ ዳራ የማህደረ ትውስታ አጠቃቀም"
+
+msgid "Login screen memory use"
+msgstr "የመግቢያ ማያ ገጽ የማህደረ ትውስታ አጠቃቀም"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ይህ አካል ከመጠን በላይ ማህደረ ትውስታ ተጠቅሟል። ማስጠንቀቂያው ዳግም እንዲነሳ አላደረገም። የመግቢያ ማያ ገጹን መጠቀም ይቻላል።"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "ማህደረ ትውስታው ስላለቀ ይህ አካል ቆሟል። ዳግም ተነስቷል። የመግቢያ ማያ ገጹን መጠቀም ይቻላል።"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "ማህደረ ትውስታው ስላለቀ ይህ አካል ቆሟል። ዳግም መነሳቱ አልተረጋገጠም። የመግቢያ ማያ ገጹን መጠቀም ይቻላል።"

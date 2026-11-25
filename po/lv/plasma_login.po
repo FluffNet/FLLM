@@ -259,3 +259,18 @@ msgstr "Pieteikšanās pārvaldnieks ziņoja par kļūdu."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Papildu informācija par kļūdu nav pieejama."
+
+msgid "Login wallpaper memory use"
+msgstr "Pieteikšanās ekrāna fona attēla atmiņas lietojums"
+
+msgid "Login screen memory use"
+msgstr "Pieteikšanās ekrāna atmiņas lietojums"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Šis komponents izmantoja pārāk daudz atmiņas. Brīdinājums neizraisīja pārstartēšanu. Pieteikšanās ekrāns ir pieejams."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Komponents tika apturēts, jo pietrūka atmiņas. Tas tika palaists no jauna. Pieteikšanās ekrāns ir pieejams."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Komponents tika apturēts, jo pietrūka atmiņas. Nav apstiprināts, ka tas palaists no jauna. Pieteikšanās ekrāns ir pieejams."

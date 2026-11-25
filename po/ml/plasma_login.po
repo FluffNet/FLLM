@@ -236,3 +236,18 @@ msgstr "ലോഗിൻ മാനേജർ പിശക് റിപ്പോർ
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "പിശകിന്റെ അധിക വിവരങ്ങൾ ലഭ്യമല്ല."
+
+msgid "Login wallpaper memory use"
+msgstr "ലോഗിൻ പശ്ചാത്തല ചിത്രത്തിന്റെ മെമ്മറി ഉപയോഗം"
+
+msgid "Login screen memory use"
+msgstr "ലോഗിൻ സ്ക്രീനിന്റെ മെമ്മറി ഉപയോഗം"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ഈ ഘടകം അമിതമായി മെമ്മറി ഉപയോഗിച്ചു. മുന്നറിയിപ്പിനെത്തുടർന്ന് ഇത് പുനരാരംഭിച്ചില്ല. ലോഗിൻ സ്ക്രീൻ ലഭ്യമാണ്."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "മെമ്മറി തീർന്നതിനാൽ ഈ ഘടകം നിർത്തി. ഇത് പുനരാരംഭിച്ചു. ലോഗിൻ സ്ക്രീൻ ലഭ്യമാണ്."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "മെമ്മറി തീർന്നതിനാൽ ഈ ഘടകം നിർത്തി. ഇത് പുനരാരംഭിച്ചതായി സ്ഥിരീകരിച്ചിട്ടില്ല. ലോഗിൻ സ്ക്രീൻ ലഭ്യമാണ്."
