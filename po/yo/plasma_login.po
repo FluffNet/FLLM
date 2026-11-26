@@ -235,3 +235,18 @@ msgstr "Olùṣàkóso ìwọlé ròyìn àṣìṣe."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Kò sí àlàyé àṣìṣe àfikún."
+
+msgid "Login wallpaper memory use"
+msgstr "Ìlò ìrántí àwòrán abẹ́lẹ̀ ojú ìwọlé"
+
+msgid "Login screen memory use"
+msgstr "Ìlò ìrántí ojú ìwọlé"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Ẹ̀yà yìí lo ìrántí ju bó ṣe yẹ lọ. Ìkìlọ̀ náà kò mú kí ó tún bẹ̀rẹ̀. Ojú ìwọlé wà fún lílò."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "A dá ẹ̀yà yìí dúró nítorí pé ìrántí tán. A ti tún un bẹ̀rẹ̀. Ojú ìwọlé wà fún lílò."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "A dá ẹ̀yà yìí dúró nítorí pé ìrántí tán. Kò tíì sí ìdánilójú pé a tún un bẹ̀rẹ̀. Ojú ìwọlé wà fún lílò."

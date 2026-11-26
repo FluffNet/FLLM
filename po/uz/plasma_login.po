@@ -236,3 +236,18 @@ msgstr "Kirish boshqaruvchisi xato haqida xabar berdi."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Xato haqida qoʻshimcha tafsilotlar yoʻq."
+
+msgid "Login wallpaper memory use"
+msgstr "Kirish ekrani fonining xotira sarfi"
+
+msgid "Login screen memory use"
+msgstr "Kirish ekranining xotira sarfi"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Bu komponent haddan tashqari ko‘p xotira ishlatdi. Ogohlantirish uning qayta ishga tushishiga sabab bo‘lmadi. Kirish ekranidan foydalanish mumkin."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Xotira tugagani uchun bu komponent to‘xtatildi. U qayta ishga tushirildi. Kirish ekranidan foydalanish mumkin."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Xotira tugagani uchun bu komponent to‘xtatildi. Uning qayta ishga tushirilgani tasdiqlanmagan. Kirish ekranidan foydalanish mumkin."

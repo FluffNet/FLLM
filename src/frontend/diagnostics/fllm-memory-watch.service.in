@@ -1,0 +1,8 @@
+[Unit]
+Description=Monitor login screen memory use
+PartOf=plasma-login-wayland.target
+
+[Service]
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/fllm-memory-supervisor watch
+Restart=on-failure
+RestartSec=5

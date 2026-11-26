@@ -1,3 +1,4 @@
+add_subdirectory(diagnostics)
 add_subdirectory(settings)
 add_subdirectory(wallpaper)
 add_subdirectory(greeter)

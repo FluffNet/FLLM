@@ -259,3 +259,18 @@ msgstr "Pengelola login melaporkan kesalahan."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Tidak ada rincian kesalahan tambahan."
+
+msgid "Login wallpaper memory use"
+msgstr "Penggunaan memori oleh latar belakang layar masuk"
+
+msgid "Login screen memory use"
+msgstr "Penggunaan memori oleh layar masuk"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Komponen ini menggunakan terlalu banyak memori. Peringatan tersebut tidak memicu mulai ulang. Layar masuk tersedia."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Komponen ini dihentikan karena memori habis. Komponen ini telah dimulai ulang. Layar masuk tersedia."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Komponen ini dihentikan karena memori habis. Belum ada konfirmasi bahwa komponen ini telah dimulai ulang. Layar masuk tersedia."

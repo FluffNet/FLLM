@@ -234,3 +234,18 @@ msgstr "د ننوتلو سمبالګر تېروتنه راپور کړه."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "د تېروتنې نور جزییات نشته."
+
+msgid "Login wallpaper memory use"
+msgstr "د ننوتلو د شالید انځور د حافظې کارونه"
+
+msgid "Login screen memory use"
+msgstr "د ننوتلو د پردې د حافظې کارونه"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "دې برخې ډېره زیاته حافظه وکاروله. خبرداري د دې برخې د بیا چالانېدو لامل نه شو. د ننوتلو پرده د کارولو وړ ده."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "دا برخه د حافظې د ختمېدو له امله ودرول شوه. دا برخه بیا چالان شوه. د ننوتلو پرده د کارولو وړ ده."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "دا برخه د حافظې د ختمېدو له امله ودرول شوه. د دې برخې بیا چالانېدل لا نه دي تایید شوي. د ننوتلو پرده د کارولو وړ ده."

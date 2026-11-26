@@ -258,3 +258,18 @@ msgstr "أبلغ مدير تسجيل الدخول عن خطأ."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "لا تتوفر تفاصيل إضافية عن الخطأ."
+
+msgid "Login wallpaper memory use"
+msgstr "استخدام خلفية تسجيل الدخول للذاكرة"
+
+msgid "Login screen memory use"
+msgstr "استخدام شاشة تسجيل الدخول للذاكرة"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "استهلك هذا المكوّن قدرًا مفرطًا من الذاكرة. لم يؤدّ التحذير إلى إعادة تشغيله. شاشة تسجيل الدخول متاحة."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "أُوقف هذا المكوّن بسبب نفاد الذاكرة. أُعيد تشغيله. شاشة تسجيل الدخول متاحة."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "أُوقف هذا المكوّن بسبب نفاد الذاكرة. لم تتأكد إعادة تشغيله بعد. شاشة تسجيل الدخول متاحة."

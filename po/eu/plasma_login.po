@@ -269,3 +269,18 @@ msgstr "Saio-hasierako kudeatzaileak errore baten berri eman du."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Ez dago errorearen xehetasun gehiago."
+
+msgid "Login wallpaper memory use"
+msgstr "Saioa hasteko atzeko planoaren memoria-erabilera"
+
+msgid "Login screen memory use"
+msgstr "Saioa hasteko pantailaren memoria-erabilera"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Osagai honek memoria gehiegi erabili du. Abisuak ez du berrabiarazterik eragin. Saioa hasteko pantaila erabilgarri dago."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Memoria agortu delako gelditu da osagai hau. Berrabiarazi egin da. Saioa hasteko pantaila erabilgarri dago."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Memoria agortu delako gelditu da osagai hau. Ez da baieztatu berrabiarazi denik. Saioa hasteko pantaila erabilgarri dago."

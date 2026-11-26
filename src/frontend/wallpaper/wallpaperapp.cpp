@@ -26,12 +26,14 @@
 #include "wallpaperwindow.h"
 
 #include "wallpaperapp.h"
+#include "MemoryDiagnostics.h"
 
 WallpaperApp::WallpaperApp(int &argc, char **argv)
     : QGuiApplication(argc, argv)
     , m_engine(PlasmaQuick::globalEngine())
 {
     setQuitOnLastWindowClosed(false);
+    MemoryDiagnostics::timer(this);
 
     KLocalization::setupLocalizedContext(m_engine.get());
 
@@ -52,6 +54,14 @@ WallpaperApp::WallpaperApp(int &argc, char **argv)
     }
 }
 
+WallpaperApp::~WallpaperApp()
+{
+    // QObject base teardown is too late: QGuiApplication's rendering/platform
+    // state and our shared QML engine must still exist while views are retired.
+    const auto windows = findChildren<WallpaperWindow *>(QString(), Qt::FindDirectChildrenOnly);
+    qDeleteAll(windows);
+}
+
 void WallpaperApp::createWindowForScreen(QScreen *screen)
 {
     // Ignore the placeholder screen Qt adds when there are no outputs
@@ -61,12 +71,18 @@ void WallpaperApp::createWindowForScreen(QScreen *screen)
 
     WallpaperWindow *window = new WallpaperWindow(m_engine.get());
     window->QObject::setParent(this);
+    const auto diagnosticOutput = MemoryDiagnostics::nextOutput();
+    MemoryDiagnostics::track(window, 0);
     window->setScreen(screen);
     window->setColor(Qt::black);
 
-    connect(qApp, &QGuiApplication::screenRemoved, window, [window](QScreen *screenRemoved) {
-        if (screenRemoved == window->screen()) {
+    // Qt may already have moved the window to a fallback/placeholder output.
+    // Retire the window belonging to the original output, not its temporary host.
+    connect(qApp, &QGuiApplication::screenRemoved, window, [window, screen, diagnosticOutput](QScreen *screenRemoved) {
+        if (screenRemoved == screen) {
+            fllm_memory_event(1, diagnosticOutput, -1, -1);
             delete window;
+            QTimer::singleShot(0, qApp, [diagnosticOutput] { fllm_memory_event(2, diagnosticOutput, -1, -1); });
         }
     });
 
@@ -82,7 +98,9 @@ void WallpaperApp::createWindowForScreen(QScreen *screen)
 
     window->setResizeMode(QQuickView::SizeRootObjectToView);
 
-    setupWallpaperPlugin(window);
+    if (!fllm_plain_wallpaper()) setupWallpaperPlugin(window);
+    MemoryDiagnostics::track(window->rootObject(), 1);
+    fllm_memory_event(0, diagnosticOutput, PlasmaLoginSettings::getInstance().controlsTimeout(), PlasmaLoginSettings::getInstance().screenOffTimeout());
     window->show();
 }
 
@@ -124,6 +142,13 @@ void WallpaperApp::setupWallpaperPlugin(WallpaperWindow *window)
 
     window->setSource(QUrl(QStringLiteral("qrc:/qt/qml/org/kde/plasma/login/wallpaper/main.qml")));
 
+    auto *root = window->rootObject();
+    auto *wallpaperContainer = root ? root->property("wallpaperContainer").value<QQuickItem *>() : nullptr;
+    if (!wallpaperContainer) {
+        qWarning() << "Wallpaper container unavailable";
+        return;
+    }
+
     const QVariantMap properties = {{QStringLiteral("configuration"), QVariant::fromValue(config)},
                                     {QStringLiteral("pluginName"), PlasmaLoginSettings::getInstance().wallpaperPluginId()}};
     QObject *wallpaperObject = component->createWithInitialProperties(properties, window->rootContext());
@@ -133,10 +158,10 @@ void WallpaperApp::setupWallpaperPlugin(WallpaperWindow *window)
         delete wallpaperObject;
         return;
     }
-    auto wallpaperContainer = window->rootObject()->property("wallpaperContainer").value<QQuickItem *>();
 
     // Visual parenting does not transfer QObject ownership. Keep the plugin
     // and its configuration tied to this window, including output removal.
+    MemoryDiagnostics::track(wallpaperItem, 2);
     wallpaperItem->QObject::setParent(wallpaperContainer);
     wallpaperItem->setParentItem(wallpaperContainer);
     wallpaperItem->setWidth(wallpaperContainer->width());
@@ -157,7 +182,7 @@ void WallpaperApp::blurScreen(const QString &screenName)
             continue;
         }
 
-        if (wallpaperWindow->screen()->name() == screenName) {
+        if (wallpaperWindow->screen() && wallpaperWindow->screen()->name() == screenName) {
             wallpaperWindow->setBlur(true);
         } else {
             wallpaperWindow->setBlur(false);

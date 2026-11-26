@@ -236,3 +236,18 @@ msgstr "Yaykuy kamachiq pantayta willarqan."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Mana huk pantay willakuykunachu kan."
+
+msgid "Login wallpaper memory use"
+msgstr "Yaykuna pantallap qhipa siq'inpa memoria llamk'achisqan"
+
+msgid "Login screen memory use"
+msgstr "Yaykuna pantallap memoria llamk'achisqan"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Kay rakiyqa sinchi achka memoriata llamk'achirqan. Willayraykuchu manam yapamanta qallarirqanchu. Yaykuna pantallata llamk'achiyta atinki."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Memoria tukukuptinmi kay rakiyta sayachirqanku. Yapamanta qallarichirqanku. Yaykuna pantallata llamk'achiyta atinki."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Memoria tukukuptinmi kay rakiyta sayachirqanku. Manaraqmi yapamanta qallarisqanta takyachinkuchu. Yaykuna pantallata llamk'achiyta atinki."

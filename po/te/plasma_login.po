@@ -236,3 +236,18 @@ msgstr "లాగిన్ నిర్వాహకం దోషాన్ని 
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "అదనపు దోష వివరాలు అందుబాటులో లేవు."
+
+msgid "Login wallpaper memory use"
+msgstr "లాగిన్ నేపథ్య చిత్రం మెమరీ వినియోగం"
+
+msgid "Login screen memory use"
+msgstr "లాగిన్ తెర మెమరీ వినియోగం"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ఈ భాగం అధికంగా మెమరీని ఉపయోగించింది. హెచ్చరిక వల్ల ఇది పునఃప్రారంభం కాలేదు. లాగిన్ తెర అందుబాటులో ఉంది."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "మెమరీ అయిపోయినందున ఈ భాగాన్ని నిలిపివేశారు. దీన్ని పునఃప్రారంభించారు. లాగిన్ తెర అందుబాటులో ఉంది."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "మెమరీ అయిపోయినందున ఈ భాగాన్ని నిలిపివేశారు. ఇది పునఃప్రారంభమైందో లేదో నిర్ధారణ కాలేదు. లాగిన్ తెర అందుబాటులో ఉంది."

@@ -259,3 +259,18 @@ msgstr "Gestionarul de autentificare a raportat o eroare."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Nu sunt disponibile detalii suplimentare despre eroare."
+
+msgid "Login wallpaper memory use"
+msgstr "Memoria utilizată de fundalul ecranului de autentificare"
+
+msgid "Login screen memory use"
+msgstr "Memoria utilizată de ecranul de autentificare"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Această componentă a utilizat prea multă memorie. Avertismentul nu a declanșat o repornire. Ecranul de autentificare este disponibil."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Componenta a fost oprită deoarece memoria s-a epuizat. A fost repornită. Ecranul de autentificare este disponibil."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Componenta a fost oprită deoarece memoria s-a epuizat. Repornirea nu a fost confirmată. Ecranul de autentificare este disponibil."

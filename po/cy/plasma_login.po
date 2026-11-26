@@ -235,3 +235,18 @@ msgstr "Adroddodd y rheolwr mewngofnodi wall."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Nid oes manylion gwall ychwanegol ar gael."
+
+msgid "Login wallpaper memory use"
+msgstr "Defnydd cof papur wal y sgrin fewngofnodi"
+
+msgid "Login screen memory use"
+msgstr "Defnydd cof y sgrin fewngofnodi"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Defnyddiodd y gydran hon ormod o gof. Ni wnaeth y rhybudd achosi iddi ailgychwyn. Mae'r sgrin fewngofnodi ar gael."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Cafodd y gydran hon ei hatal am fod y cof wedi dod i ben. Cafodd ei hailgychwyn. Mae'r sgrin fewngofnodi ar gael."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Cafodd y gydran hon ei hatal am fod y cof wedi dod i ben. Nid oes cadarnhad iddi ailgychwyn. Mae'r sgrin fewngofnodi ar gael."

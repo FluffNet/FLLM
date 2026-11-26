@@ -263,3 +263,18 @@ msgstr "Die Anmeldeverwaltung hat einen Fehler gemeldet."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Keine weiteren Fehlerdetails verfügbar."
+
+msgid "Login wallpaper memory use"
+msgstr "Speicherverbrauch des Anmeldehintergrunds"
+
+msgid "Login screen memory use"
+msgstr "Speicherverbrauch des Anmeldebildschirms"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Diese Komponente hat zu viel Speicher belegt. Die Warnung hat keinen Neustart ausgelöst. Der Anmeldebildschirm ist verfügbar."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Diese Komponente wurde beendet, weil der Speicher erschöpft war. Sie wurde neu gestartet. Der Anmeldebildschirm ist verfügbar."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Diese Komponente wurde beendet, weil der Speicher erschöpft war. Ein Neustart wurde bisher nicht bestätigt. Der Anmeldebildschirm ist verfügbar."

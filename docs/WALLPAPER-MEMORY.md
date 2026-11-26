@@ -3,6 +3,10 @@
 The wallpaper executable is `plasma-login-wallpaper`, built from
 `src/frontend/wallpaper`. Its user unit is `plasma-wallpaper.service`.
 
+The measurements below describe the original wallpaper ownership fix. The
+[current memory policy and greeter audit](MEMORY-DIAGNOSTICS.md) cover the
+subsequent per-service limits, restart handling and protected notification.
+
 ## Fixed
 
 The wallpaper plugin root returned by `QQmlComponent::createWithInitialProperties`
@@ -78,7 +82,7 @@ scheduling depend on Qt/Wayland/KWin. A live shader source does not by itself
 prove continuous allocation. Hardware DPMS, an actual Intel graphics workload,
 animated/third-party wallpapers and overnight behavior remain separate tests.
 
-The existing wallpaper unit has no restart policy. The greeter target wants the
+At the time of these original measurements, the wallpaper unit had no restart policy. The greeter target wants the
 wallpaper but binds to the greeter and KWin services. Loss of those critical
 services can stop the target. The launcher waits in its event loop after startup
 and does not monitor target failure. This is a separate recovery limitation;

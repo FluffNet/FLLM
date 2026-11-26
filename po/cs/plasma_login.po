@@ -259,3 +259,18 @@ msgstr "Správce přihlášení ohlásil chybu."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Další podrobnosti chyby nejsou dostupné."
+
+msgid "Login wallpaper memory use"
+msgstr "Využití paměti pozadím přihlašovací obrazovky"
+
+msgid "Login screen memory use"
+msgstr "Využití paměti přihlašovací obrazovkou"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Tato součást využívala příliš mnoho paměti. Varování nevyvolalo restart. Přihlašovací obrazovka je k dispozici."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Tato součást byla zastavena kvůli vyčerpání paměti. Byla znovu spuštěna. Přihlašovací obrazovka je k dispozici."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Tato součást byla zastavena kvůli vyčerpání paměti. Opětovné spuštění nebylo potvrzeno. Přihlašovací obrazovka je k dispozici."

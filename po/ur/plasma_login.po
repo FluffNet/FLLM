@@ -236,3 +236,18 @@ msgstr "لاگ ان منتظم نے خرابی کی اطلاع دی۔"
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "خرابی کی مزید تفصیلات دستیاب نہیں ہیں۔"
+
+msgid "Login wallpaper memory use"
+msgstr "لاگ اِن کے پس منظر کی میموری کا استعمال"
+
+msgid "Login screen memory use"
+msgstr "لاگ اِن اسکرین کی میموری کا استعمال"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "اس جزو نے ضرورت سے زیادہ میموری استعمال کی۔ انتباہ کی وجہ سے یہ دوبارہ شروع نہیں ہوا۔ لاگ اِن اسکرین دستیاب ہے۔"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "میموری ختم ہونے کی وجہ سے اس جزو کو روک دیا گیا۔ اسے دوبارہ شروع کر دیا گیا ہے۔ لاگ اِن اسکرین دستیاب ہے۔"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "میموری ختم ہونے کی وجہ سے اس جزو کو روک دیا گیا۔ اس کے دوبارہ شروع ہونے کی تصدیق نہیں ہوئی ہے۔ لاگ اِن اسکرین دستیاب ہے۔"

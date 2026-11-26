@@ -259,3 +259,18 @@ msgstr "O xestor de inicio de sesión informou dun erro."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Non hai máis detalles do erro dispoñíbeis."
+
+msgid "Login wallpaper memory use"
+msgstr "Uso de memoria do fondo da pantalla de acceso"
+
+msgid "Login screen memory use"
+msgstr "Uso de memoria da pantalla de acceso"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Este compoñente usou demasiada memoria. O aviso non provocou un reinicio. A pantalla de acceso está dispoñible."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Este compoñente detívose porque se esgotou a memoria. Volveu iniciarse. A pantalla de acceso está dispoñible."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Este compoñente detívose porque se esgotou a memoria. Non se confirmou que volvese iniciarse. A pantalla de acceso está dispoñible."

@@ -261,3 +261,18 @@ msgstr "Innloggingshandsamaren melde om ein feil."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Ingen fleire feildetaljar er tilgjengelege."
+
+msgid "Login wallpaper memory use"
+msgstr "Minnebruk for innloggingsbakgrunnen"
+
+msgid "Login screen memory use"
+msgstr "Minnebruk for innloggingsskjermen"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Denne komponenten brukte for mykje minne. Åtvaringa førte ikkje til omstart. Innloggingsskjermen er tilgjengeleg."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Komponenten vart stoppa fordi det ikkje var meir minne att. Han vart starta på nytt. Innloggingsskjermen er tilgjengeleg."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Komponenten vart stoppa fordi det ikkje var meir minne att. Det er ikkje stadfesta at han vart starta på nytt. Innloggingsskjermen er tilgjengeleg."

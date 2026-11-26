@@ -259,3 +259,18 @@ msgstr "ਲਾਗਇਨ ਮੈਨੇਜਰ ਨੇ ਗਲਤੀ ਦੱਸੀ।"
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "ਗਲਤੀ ਦੇ ਹੋਰ ਵੇਰਵੇ ਉਪਲਬਧ ਨਹੀਂ ਹਨ।"
+
+msgid "Login wallpaper memory use"
+msgstr "ਲਾਗਇਨ ਪਿਛੋਕੜ ਦੀ ਮੈਮੋਰੀ ਵਰਤੋਂ"
+
+msgid "Login screen memory use"
+msgstr "ਲਾਗਇਨ ਸਕਰੀਨ ਦੀ ਮੈਮੋਰੀ ਵਰਤੋਂ"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ਇਸ ਹਿੱਸੇ ਨੇ ਬਹੁਤ ਜ਼ਿਆਦਾ ਮੈਮੋਰੀ ਵਰਤੀ। ਚੇਤਾਵਨੀ ਕਰਕੇ ਇਹ ਮੁੜ ਚਾਲੂ ਨਹੀਂ ਹੋਇਆ। ਲਾਗਇਨ ਸਕਰੀਨ ਉਪਲਬਧ ਹੈ।"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "ਮੈਮੋਰੀ ਮੁੱਕ ਜਾਣ ਕਰਕੇ ਇਸ ਹਿੱਸੇ ਨੂੰ ਰੋਕ ਦਿੱਤਾ ਗਿਆ। ਇਸ ਨੂੰ ਮੁੜ ਚਾਲੂ ਕੀਤਾ ਗਿਆ। ਲਾਗਇਨ ਸਕਰੀਨ ਉਪਲਬਧ ਹੈ।"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "ਮੈਮੋਰੀ ਮੁੱਕ ਜਾਣ ਕਰਕੇ ਇਸ ਹਿੱਸੇ ਨੂੰ ਰੋਕ ਦਿੱਤਾ ਗਿਆ। ਇਸ ਦੇ ਮੁੜ ਚਾਲੂ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ। ਲਾਗਇਨ ਸਕਰੀਨ ਉਪਲਬਧ ਹੈ।"

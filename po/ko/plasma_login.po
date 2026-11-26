@@ -257,3 +257,18 @@ msgstr "로그인 관리자에서 오류를 보고했습니다."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "추가 오류 세부 정보가 없습니다."
+
+msgid "Login wallpaper memory use"
+msgstr "로그인 배경 화면의 메모리 사용량"
+
+msgid "Login screen memory use"
+msgstr "로그인 화면의 메모리 사용량"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "이 구성 요소가 메모리를 과도하게 사용했습니다. 이 경고로 인해 다시 시작되지는 않았습니다. 로그인 화면을 사용할 수 있습니다."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "메모리가 부족하여 이 구성 요소가 중지되었습니다. 이후 다시 시작되었습니다. 로그인 화면을 사용할 수 있습니다."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "메모리가 부족하여 이 구성 요소가 중지되었습니다. 다시 시작되었는지는 확인되지 않았습니다. 로그인 화면을 사용할 수 있습니다."

@@ -27,9 +27,10 @@ Item {
     property bool loginDisplay: false
     onLoginDisplayChanged: {
         Qt.callLater(showFailure);
+        if (!loginDisplay) failureDialog.close();
         if (loginDisplay) {
             PlasmaLogin.GreeterState.loginWindow = root.Window.window;
-            Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(root.Window.window));
+            Qt.callLater(root.activateLoginWindow);
         } else {
             if (PlasmaLogin.GreeterState.loginWindow === root.Window.window) {
                 PlasmaLogin.GreeterState.loginWindow = null;
@@ -37,6 +38,14 @@ Item {
             if (PlasmaLogin.GreeterState.activeWindow === root.Window.window) {
                 PlasmaLogin.GreeterState.timeoutWindow(root.Window.window);
             }
+        }
+    }
+
+    // Delayed activation must not access a retired output or reclaim focus
+    // after another display has been selected.
+    function activateLoginWindow() {
+        if (root && root.loginDisplay && root.Window.window) {
+            PlasmaLogin.GreeterState.activateWindow(root.Window.window);
         }
     }
 
@@ -85,7 +94,7 @@ Item {
             if (!root.loginDisplay) return;
             // callLater, as otherwise 'enter' key press would arrive after waking
             // and the uiVisible check would pass and a login attempt would be made
-            Qt.callLater(() => PlasmaLogin.GreeterState.activateWindow(loginScreenRoot.Window.window));
+            Qt.callLater(root.activateLoginWindow);
         }
 
         onEscapeKeyPressed: {
@@ -113,7 +122,7 @@ Item {
         }
 
         function onScreenOffRequested(): void {
-            greeterEventFilter.turnOffScreens();
+            if (root.loginDisplay) greeterEventFilter.turnOffScreens();
         }
     }
 
@@ -370,13 +379,20 @@ Item {
     BreezeControls.Dialog {
         id: failureDialog
         objectName: "loginFailureDialog"
+        Component.onCompleted: greeterEventFilter.ownDialogButtonVisuals(
+            standardButton(QQC2.Dialog.Close)?.contentItem ?? null)
+        property string incident: ""
+        readonly property bool showsMemory: incident.length > 0 && failurePresentation.rawDetails.length === 0
+        readonly property var fields: incident.split("/")
         parent: QQC2.Overlay.overlay
         anchors.centerIn: parent
         width: Math.min(root.width - 32, 680)
         height: Math.min(root.height - 32, Math.max(230, failureText.implicitHeight + 160))
         padding: Kirigami.Units.largeSpacing
         modal: true
-        title: i18nd("plasma_login", "Login could not be completed")
+        title: !showsMemory ? i18nd("plasma_login", "Login could not be completed")
+            : fields[0] === "wallpaper" ? i18nd("plasma_login", "Login wallpaper memory use")
+            : i18nd("plasma_login", "Login screen memory use")
         locale: Qt.locale(Qt.uiLanguage)
         onOpened: standardButton(QQC2.Dialog.Close).text = Qt.binding(() => i18nd("plasma_login", "Close"))
         Binding {
@@ -386,7 +402,15 @@ Item {
         }
         closePolicy: QQC2.Popup.NoAutoClose
         standardButtons: QQC2.Dialog.Close
-        onRejected: PlasmaLogin.Authenticator.dismissFailure()
+        onRejected: {
+            if (showsMemory) {
+                greeterEventFilter.dismissMemoryIncident(incident);
+                incident = "";
+            } else {
+                PlasmaLogin.Authenticator.dismissFailure();
+                Qt.callLater(root.showFailure);
+            }
+        }
         contentItem: ColumnLayout {
             LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
             LayoutMirroring.childrenInherit: true
@@ -400,19 +424,30 @@ Item {
                 }
                 QQC2.Label {
                     Layout.fillWidth: true
-                    text: failurePresentation.summary + "\n" + i18nd("plasma_login", "Close this dialog and try again.")
+                    objectName: "loginFailureSummary"
+                    text: {
+                        if (!failureDialog.showsMemory)
+                            return failurePresentation.summary + "\n" + i18nd("plasma_login", "Close this dialog and try again.");
+                        switch (failureDialog.fields[1]) {
+                        case "warning": return i18nd("plasma_login", "This component used excessive memory. The warning did not trigger a restart. The login screen is available.");
+                        case "restarted": return i18nd("plasma_login", "This component was stopped because of memory exhaustion and restarted. The login screen is available.");
+                        default: return i18nd("plasma_login", "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available.");
+                        }
+                    }
                     LayoutMirroring.enabled: false
                     horizontalAlignment: Qt.application.layoutDirection === Qt.RightToLeft ? Text.AlignRight : Text.AlignLeft
                     wrapMode: Text.Wrap
                 }
             }
             QQC2.Label {
+                visible: !failureDialog.showsMemory
                 text: i18nd("plasma_login", "Original error details")
                 Layout.fillWidth: true
                 LayoutMirroring.enabled: false
                 horizontalAlignment: Qt.application.layoutDirection === Qt.RightToLeft ? Text.AlignRight : Text.AlignLeft
             }
             QQC2.ScrollView {
+                visible: !failureDialog.showsMemory
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Flickable {
@@ -442,6 +477,19 @@ Item {
         }
     }
 
+    Timer {
+        interval: 1500
+        repeat: true
+        running: root.loginDisplay && root.Window.window && root.Window.window.visible
+        onTriggered: {
+            const incident = greeterEventFilter.memoryIncident();
+            if (failureDialog.incident !== incident) {
+                failureDialog.incident = incident;
+                root.showFailure();
+            }
+        }
+    }
+
     function showFailure() {
         if (root.loginDisplay && PlasmaLogin.Authenticator.failureDetails.length > 0) {
             mainStack.opacity = 1;
@@ -449,6 +497,8 @@ Item {
             mainStack.enabled = true;
             footer.enabled = true;
             PlasmaLogin.GreeterState.activateWindow(root.Window.window);
+            failureDialog.open();
+        } else if (root.loginDisplay && root.Window.window?.visible && failureDialog.showsMemory) {
             failureDialog.open();
         } else {
             failureDialog.close();

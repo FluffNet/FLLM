@@ -236,3 +236,18 @@ msgstr "Керү идарәчесе хата турында хәбәр итте.
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Хата турында өстәмә мәгълүмат юк."
+
+msgid "Login wallpaper memory use"
+msgstr "Керү экраны фонының хәтер куллануы"
+
+msgid "Login screen memory use"
+msgstr "Керү экранының хәтер куллануы"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Бу компонент артык күп хәтер кулланды. Кисәтү яңадан эшләтеп җибәрүгә китермәде. Керү экранын кулланып була."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Хәтер бетү сәбәпле, бу компонент туктатылды. Ул яңадан эшләтеп җибәрелде. Керү экранын кулланып була."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Хәтер бетү сәбәпле, бу компонент туктатылды. Яңадан эшләтеп җибәрелүе расланмады. Керү экранын кулланып була."

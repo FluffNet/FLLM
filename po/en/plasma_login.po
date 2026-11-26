@@ -238,3 +238,18 @@ msgstr "The login manager reported an error."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "No additional error details are available."
+
+msgid "Login wallpaper memory use"
+msgstr "Login wallpaper memory use"
+
+msgid "Login screen memory use"
+msgstr "Login screen memory use"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."

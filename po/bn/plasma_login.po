@@ -236,3 +236,18 @@ msgstr "লগইন ব্যবস্থাপক একটি ত্রুট
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "ত্রুটির অতিরিক্ত বিবরণ নেই।"
+
+msgid "Login wallpaper memory use"
+msgstr "প্রবেশপর্দার পটভূমির মেমরি ব্যবহার"
+
+msgid "Login screen memory use"
+msgstr "প্রবেশপর্দার মেমরি ব্যবহার"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "এই উপাদানটি অতিরিক্ত মেমরি ব্যবহার করেছে। সতর্কবার্তার কারণে এটি পুনরায় চালু হয়নি। প্রবেশপর্দা ব্যবহার করা যাচ্ছে।"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "মেমরি ফুরিয়ে যাওয়ায় এই উপাদানটি বন্ধ করা হয়েছে। এটি পুনরায় চালু করা হয়েছে। প্রবেশপর্দা ব্যবহার করা যাচ্ছে।"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "মেমরি ফুরিয়ে যাওয়ায় এই উপাদানটি বন্ধ করা হয়েছে। এটি পুনরায় চালু হয়েছে কি না তা নিশ্চিত করা যায়নি। প্রবেশপর্দা ব্যবহার করা যাচ্ছে।"

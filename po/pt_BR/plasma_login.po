@@ -261,3 +261,18 @@ msgstr "O gerenciador de login relatou um erro."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Não há mais detalhes disponíveis sobre o erro."
+
+msgid "Login wallpaper memory use"
+msgstr "Uso de memória pelo papel de parede da tela de login"
+
+msgid "Login screen memory use"
+msgstr "Uso de memória pela tela de login"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Este componente usou memória demais. O aviso não provocou uma reinicialização. A tela de login está disponível."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Este componente foi interrompido porque a memória se esgotou. Ele foi reiniciado. A tela de login está disponível."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Este componente foi interrompido porque a memória se esgotou. A reinicialização ainda não foi confirmada. A tela de login está disponível."

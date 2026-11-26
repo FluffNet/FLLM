@@ -235,3 +235,18 @@ msgstr "Mai sarrafa shiga ya ba da rahoton kuskure."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Babu ƙarin bayanan kuskure."
+
+msgid "Login wallpaper memory use"
+msgstr "Ƙwaƙwalwar da fuskar bangon shiga ke amfani da ita"
+
+msgid "Login screen memory use"
+msgstr "Ƙwaƙwalwar da allon shiga ke amfani da ita"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Wannan ɓangaren ya yi amfani da ƙwaƙwalwa fiye da kima. Gargaɗin bai sa aka sake kunna shi ba. Ana iya amfani da allon shiga."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "An dakatar da wannan ɓangaren domin ƙwaƙwalwar ta ƙare. An sake kunna shi. Ana iya amfani da allon shiga."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "An dakatar da wannan ɓangaren domin ƙwaƙwalwar ta ƙare. Ba a tabbatar da cewa an sake kunna shi ba. Ana iya amfani da allon shiga."

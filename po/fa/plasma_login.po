@@ -236,3 +236,18 @@ msgstr "مدیر ورود خطایی گزارش کرد."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "جزئیات بیشتری دربارهٔ خطا موجود نیست."
+
+msgid "Login wallpaper memory use"
+msgstr "مصرف حافظهٔ پس‌زمینهٔ صفحهٔ ورود"
+
+msgid "Login screen memory use"
+msgstr "مصرف حافظهٔ صفحهٔ ورود"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "این مؤلفه بیش از حد حافظه مصرف کرد. هشدار باعث راه‌اندازی مجدد نشد. صفحهٔ ورود در دسترس است."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "این مؤلفه به دلیل تمام شدن حافظه متوقف شد. سپس دوباره راه‌اندازی شد. صفحهٔ ورود در دسترس است."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "این مؤلفه به دلیل تمام شدن حافظه متوقف شد. راه‌اندازی مجدد آن تأیید نشده است. صفحهٔ ورود در دسترس است."

@@ -236,3 +236,18 @@ msgstr "Die aanmeldbestuurder het ’n fout aangemeld."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Geen verdere foutbesonderhede is beskikbaar nie."
+
+msgid "Login wallpaper memory use"
+msgstr "Geheuegebruik van die aanmeldagtergrond"
+
+msgid "Login screen memory use"
+msgstr "Geheuegebruik van die aanmeldskerm"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Hierdie komponent het te veel geheue gebruik. Die waarskuwing het geen herbegin veroorsaak nie. Die aanmeldskerm is beskikbaar."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Hierdie komponent is gestop omdat die geheue opgeraak het. Dit is weer begin. Die aanmeldskerm is beskikbaar."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Hierdie komponent is gestop omdat die geheue opgeraak het. Daar is nog geen bevestiging dat dit weer begin is nie. Die aanmeldskerm is beskikbaar."

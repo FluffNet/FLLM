@@ -235,3 +235,18 @@ msgstr "Trình quản lý đăng nhập báo lỗi."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Không có thêm chi tiết về lỗi."
+
+msgid "Login wallpaper memory use"
+msgstr "Mức sử dụng bộ nhớ của hình nền đăng nhập"
+
+msgid "Login screen memory use"
+msgstr "Mức sử dụng bộ nhớ của màn hình đăng nhập"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Thành phần này đã dùng quá nhiều bộ nhớ. Cảnh báo không khiến thành phần khởi động lại. Màn hình đăng nhập hiện khả dụng."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Thành phần này đã bị dừng do hết bộ nhớ. Thành phần đã được khởi động lại. Màn hình đăng nhập hiện khả dụng."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Thành phần này đã bị dừng do hết bộ nhớ. Chưa xác nhận được thành phần đã khởi động lại hay chưa. Màn hình đăng nhập hiện khả dụng."

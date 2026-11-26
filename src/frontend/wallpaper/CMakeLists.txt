@@ -16,6 +16,7 @@ ecm_target_qml_sources(plasma-login-wallpaper PRIVATE
 
 target_link_libraries(plasma-login-wallpaper PRIVATE
     settings
+    fllm-memory
     Qt::Core
     Qt::Gui
     Qt::DBus

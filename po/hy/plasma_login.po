@@ -236,3 +236,18 @@ msgstr "Մուտքի կառավարիչը հաղորդեց սխալի մասին
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Սխալի լրացուցիչ մանրամասներ չկան։"
+
+msgid "Login wallpaper memory use"
+msgstr "Մուտքի ֆոնի հիշողության օգտագործում"
+
+msgid "Login screen memory use"
+msgstr "Մուտքի էկրանի հիշողության օգտագործում"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Այս բաղադրիչը չափից շատ հիշողություն օգտագործեց։ Զգուշացումը վերագործարկում չառաջացրեց։ Մուտքի էկրանը հասանելի է։"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Այս բաղադրիչը կանգնեցվեց հիշողությունը սպառվելու պատճառով։ Այն վերագործարկվեց։ Մուտքի էկրանը հասանելի է։"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Այս բաղադրիչը կանգնեցվեց հիշողությունը սպառվելու պատճառով։ Վերագործարկումը դեռ չի հաստատվել։ Մուտքի էկրանը հասանելի է։"

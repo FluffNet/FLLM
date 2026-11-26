@@ -236,3 +236,18 @@ msgstr "Дыспетчар уваходу паведаміў пра памылк
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Дадатковыя звесткі пра памылку адсутнічаюць."
+
+msgid "Login wallpaper memory use"
+msgstr "Выкарыстанне памяці фонам экрана ўваходу"
+
+msgid "Login screen memory use"
+msgstr "Выкарыстанне памяці экранам уваходу"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Гэты кампанент выкарыстаў зашмат памяці. Папярэджанне не выклікала перазапуску. Экран уваходу даступны."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Гэты кампанент быў спынены, бо скончылася памяць. Ён быў перазапушчаны. Экран уваходу даступны."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Гэты кампанент быў спынены, бо скончылася памяць. Перазапуск не пацверджаны. Экран уваходу даступны."

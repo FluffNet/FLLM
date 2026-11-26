@@ -257,3 +257,18 @@ msgstr "登入管理員回報了錯誤。"
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "沒有其他錯誤詳細資訊。"
+
+msgid "Login wallpaper memory use"
+msgstr "登入桌布的記憶體用量"
+
+msgid "Login screen memory use"
+msgstr "登入畫面的記憶體用量"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "此元件使用了過多記憶體。此警告並未觸發重新啟動。登入畫面可供使用。"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "此元件因記憶體耗盡而停止。元件已重新啟動。登入畫面可供使用。"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "此元件因記憶體耗盡而停止。尚未確認元件是否已重新啟動。登入畫面可供使用。"

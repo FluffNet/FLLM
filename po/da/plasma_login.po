@@ -258,3 +258,18 @@ msgstr "Loginhåndteringen rapporterede en fejl."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Ingen yderligere fejldetaljer er tilgængelige."
+
+msgid "Login wallpaper memory use"
+msgstr "Loginbaggrundens hukommelsesforbrug"
+
+msgid "Login screen memory use"
+msgstr "Loginskærmens hukommelsesforbrug"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Denne komponent brugte for meget hukommelse. Advarslen udløste ikke en genstart. Loginskærmen er tilgængelig."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Komponenten blev stoppet, fordi hukommelsen var opbrugt. Den blev startet igen. Loginskærmen er tilgængelig."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Komponenten blev stoppet, fordi hukommelsen var opbrugt. Det er ikke bekræftet, at den blev startet igen. Loginskærmen er tilgængelig."

@@ -236,3 +236,18 @@ msgstr "ಲಾಗಿನ್ ವ್ಯವಸ್ಥಾಪಕವು ದೋಷ ವರ
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "ದೋಷದ ಹೆಚ್ಚುವರಿ ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "Login wallpaper memory use"
+msgstr "ಲಾಗಿನ್ ಹಿನ್ನೆಲೆಯ ಮೆಮೊರಿ ಬಳಕೆ"
+
+msgid "Login screen memory use"
+msgstr "ಲಾಗಿನ್ ಪರದೆಯ ಮೆಮೊರಿ ಬಳಕೆ"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "ಈ ಘಟಕವು ಅತಿಯಾಗಿ ಮೆಮೊರಿ ಬಳಸಿದೆ. ಎಚ್ಚರಿಕೆಯಿಂದಾಗಿ ಇದು ಮರುಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ. ಲಾಗಿನ್ ಪರದೆ ಲಭ್ಯವಿದೆ."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "ಮೆಮೊರಿ ಖಾಲಿಯಾದ ಕಾರಣ ಈ ಘಟಕವನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು. ಇದನ್ನು ಮರುಪ್ರಾರಂಭಿಸಲಾಗಿದೆ. ಲಾಗಿನ್ ಪರದೆ ಲಭ್ಯವಿದೆ."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "ಮೆಮೊರಿ ಖಾಲಿಯಾದ ಕಾರಣ ಈ ಘಟಕವನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು. ಇದು ಮರುಪ್ರಾರಂಭವಾಗಿರುವುದು ದೃಢಪಟ್ಟಿಲ್ಲ. ಲಾಗಿನ್ ಪರದೆ ಲಭ್ಯವಿದೆ."

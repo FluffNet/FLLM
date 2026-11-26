@@ -241,3 +241,18 @@ msgstr "Dh’aithris manaidsear a’ chlàraidh a-steach mearachd."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Chan eil fiosrachadh a bharrachd mun mhearachd ri fhaighinn."
+
+msgid "Login wallpaper memory use"
+msgstr "Cleachdadh cuimhne le pàipear-balla na sgrìn clàraidh a-steach"
+
+msgid "Login screen memory use"
+msgstr "Cleachdadh cuimhne leis an sgrìn clàraidh a-steach"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Chleachd am pàirt seo cus cuimhne. Cha do dh’adhbhraich an rabhadh ath-thòiseachadh. Tha an sgrìn clàraidh a-steach ri fhaighinn."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Chaidh stad a chur air a’ phàirt seo oir chaidh a’ chuimhne a chaitheamh. Chaidh a thòiseachadh a-rithist. Tha an sgrìn clàraidh a-steach ri fhaighinn."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Chaidh stad a chur air a’ phàirt seo oir chaidh a’ chuimhne a chaitheamh. Cha deach a dhearbhadh gun deach a thòiseachadh a-rithist. Tha an sgrìn clàraidh a-steach ri fhaighinn."

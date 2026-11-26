@@ -256,3 +256,18 @@ msgstr "Le gestionnaire de connexion a signalé une erreur."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "Aucun détail supplémentaire n’est disponible."
+
+msgid "Login wallpaper memory use"
+msgstr "Mémoire utilisée par le fond de l’écran de connexion"
+
+msgid "Login screen memory use"
+msgstr "Mémoire utilisée par l’écran de connexion"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Ce composant a utilisé trop de mémoire. L’avertissement n’a pas déclenché de redémarrage. L’écran de connexion est disponible."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Ce composant a été arrêté faute de mémoire. Il a redémarré. L’écran de connexion est disponible."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Ce composant a été arrêté faute de mémoire. Son redémarrage n’a pas été confirmé. L’écran de connexion est disponible."

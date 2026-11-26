@@ -60,6 +60,7 @@ target_link_libraries(plasma-login-greeter PRIVATE
     Qt6::WaylandClientPrivate
     PkgConfig::XKBCOMMON
     settings
+    fllm-memory
     Qt::Quick
     Qt::DBus
     KF6::I18n

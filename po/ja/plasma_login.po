@@ -256,3 +256,18 @@ msgstr "ログインマネージャーがエラーを報告しました。"
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "追加のエラー詳細はありません。"
+
+msgid "Login wallpaper memory use"
+msgstr "ログイン画面の壁紙のメモリ使用量"
+
+msgid "Login screen memory use"
+msgstr "ログイン画面のメモリ使用量"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "このコンポーネントはメモリを過剰に使用しました。この警告による再起動は発生していません。ログイン画面は利用できます。"
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "メモリが不足したため、このコンポーネントは停止しました。その後、コンポーネントは再起動しました。ログイン画面は利用できます。"
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "メモリが不足したため、このコンポーネントは停止しました。コンポーネントの再起動は確認されていません。ログイン画面は利用できます。"

@@ -236,3 +236,18 @@ msgstr "Il-maniġer tad-dħul irrapporta żball."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "M’hemmx aktar dettalji tal-iżball."
+
+msgid "Login wallpaper memory use"
+msgstr "Użu tal-memorja mill-isfond tal-iskrin tad-dħul"
+
+msgid "Login screen memory use"
+msgstr "Użu tal-memorja mill-iskrin tad-dħul"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Dan il-komponent uża wisq memorja. It-twissija ma wasslitx biex jerġa’ jinbeda. L-iskrin tad-dħul huwa disponibbli."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Dan il-komponent twaqqaf għax spiċċat il-memorja. Reġa’ nbeda. L-iskrin tad-dħul huwa disponibbli."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Dan il-komponent twaqqaf għax spiċċat il-memorja. Għadu ma ġiex ikkonfermat li reġa’ nbeda. L-iskrin tad-dħul huwa disponibbli."

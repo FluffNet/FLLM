@@ -262,3 +262,18 @@ msgstr "El gestor d'inici de sessió ha informat d'un error."
 #. Login error dialog. Raw diagnostic output is preserved separately.
 msgid "No additional error details are available."
 msgstr "No hi ha més detalls de l'error disponibles."
+
+msgid "Login wallpaper memory use"
+msgstr "Ús de memòria del fons de la pantalla d'inici de sessió"
+
+msgid "Login screen memory use"
+msgstr "Ús de memòria de la pantalla d'inici de sessió"
+
+msgid "This component used excessive memory. The warning did not trigger a restart. The login screen is available."
+msgstr "Aquest component ha utilitzat massa memòria. L'avís no ha provocat cap reinici. La pantalla d'inici de sessió està disponible."
+
+msgid "This component was stopped because of memory exhaustion and restarted. The login screen is available."
+msgstr "Aquest component s'ha aturat perquè s'ha esgotat la memòria. S'ha tornat a iniciar. La pantalla d'inici de sessió està disponible."
+
+msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+msgstr "Aquest component s'ha aturat perquè s'ha esgotat la memòria. No s'ha confirmat que s'hagi tornat a iniciar. La pantalla d'inici de sessió està disponible."

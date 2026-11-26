@@ -9,6 +9,7 @@
 #include <kscreendpms/dpms.h>
 
 #include <QKeyEvent>
+#include <QQuickItem>
 #include <QGuiApplication>
 #include <QtWaylandClient/private/qwaylandwindow_p.h>
 #include <QtWaylandClient/private/qwaylanddisplay_p.h>
@@ -16,6 +17,7 @@
 #include <QtWaylandClient/private/qwayland-pointer-warp-v1.h>
 
 #include "greetereventfilter.h"
+#include "MemoryDiagnostics.h"
 
 GreeterEventFilter::GreeterEventFilter(QObject *parent)
     : QObject(parent)
@@ -64,19 +66,39 @@ void GreeterEventFilter::centerPointer()
     }
 }
 
+void GreeterEventFilter::ownDialogButtonVisuals(QQuickItem *content)
+{
+    if (!content) return;
+
+    // Breeze's standard button can create its icon and label after completion.
+    // They are children of this layout visually, but need a QObject owner too.
+    const auto adopt = [content] {
+        for (auto *item : content->childItems()) {
+            if (!item->parent()) item->setParent(content);
+        }
+    };
+    connect(content, &QQuickItem::childrenChanged, content, adopt);
+    adopt();
+}
+
+QString GreeterEventFilter::memoryIncident() const
+{
+    unsigned char token[64];
+    const auto size = fllm_pending_incident(token, sizeof(token));
+    return QString::fromLatin1(reinterpret_cast<const char *>(token), size);
+}
+
+void GreeterEventFilter::dismissMemoryIncident(const QString &token)
+{
+    const auto bytes = token.toLatin1();
+    fllm_dismiss_incident(reinterpret_cast<const unsigned char *>(bytes.constData()), bytes.size());
+}
+
 void GreeterEventFilter::turnOffScreens()
 {
-    auto dpms = new KScreen::Dpms(this);
-    if (dpms->isSupported()) {
-        connect(dpms, &KScreen::Dpms::hasPendingChangesChanged, this, [dpms](bool hasPendingChanges) {
-            if (!hasPendingChanges) {
-                dpms->deleteLater();
-            }
-        });
-        dpms->switchMode(KScreen::Dpms::Off);
-    } else {
-        dpms->deleteLater();
-    }
+    fllm_memory_event(3, 0, -1, -1);
+    if (!m_dpms) m_dpms = new KScreen::Dpms(this);
+    if (m_dpms->isSupported()) m_dpms->switchMode(KScreen::Dpms::Off);
 }
 
 bool GreeterEventFilter::eventFilter(QObject *obj, QEvent *event)
