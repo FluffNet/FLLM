@@ -17,7 +17,12 @@ if(BUILD_TESTING)
     add_custom_command(OUTPUT "${memory_tests}"
         COMMAND "${FLLM_MEMORY_RUSTC}" --edition=2021 --test "${CMAKE_CURRENT_SOURCE_DIR}/memory.rs" -o "${memory_tests}"
         DEPENDS memory.rs incident.rs VERBATIM)
-    add_custom_target(fllm-memory-tests ALL DEPENDS "${memory_tests}")
+    set(trend_tests "${CMAKE_CURRENT_BINARY_DIR}/memory-trend-tests")
+    add_custom_command(OUTPUT "${trend_tests}"
+        COMMAND "${FLLM_MEMORY_RUSTC}" --edition=2021 --test "${CMAKE_CURRENT_SOURCE_DIR}/supervisor.rs" -o "${trend_tests}"
+        DEPENDS supervisor.rs incident.rs trend.rs VERBATIM)
+    add_custom_target(fllm-memory-tests ALL DEPENDS "${memory_tests}" "${trend_tests}")
+    add_test(NAME memory-trend COMMAND "${trend_tests}")
     add_test(NAME memory-diagnostics COMMAND "${memory_tests}")
 endif()
 
@@ -25,7 +30,7 @@ set(supervisor "${CMAKE_CURRENT_BINARY_DIR}/fllm-memory-supervisor")
 add_custom_command(OUTPUT "${supervisor}"
     COMMAND "${FLLM_MEMORY_RUSTC}" --edition=2021 -C opt-level=2
         "${CMAKE_CURRENT_SOURCE_DIR}/supervisor.rs" -o "${supervisor}"
-    DEPENDS supervisor.rs incident.rs VERBATIM)
+    DEPENDS supervisor.rs incident.rs trend.rs VERBATIM)
 add_custom_target(fllm-memory-supervisor-build ALL DEPENDS "${supervisor}")
 install(PROGRAMS "${supervisor}" DESTINATION ${KDE_INSTALL_LIBEXECDIR})
 ecm_install_configured_files(INPUT fllm-memory-watch.service.in DESTINATION ${KDE_INSTALL_SYSTEMDUSERUNITDIR})

@@ -1,7 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 mod incident;
+mod trend;
 use incident::{read, valid_id, write, COMPONENTS};
-use std::{env, fs, io, path::Path, thread, time::Duration};
+use std::{
+    env, fs, io,
+    path::Path,
+    thread,
+    time::{Duration, Instant},
+};
 
 fn own_group() -> io::Result<String> {
     fs::read_to_string("/proc/self/cgroup")?
@@ -10,14 +16,14 @@ fn own_group() -> io::Result<String> {
         .ok_or(io::ErrorKind::NotFound.into())
 }
 
-fn observe(component: &str) -> io::Result<()> {
+fn observe(component: &str, trend: &mut trend::Trend) -> io::Result<()> {
     let Some(active) = read(component, "active") else {
         return Ok(());
     };
     let Some((id, group)) = active.split_once('\n') else {
         return Ok(());
     };
-    if !valid_id(id) || read(component, "warning").as_deref() == Some(id) {
+    if !valid_id(id) {
         return Ok(());
     }
     let path = Path::new("/sys/fs/cgroup").join(group);
@@ -35,13 +41,26 @@ fn observe(component: &str) -> io::Result<()> {
         .ok()
         .zip(limit.trim().parse::<u64>().ok())
         .is_some_and(|(charge, high)| charge >= high);
-    if (exceeded || above) && read(component, "active").as_deref() == Some(&active) {
+    if read(component, "active").as_deref() != Some(&active) {
+        return Ok(());
+    }
+    let warning = (exceeded || above) && read(component, "warning").as_deref() != Some(id);
+    if warning {
         write(component, "warning", id)?;
         eprintln!(
             "<3>FLLM memory warning component={component} invocation={id} current={} high={}",
             current.trim(),
             limit.trim()
         );
+    }
+    if let Ok(charge) = current.trim().parse::<u64>() {
+        if let Some(sample) = trend.observe(id, charge, Instant::now(), warning) {
+            let stat = fs::read_to_string(path.join("memory.stat")).unwrap_or_default();
+            if read(component, "active").as_deref() == Some(&active) {
+                eprintln!("FLLM_MEMORY_TREND v=1 component={component} invocation={id} reason={} interval_s={} current_bytes={charge} min_bytes={} max_bytes={} {}",
+                    sample.reason, sample.elapsed_s, sample.low, sample.high, trend::breakdown(&stat));
+            }
+        }
     }
     Ok(())
 }
@@ -51,9 +70,10 @@ fn main() -> io::Result<()> {
     let action = args.next().unwrap_or_default();
     if action == "watch" {
         let mut errors = [false; 2];
+        let mut trends = COMPONENTS.map(|_| trend::Trend::new(Instant::now()));
         loop {
             for (i, component) in COMPONENTS.iter().enumerate() {
-                let result = observe(component);
+                let result = observe(component, &mut trends[i]);
                 if let Err(e) = &result {
                     if !errors[i] && e.kind() != io::ErrorKind::NotFound {
                         eprintln!("FLLM memory observation unavailable component={component}: {e}");

@@ -18,10 +18,10 @@ impl Budget {
         true
     }
 }
-struct State { start: Instant, budget: Budget, live: [u64; 3], detail: bool }
+struct State { start: Instant, budget: Budget, live: [u64; 3], last_transition: Option<(u64, u64, &'static str)>, detail: bool }
 static STATE: OnceLock<Mutex<State>> = OnceLock::new();
 fn state() -> &'static Mutex<State> { STATE.get_or_init(|| Mutex::new(State {
-    start: Instant::now(), budget: Budget::default(), live: [0; 3],
+    start: Instant::now(), budget: Budget::default(), live: [0; 3], last_transition: None,
     detail: std::env::var_os("FLLM_MEMORY_DIAGNOSTICS").is_some_and(|v| v == "1"),
 })) }
 #[no_mangle]
@@ -57,20 +57,34 @@ fn allocator() -> String {
 }
 #[cfg(not(all(target_os = "linux", target_env = "gnu")))]
 fn allocator() -> String { "heap=unavailable".into() }
+fn append_process_memory(line: &mut String) {
+    for (key, value) in ["rss_kib", "anon_kib", "file_kib", "shmem_kib"].iter().zip(read_status()) {
+        line.push_str(&format!(" {key}={}", value.map(|v| v.to_string()).unwrap_or_else(|| "unknown".into())));
+    }
+    line.push(' ');
+    line.push_str(&allocator());
+}
 #[no_mangle]
 pub extern "C" fn fllm_memory_event(phase: u32, output: u64, controls: i32, screen_off: i32) {
     let phase_name = match phase { 0 => "created", 1 => "removing", 2 => "retired", 3 => "screen-off-request", 4 => "settled", _ => return };
     let Ok(mut s) = state().lock() else { return };
     let elapsed = s.start.elapsed().as_millis().min(u64::MAX as u128) as u64;
+    if phase != 4 {
+        s.last_transition = Some((elapsed, output, phase_name));
+    }
+    if s.detail && phase == 4 {
+        let (last_ms, last_output, last_phase) = s.last_transition.unwrap_or((0, 0, "none"));
+        let mut sample = format!("FLLM_MEMORY_PROCESS v=1 pid={} elapsed_ms={elapsed} last_phase={last_phase} last_output={last_output} last_phase_ms={last_ms} windows={} roots={} plugins={}",
+            std::process::id(), s.live[0], s.live[1], s.live[2]);
+        append_process_memory(&mut sample);
+        let _ = writeln!(std::io::stderr().lock(), "{sample}");
+    }
     if !s.budget.admit(phase, elapsed) { return; }
     let mut line = format!("FLLM_MEMORY v=1 build={} pid={} elapsed_ms={} event={} record={} phase={} output={} windows={} roots={} plugins={} controls_s={} screen_off_s={} detail={}",
         option_env!("FLLM_DIAGNOSTIC_BUILD").unwrap_or("unknown"), std::process::id(), elapsed,
         s.budget.events, s.budget.records, phase_name, output, s.live[0], s.live[1], s.live[2], controls, screen_off, s.detail);
     if s.detail {
-        for (key, value) in ["rss_kib", "anon_kib", "file_kib", "shmem_kib"].iter().zip(read_status()) {
-            line.push_str(&format!(" {key}={}", value.map(|v| v.to_string()).unwrap_or_else(|| "unknown".into())));
-        }
-        line.push(' '); line.push_str(&allocator());
+        append_process_memory(&mut line);
     }
     if s.budget.records == 360 { line.push_str(" budget_exhausted=true"); }
     // Do not panic if the journal closes. No user strings, input, paths or

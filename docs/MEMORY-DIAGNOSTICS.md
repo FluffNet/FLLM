@@ -124,3 +124,35 @@ The final two-output wallpaper regression passed 30 cycles, preserved the other
 output's root/configuration and exited normally. Timing/rate-limit policy is
 unit-tested with simulated timestamps; no real DPMS request was issued by these
 tests. Working installations and physical displays were not changed.
+
+## Capturing slow growth on an affected machine
+
+The watcher records each renderer separately even when no outputs change and
+continues after a warning is dismissed. Read the records for the running boot:
+
+    sudo journalctl -b --user-unit=fllm-memory-watch.service -o short-monotonic -g FLLM_MEMORY_TREND
+
+Each service invocation has a first observed sample, then a snapshot every ten
+minutes or when the two-second samples move at least 32 MiB from the previous
+report (at most once per 30 seconds for changes). A new warning also gets
+a snapshot. Min/max cover sampled charges since the previous report. The
+breakdown describes the current sample, so a brief peak can have subsided.
+The first sample after a watcher restart begins a new baseline.
+
+Compare records for the same component and invocation. Rising anon suggests
+process-private allocations. Rising shmem points toward shared pages, which
+may include graphics buffers. File includes shmem; kernel includes several
+subcategories. These fields overlap. Missing counters are printed as unknown.
+
+For process-level detail, enable the existing FLLM_MEMORY_DIAGNOSTICS option
+on both renderers as described above. Each renderer's one-minute timer then
+records process RSS, allocator totals, live roots and the last observed output
+transition even during idle periods and after the event-log budget expires.
+Match journal timestamps and service invocation IDs:
+
+    sudo journalctl -b --user-unit=plasma-login.service --user-unit=plasma-wallpaper.service -o short-monotonic -g FLLM_MEMORY_PROCESS
+
+Compare settled samples before and after a wake on the same output configuration.
+Rising live root counts, rising used heap, and rising free allocator space are
+different leads. These records cannot identify individual allocation sites or
+attribute memory charged only to the compositor or graphics driver.
