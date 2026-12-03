@@ -77,16 +77,14 @@ trace, and absence of a screen-off record does not prove absence of a request.
 The existing journal controls retention across process restarts. No additional
 files are created.
 
-## Opt-in memory measurements
+## Detailed memory measurements
 
-Set `FLLM_MEMORY_DIAGNOSTICS=1` in **both** `plasma-login.service` and
-`plasma-wallpaper.service` environments for a coordinated diagnostic session.
-This requires their next startup; do not restart an active login screen merely
-to enable collection. Remove the diagnostic override when the capture is done.
-The variable is checked once per process. Ordinary records say `detail=false`;
-without opt-in there are no `/proc` reads or allocator queries.
+The packaged greeter and wallpaper services both set
+`FLLM_MEMORY_DIAGNOSTICS=1`. Detail is active the next time those services
+start after installation. A service override can set it to `0` to disable
+process RSS and allocator collection. The variable is checked once per process.
 
-Opt-in records add process RSS, anonymous/file/shared RSS in KiB and glibc
+Detailed records add process RSS, anonymous/file/shared RSS in KiB and glibc
 `mallinfo2` used/free/arena/mmap totals in bytes. `/proc/self/status` reading is
 capped at 16 KiB. Missing/invalid fields are `unknown`, not zero. Unsupported
 allocator platforms report unavailable. Free arena space is not necessarily
@@ -144,8 +142,7 @@ process-private allocations. Rising shmem points toward shared pages, which
 may include graphics buffers. File includes shmem; kernel includes several
 subcategories. These fields overlap. Missing counters are printed as unknown.
 
-For process-level detail, enable the existing FLLM_MEMORY_DIAGNOSTICS option
-on both renderers as described above. Each renderer's one-minute timer then
+With the packaged service defaults, each renderer's one-minute timer
 records process RSS, allocator totals, live roots and the last observed output
 transition even during idle periods and after the event-log budget expires.
 Match journal timestamps and service invocation IDs:
