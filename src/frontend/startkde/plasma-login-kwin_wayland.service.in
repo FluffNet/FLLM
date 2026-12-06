@@ -4,8 +4,8 @@ Description=KDE Window Manager (Login Manager Version)
 PartOf=graphical-session.target
 
 [Service]
-Environment="KWIN_USE_OVERLAYS=0" "FLLM_GREETER_KEYBOARD=1"
-Environment="XDG_CONFIG_HOME=%t/fllm-kwin" "XDG_CONFIG_DIRS=%h/.config:/etc/xdg"
+Environment="KWIN_USE_OVERLAYS=0" "FLLM_GREETER_KEYBOARD=1" "KWIN_EFFECTS_FORCE_ANIMATIONS=0"
+Environment="XDG_CONFIG_HOME=%t/fllm-kwin" "XDG_CONFIG_DIRS=@KDE_INSTALL_FULL_DATADIR@/FLLM/kwin-no-animations:%h/.config:/etc/xdg"
 ExecStartPre=/usr/bin/mkdir -p %t/fllm-kwin
 # KWin uses 0 for enabled. Apply once at compositor startup; manual toggles
 # and layout changes then retain their state for the rest of this session.
