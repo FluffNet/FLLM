@@ -79,10 +79,26 @@ files are created.
 
 ## Detailed memory measurements
 
-The packaged greeter and wallpaper services both set
-`FLLM_MEMORY_DIAGNOSTICS=1`. Detail is active the next time those services
-start after installation. A service override can set it to `0` to disable
-process RSS and allocator collection. The variable is checked once per process.
+Process detail is off by default. To enable it for both renderers, create
+system-wide drop-ins for these FLLM user services. The units run in the login
+service account, so editing only your desktop user's configuration won't
+enable these records.
+
+    for unit in plasma-login.service plasma-wallpaper.service; do
+        dir="/etc/systemd/user/${unit}.d"
+        sudo install -d "$dir"
+        printf '[Service]\nEnvironment=FLLM_MEMORY_DIAGNOSTICS=1\n' |
+            sudo tee "$dir/90-fllm-memory-detail.conf" >/dev/null
+    done
+
+Reboot when convenient to apply the setting. After collecting the logs,
+remove just these drop-ins and reboot again to turn detail off:
+
+    sudo rm /etc/systemd/user/plasma-login.service.d/90-fllm-memory-detail.conf \
+        /etc/systemd/user/plasma-wallpaper.service.d/90-fllm-memory-detail.conf
+
+The variable is checked once per process. The service-level watcher runs
+with either setting.
 
 Detailed records add process RSS, anonymous/file/shared RSS in KiB and glibc
 `mallinfo2` used/free/arena/mmap totals in bytes. `/proc/self/status` reading is
@@ -142,7 +158,7 @@ process-private allocations. Rising shmem points toward shared pages, which
 may include graphics buffers. File includes shmem; kernel includes several
 subcategories. These fields overlap. Missing counters are printed as unknown.
 
-With the packaged service defaults, each renderer's one-minute timer
+With process detail enabled, each renderer's one-minute timer
 records process RSS, allocator totals, live roots and the last observed output
 transition even during idle periods and after the event-log budget expires.
 Match journal timestamps and service invocation IDs:

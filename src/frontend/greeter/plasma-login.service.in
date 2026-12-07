@@ -23,7 +23,6 @@ ExecStopPost=@CMAKE_INSTALL_FULL_LIBEXECDIR@/fllm-memory-supervisor stop greeter
 # Recreated render threads can retain freed allocations in separate arenas.
 # Match the wallpaper's allocator policy; this does not cap live memory.
 Environment=MALLOC_ARENA_MAX=2
-Environment=FLLM_MEMORY_DIAGNOSTICS=1
 ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/plasma-login-greeter
 Slice=session.slice
 
