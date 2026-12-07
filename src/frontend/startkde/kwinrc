@@ -1,4 +1,4 @@
-# Diagnostic profile for the FLLM greeter compositor.
+# Effect settings for the FLLM greeter compositor.
 [KDE]
 AnimationDurationFactor[$i]=0
 
