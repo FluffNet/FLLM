@@ -77,45 +77,29 @@ trace, and absence of a screen-off record does not prove absence of a request.
 The existing journal controls retention across process restarts. No additional
 files are created.
 
-## Opt-in memory measurements
-
-Set `FLLM_MEMORY_DIAGNOSTICS=1` in **both** `plasma-login.service` and
-`plasma-wallpaper.service` environments for a coordinated diagnostic session.
-This requires their next startup; do not restart an active login screen merely
-to enable collection. Remove the diagnostic override when the capture is done.
-The variable is checked once per process. Ordinary records say `detail=false`;
-without opt-in there are no `/proc` reads or allocator queries.
-
-Opt-in records add process RSS, anonymous/file/shared RSS in KiB and glibc
-`mallinfo2` used/free/arena/mmap totals in bytes. `/proc/self/status` reading is
-capped at 16 KiB. Missing/invalid fields are `unknown`, not zero. Unsupported
-allocator platforms report unavailable. Free arena space is not necessarily
-resident; do not add it to RSS. These process measurements are not cgroup
-charges, and shared mappings may be counted in multiple processes.
-
-No credentials, usernames, prompt text, keystrokes, clipboard, mapping contents,
-raw Wayland traffic, pathnames or monitor serials are collected. Diagnostic
-records contain fixed labels and numeric fields. No mapping dumps or graphics
-FD contents are collected in this initial implementation.
+The production renderers collect output lifetime events and object counts.
+The separate watcher reads service-level memory counters exposed by Linux.
+Both use fixed labels and numeric fields. Neither captures credentials or
+buffer contents.
 
 ## Reading a recurrence
 
 Compare created/removing/retired records for the same process and output ID.
 For a sole output, retired windows/roots/plugins should reach zero after
 normal synchronous teardown. Deferred cleanup may need the later observation.
-A rising live-root count indicates an ownership problem. Flat root counts with
-rising used heap suggest another allocation path; growing free arenas suggest
-allocator retention. Rising shared RSS needs separate buffer/mapping attribution
-and is not automatically a graphics leak. Preserve the surrounding journal to
-correlate with kernel connector and compositor events. The diagnostics cannot
-identify all KWin/driver references or establish the HDMI loop's initiator.
+A rising live-root count indicates an ownership problem. Compare the journal
+with the service-level memory breakdown to see whether shared or anonymous
+memory is growing. Shared memory growth needs separate buffer attribution.
+Preserve the surrounding journal to correlate with kernel connector and
+compositor events.
 
 ## Validation
 
-Five Rust tests pass on macOS and Linux: initial/rate limits, the lifetime cap,
-independent initial power-request allowance, quiet timer behavior and strict
-numeric parsing. Both application builds and the wallpaper regression target
-pass on Linux. An isolated 20-cycle virtual-KWin run with detailed capture
+The Rust tests cover initial/rate limits, the lifetime cap, the independent
+initial power-request allowance, quiet timer behavior and numeric parsing of
+service memory counters. In the original validation, both application builds
+and the wallpaper regression target passed on Linux. An isolated 20-cycle
+virtual-KWin run with a diagnostic build
 completed without a safety stop; sampled retired windows/roots/plugin roots
 returned to zero, and the burst stayed at 16 records per application.
 Default-mode greeter activation/selection/queued teardown passed and emitted no
@@ -124,3 +108,30 @@ The final two-output wallpaper regression passed 30 cycles, preserved the other
 output's root/configuration and exited normally. Timing/rate-limit policy is
 unit-tested with simulated timestamps; no real DPMS request was issued by these
 tests. Working installations and physical displays were not changed.
+
+## Capturing slow growth on an affected machine
+
+The watcher records each renderer separately even when no outputs change and
+continues after a warning is dismissed. Read the records for the running boot:
+
+    sudo journalctl -b --user-unit=fllm-memory-watch.service -o short-monotonic -g FLLM_MEMORY_TREND
+
+Each service invocation has a first observed sample, then a snapshot every ten
+minutes or when the two-second samples move at least 32 MiB from the previous
+report (at most once per 30 seconds for changes). A new warning also gets
+a snapshot. Min/max cover sampled charges since the previous report. The
+breakdown describes the current sample, so a brief peak can have subsided.
+The first sample after a watcher restart begins a new baseline.
+
+Compare records for the same component and invocation. Rising anon suggests
+process-private allocations. Rising shmem points toward shared pages, which
+may include graphics buffers. File includes shmem; kernel includes several
+subcategories. These fields overlap. Missing counters are printed as unknown.
+
+Use the same journal clock to correlate trend records with the bounded output
+lifetime records:
+
+    sudo journalctl -b --user-unit=plasma-login.service --user-unit=plasma-wallpaper.service -o short-monotonic -g '^FLLM_MEMORY v='
+
+The watcher does not identify individual allocation sites or attribute memory
+charged only to the compositor or graphics driver.

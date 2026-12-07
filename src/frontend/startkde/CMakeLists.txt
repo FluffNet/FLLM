@@ -1,3 +1,4 @@
+install(FILES kwinrc DESTINATION ${KDE_INSTALL_DATADIR}/FLLM/kwin-no-animations)
 install(FILES plasma-login-wayland.target DESTINATION ${KDE_INSTALL_SYSTEMDUSERUNITDIR})
 ecm_install_configured_files(INPUT plasma-login-kwin_wayland.service.in DESTINATION ${KDE_INSTALL_SYSTEMDUSERUNITDIR})
 

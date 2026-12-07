@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-use std::{fs::File, io::{Read, Write}, sync::{Mutex, OnceLock}, time::Instant};
+use std::{io::Write, sync::{Mutex, OnceLock}, time::Instant};
 
 #[derive(Default)]
 struct Budget { records: u32, power_records: u32, events: u64, sampled: u64, last_ms: u64 }
@@ -18,11 +18,10 @@ impl Budget {
         true
     }
 }
-struct State { start: Instant, budget: Budget, live: [u64; 3], detail: bool }
+struct State { start: Instant, budget: Budget, live: [u64; 3] }
 static STATE: OnceLock<Mutex<State>> = OnceLock::new();
 fn state() -> &'static Mutex<State> { STATE.get_or_init(|| Mutex::new(State {
     start: Instant::now(), budget: Budget::default(), live: [0; 3],
-    detail: std::env::var_os("FLLM_MEMORY_DIAGNOSTICS").is_some_and(|v| v == "1"),
 })) }
 #[no_mangle]
 pub extern "C" fn fllm_memory_count(kind: u32, add: bool) {
@@ -30,48 +29,15 @@ pub extern "C" fn fllm_memory_count(kind: u32, add: bool) {
         *n = if add { n.saturating_add(1) } else { n.saturating_sub(1) };
     }}
 }
-fn status(text: &str) -> [Option<u64>; 4] {
-    let mut out = [None; 4];
-    for line in text.lines() {
-        for (i, key) in ["VmRSS:", "RssAnon:", "RssFile:", "RssShmem:"].iter().enumerate() {
-            if let Some(value) = line.strip_prefix(key) {
-                let mut parts = value.split_whitespace();
-                let number = parts.next().and_then(|v| v.parse().ok());
-                if parts.next() == Some("kB") && parts.next().is_none() { out[i] = number; }
-            }
-        }
-    }
-    out
-}
-fn read_status() -> [Option<u64>; 4] {
-    let mut text = String::new();
-    if File::open("/proc/self/status").and_then(|f| f.take(16_385).read_to_string(&mut text)).is_err() || text.len() > 16_384 { return [None; 4]; }
-    status(&text)
-}
-#[cfg(all(target_os = "linux", target_env = "gnu"))]
-fn allocator() -> String {
-    #[repr(C)] struct Info { arena: usize, ordblks: usize, smblks: usize, hblks: usize, hblkhd: usize, usmblks: usize, fsmblks: usize, uordblks: usize, fordblks: usize, keepcost: usize }
-    unsafe extern "C" { fn mallinfo2() -> Info; }
-    let i = unsafe { mallinfo2() };
-    format!("heap_used_bytes={} heap_free_bytes={} heap_arena_bytes={} heap_mmap_bytes={}", i.uordblks, i.fordblks, i.arena, i.hblkhd)
-}
-#[cfg(not(all(target_os = "linux", target_env = "gnu")))]
-fn allocator() -> String { "heap=unavailable".into() }
 #[no_mangle]
 pub extern "C" fn fllm_memory_event(phase: u32, output: u64, controls: i32, screen_off: i32) {
     let phase_name = match phase { 0 => "created", 1 => "removing", 2 => "retired", 3 => "screen-off-request", 4 => "settled", _ => return };
     let Ok(mut s) = state().lock() else { return };
     let elapsed = s.start.elapsed().as_millis().min(u64::MAX as u128) as u64;
     if !s.budget.admit(phase, elapsed) { return; }
-    let mut line = format!("FLLM_MEMORY v=1 build={} pid={} elapsed_ms={} event={} record={} phase={} output={} windows={} roots={} plugins={} controls_s={} screen_off_s={} detail={}",
+    let mut line = format!("FLLM_MEMORY v=1 build={} pid={} elapsed_ms={} event={} record={} phase={} output={} windows={} roots={} plugins={} controls_s={} screen_off_s={} detail=false",
         option_env!("FLLM_DIAGNOSTIC_BUILD").unwrap_or("unknown"), std::process::id(), elapsed,
-        s.budget.events, s.budget.records, phase_name, output, s.live[0], s.live[1], s.live[2], controls, screen_off, s.detail);
-    if s.detail {
-        for (key, value) in ["rss_kib", "anon_kib", "file_kib", "shmem_kib"].iter().zip(read_status()) {
-            line.push_str(&format!(" {key}={}", value.map(|v| v.to_string()).unwrap_or_else(|| "unknown".into())));
-        }
-        line.push(' '); line.push_str(&allocator());
-    }
+        s.budget.events, s.budget.records, phase_name, output, s.live[0], s.live[1], s.live[2], controls, screen_off);
     if s.budget.records == 360 { line.push_str(" budget_exhausted=true"); }
     // Do not panic if the journal closes. No user strings, input, paths or
     // memory contents are collected. Each record is bounded independently.
@@ -90,10 +56,6 @@ pub extern "C" fn fllm_memory_event(phase: u32, output: u64, controls: i32, scre
         let mut b = Budget::default();
         for n in 0..360 { assert!(b.admit(0, n * 60_000)); }
         assert!(!b.admit(0, u64::MAX)); assert_eq!(b.records, 360);
-    }
-    #[test] fn parse_only_selected_numeric_fields() {
-        assert_eq!(status("Name:\tsecret\nVmRSS: 12 kB\nRssAnon: 9 kB\nRssFile: nope kB\nRssShmem: 3 bytes\n"), [Some(12),Some(9),None,None]);
-        assert_eq!(status("VmRSS: 18446744073709551616 kB\n"), [None;4]);
     }
     #[test] fn power_requests_have_independent_initial_budget() {
         let mut b = Budget::default();
