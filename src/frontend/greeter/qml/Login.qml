@@ -23,6 +23,7 @@ LoginScreen {
     id: root
     property Item mainPasswordBox: passwordBox
     property alias authenticationError: authenticationErrorLabel.text
+    property bool centerAuthenticationError: false
 
     // Keep account positions stable when the selected user's language changes.
     Item {
@@ -163,6 +164,7 @@ LoginScreen {
                 id: authenticationErrorLabel
                 objectName: "authenticationErrorLabel"
                 anchors.left: parent.left
+                anchors.leftMargin: root.centerAuthenticationError ? Math.max(0, (passwordBox.width - width) / 2) : 0
                 width: Math.min(implicitWidth, parent.width)
                 readonly property bool lightBackground:
                     0.2126 * passwordBox.palette.base.r
@@ -175,7 +177,7 @@ LoginScreen {
                 }
                 padding: Kirigami.Units.smallSpacing
                 font.pointSize: root.fontSize
-                horizontalAlignment: Text.AlignLeft
+                horizontalAlignment: root.centerAuthenticationError ? Text.AlignHCenter : Text.AlignLeft
                 textFormat: Text.PlainText
                 wrapMode: Text.WordWrap
             }

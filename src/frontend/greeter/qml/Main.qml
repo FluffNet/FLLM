@@ -235,6 +235,7 @@ Item {
                 showUserList: !PlasmaLogin.GreeterState.beyondUserLimit
 
                 authenticationError: root.lockoutMessage || root.passwordError
+                centerAuthenticationError: root.passwordError.length > 0
                 notificationMessage: {
                     const parts = [];
                     if (capsLockState.locked) {
@@ -328,6 +329,7 @@ Item {
                 fontSize: Kirigami.Theme.defaultFont.pointSize + 2
 
                 authenticationError: root.lockoutMessage || root.passwordError
+                centerAuthenticationError: root.passwordError.length > 0
                 notificationMessage: {
                     const parts = [];
                     if (capsLockState.locked) {
