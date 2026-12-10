@@ -254,3 +254,9 @@ msgstr "Ji ber ku bîr qediya, ev pêkhate hat rawestandin. Destpêkirina wê ya
 
 msgid "Incorrect password"
 msgstr "Şîfre şaş e"
+
+msgid "Connected"
+msgstr "Girêdayî"
+
+msgid "Connected remotely"
+msgstr "Ji dûr ve girêdayî"

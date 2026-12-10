@@ -43,7 +43,17 @@ qt_add_dbus_interface(DAEMON_SOURCES "${CMAKE_SOURCE_DIR}/data/interfaces/org.fr
 qt_add_dbus_interface(DAEMON_SOURCES "${CMAKE_SOURCE_DIR}/data/interfaces/org.freedesktop.login1.Seat.xml"  "Login1Seat")
 qt_add_dbus_interface(DAEMON_SOURCES "${CMAKE_SOURCE_DIR}/data/interfaces/org.freedesktop.login1.Session.xml"  "Login1Session")
 
+find_program(FLLM_CONNECTION_RUSTC rustc REQUIRED)
+set(connection_status_library "${CMAKE_CURRENT_BINARY_DIR}/libfllm_connection_status.a")
+add_custom_command(OUTPUT "${connection_status_library}"
+    COMMAND "${FLLM_CONNECTION_RUSTC}" --edition=2021 --crate-type=staticlib
+        -C opt-level=2 -C panic=abort -C relocation-model=pic
+        "${CMAKE_SOURCE_DIR}/src/common/connection_status.rs" -o "${connection_status_library}"
+    DEPENDS "${CMAKE_SOURCE_DIR}/src/common/connection_status.rs" VERBATIM)
+add_custom_target(fllm-connection-status-build DEPENDS "${connection_status_library}")
+
 add_executable(fllm ${DAEMON_SOURCES} $<TARGET_OBJECTS:plasmalogin-common>)
+add_dependencies(fllm fllm-connection-status-build)
 target_link_libraries(fllm
                       plasmalogin-common
                       Qt6::DBus
@@ -53,6 +63,7 @@ target_link_libraries(fllm
                       KF6::CoreAddons
                       KF6::ConfigCore
                       KF6::ConfigGui
+                      "${connection_status_library}"
                       PkgConfig::LIBSYSTEMD)
 
 install(TARGETS fllm DESTINATION "${CMAKE_INSTALL_BINDIR}")

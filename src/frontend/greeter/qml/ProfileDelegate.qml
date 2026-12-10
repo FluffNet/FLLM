@@ -10,6 +10,8 @@ import org.kde.kirigami as Kirigami
 
 BreezeComponents.UserDelegate {
     id: avatar
+    property string connectionStatus
+    Accessible.description: connectionStatus
     readonly property bool defaultAvatar: avatarPath.toString() === "qrc:/qt/qml/org/kde/plasma/login/.face.icon"
     // Retain UserDelegate's account/accessibility contract for Breeze UserList,
     // but replace its visual children so its built-in ring is not rendered.
@@ -79,6 +81,7 @@ BreezeComponents.UserDelegate {
             }
         }
         PlasmaComponents.Label {
+            id: accountNameLabel
             color: GreeterForeground.color
             anchors.top: faceSlot.bottom
             anchors.topMargin: Kirigami.Units.gridUnit
@@ -92,6 +95,20 @@ BreezeComponents.UserDelegate {
             maximumLineCount: avatar.constrainText ? 3 : 1
             elide: Text.ElideRight
             horizontalAlignment: Text.AlignHCenter
+        }
+        PlasmaComponents.Label {
+            objectName: "connectionStatusLabel"
+            anchors.top: accountNameLabel.bottom
+            anchors.topMargin: Kirigami.Units.smallSpacing
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: avatar.constrainText ? parent.width : undefined
+            visible: text.length > 0
+            text: avatar.connectionStatus
+            textFormat: Text.PlainText
+            color: GreeterForeground.color
+            font.pointSize: avatar.fontSize
+            horizontalAlignment: Text.AlignHCenter
+            wrapMode: Text.Wrap
         }
         MouseArea {
             anchors.fill: parent

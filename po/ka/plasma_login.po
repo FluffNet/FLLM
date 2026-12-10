@@ -278,3 +278,9 @@ msgstr "კომპონენტი შეჩერდა მეხსიე�
 
 msgid "Incorrect password"
 msgstr "არასწორი პაროლი"
+
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+msgid "Connected remotely"
+msgstr "დისტანციურად დაკავშირებულია"

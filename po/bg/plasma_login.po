@@ -277,3 +277,9 @@ msgstr "Компонентът беше спрян поради изчерпва
 
 msgid "Incorrect password"
 msgstr "Неправилна парола"
+
+msgid "Connected"
+msgstr "Свързан"
+
+msgid "Connected remotely"
+msgstr "Свързан отдалечено"

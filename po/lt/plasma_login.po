@@ -278,3 +278,9 @@ msgstr "Komponentas buvo sustabdytas, nes baigėsi atmintis. Nepatvirtinta, kad 
 
 msgid "Incorrect password"
 msgstr "Neteisingas slaptažodis"
+
+msgid "Connected"
+msgstr "Prisijungta"
+
+msgid "Connected remotely"
+msgstr "Prisijungta nuotoliniu būdu"

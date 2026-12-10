@@ -279,3 +279,9 @@ msgstr "Komponenten vart stoppa fordi det ikkje var meir minne att. Det er ikkje
 
 msgid "Incorrect password"
 msgstr "Feil passord"
+
+msgid "Connected"
+msgstr "Tilkopla"
+
+msgid "Connected remotely"
+msgstr "Fjerntilkopla"

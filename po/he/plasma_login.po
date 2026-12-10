@@ -274,3 +274,9 @@ msgstr "רכיב זה נעצר עקב מחסור בזיכרון. טרם התקב
 
 msgid "Incorrect password"
 msgstr "סיסמה שגויה"
+
+msgid "Connected"
+msgstr "מחובר"
+
+msgid "Connected remotely"
+msgstr "מחובר מרחוק"

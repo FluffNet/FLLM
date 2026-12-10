@@ -6,6 +6,7 @@
  */
 #pragma once
 #include <QObject>
+#include <QVariantMap>
 
 #include "Messages.h"
 
@@ -14,7 +15,9 @@ class MockGreeterProxy : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString failureDetails MEMBER m_failureDetails NOTIFY failureDetailsChanged)
+    Q_PROPERTY(QVariantMap connectionStatuses READ connectionStatuses CONSTANT)
 public:
+    QVariantMap connectionStatuses() const { return {}; }
     QString m_failureDetails;
     Q_INVOKABLE void dismissFailure() { m_failureDetails.clear(); Q_EMIT failureDetailsChanged(); }
     MockGreeterProxy();

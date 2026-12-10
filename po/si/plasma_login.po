@@ -254,3 +254,9 @@ msgstr "මතකය අවසන් වූ නිසා මෙම සංරච�
 
 msgid "Incorrect password"
 msgstr "මුරපදය වැරදියි"
+
+msgid "Connected"
+msgstr "සම්බන්ධ වී ඇත"
+
+msgid "Connected remotely"
+msgstr "දුරස්ථව සම්බන්ධ වී ඇත"

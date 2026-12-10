@@ -254,3 +254,9 @@ msgstr "Memoria tukukuptinmi kay rakiyta sayachirqanku. Manaraqmi yapamanta qall
 
 msgid "Incorrect password"
 msgstr "Pakayasqa simi pantasqa"
+
+msgid "Connected"
+msgstr "T’inkisqa"
+
+msgid "Connected remotely"
+msgstr "Karumanta t’inkisqa"

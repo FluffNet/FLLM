@@ -254,3 +254,9 @@ msgstr "Hierdie komponent is gestop omdat die geheue opgeraak het. Daar is nog g
 
 msgid "Incorrect password"
 msgstr "Verkeerde wagwoord"
+
+msgid "Connected"
+msgstr "Gekoppel"
+
+msgid "Connected remotely"
+msgstr "Op afstand gekoppel"

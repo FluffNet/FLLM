@@ -254,3 +254,9 @@ msgstr "ಮೆಮೊರಿ ಖಾಲಿಯಾದ ಕಾರಣ ಈ ಘಟಕವ�
 
 msgid "Incorrect password"
 msgstr "ತಪ್ಪಾದ ಗುಪ್ತಪದ"
+
+msgid "Connected"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+
+msgid "Connected remotely"
+msgstr "ದೂರದಿಂದ ಸಂಪರ್ಕಗೊಂಡಿದೆ"

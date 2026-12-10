@@ -254,3 +254,9 @@ msgstr "Ky komponent u ndal sepse mbaroi memoria. Rinisja ende nuk është konfi
 
 msgid "Incorrect password"
 msgstr "Fjalëkalim i pasaktë"
+
+msgid "Connected"
+msgstr "I lidhur"
+
+msgid "Connected remotely"
+msgstr "I lidhur nga larg"

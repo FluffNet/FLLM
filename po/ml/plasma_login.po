@@ -254,3 +254,9 @@ msgstr "മെമ്മറി തീർന്നതിനാൽ ഈ ഘടകം
 
 msgid "Incorrect password"
 msgstr "തെറ്റായ പാസ്‌വേഡ്"
+
+msgid "Connected"
+msgstr "ബന്ധിപ്പിച്ചിരിക്കുന്നു"
+
+msgid "Connected remotely"
+msgstr "വിദൂരമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു"

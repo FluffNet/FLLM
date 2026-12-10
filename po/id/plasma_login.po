@@ -277,3 +277,9 @@ msgstr "Komponen ini dihentikan karena memori habis. Belum ada konfirmasi bahwa 
 
 msgid "Incorrect password"
 msgstr "Kata sandi salah"
+
+msgid "Connected"
+msgstr "Terhubung"
+
+msgid "Connected remotely"
+msgstr "Terhubung dari jarak jauh"

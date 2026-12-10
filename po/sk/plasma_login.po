@@ -277,3 +277,9 @@ msgstr "Komponent bol zastavený pre vyčerpanie pamäte. Opätovné spustenie n
 
 msgid "Incorrect password"
 msgstr "Nesprávne heslo"
+
+msgid "Connected"
+msgstr "Pripojené"
+
+msgid "Connected remotely"
+msgstr "Vzdialene pripojené"

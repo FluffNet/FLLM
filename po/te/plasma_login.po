@@ -254,3 +254,9 @@ msgstr "మెమరీ అయిపోయినందున ఈ భాగాన
 
 msgid "Incorrect password"
 msgstr "తప్పు సంకేతపదం"
+
+msgid "Connected"
+msgstr "కనెక్ట్ అయింది"
+
+msgid "Connected remotely"
+msgstr "దూరం నుంచి కనెక్ట్ అయింది"

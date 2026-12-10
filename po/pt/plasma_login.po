@@ -254,3 +254,9 @@ msgstr "Este componente foi interrompido por falta de memória. O reinício aind
 
 msgid "Incorrect password"
 msgstr "Palavra-passe incorreta"
+
+msgid "Connected"
+msgstr "Ligado"
+
+msgid "Connected remotely"
+msgstr "Ligado remotamente"

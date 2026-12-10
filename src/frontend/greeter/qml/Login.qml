@@ -24,6 +24,8 @@ LoginScreen {
     property Item mainPasswordBox: passwordBox
     property alias authenticationError: authenticationErrorLabel.text
     property bool centerAuthenticationError: false
+    readonly property var connectionStatuses: PlasmaLogin.Authenticator.connectionStatuses
+    reserveConnectionStatus: Object.keys(connectionStatuses).length > 0
 
     // Keep account positions stable when the selected user's language changes.
     Item {
@@ -45,6 +47,13 @@ LoginScreen {
             iconSource: model.iconName || "user-identity"
             name: realName || model.name
             userName: model.name
+            connectionStatus: {
+                switch (root.connectionStatuses[String(model.uid)]) {
+                case 1: return i18nd("plasma_login", "Connected");
+                case 2: return i18nd("plasma_login", "Connected remotely");
+                default: return "";
+                }
+            }
             needsPassword: model.needsPassword !== undefined ? model.needsPassword : true
             fontSize: root.userList.fontSize
             width: root.userList.userItemWidth

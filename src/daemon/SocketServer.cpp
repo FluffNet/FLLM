@@ -26,6 +26,9 @@
 #include "UserKeyboardConfig.h"
 #include "UserLockout.h"
 #include <QJsonDocument>
+#include <QVariantMap>
+
+extern "C" void fllm_connection_statuses(void *context, void (*add)(void *, uint, bool));
 
 #include <QDebug>
 #include <QLocalServer>
@@ -162,6 +165,14 @@ void SocketServer::readyRead()
             // emit signal
             emit login(socket, user, password, session);
         } break;
+        case GreeterMessages::ConnectionStatuses: {
+            if (!input.commitTransaction()) return;
+            QVariantMap statuses;
+            fllm_connection_statuses(&statuses, [](void *context, uint uid, bool remote) {
+                static_cast<QVariantMap *>(context)->insert(QString::number(uid), remote ? 2 : 1);
+            });
+            SocketWriter(socket) << quint32(DaemonMessages::ConnectionStatuses) << statuses;
+        } break;
         case GreeterMessages::Lockout: {
             quint32 serial; QString username;
             input >> serial >> username;
@@ -174,6 +185,7 @@ void SocketServer::readyRead()
             if (!input.commitTransaction()) return;
             auto settings = FllmKeyboard::readUser(username);
             settings.insert(QStringLiteral("LockoutSupported"), true);
+            settings.insert(QStringLiteral("ConnectionStatusesSupported"), true);
             SocketWriter(socket) << quint32(DaemonMessages::KeyboardConfig) << serial
                                  << QString::fromUtf8(QJsonDocument(settings).toJson(QJsonDocument::Compact));
         } break;

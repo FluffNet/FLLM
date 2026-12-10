@@ -29,6 +29,7 @@ enum class GreeterMessages {
     KeyboardConfig,
     Lockout,
     FailureDetails,
+    ConnectionStatuses,
 };
 
 enum class DaemonMessages {
@@ -38,6 +39,7 @@ enum class DaemonMessages {
     KeyboardConfig,
     Lockout,
     FailureDetails,
+    ConnectionStatuses,
 };
 
 enum class SessionType {

@@ -24,6 +24,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocalSocket>
+#include <QTimer>
 
 namespace PLASMALOGIN
 {
@@ -33,6 +34,7 @@ public:
     bool lockoutSupported = false;
     SessionModel *sessionModel{nullptr};
     QLocalSocket *socket{nullptr};
+    QTimer *connectionStatusTimer{nullptr};
 };
 
 GreeterProxy::GreeterProxy(QObject *parent)
@@ -40,6 +42,11 @@ GreeterProxy::GreeterProxy(QObject *parent)
     , d(new GreeterProxyPrivate())
 {
     d->socket = new QLocalSocket(this);
+    d->connectionStatusTimer = new QTimer(this);
+    d->connectionStatusTimer->setInterval(3000);
+    connect(d->connectionStatusTimer, &QTimer::timeout, this, [this] {
+        SocketWriter(d->socket) << quint32(GreeterMessages::ConnectionStatuses);
+    });
     // connect signals
     connect(d->socket, &QLocalSocket::connected, this, &GreeterProxy::connected);
     connect(d->socket, &QLocalSocket::disconnected, this, &GreeterProxy::disconnected);
@@ -102,6 +109,11 @@ void GreeterProxy::connected()
 void GreeterProxy::disconnected()
 {
     d->lockoutSupported = false;
+    d->connectionStatusTimer->stop();
+    if (!m_connectionStatuses.isEmpty()) {
+        m_connectionStatuses.clear();
+        Q_EMIT connectionStatusesChanged();
+    }
     // log disconnection
     qDebug() << "Disconnected from the daemon.";
 
@@ -158,6 +170,15 @@ void GreeterProxy::readyRead()
             qDebug() << "Information Message received from daemon: " << message;
             emit informationMessage(message);
         } break;
+        case DaemonMessages::ConnectionStatuses: {
+            QVariantMap statuses;
+            input >> statuses;
+            if (!input.commitTransaction()) return;
+            if (m_connectionStatuses != statuses) {
+                m_connectionStatuses = std::move(statuses);
+                Q_EMIT connectionStatusesChanged();
+            }
+        } break;
         case DaemonMessages::Lockout: {
             quint32 serial; qint64 remaining;
             input >> serial >> remaining;
@@ -168,7 +189,13 @@ void GreeterProxy::readyRead()
             quint32 serial; QString settings;
             input >> serial >> settings;
             if (!input.commitTransaction()) return;
-            d->lockoutSupported = QJsonDocument::fromJson(settings.toUtf8()).object().value(QStringLiteral("LockoutSupported")).toBool();
+            const auto capabilities = QJsonDocument::fromJson(settings.toUtf8()).object();
+            d->lockoutSupported = capabilities.value(QStringLiteral("LockoutSupported")).toBool();
+            if (capabilities.value(QStringLiteral("ConnectionStatusesSupported")).toBool()
+                && !d->connectionStatusTimer->isActive()) {
+                d->connectionStatusTimer->start();
+                SocketWriter(d->socket) << quint32(GreeterMessages::ConnectionStatuses);
+            }
             emit keyboardConfigReceived(serial, settings);
         } break;
         default: {

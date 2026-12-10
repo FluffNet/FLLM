@@ -254,3 +254,9 @@ msgstr "Dan il-komponent twaqqaf għax spiċċat il-memorja. Għadu ma ġiex ikk
 
 msgid "Incorrect password"
 msgstr "Password żbaljata"
+
+msgid "Connected"
+msgstr "Konness"
+
+msgid "Connected remotely"
+msgstr "Konness mill-bogħod"

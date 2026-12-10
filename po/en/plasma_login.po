@@ -256,3 +256,9 @@ msgstr "This component was stopped because of memory exhaustion. A restart has n
 
 msgid "Incorrect password"
 msgstr "Incorrect password"
+
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connected remotely"
+msgstr "Connected remotely"

@@ -254,3 +254,9 @@ msgstr "ମେମୋରି ଶେଷ ହେବାରୁ ଏହି ଉପାଦ�
 
 msgid "Incorrect password"
 msgstr "ଭୁଲ ପାସୱାର୍ଡ"
+
+msgid "Connected"
+msgstr "ସଂଯୁକ୍ତ"
+
+msgid "Connected remotely"
+msgstr "ଦୂରରୁ ସଂଯୁକ୍ତ"

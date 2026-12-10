@@ -20,6 +20,7 @@
 #define SDDM_GREETERPROXY_H
 
 #include <QObject>
+#include <QVariantMap>
 
 #include "Messages.h"
 
@@ -34,6 +35,7 @@ class GreeterProxy : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString failureDetails READ failureDetails NOTIFY failureDetailsChanged)
+    Q_PROPERTY(QVariantMap connectionStatuses READ connectionStatuses NOTIFY connectionStatusesChanged)
     Q_DISABLE_COPY(GreeterProxy)
 
 public:
@@ -42,6 +44,7 @@ public:
 
     bool isConnected() const;
     QString failureDetails() const { return m_failureDetails; }
+    QVariantMap connectionStatuses() const { return m_connectionStatuses; }
     void setSessionModel(SessionModel *model);
 
 public slots:
@@ -58,6 +61,7 @@ private slots:
 
 signals:
     void failureDetailsChanged();
+    void connectionStatusesChanged();
     void lockoutReceived(quint32 serial, qint64 remaining);
     void keyboardConfigReceived(quint32 serial, const QString &settings);
     void daemonConnected();
@@ -70,6 +74,7 @@ signals:
 private:
     GreeterProxyPrivate *d{nullptr};
     QString m_failureDetails;
+    QVariantMap m_connectionStatuses;
 };
 }
 

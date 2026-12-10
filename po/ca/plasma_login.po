@@ -280,3 +280,9 @@ msgstr "Aquest component s'ha aturat perquè s'ha esgotat la memòria. No s'ha c
 
 msgid "Incorrect password"
 msgstr "Contrasenya incorrecta"
+
+msgid "Connected"
+msgstr "Connectat"
+
+msgid "Connected remotely"
+msgstr "Connectat remotament"

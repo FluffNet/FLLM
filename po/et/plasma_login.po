@@ -254,3 +254,9 @@ msgstr "See komponent peatati, sest mälu sai otsa. Taaskäivitamist pole kinnit
 
 msgid "Incorrect password"
 msgstr "Vale parool"
+
+msgid "Connected"
+msgstr "Ühendatud"
+
+msgid "Connected remotely"
+msgstr "Kaugühendusega"

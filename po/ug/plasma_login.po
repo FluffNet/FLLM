@@ -278,3 +278,9 @@ msgstr "ئىچكى ساقلىغۇچ تۈگەپ كەتكەنلىكتىن بۇ ب�
 
 msgid "Incorrect password"
 msgstr "ئىم خاتا"
+
+msgid "Connected"
+msgstr "ئۇلانغان"
+
+msgid "Connected remotely"
+msgstr "يىراقتىن ئۇلانغان"

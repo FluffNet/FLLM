@@ -254,3 +254,9 @@ msgstr "Eli candelo liye lamiswa ngenxa yokuphela kwememori. Akukaqinisekiswa uk
 
 msgid "Incorrect password"
 msgstr "Igama lokugqitha alichanekanga"
+
+msgid "Connected"
+msgstr "Uqhagamshelwe"
+
+msgid "Connected remotely"
+msgstr "Uqhagamshelwe ukude"

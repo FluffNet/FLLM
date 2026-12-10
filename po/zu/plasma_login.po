@@ -254,3 +254,9 @@ msgstr "Le ngxenye imisiwe ngoba inkumbulo iphelile. Akukaqinisekiswa ukuthi iqa
 
 msgid "Incorrect password"
 msgstr "Iphasiwedi ayilungile"
+
+msgid "Connected"
+msgstr "Uxhunyiwe"
+
+msgid "Connected remotely"
+msgstr "Uxhunyiwe ukude"

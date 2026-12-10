@@ -253,3 +253,9 @@ msgstr "សមាសភាគនេះត្រូវបានបញ្ឈប់
 
 msgid "Incorrect password"
 msgstr "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ"
+
+msgid "Connected"
+msgstr "បានតភ្ជាប់"
+
+msgid "Connected remotely"
+msgstr "បានតភ្ជាប់ពីចម្ងាយ"

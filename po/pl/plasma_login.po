@@ -277,3 +277,9 @@ msgstr "Składnik został zatrzymany z powodu wyczerpania pamięci. Nie potwierd
 
 msgid "Incorrect password"
 msgstr "Nieprawidłowe hasło"
+
+msgid "Connected"
+msgstr "Połączono"
+
+msgid "Connected remotely"
+msgstr "Połączono zdalnie"

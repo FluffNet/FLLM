@@ -254,3 +254,9 @@ msgstr "میموری مُک جان کرکے ایس حصے نوں روک دِتا
 
 msgid "Incorrect password"
 msgstr "پاس ورڈ غلط اے"
+
+msgid "Connected"
+msgstr "جڑیا ہویا"
+
+msgid "Connected remotely"
+msgstr "دوروں جڑیا ہویا"

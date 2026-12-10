@@ -254,3 +254,9 @@ msgstr "Компонентата беше запрена бидејќи се п�
 
 msgid "Incorrect password"
 msgstr "Неточна лозинка"
+
+msgid "Connected"
+msgstr "Поврзан"
+
+msgid "Connected remotely"
+msgstr "Поврзан оддалечено"

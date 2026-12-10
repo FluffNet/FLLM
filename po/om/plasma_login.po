@@ -254,3 +254,9 @@ msgstr "Yaadannoon waan dhumeef qaamni kun dhaabame. Deebi’ee jalqabamuun isaa
 
 msgid "Incorrect password"
 msgstr "Jecha iccitii sirrii miti"
+
+msgid "Connected"
+msgstr "Wal qunname"
+
+msgid "Connected remotely"
+msgstr "Fago irraa wal qunname"

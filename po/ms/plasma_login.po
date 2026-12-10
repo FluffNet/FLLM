@@ -254,3 +254,9 @@ msgstr "Komponen ini dihentikan kerana kehabisan memori. Belum ada pengesahan ba
 
 msgid "Incorrect password"
 msgstr "Kata laluan salah"
+
+msgid "Connected"
+msgstr "Disambungkan"
+
+msgid "Connected remotely"
+msgstr "Disambungkan dari jauh"

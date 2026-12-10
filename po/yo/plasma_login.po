@@ -253,3 +253,9 @@ msgstr "A dá ẹ̀yà yìí dúró nítorí pé ìrántí tán. Kò tíì sí �
 
 msgid "Incorrect password"
 msgstr "Ọ̀rọ̀ aṣínà kò tọ́"
+
+msgid "Connected"
+msgstr "Ti sopọ̀"
+
+msgid "Connected remotely"
+msgstr "Ti sopọ̀ láti ọ̀nà jíjìn"

@@ -279,3 +279,9 @@ msgstr "El componente se detuvo porque se agotó la memoria. No se ha confirmado
 
 msgid "Incorrect password"
 msgstr "Contraseña incorrecta"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Connected remotely"
+msgstr "Conectado de forma remota"

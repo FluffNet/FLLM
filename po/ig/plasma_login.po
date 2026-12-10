@@ -252,3 +252,9 @@ msgstr "A kwụsịrị akụkụ a n'ihi na ebe nchekwa agwụla. A kabatabegh�
 
 msgid "Incorrect password"
 msgstr "Okwuntughe ezighi ezi"
+
+msgid "Connected"
+msgstr "Ejikọrọ"
+
+msgid "Connected remotely"
+msgstr "Ejikọrọ site n’ebe dị anya"

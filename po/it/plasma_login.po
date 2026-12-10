@@ -278,3 +278,9 @@ msgstr "Il componente è stato arrestato perché la memoria era esaurita. Il ria
 
 msgid "Incorrect password"
 msgstr "Password errata"
+
+msgid "Connected"
+msgstr "Connesso"
+
+msgid "Connected remotely"
+msgstr "Connesso da remoto"

@@ -277,3 +277,9 @@ msgstr "Sestavni del je bil ustavljen, ker je zmanjkalo pomnilnika. Ponovni zago
 
 msgid "Incorrect password"
 msgstr "Napačno geslo"
+
+msgid "Connected"
+msgstr "Povezan"
+
+msgid "Connected remotely"
+msgstr "Oddaljeno povezan"

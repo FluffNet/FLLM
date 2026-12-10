@@ -275,3 +275,9 @@ msgstr "此元件因記憶體耗盡而停止。尚未確認元件是否已重新
 
 msgid "Incorrect password"
 msgstr "密碼不正確"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Connected remotely"
+msgstr "已遠端連線"

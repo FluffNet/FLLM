@@ -254,3 +254,9 @@ msgstr "I whakamutua tēnei wāhanga nā te paunga o te pūmahara. Kāore anō k
 
 msgid "Incorrect password"
 msgstr "He hē te kupuhipa"
+
+msgid "Connected"
+msgstr "Kua tūhono"
+
+msgid "Connected remotely"
+msgstr "Kua tūhono mamao"

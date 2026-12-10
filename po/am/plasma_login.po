@@ -252,3 +252,9 @@ msgstr "ማህደረ ትውስታው ስላለቀ ይህ አካል ቆሟል። 
 
 msgid "Incorrect password"
 msgstr "የይለፍ ቃሉ ትክክል አይደለም"
+
+msgid "Connected"
+msgstr "ተገናኝቷል"
+
+msgid "Connected remotely"
+msgstr "ከርቀት ተገናኝቷል"

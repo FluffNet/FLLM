@@ -254,3 +254,9 @@ msgstr "मेमरी संपल्यामुळे हा घटक थ�
 
 msgid "Incorrect password"
 msgstr "चुकीचा पासवर्ड"
+
+msgid "Connected"
+msgstr "जोडलेले"
+
+msgid "Connected remotely"
+msgstr "दूरस्थपणे जोडलेले"

@@ -281,3 +281,9 @@ msgstr "Diese Komponente wurde beendet, weil der Speicher erschöpft war. Ein Ne
 
 msgid "Incorrect password"
 msgstr "Falsches Passwort"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Connected remotely"
+msgstr "Remote verbunden"

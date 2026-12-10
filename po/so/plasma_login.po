@@ -254,3 +254,9 @@ msgstr "Qaybtan waa la joojiyey sababtoo ah xusuustu way dhammaatay. Lama xaqiij
 
 msgid "Incorrect password"
 msgstr "Furaha sirta ah waa khalad"
+
+msgid "Connected"
+msgstr "Ku xiran"
+
+msgid "Connected remotely"
+msgstr "Meel fog ka ku xiran"
