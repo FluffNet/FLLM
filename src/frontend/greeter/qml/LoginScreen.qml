@@ -20,7 +20,7 @@ FocusScope {
      * Any message to be displayed to the user, visible above the text fields
      */
     property alias notificationMessage: notificationsLabel.text
-    property alias passwordError: passwordErrorLabel.text
+    property alias authenticationError: authenticationErrorLabel.text
 
     /*
      * A list of Items (typically ActionButtons) to be shown in a Row beneath the prompts
@@ -152,7 +152,7 @@ FocusScope {
             }
         }
         PlasmaComponents3.Label {
-            id: passwordErrorLabel
+            id: authenticationErrorLabel
             visible: text.length > 0
             color: "#ff9c96"
             background: Rectangle {

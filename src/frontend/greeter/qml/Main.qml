@@ -234,7 +234,7 @@ Item {
 
                 showUserList: !PlasmaLogin.GreeterState.beyondUserLimit
 
-                passwordError: root.passwordError
+                authenticationError: root.lockoutMessage || root.passwordError
                 notificationMessage: {
                     const parts = [];
                     if (capsLockState.locked) {
@@ -243,7 +243,6 @@ Item {
                     if (PlasmaLogin.Keyboard.error) {
                         parts.push(PlasmaLogin.Keyboard.error);
                     }
-                    if (root.lockoutMessage) parts.push(root.lockoutMessage);
                     if (root.notificationMessage && !root.lockoutMessage) {
                         parts.push(root.notificationMessage);
                     }
@@ -328,7 +327,7 @@ Item {
                 loginScreenUiVisible: loginScreenRoot.uiVisible
                 fontSize: Kirigami.Theme.defaultFont.pointSize + 2
 
-                passwordError: root.passwordError
+                authenticationError: root.lockoutMessage || root.passwordError
                 notificationMessage: {
                     const parts = [];
                     if (capsLockState.locked) {
@@ -337,7 +336,6 @@ Item {
                     if (PlasmaLogin.Keyboard.error) {
                         parts.push(PlasmaLogin.Keyboard.error);
                     }
-                    if (root.lockoutMessage) parts.push(root.lockoutMessage);
                     if (root.notificationMessage && !root.lockoutMessage) {
                         parts.push(root.notificationMessage);
                     }
