@@ -21,6 +21,7 @@ FocusScope {
      */
     property alias notificationMessage: notificationsLabel.text
     property alias authenticationError: authenticationErrorLabel.text
+    required property color authenticationFieldBackground
 
     /*
      * A list of Items (typically ActionButtons) to be shown in a Row beneath the prompts
@@ -154,9 +155,13 @@ FocusScope {
         PlasmaComponents3.Label {
             id: authenticationErrorLabel
             visible: text.length > 0
-            color: "#ff9c96"
+            readonly property bool lightBackground:
+                0.2126 * root.authenticationFieldBackground.r
+                + 0.7152 * root.authenticationFieldBackground.g
+                + 0.0722 * root.authenticationFieldBackground.b >= 0.5
+            color: lightBackground ? "#912027" : "#ff9c96"
             background: Rectangle {
-                color: "#292127"
+                color: authenticationErrorLabel.lightBackground ? "#ffffff" : "#292127"
                 radius: Kirigami.Units.smallSpacing
             }
             padding: Kirigami.Units.smallSpacing

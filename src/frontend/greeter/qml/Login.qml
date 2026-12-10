@@ -22,6 +22,7 @@ import org.kde.plasma.login as PlasmaLogin
 LoginScreen {
     id: root
     property Item mainPasswordBox: passwordBox
+    authenticationFieldBackground: passwordBox.palette.base
 
     // Keep account positions stable when the selected user's language changes.
     Item {
