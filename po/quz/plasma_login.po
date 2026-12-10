@@ -251,3 +251,6 @@ msgstr "Memoria tukukuptinmi kay rakiyta sayachirqanku. Yapamanta qallarichirqan
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Memoria tukukuptinmi kay rakiyta sayachirqanku. Manaraqmi yapamanta qallarisqanta takyachinkuchu. Yaykuna pantallata llamk'achiyta atinki."
+
+msgid "Incorrect password"
+msgstr "Pakayasqa simi pantasqa"

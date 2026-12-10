@@ -277,3 +277,6 @@ msgstr "Este component s'ha aturat perquè s'ha esgotat la memòria. S'ha tornat
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Este component s'ha aturat perquè s'ha esgotat la memòria. No s'ha confirmat que s'haja tornat a iniciar. La pantalla d'inici de sessió està disponible."
+
+msgid "Incorrect password"
+msgstr "Contrasenya incorrecta"

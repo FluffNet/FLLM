@@ -274,3 +274,6 @@ msgstr "Yaddaş tükəndiyi üçün bu komponent dayandırıldı. O, yenidən ba
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Yaddaş tükəndiyi üçün bu komponent dayandırıldı. Yenidən başladılması təsdiqlənməyib. Giriş ekranı əlçatandır."
+
+msgid "Incorrect password"
+msgstr "Yanlış parol"

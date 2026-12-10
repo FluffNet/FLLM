@@ -249,3 +249,6 @@ msgstr "मेमरी सोंपली देखून हो घटक थ�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "मेमरी सोंपली देखून हो घटक थांबयलो. तो परत सुरू जाल्याची खात्री जावंक ना. लॉगिन पडदो उपलब्ध आसा."
+
+msgid "Incorrect password"
+msgstr "चुकीचो पासवर्ड"

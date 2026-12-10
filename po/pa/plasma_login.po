@@ -274,3 +274,6 @@ msgstr "ਮੈਮੋਰੀ ਮੁੱਕ ਜਾਣ ਕਰਕੇ ਇਸ ਹਿੱ�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "ਮੈਮੋਰੀ ਮੁੱਕ ਜਾਣ ਕਰਕੇ ਇਸ ਹਿੱਸੇ ਨੂੰ ਰੋਕ ਦਿੱਤਾ ਗਿਆ। ਇਸ ਦੇ ਮੁੜ ਚਾਲੂ ਹੋਣ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਹੋਈ। ਲਾਗਇਨ ਸਕਰੀਨ ਉਪਲਬਧ ਹੈ।"
+
+msgid "Incorrect password"
+msgstr "ਗਲਤ ਪਾਸਵਰਡ"

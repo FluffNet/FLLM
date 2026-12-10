@@ -251,3 +251,6 @@ msgstr "Hierdie komponent is gestop omdat die geheue opgeraak het. Dit is weer b
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Hierdie komponent is gestop omdat die geheue opgeraak het. Daar is nog geen bevestiging dat dit weer begin is nie. Die aanmeldskerm is beskikbaar."
+
+msgid "Incorrect password"
+msgstr "Verkeerde wagwoord"

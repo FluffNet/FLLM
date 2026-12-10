@@ -249,3 +249,6 @@ msgstr "A kwụsịrị akụkụ a n'ihi na ebe nchekwa agwụla. A maliteghar�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "A kwụsịrị akụkụ a n'ihi na ebe nchekwa agwụla. A kabatabeghị na a malitegharịrị ya. Ihuenyo nbanye dị njikere."
+
+msgid "Incorrect password"
+msgstr "Okwuntughe ezighi ezi"

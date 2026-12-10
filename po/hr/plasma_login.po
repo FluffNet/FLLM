@@ -251,3 +251,6 @@ msgstr "Ova je komponenta zaustavljena jer je ponestalo memorije. Ponovno je pok
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Ova je komponenta zaustavljena jer je ponestalo memorije. Ponovno pokretanje nije potvrđeno. Zaslon za prijavu je dostupan."
+
+msgid "Incorrect password"
+msgstr "Pogrešna lozinka"

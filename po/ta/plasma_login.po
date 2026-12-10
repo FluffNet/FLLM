@@ -274,3 +274,6 @@ msgstr "நினைவகம் தீர்ந்ததால் இந்த�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "நினைவகம் தீர்ந்ததால் இந்தக் கூறு நிறுத்தப்பட்டது. இது மீண்டும் தொடங்கப்பட்டதா என்பது உறுதிசெய்யப்படவில்லை. உள்நுழைவுத் திரையைப் பயன்படுத்தலாம்."
+
+msgid "Incorrect password"
+msgstr "கடவுச்சொல் தவறானது"

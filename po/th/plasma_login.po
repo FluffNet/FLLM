@@ -249,3 +249,6 @@ msgstr "ส่วนประกอบนี้ถูกหยุดเนื่
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "ส่วนประกอบนี้ถูกหยุดเนื่องจากหน่วยความจำหมด ยังไม่มีการยืนยันว่าส่วนประกอบเริ่มทำงานใหม่แล้ว หน้าจอเข้าสู่ระบบพร้อมใช้งาน"
+
+msgid "Incorrect password"
+msgstr "รหัสผ่านไม่ถูกต้อง"

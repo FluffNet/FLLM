@@ -251,3 +251,6 @@ msgstr "Хәтер бетү сәбәпле, бу компонент туктат
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Хәтер бетү сәбәпле, бу компонент туктатылды. Яңадан эшләтеп җибәрелүе расланмады. Керү экранын кулланып була."
+
+msgid "Incorrect password"
+msgstr "Серсүз дөрес түгел"

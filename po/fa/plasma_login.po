@@ -251,3 +251,6 @@ msgstr "این مؤلفه به دلیل تمام شدن حافظه متوقف ش
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "این مؤلفه به دلیل تمام شدن حافظه متوقف شد. راه‌اندازی مجدد آن تأیید نشده است. صفحهٔ ورود در دسترس است."
+
+msgid "Incorrect password"
+msgstr "گذرواژه نادرست است"

@@ -250,3 +250,6 @@ msgstr "મેમરી ખૂટી જવાને કારણે આ ઘટ�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "મેમરી ખૂટી જવાને કારણે આ ઘટકને બંધ કરવામાં આવ્યું હતું. તે ફરી શરૂ થયું હોવાની પુષ્ટિ થઈ નથી. લૉગિન સ્ક્રીન ઉપલબ્ધ છે."
+
+msgid "Incorrect password"
+msgstr "ખોટો પાસવર્ડ"

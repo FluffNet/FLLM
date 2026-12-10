@@ -274,3 +274,6 @@ msgstr "Bellek tükendiği için bu bileşen durduruldu. Bileşen yeniden başla
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Bellek tükendiği için bu bileşen durduruldu. Yeniden başlatıldığı doğrulanmadı. Oturum açma ekranı kullanılabilir."
+
+msgid "Incorrect password"
+msgstr "Parola yanlış"

@@ -251,3 +251,6 @@ msgstr "Kijenzi hiki kilisimamishwa kwa sababu kumbukumbu iliisha. Kimeanzishwa 
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Kijenzi hiki kilisimamishwa kwa sababu kumbukumbu iliisha. Bado haijathibitishwa kuwa kimeanzishwa upya. Skrini ya kuingia inapatikana."
+
+msgid "Incorrect password"
+msgstr "Nenosiri si sahihi"

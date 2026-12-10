@@ -272,3 +272,6 @@ msgstr "메모리가 부족하여 이 구성 요소가 중지되었습니다. �
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "메모리가 부족하여 이 구성 요소가 중지되었습니다. 다시 시작되었는지는 확인되지 않았습니다. 로그인 화면을 사용할 수 있습니다."
+
+msgid "Incorrect password"
+msgstr "비밀번호가 올바르지 않습니다"

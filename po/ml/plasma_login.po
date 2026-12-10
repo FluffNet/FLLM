@@ -251,3 +251,6 @@ msgstr "മെമ്മറി തീർന്നതിനാൽ ഈ ഘടകം
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "മെമ്മറി തീർന്നതിനാൽ ഈ ഘടകം നിർത്തി. ഇത് പുനരാരംഭിച്ചതായി സ്ഥിരീകരിച്ചിട്ടില്ല. ലോഗിൻ സ്ക്രീൻ ലഭ്യമാണ്."
+
+msgid "Incorrect password"
+msgstr "തെറ്റായ പാസ്‌വേഡ്"

@@ -274,3 +274,6 @@ msgstr "Komponents tika apturēts, jo pietrūka atmiņas. Tas tika palaists no j
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Komponents tika apturēts, jo pietrūka atmiņas. Nav apstiprināts, ka tas palaists no jauna. Pieteikšanās ekrāns ir pieejams."
+
+msgid "Incorrect password"
+msgstr "Nepareiza parole"

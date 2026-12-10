@@ -251,3 +251,6 @@ msgstr "Xotira tugagani uchun bu komponent to‘xtatildi. U qayta ishga tushiril
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Xotira tugagani uchun bu komponent to‘xtatildi. Uning qayta ishga tushirilgani tasdiqlanmagan. Kirish ekranidan foydalanish mumkin."
+
+msgid "Incorrect password"
+msgstr "Parol noto‘g‘ri"

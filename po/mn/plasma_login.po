@@ -251,3 +251,6 @@ msgstr "Санах ой дууссан тул энэ бүрэлдэхүүн хэ
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Санах ой дууссан тул энэ бүрэлдэхүүн хэсгийг зогсоосон. Дахин эхлүүлсэн эсэх нь баталгаажаагүй байна. Нэвтрэх дэлгэц ашиглах боломжтой."
+
+msgid "Incorrect password"
+msgstr "Нууц үг буруу"

@@ -249,3 +249,6 @@ msgstr "دا برخه د حافظې د ختمېدو له امله ودرول ش�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "دا برخه د حافظې د ختمېدو له امله ودرول شوه. د دې برخې بیا چالانېدل لا نه دي تایید شوي. د ننوتلو پرده د کارولو وړ ده."
+
+msgid "Incorrect password"
+msgstr "ناسم پټنوم"

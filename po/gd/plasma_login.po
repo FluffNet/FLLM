@@ -256,3 +256,6 @@ msgstr "Chaidh stad a chur air a’ phàirt seo oir chaidh a’ chuimhne a chait
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Chaidh stad a chur air a’ phàirt seo oir chaidh a’ chuimhne a chaitheamh. Cha deach a dhearbhadh gun deach a thòiseachadh a-rithist. Tha an sgrìn clàraidh a-steach ri fhaighinn."
+
+msgid "Incorrect password"
+msgstr "Facal-faire ceàrr"

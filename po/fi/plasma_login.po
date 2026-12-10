@@ -274,3 +274,6 @@ msgstr "Tämä osa pysäytettiin muistin loppumisen vuoksi. Se käynnistettiin u
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Tämä osa pysäytettiin muistin loppumisen vuoksi. Uudelleenkäynnistystä ei ole vahvistettu. Kirjautumisnäyttö on käytettävissä."
+
+msgid "Incorrect password"
+msgstr "Väärä salasana"

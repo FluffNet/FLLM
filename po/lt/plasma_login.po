@@ -275,3 +275,6 @@ msgstr "Komponentas buvo sustabdytas, nes baigėsi atmintis. Jis buvo paleistas 
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Komponentas buvo sustabdytas, nes baigėsi atmintis. Nepatvirtinta, kad jis buvo paleistas iš naujo. Prisijungimo ekranas pasiekiamas."
+
+msgid "Incorrect password"
+msgstr "Neteisingas slaptažodis"

@@ -20,6 +20,7 @@ FocusScope {
      * Any message to be displayed to the user, visible above the text fields
      */
     property alias notificationMessage: notificationsLabel.text
+    property alias passwordError: passwordErrorLabel.text
 
     /*
      * A list of Items (typically ActionButtons) to be shown in a Row beneath the prompts
@@ -149,6 +150,22 @@ FocusScope {
                     easing.type: Easing.InQuad
                 }
             }
+        }
+        PlasmaComponents3.Label {
+            id: passwordErrorLabel
+            visible: text.length > 0
+            color: "#ff9c96"
+            background: Rectangle {
+                color: "#292127"
+                radius: Kirigami.Units.smallSpacing
+            }
+            padding: Kirigami.Units.smallSpacing
+            font.pointSize: root.fontSize
+            Layout.maximumWidth: Kirigami.Units.gridUnit * 16
+            Layout.alignment: Qt.AlignHCenter
+            horizontalAlignment: Text.AlignHCenter
+            textFormat: Text.PlainText
+            wrapMode: Text.WordWrap
         }
         ColumnLayout {
             Layout.minimumHeight: implicitHeight

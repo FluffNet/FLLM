@@ -251,3 +251,6 @@ msgstr "Este componente foi interrompido por falta de memória. Foi reiniciado. 
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Este componente foi interrompido por falta de memória. O reinício ainda não foi confirmado. O ecrã de início de sessão está disponível."
+
+msgid "Incorrect password"
+msgstr "Palavra-passe incorreta"

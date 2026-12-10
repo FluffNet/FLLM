@@ -252,3 +252,6 @@ msgstr "Το στοιχείο σταμάτησε λόγω εξάντλησης �
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Το στοιχείο σταμάτησε λόγω εξάντλησης της μνήμης. Δεν έχει επιβεβαιωθεί η επανεκκίνησή του. Η οθόνη σύνδεσης είναι διαθέσιμη."
+
+msgid "Incorrect password"
+msgstr "Λανθασμένος κωδικός πρόσβασης"

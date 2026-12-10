@@ -251,3 +251,6 @@ msgstr "मेमरी संपल्यामुळे हा घटक थ�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "मेमरी संपल्यामुळे हा घटक थांबवण्यात आला. तो पुन्हा सुरू झाल्याची पुष्टी झालेली नाही. लॉगिन पडदा उपलब्ध आहे."
+
+msgid "Incorrect password"
+msgstr "चुकीचा पासवर्ड"

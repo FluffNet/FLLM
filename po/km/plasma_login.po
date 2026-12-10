@@ -250,3 +250,6 @@ msgstr "សមាសភាគនេះត្រូវបានបញ្ឈប់
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "សមាសភាគនេះត្រូវបានបញ្ឈប់ ដោយសារអស់អង្គចងចាំ។ មិនទាន់មានការបញ្ជាក់ថាវាបានចាប់ផ្ដើមឡើងវិញទេ។ អាចប្រើអេក្រង់ចូលបាន។"
+
+msgid "Incorrect password"
+msgstr "ពាក្យសម្ងាត់មិនត្រឹមត្រូវ"

@@ -253,3 +253,6 @@ msgstr "This component was stopped because of memory exhaustion and restarted. T
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
+
+msgid "Incorrect password"
+msgstr "Incorrect password"

@@ -251,3 +251,6 @@ msgstr "මතකය අවසන් වූ නිසා මෙම සංරච�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "මතකය අවසන් වූ නිසා මෙම සංරචකය නවත්වන ලදී. එය නැවත ආරම්භ වූ බව තහවුරු කර නැත. පිවිසුම් තිරය භාවිත කළ හැකිය."
+
+msgid "Incorrect password"
+msgstr "මුරපදය වැරදියි"

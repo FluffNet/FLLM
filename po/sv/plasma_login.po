@@ -274,3 +274,6 @@ msgstr "Komponenten stoppades eftersom minnet tog slut. Den startades om. Inlogg
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Komponenten stoppades eftersom minnet tog slut. Det har inte bekräftats att den startades om. Inloggningsskärmen är tillgänglig."
+
+msgid "Incorrect password"
+msgstr "Fel lösenord"

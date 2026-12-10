@@ -274,3 +274,6 @@ msgstr "Sestavni del je bil ustavljen, ker je zmanjkalo pomnilnika. Znova se je 
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Sestavni del je bil ustavljen, ker je zmanjkalo pomnilnika. Ponovni zagon ni potrjen. Prijavni zaslon je na voljo."
+
+msgid "Incorrect password"
+msgstr "Napačno geslo"

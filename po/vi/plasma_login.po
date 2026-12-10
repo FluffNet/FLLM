@@ -250,3 +250,6 @@ msgstr "Thành phần này đã bị dừng do hết bộ nhớ. Thành phần �
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Thành phần này đã bị dừng do hết bộ nhớ. Chưa xác nhận được thành phần đã khởi động lại hay chưa. Màn hình đăng nhập hiện khả dụng."
+
+msgid "Incorrect password"
+msgstr "Mật khẩu không đúng"

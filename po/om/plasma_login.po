@@ -251,3 +251,6 @@ msgstr "Yaadannoon waan dhumeef qaamni kun dhaabame. Deebi’ee jalqabameera. Is
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Yaadannoon waan dhumeef qaamni kun dhaabame. Deebi’ee jalqabamuun isaa hin mirkanoofne. Iskiriiniin seensaa ni argama."
+
+msgid "Incorrect password"
+msgstr "Jecha iccitii sirrii miti"

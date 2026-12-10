@@ -251,3 +251,6 @@ msgstr "میموری مُک جان کرکے ایس حصے نوں روک دِتا
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "میموری مُک جان کرکے ایس حصے نوں روک دِتا گیا۔ ایہدے مُڑ شروع ہون دی تصدیق نہیں ہوئی۔ لاگ اِن سکرین ورتی جا سکدی اے۔"
+
+msgid "Incorrect password"
+msgstr "پاس ورڈ غلط اے"

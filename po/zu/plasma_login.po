@@ -251,3 +251,6 @@ msgstr "Le ngxenye imisiwe ngoba inkumbulo iphelile. Iqalisiwe kabusha. Isikrini
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Le ngxenye imisiwe ngoba inkumbulo iphelile. Akukaqinisekiswa ukuthi iqalisiwe kabusha. Isikrini sokungena siyatholakala."
+
+msgid "Incorrect password"
+msgstr "Iphasiwedi ayilungile"

@@ -251,3 +251,6 @@ msgstr "میموری ختم ہونے کی وجہ سے اس جزو کو روک د
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "میموری ختم ہونے کی وجہ سے اس جزو کو روک دیا گیا۔ اس کے دوبارہ شروع ہونے کی تصدیق نہیں ہوئی ہے۔ لاگ اِن اسکرین دستیاب ہے۔"
+
+msgid "Incorrect password"
+msgstr "پاس ورڈ غلط ہے"

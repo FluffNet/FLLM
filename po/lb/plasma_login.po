@@ -251,3 +251,6 @@ msgstr "Dës Komponent gouf gestoppt, well kee Späicher méi fräi war. Si gouf
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Dës Komponent gouf gestoppt, well kee Späicher méi fräi war. Et gouf net bestätegt, datt si nei gestart gouf. Den Umeldungsbildschierm ass verfügbar."
+
+msgid "Incorrect password"
+msgstr "Falscht Passwuert"
