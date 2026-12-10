@@ -176,7 +176,8 @@ LoginScreen {
                     radius: Kirigami.Units.smallSpacing
                 }
                 padding: Kirigami.Units.smallSpacing
-                font.pointSize: root.fontSize
+                readonly property var messageLocale: Qt.uiLanguage.length ? Qt.locale(Qt.uiLanguage) : Qt.locale()
+                font.pointSize: root.fontSize + (root.centerAuthenticationError && messageLocale.name.split("_")[0] === "he" ? 1 : 0)
                 horizontalAlignment: root.centerAuthenticationError ? Text.AlignHCenter : Text.AlignLeft
                 textFormat: Text.PlainText
                 wrapMode: Text.WordWrap
