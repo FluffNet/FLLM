@@ -76,7 +76,9 @@ LoginScreen {
     }
     readonly property bool keyboardReady: PlasmaLogin.Keyboard.ready
     onKeyboardReadyChanged: {
-        if (keyboardReady && loginScreenUiVisible) Qt.callLater(focusFirstVisibleFormControl);
+        // Typing a username can refresh the keyboard configuration for that account.
+        if (keyboardReady && loginScreenUiVisible && !showUsernamePrompt)
+            Qt.callLater(focusFirstVisibleFormControl);
     }
 
     //the y position that should be ensured visible when the on screen keyboard is visible
@@ -101,7 +103,9 @@ LoginScreen {
     }
 
     function focusFirstVisibleFormControl() {
-        const nextControl = (userNameInput.visible && !userNameInput.text
+        if (QQC2.StackView.view?.currentItem !== root) return;
+
+        const nextControl = (userNameInput.visible
             ? userNameInput
             : (passwordBox.visible
                 ? passwordBox
@@ -139,6 +143,7 @@ LoginScreen {
 
     PlasmaComponents3.TextField {
         id: userNameInput
+        objectName: "loginUsernameField"
         font.pointSize: fontSize + 1
         Layout.fillWidth: true
 
