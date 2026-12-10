@@ -151,29 +151,34 @@ LoginScreen {
         Layout.leftMargin: root.showUsernamePrompt ? (onScreenKeyboardButton.visible ? -(onScreenKeyboardButton.width + columnSpacing) : 0) : -3
         Layout.rightMargin: root.showUsernamePrompt ? (loginButton.visible ? -(loginButton.width + columnSpacing) : 0) : -3
 
-        PlasmaComponents3.Label {
-            id: authenticationErrorLabel
-            objectName: "authenticationErrorLabel"
-            visible: passwordBox.visible && text.length > 0
+        Item {
+            visible: passwordBox.visible && authenticationErrorLabel.text.length > 0
+            implicitHeight: authenticationErrorLabel.implicitHeight
             Layout.row: 0
             Layout.column: 1
+            Layout.columnSpan: 2
             Layout.fillWidth: true
-            Layout.minimumWidth: 0
-            Layout.preferredWidth: 0
-            readonly property bool lightBackground:
-                0.2126 * passwordBox.palette.base.r
-                + 0.7152 * passwordBox.palette.base.g
-                + 0.0722 * passwordBox.palette.base.b >= 0.5
-            color: lightBackground ? "#912027" : "#ff9c96"
-            background: Rectangle {
-                color: authenticationErrorLabel.lightBackground ? "#ffffff" : "#292127"
-                radius: Kirigami.Units.smallSpacing
+
+            PlasmaComponents3.Label {
+                id: authenticationErrorLabel
+                objectName: "authenticationErrorLabel"
+                anchors.left: parent.left
+                width: Math.min(implicitWidth, parent.width)
+                readonly property bool lightBackground:
+                    0.2126 * passwordBox.palette.base.r
+                    + 0.7152 * passwordBox.palette.base.g
+                    + 0.0722 * passwordBox.palette.base.b >= 0.5
+                color: lightBackground ? "#912027" : "#ff9c96"
+                background: Rectangle {
+                    color: authenticationErrorLabel.lightBackground ? "#ffffff" : "#292127"
+                    radius: Kirigami.Units.smallSpacing
+                }
+                padding: Kirigami.Units.smallSpacing
+                font.pointSize: root.fontSize
+                horizontalAlignment: Text.AlignLeft
+                textFormat: Text.PlainText
+                wrapMode: Text.WordWrap
             }
-            padding: Kirigami.Units.smallSpacing
-            font.pointSize: root.fontSize
-            horizontalAlignment: Text.AlignLeft
-            textFormat: Text.PlainText
-            wrapMode: Text.WordWrap
         }
 
         PlasmaComponents3.ToolButton {
@@ -279,6 +284,7 @@ LoginScreen {
 
         PlasmaComponents3.Button {
             id: loginButton
+            objectName: "loginSubmitButton"
             Layout.row: 1
             Layout.column: 2
             enabled: root.canSubmit
