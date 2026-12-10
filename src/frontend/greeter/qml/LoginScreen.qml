@@ -20,8 +20,6 @@ FocusScope {
      * Any message to be displayed to the user, visible above the text fields
      */
     property alias notificationMessage: notificationsLabel.text
-    property alias authenticationError: authenticationErrorLabel.text
-    required property color authenticationFieldBackground
 
     /*
      * A list of Items (typically ActionButtons) to be shown in a Row beneath the prompts
@@ -151,26 +149,6 @@ FocusScope {
                     easing.type: Easing.InQuad
                 }
             }
-        }
-        PlasmaComponents3.Label {
-            id: authenticationErrorLabel
-            visible: text.length > 0
-            readonly property bool lightBackground:
-                0.2126 * root.authenticationFieldBackground.r
-                + 0.7152 * root.authenticationFieldBackground.g
-                + 0.0722 * root.authenticationFieldBackground.b >= 0.5
-            color: lightBackground ? "#912027" : "#ff9c96"
-            background: Rectangle {
-                color: authenticationErrorLabel.lightBackground ? "#ffffff" : "#292127"
-                radius: Kirigami.Units.smallSpacing
-            }
-            padding: Kirigami.Units.smallSpacing
-            font.pointSize: root.fontSize
-            Layout.maximumWidth: Kirigami.Units.gridUnit * 16
-            Layout.alignment: Qt.AlignHCenter
-            horizontalAlignment: Text.AlignHCenter
-            textFormat: Text.PlainText
-            wrapMode: Text.WordWrap
         }
         ColumnLayout {
             Layout.minimumHeight: implicitHeight
