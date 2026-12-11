@@ -54,6 +54,12 @@ SocketWriter &SocketWriter::operator<<(const QString &s)
     return *this;
 }
 
+SocketWriter &SocketWriter::operator<<(const QVariantMap &map)
+{
+    *output << map;
+    return *this;
+}
+
 // SocketWriter &SocketWriter::operator << (const Session &s) {
 //     *output << s;
 

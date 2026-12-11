@@ -251,3 +251,12 @@ msgstr "Dan il-komponent twaqqaf għax spiċċat il-memorja. Reġa’ nbeda. L-i
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Dan il-komponent twaqqaf għax spiċċat il-memorja. Għadu ma ġiex ikkonfermat li reġa’ nbeda. L-iskrin tad-dħul huwa disponibbli."
+
+msgid "Incorrect password"
+msgstr "Password żbaljata"
+
+msgid "Connected"
+msgstr "Konness"
+
+msgid "Connected remotely"
+msgstr "Konness mill-bogħod"

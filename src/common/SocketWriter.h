@@ -21,6 +21,7 @@
 
 #include <QDataStream>
 #include <QLocalSocket>
+#include <QVariantMap>
 
 #include "Session.h"
 
@@ -36,6 +37,7 @@ public:
     SocketWriter &operator<<(const quint32 &u);
     SocketWriter &operator<<(const qint64 &value);
     SocketWriter &operator<<(const QString &s);
+    SocketWriter &operator<<(const QVariantMap &map);
     SocketWriter &operator<<(const Session &s);
 
 private:

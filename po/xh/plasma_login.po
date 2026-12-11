@@ -251,3 +251,12 @@ msgstr "Eli candelo liye lamiswa ngenxa yokuphela kwememori. Liqaliswe kwakhona.
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Eli candelo liye lamiswa ngenxa yokuphela kwememori. Akukaqinisekiswa ukuba liqaliswe kwakhona. Isikrini sokungena siyafumaneka."
+
+msgid "Incorrect password"
+msgstr "Igama lokugqitha alichanekanga"
+
+msgid "Connected"
+msgstr "Uqhagamshelwe"
+
+msgid "Connected remotely"
+msgstr "Uqhagamshelwe ukude"

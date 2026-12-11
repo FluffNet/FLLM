@@ -274,3 +274,12 @@ msgstr "Componenta a fost oprită deoarece memoria s-a epuizat. A fost repornit�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Componenta a fost oprită deoarece memoria s-a epuizat. Repornirea nu a fost confirmată. Ecranul de autentificare este disponibil."
+
+msgid "Incorrect password"
+msgstr "Parolă incorectă"
+
+msgid "Connected"
+msgstr "Conectat"
+
+msgid "Connected remotely"
+msgstr "Conectat de la distanță"

@@ -275,3 +275,12 @@ msgstr "კომპონენტი შეჩერდა მეხსიე�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "კომპონენტი შეჩერდა მეხსიერების ამოწურვის გამო. ხელახლა გაშვება არ დადასტურებულა. შესვლის ეკრანი ხელმისაწვდომია."
+
+msgid "Incorrect password"
+msgstr "არასწორი პაროლი"
+
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+msgid "Connected remotely"
+msgstr "დისტანციურად დაკავშირებულია"

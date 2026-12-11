@@ -250,3 +250,12 @@ msgstr "An dakatar da wannan ɓangaren domin ƙwaƙwalwar ta ƙare. An sake kunn
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "An dakatar da wannan ɓangaren domin ƙwaƙwalwar ta ƙare. Ba a tabbatar da cewa an sake kunna shi ba. Ana iya amfani da allon shiga."
+
+msgid "Incorrect password"
+msgstr "Kalmar sirri ba daidai ba ce"
+
+msgid "Connected"
+msgstr "An haɗa"
+
+msgid "Connected remotely"
+msgstr "An haɗa daga nesa"

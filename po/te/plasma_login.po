@@ -251,3 +251,12 @@ msgstr "మెమరీ అయిపోయినందున ఈ భాగాన
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "మెమరీ అయిపోయినందున ఈ భాగాన్ని నిలిపివేశారు. ఇది పునఃప్రారంభమైందో లేదో నిర్ధారణ కాలేదు. లాగిన్ తెర అందుబాటులో ఉంది."
+
+msgid "Incorrect password"
+msgstr "తప్పు సంకేతపదం"
+
+msgid "Connected"
+msgstr "కనెక్ట్ అయింది"
+
+msgid "Connected remotely"
+msgstr "దూరం నుంచి కనెక్ట్ అయింది"

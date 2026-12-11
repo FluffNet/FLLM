@@ -276,3 +276,12 @@ msgstr "Komponenten ble stoppet fordi det ikke var mer minne igjen. Den ble star
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Komponenten ble stoppet fordi det ikke var mer minne igjen. Det er ikke bekreftet at den ble startet på nytt. Innloggingsskjermen er tilgjengelig."
+
+msgid "Incorrect password"
+msgstr "Feil passord"
+
+msgid "Connected"
+msgstr "Tilkoblet"
+
+msgid "Connected remotely"
+msgstr "Fjerntilkoblet"

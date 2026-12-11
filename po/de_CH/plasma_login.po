@@ -278,3 +278,12 @@ msgstr "Diese Komponente wurde beendet, weil der Speicher erschöpft war. Sie wu
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Diese Komponente wurde beendet, weil der Speicher erschöpft war. Ein Neustart wurde bisher nicht bestätigt. Der Anmeldebildschirm ist verfügbar."
+
+msgid "Incorrect password"
+msgstr "Falsches Passwort"
+
+msgid "Connected"
+msgstr "Verbunden"
+
+msgid "Connected remotely"
+msgstr "Remote verbunden"

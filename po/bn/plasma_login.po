@@ -251,3 +251,12 @@ msgstr "মেমরি ফুরিয়ে যাওয়ায় এই �
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "মেমরি ফুরিয়ে যাওয়ায় এই উপাদানটি বন্ধ করা হয়েছে। এটি পুনরায় চালু হয়েছে কি না তা নিশ্চিত করা যায়নি। প্রবেশপর্দা ব্যবহার করা যাচ্ছে।"
+
+msgid "Incorrect password"
+msgstr "ভুল পাসওয়ার্ড"
+
+msgid "Connected"
+msgstr "সংযুক্ত"
+
+msgid "Connected remotely"
+msgstr "দূর থেকে সংযুক্ত"

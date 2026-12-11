@@ -274,3 +274,12 @@ msgstr "Komponent bol zastavený pre vyčerpanie pamäte. Bol znova spustený. P
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Komponent bol zastavený pre vyčerpanie pamäte. Opätovné spustenie nebolo potvrdené. Prihlasovacia obrazovka je k dispozícii."
+
+msgid "Incorrect password"
+msgstr "Nesprávne heslo"
+
+msgid "Connected"
+msgstr "Pripojené"
+
+msgid "Connected remotely"
+msgstr "Vzdialene pripojené"

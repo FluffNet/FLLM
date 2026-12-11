@@ -275,3 +275,12 @@ msgstr "ئىچكى ساقلىغۇچ تۈگەپ كەتكەنلىكتىن بۇ ب�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "ئىچكى ساقلىغۇچ تۈگەپ كەتكەنلىكتىن بۇ بۆلەك توختىتىلدى. ئۇنىڭ قايتا قوزغىتىلغانلىقى جەزملەشتۈرۈلمىدى. كىرىش ئېكرانىنى ئىشلەتكىلى بولىدۇ."
+
+msgid "Incorrect password"
+msgstr "ئىم خاتا"
+
+msgid "Connected"
+msgstr "ئۇلانغان"
+
+msgid "Connected remotely"
+msgstr "يىراقتىن ئۇلانغان"

@@ -274,3 +274,12 @@ msgstr "Компонентът беше спрян поради изчерпва
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Компонентът беше спрян поради изчерпване на паметта. Рестартирането не е потвърдено. Екранът за вход е достъпен."
+
+msgid "Incorrect password"
+msgstr "Неправилна парола"
+
+msgid "Connected"
+msgstr "Свързан"
+
+msgid "Connected remotely"
+msgstr "Свързан отдалечено"

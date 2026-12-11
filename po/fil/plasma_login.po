@@ -251,3 +251,12 @@ msgstr "Inihinto ang bahaging ito dahil naubos ang memorya. Muli itong sinimulan
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Inihinto ang bahaging ito dahil naubos ang memorya. Hindi pa kumpirmado kung muli itong sinimulan. Magagamit ang screen sa pag-login."
+
+msgid "Incorrect password"
+msgstr "Maling password"
+
+msgid "Connected"
+msgstr "Nakakonekta"
+
+msgid "Connected remotely"
+msgstr "Nakakonekta nang malayuan"

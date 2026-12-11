@@ -20,6 +20,7 @@ FocusScope {
      * Any message to be displayed to the user, visible above the text fields
      */
     property alias notificationMessage: notificationsLabel.text
+    property bool reserveConnectionStatus: false
 
     /*
      * A list of Items (typically ActionButtons) to be shown in a Row beneath the prompts
@@ -86,7 +87,7 @@ FocusScope {
             // We only need an extra bottom margin when text is constrained,
             // since only in this case can the username label be a multi-line
             // string that would otherwise overflow.
-            bottomMargin: constrainText ? Kirigami.Units.gridUnit * 3 : 0
+            bottomMargin: Kirigami.Units.gridUnit * ((constrainText ? 3 : 0) + (root.reserveConnectionStatus ? 2 : 0))
             left: parent.left
             right: parent.right
         }

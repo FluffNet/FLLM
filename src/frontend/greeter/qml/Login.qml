@@ -22,6 +22,10 @@ import org.kde.plasma.login as PlasmaLogin
 LoginScreen {
     id: root
     property Item mainPasswordBox: passwordBox
+    property alias authenticationError: authenticationErrorLabel.text
+    property bool centerAuthenticationError: false
+    readonly property var connectionStatuses: PlasmaLogin.Authenticator.connectionStatuses
+    reserveConnectionStatus: Object.keys(connectionStatuses).length > 0
 
     // Keep account positions stable when the selected user's language changes.
     Item {
@@ -43,6 +47,13 @@ LoginScreen {
             iconSource: model.iconName || "user-identity"
             name: realName || model.name
             userName: model.name
+            connectionStatus: {
+                switch (root.connectionStatuses[String(model.uid)]) {
+                case 1: return i18nd("plasma_login", "Connected");
+                case 2: return i18nd("plasma_login", "Connected remotely");
+                default: return "";
+                }
+            }
             needsPassword: model.needsPassword !== undefined ? model.needsPassword : true
             fontSize: root.userList.fontSize
             width: root.userList.userItemWidth
@@ -65,7 +76,9 @@ LoginScreen {
     }
     readonly property bool keyboardReady: PlasmaLogin.Keyboard.ready
     onKeyboardReadyChanged: {
-        if (keyboardReady && loginScreenUiVisible) Qt.callLater(focusFirstVisibleFormControl);
+        // Typing a username can refresh the keyboard configuration for that account.
+        if (keyboardReady && loginScreenUiVisible && !showUsernamePrompt)
+            Qt.callLater(focusFirstVisibleFormControl);
     }
 
     //the y position that should be ensured visible when the on screen keyboard is visible
@@ -90,7 +103,9 @@ LoginScreen {
     }
 
     function focusFirstVisibleFormControl() {
-        const nextControl = (userNameInput.visible && !userNameInput.text
+        if (QQC2.StackView.view?.currentItem !== root) return;
+
+        const nextControl = (userNameInput.visible
             ? userNameInput
             : (passwordBox.visible
                 ? passwordBox
@@ -128,6 +143,7 @@ LoginScreen {
 
     PlasmaComponents3.TextField {
         id: userNameInput
+        objectName: "loginUsernameField"
         font.pointSize: fontSize + 1
         Layout.fillWidth: true
 
@@ -143,15 +159,49 @@ LoginScreen {
         }
     }
 
-    RowLayout {
+    GridLayout {
+        columns: 3
         Layout.fillWidth: true
         // In the username form, place the side buttons outside the field width.
-        Layout.leftMargin: root.showUsernamePrompt ? (onScreenKeyboardButton.visible ? -(onScreenKeyboardButton.width + spacing) : 0) : -3
-        Layout.rightMargin: root.showUsernamePrompt ? (loginButton.visible ? -(loginButton.width + spacing) : 0) : -3
+        Layout.leftMargin: root.showUsernamePrompt ? (onScreenKeyboardButton.visible ? -(onScreenKeyboardButton.width + columnSpacing) : 0) : -3
+        Layout.rightMargin: root.showUsernamePrompt ? (loginButton.visible ? -(loginButton.width + columnSpacing) : 0) : -3
 
+        Item {
+            visible: passwordBox.visible && authenticationErrorLabel.text.length > 0
+            implicitHeight: authenticationErrorLabel.implicitHeight
+            Layout.row: 0
+            Layout.column: 1
+            Layout.columnSpan: 2
+            Layout.fillWidth: true
+
+            PlasmaComponents3.Label {
+                id: authenticationErrorLabel
+                objectName: "authenticationErrorLabel"
+                anchors.left: parent.left
+                anchors.leftMargin: root.centerAuthenticationError ? Math.max(0, (passwordBox.width - width) / 2) : 0
+                width: Math.min(implicitWidth, parent.width)
+                readonly property bool lightBackground:
+                    0.2126 * passwordBox.palette.base.r
+                    + 0.7152 * passwordBox.palette.base.g
+                    + 0.0722 * passwordBox.palette.base.b >= 0.5
+                color: lightBackground ? "#912027" : "#ff9c96"
+                background: Rectangle {
+                    color: authenticationErrorLabel.lightBackground ? "#ffffff" : "#292127"
+                    radius: Kirigami.Units.smallSpacing
+                }
+                padding: Kirigami.Units.smallSpacing
+                readonly property var messageLocale: Qt.uiLanguage.length ? Qt.locale(Qt.uiLanguage) : Qt.locale()
+                font.pointSize: root.fontSize + (root.centerAuthenticationError && messageLocale.name.split("_")[0] === "he" ? 1 : 0)
+                horizontalAlignment: root.centerAuthenticationError ? Text.AlignHCenter : Text.AlignLeft
+                textFormat: Text.PlainText
+                wrapMode: Text.WordWrap
+            }
+        }
 
         PlasmaComponents3.ToolButton {
             id: onScreenKeyboardButton
+            Layout.row: 1
+            Layout.column: 0
             focusPolicy: Qt.NoFocus
             visible: passwordBox.visible
             enabled: PlasmaLogin.Keyboard.ready
@@ -182,6 +232,9 @@ LoginScreen {
 
         PlasmaExtras.PasswordField {
             id: passwordBox
+            objectName: "loginPasswordField"
+            Layout.row: 1
+            Layout.column: 1
             Binding {
                 target: passwordBox.rightActions[0]
                 property: "text"
@@ -248,6 +301,9 @@ LoginScreen {
 
         PlasmaComponents3.Button {
             id: loginButton
+            objectName: "loginSubmitButton"
+            Layout.row: 1
+            Layout.column: 2
             enabled: root.canSubmit
             Accessible.name: i18nd("plasma_login", "Log In")
             Layout.preferredHeight: passwordBox.implicitHeight

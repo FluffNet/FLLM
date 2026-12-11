@@ -271,3 +271,12 @@ msgstr "רכיב זה נעצר עקב מחסור בזיכרון והופעל מ�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "רכיב זה נעצר עקב מחסור בזיכרון. טרם התקבל אישור להפעלה מחדש. מסך הכניסה זמין."
+
+msgid "Incorrect password"
+msgstr "סיסמה שגויה"
+
+msgid "Connected"
+msgstr "מחובר"
+
+msgid "Connected remotely"
+msgstr "מחובר מרחוק"

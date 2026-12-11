@@ -274,3 +274,12 @@ msgstr "Компонент был остановлен из-за исчерпа�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Компонент был остановлен из-за исчерпания памяти. Перезапуск не подтверждён. Экран входа доступен."
+
+msgid "Incorrect password"
+msgstr "Неверный пароль"
+
+msgid "Connected"
+msgstr "Подключён"
+
+msgid "Connected remotely"
+msgstr "Подключён удалённо"

@@ -273,3 +273,12 @@ msgstr "此组件因内存耗尽而停止。该组件已重新启动。登录界
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "此组件因内存耗尽而停止。尚未确认该组件是否已重新启动。登录界面可用。"
+
+msgid "Incorrect password"
+msgstr "密码不正确"
+
+msgid "Connected"
+msgstr "已连接"
+
+msgid "Connected remotely"
+msgstr "已远程连接"

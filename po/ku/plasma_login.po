@@ -251,3 +251,12 @@ msgstr "Ji ber ku bîr qediya, ev pêkhate hat rawestandin. Ew ji nû ve hat des
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Ji ber ku bîr qediya, ev pêkhate hat rawestandin. Destpêkirina wê ya ji nû ve nehatiye piştrastkirin. Ekrana têketinê amade ye."
+
+msgid "Incorrect password"
+msgstr "Şîfre şaş e"
+
+msgid "Connected"
+msgstr "Girêdayî"
+
+msgid "Connected remotely"
+msgstr "Ji dûr ve girêdayî"

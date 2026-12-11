@@ -275,3 +275,12 @@ msgstr "Il componente è stato arrestato perché la memoria era esaurita. È sta
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Il componente è stato arrestato perché la memoria era esaurita. Il riavvio non è stato confermato. La schermata di accesso è disponibile."
+
+msgid "Incorrect password"
+msgstr "Password errata"
+
+msgid "Connected"
+msgstr "Connesso"
+
+msgid "Connected remotely"
+msgstr "Connesso da remoto"

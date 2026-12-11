@@ -271,3 +271,12 @@ msgstr "メモリが不足したため、このコンポーネントは停止し
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "メモリが不足したため、このコンポーネントは停止しました。コンポーネントの再起動は確認されていません。ログイン画面は利用できます。"
+
+msgid "Incorrect password"
+msgstr "パスワードが正しくありません"
+
+msgid "Connected"
+msgstr "接続中"
+
+msgid "Connected remotely"
+msgstr "リモート接続中"

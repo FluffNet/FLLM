@@ -251,3 +251,12 @@ msgstr "मेमोरी सकिएकाले यो अंश रोक�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "मेमोरी सकिएकाले यो अंश रोकियो। यो पुनः सुरु भएको पुष्टि भएको छैन। लगइन पर्दा उपलब्ध छ।"
+
+msgid "Incorrect password"
+msgstr "गलत पासवर्ड"
+
+msgid "Connected"
+msgstr "जडान भएको"
+
+msgid "Connected remotely"
+msgstr "टाढाबाट जडान भएको"

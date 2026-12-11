@@ -271,3 +271,12 @@ msgstr "Ce composant a été arrêté faute de mémoire. Il a redémarré. L’�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Ce composant a été arrêté faute de mémoire. Son redémarrage n’a pas été confirmé. L’écran de connexion est disponible."
+
+msgid "Incorrect password"
+msgstr "Mot de passe incorrect"
+
+msgid "Connected"
+msgstr "Connecté"
+
+msgid "Connected remotely"
+msgstr "Connecté à distance"

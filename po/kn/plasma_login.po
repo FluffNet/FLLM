@@ -251,3 +251,12 @@ msgstr "ಮೆಮೊರಿ ಖಾಲಿಯಾದ ಕಾರಣ ಈ ಘಟಕವ�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "ಮೆಮೊರಿ ಖಾಲಿಯಾದ ಕಾರಣ ಈ ಘಟಕವನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು. ಇದು ಮರುಪ್ರಾರಂಭವಾಗಿರುವುದು ದೃಢಪಟ್ಟಿಲ್ಲ. ಲಾಗಿನ್ ಪರದೆ ಲಭ್ಯವಿದೆ."
+
+msgid "Incorrect password"
+msgstr "ತಪ್ಪಾದ ಗುಪ್ತಪದ"
+
+msgid "Connected"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+
+msgid "Connected remotely"
+msgstr "ದೂರದಿಂದ ಸಂಪರ್ಕಗೊಂಡಿದೆ"

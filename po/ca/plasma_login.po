@@ -277,3 +277,12 @@ msgstr "Aquest component s'ha aturat perquè s'ha esgotat la memòria. S'ha torn
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Aquest component s'ha aturat perquè s'ha esgotat la memòria. No s'ha confirmat que s'hagi tornat a iniciar. La pantalla d'inici de sessió està disponible."
+
+msgid "Incorrect password"
+msgstr "Contrasenya incorrecta"
+
+msgid "Connected"
+msgstr "Connectat"
+
+msgid "Connected remotely"
+msgstr "Connectat remotament"

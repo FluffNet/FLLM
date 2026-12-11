@@ -249,3 +249,12 @@ msgstr "ສ່ວນປະກອບນີ້ຖືກຢຸດເພາະໜ່
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "ສ່ວນປະກອບນີ້ຖືກຢຸດເພາະໜ່ວຍຄວາມຈຳໝົດ. ຍັງບໍ່ມີການຢືນຢັນວ່າມັນໄດ້ເລີ່ມໃໝ່. ໜ້າເຂົ້າສູ່ລະບົບພ້ອມໃຊ້ງານ."
+
+msgid "Incorrect password"
+msgstr "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ"
+
+msgid "Connected"
+msgstr "ເຊື່ອມຕໍ່ແລ້ວ"
+
+msgid "Connected remotely"
+msgstr "ເຊື່ອມຕໍ່ຈາກໄລຍະໄກ"

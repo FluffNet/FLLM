@@ -251,3 +251,12 @@ msgstr "Այս բաղադրիչը կանգնեցվեց հիշողություն�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Այս բաղադրիչը կանգնեցվեց հիշողությունը սպառվելու պատճառով։ Վերագործարկումը դեռ չի հաստատվել։ Մուտքի էկրանը հասանելի է։"
+
+msgid "Incorrect password"
+msgstr "Սխալ գաղտնաբառ"
+
+msgid "Connected"
+msgstr "Միացված է"
+
+msgid "Connected remotely"
+msgstr "Հեռակա միացված է"

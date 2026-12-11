@@ -274,3 +274,12 @@ msgstr "Stopadh an chomhpháirt seo toisc gur ídíodh an chuimhne. Atosaíodh �
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Stopadh an chomhpháirt seo toisc gur ídíodh an chuimhne. Níl sé deimhnithe gur atosaíodh í. Tá an scáileán logála isteach ar fáil."
+
+msgid "Incorrect password"
+msgstr "Pasfhocal mícheart"
+
+msgid "Connected"
+msgstr "Ceangailte"
+
+msgid "Connected remotely"
+msgstr "Ceangailte go cianda"

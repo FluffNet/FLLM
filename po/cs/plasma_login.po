@@ -274,3 +274,12 @@ msgstr "Tato součást byla zastavena kvůli vyčerpání paměti. Byla znovu sp
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Tato součást byla zastavena kvůli vyčerpání paměti. Opětovné spuštění nebylo potvrzeno. Přihlašovací obrazovka je k dispozici."
+
+msgid "Incorrect password"
+msgstr "Nesprávné heslo"
+
+msgid "Connected"
+msgstr "Připojeno"
+
+msgid "Connected remotely"
+msgstr "Připojeno vzdáleně"

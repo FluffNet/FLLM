@@ -251,3 +251,12 @@ msgstr "မှတ်ဉာဏ်ကုန်သွားသောကြောင
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "မှတ်ဉာဏ်ကုန်သွားသောကြောင့် ဤအစိတ်အပိုင်းကို ရပ်လိုက်သည်။ ပြန်လည်စတင်ခြင်းကို အတည်မပြုရသေးပါ။ အကောင့်ဝင် မျက်နှာပြင်ကို အသုံးပြုနိုင်သည်။"
+
+msgid "Incorrect password"
+msgstr "စကားဝှက် မမှန်ပါ"
+
+msgid "Connected"
+msgstr "ချိတ်ဆက်ထားသည်"
+
+msgid "Connected remotely"
+msgstr "အဝေးမှ ချိတ်ဆက်ထားသည်"

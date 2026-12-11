@@ -272,3 +272,12 @@ msgstr "此元件因記憶體耗盡而停止。元件已重新啟動。登入畫
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "此元件因記憶體耗盡而停止。尚未確認元件是否已重新啟動。登入畫面可供使用。"
+
+msgid "Incorrect password"
+msgstr "密碼不正確"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Connected remotely"
+msgstr "已遠端連線"

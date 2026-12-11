@@ -70,6 +70,9 @@ Item {
     }
 
     property string notificationMessage
+    property bool loginRejected: false
+    readonly property string passwordError: loginRejected && !lockoutMessage
+        && !PlasmaLogin.Authenticator.failureDetails.length ? i18nd("plasma_login", "Incorrect password") : ""
 
     LayoutMirroring.enabled: Qt.application.layoutDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
@@ -114,6 +117,7 @@ Item {
 
         function onSelectedUsernameChanged(): void {
             root.notificationMessage = "";
+            root.loginRejected = false;
             notificationResetTimer.stop();
         }
 
@@ -230,6 +234,8 @@ Item {
 
                 showUserList: !PlasmaLogin.GreeterState.beyondUserLimit
 
+                authenticationError: root.lockoutMessage || root.passwordError
+                centerAuthenticationError: root.passwordError.length > 0
                 notificationMessage: {
                     const parts = [];
                     if (capsLockState.locked) {
@@ -238,7 +244,6 @@ Item {
                     if (PlasmaLogin.Keyboard.error) {
                         parts.push(PlasmaLogin.Keyboard.error);
                     }
-                    if (root.lockoutMessage) parts.push(root.lockoutMessage);
                     if (root.notificationMessage && !root.lockoutMessage) {
                         parts.push(root.notificationMessage);
                     }
@@ -323,6 +328,8 @@ Item {
                 loginScreenUiVisible: loginScreenRoot.uiVisible
                 fontSize: Kirigami.Theme.defaultFont.pointSize + 2
 
+                authenticationError: root.lockoutMessage || root.passwordError
+                centerAuthenticationError: root.passwordError.length > 0
                 notificationMessage: {
                     const parts = [];
                     if (capsLockState.locked) {
@@ -331,7 +338,6 @@ Item {
                     if (PlasmaLogin.Keyboard.error) {
                         parts.push(PlasmaLogin.Keyboard.error);
                     }
-                    if (root.lockoutMessage) parts.push(root.lockoutMessage);
                     if (root.notificationMessage && !root.lockoutMessage) {
                         parts.push(root.notificationMessage);
                     }
@@ -512,6 +518,7 @@ Item {
 
     function handleLoginRequest(username, password) {
         root.notificationMessage = "";
+        root.loginRejected = false;
         // GreeterState handles updating stateconfig with user/session of successful login
         PlasmaLogin.GreeterState.handleLoginRequest(username, password);
     }
@@ -520,15 +527,17 @@ Item {
         target: PlasmaLogin.Authenticator
 
         // e.g. pam_u2f's "cue" asking the user to touch their key. Not auto-cleared
-        // like "Login Failed" is: handleLoginRequest() clears it on the next attempt.
+        // like a password rejection is: handleLoginRequest() clears it on the next attempt.
         function onInformationMessage(message) {
             // A reset pending from an earlier failure would clear this one early.
             notificationResetTimer.stop();
+            loginRejected = false;
             notificationMessage = message;
         }
 
         function onLoginFailed() {
-            notificationMessage = i18nd("plasma_login", "Login Failed");
+            notificationMessage = "";
+            loginRejected = !PlasmaLogin.Authenticator.failureDetails.length;
             // Only failures time out; started here rather than on every change.
             notificationResetTimer.start();
 
@@ -548,6 +557,6 @@ Item {
     Timer {
         id: notificationResetTimer
         interval: 3000
-        onTriggered: notificationMessage = ""
+        onTriggered: loginRejected = false
     }
 }

@@ -375,8 +375,11 @@ void Display::slotAuthInfo(const QString &message, Auth::Info info)
 void Display::slotAuthError(const QString &message, Auth::Error error)
 {
     qWarning() << "Authentication error:" << error << message;
-    LoginFailure::call(2, seat()->name(), QStringLiteral("Authentication/helper error %1: %2").arg(int(error)).arg(message));
-    m_socketServer->publishFailure();
+    // PAM authentication feedback already has an inline path in the greeter.
+    if (error != Auth::ERROR_AUTHENTICATION) {
+        LoginFailure::call(2, seat()->name(), QStringLiteral("Authentication/helper error %1: %2").arg(int(error)).arg(message));
+        m_socketServer->publishFailure();
+    }
 
     if (!m_socket) {
         return;
@@ -390,7 +393,10 @@ void Display::slotAuthError(const QString &message, Auth::Error error)
 
 void Display::slotHelperFinished(Auth::HelperExitStatus status)
 {
-    LoginFailure::call(3, seat()->name(), {}, int(status));
+    // An authentication rejection ends the attempt and clears the report's
+    // secret. Keep any existing internal error report, but don't create one
+    // from the routine authentication exit code alone.
+    LoginFailure::call(3, seat()->name(), {}, status == Auth::HELPER_AUTH_ERROR ? 0 : int(status));
     m_socketServer->publishFailure();
     // Don't restart greeter and display server unless plasmalogin-helper exited
     // with an internal error or the user session finished successfully,

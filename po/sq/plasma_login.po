@@ -251,3 +251,12 @@ msgstr "Ky komponent u ndal sepse mbaroi memoria. Ai u rinis. Ekrani i hyrjes ë
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Ky komponent u ndal sepse mbaroi memoria. Rinisja ende nuk është konfirmuar. Ekrani i hyrjes është i disponueshëm."
+
+msgid "Incorrect password"
+msgstr "Fjalëkalim i pasaktë"
+
+msgid "Connected"
+msgstr "I lidhur"
+
+msgid "Connected remotely"
+msgstr "I lidhur nga larg"

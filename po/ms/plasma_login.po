@@ -251,3 +251,12 @@ msgstr "Komponen ini dihentikan kerana kehabisan memori. Komponen ini telah dimu
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Komponen ini dihentikan kerana kehabisan memori. Belum ada pengesahan bahawa komponen ini telah dimulakan semula. Skrin log masuk tersedia."
+
+msgid "Incorrect password"
+msgstr "Kata laluan salah"
+
+msgid "Connected"
+msgstr "Disambungkan"
+
+msgid "Connected remotely"
+msgstr "Disambungkan dari jauh"

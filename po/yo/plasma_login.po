@@ -250,3 +250,12 @@ msgstr "A dá ẹ̀yà yìí dúró nítorí pé ìrántí tán. A ti tún un b�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "A dá ẹ̀yà yìí dúró nítorí pé ìrántí tán. Kò tíì sí ìdánilójú pé a tún un bẹ̀rẹ̀. Ojú ìwọlé wà fún lílò."
+
+msgid "Incorrect password"
+msgstr "Ọ̀rọ̀ aṣínà kò tọ́"
+
+msgid "Connected"
+msgstr "Ti sopọ̀"
+
+msgid "Connected remotely"
+msgstr "Ti sopọ̀ láti ọ̀nà jíjìn"

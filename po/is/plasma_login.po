@@ -274,3 +274,12 @@ msgstr "Einingin var stöðvuð vegna þess að minnið kláraðist. Hún var r�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Einingin var stöðvuð vegna þess að minnið kláraðist. Ekki hefur verið staðfest að hún hafi verið ræst aftur. Innskráningarskjárinn er tiltækur."
+
+msgid "Incorrect password"
+msgstr "Rangt lykilorð"
+
+msgid "Connected"
+msgstr "Tengt"
+
+msgid "Connected remotely"
+msgstr "Fjartengt"

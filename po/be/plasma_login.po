@@ -251,3 +251,12 @@ msgstr "Гэты кампанент быў спынены, бо скончыла
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Гэты кампанент быў спынены, бо скончылася памяць. Перазапуск не пацверджаны. Экран уваходу даступны."
+
+msgid "Incorrect password"
+msgstr "Няправільны пароль"
+
+msgid "Connected"
+msgstr "Падключаны"
+
+msgid "Connected remotely"
+msgstr "Падключаны аддалена"

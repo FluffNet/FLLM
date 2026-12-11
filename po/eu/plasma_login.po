@@ -284,3 +284,12 @@ msgstr "Memoria agortu delako gelditu da osagai hau. Berrabiarazi egin da. Saioa
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Memoria agortu delako gelditu da osagai hau. Ez da baieztatu berrabiarazi denik. Saioa hasteko pantaila erabilgarri dago."
+
+msgid "Incorrect password"
+msgstr "Pasahitz okerra"
+
+msgid "Connected"
+msgstr "Konektatuta"
+
+msgid "Connected remotely"
+msgstr "Urrunetik konektatuta"

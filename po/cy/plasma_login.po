@@ -250,3 +250,12 @@ msgstr "Cafodd y gydran hon ei hatal am fod y cof wedi dod i ben. Cafodd ei hail
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Cafodd y gydran hon ei hatal am fod y cof wedi dod i ben. Nid oes cadarnhad iddi ailgychwyn. Mae'r sgrin fewngofnodi ar gael."
+
+msgid "Incorrect password"
+msgstr "Cyfrinair anghywir"
+
+msgid "Connected"
+msgstr "Wedi cysylltu"
+
+msgid "Connected remotely"
+msgstr "Wedi cysylltu o bell"

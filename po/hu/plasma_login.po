@@ -275,3 +275,12 @@ msgstr "Az összetevő leállt, mert elfogyott a memória. Az összetevő újrai
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Az összetevő leállt, mert elfogyott a memória. Az újraindítást még nem erősítették meg. A bejelentkezési képernyő elérhető."
+
+msgid "Incorrect password"
+msgstr "Helytelen jelszó"
+
+msgid "Connected"
+msgstr "Csatlakoztatva"
+
+msgid "Connected remotely"
+msgstr "Távolról csatlakoztatva"

@@ -274,3 +274,12 @@ msgstr "Este compoñente detívose porque se esgotou a memoria. Volveu iniciarse
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Este compoñente detívose porque se esgotou a memoria. Non se confirmou que volvese iniciarse. A pantalla de acceso está dispoñible."
+
+msgid "Incorrect password"
+msgstr "Contrasinal incorrecto"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Connected remotely"
+msgstr "Conectado de forma remota"

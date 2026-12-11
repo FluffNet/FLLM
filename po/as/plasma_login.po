@@ -251,3 +251,12 @@ msgstr "মেমৰি শেষ হোৱাৰ বাবে এই উপা�
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "মেমৰি শেষ হোৱাৰ বাবে এই উপাদানটো বন্ধ কৰা হৈছিল। ইয়াক পুনৰ আৰম্ভ কৰা বুলি নিশ্চিত হোৱা নাই। প্ৰৱেশ পৰ্দা উপলব্ধ।"
+
+msgid "Incorrect password"
+msgstr "ভুল পাছৱৰ্ড"
+
+msgid "Connected"
+msgstr "সংযুক্ত"
+
+msgid "Connected remotely"
+msgstr "দূৰৰ পৰা সংযুক্ত"

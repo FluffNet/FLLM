@@ -249,3 +249,12 @@ msgstr "ማህደረ ትውስታው ስላለቀ ይህ አካል ቆሟል። 
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "ማህደረ ትውስታው ስላለቀ ይህ አካል ቆሟል። ዳግም መነሳቱ አልተረጋገጠም። የመግቢያ ማያ ገጹን መጠቀም ይቻላል።"
+
+msgid "Incorrect password"
+msgstr "የይለፍ ቃሉ ትክክል አይደለም"
+
+msgid "Connected"
+msgstr "ተገናኝቷል"
+
+msgid "Connected remotely"
+msgstr "ከርቀት ተገናኝቷል"

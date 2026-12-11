@@ -273,3 +273,12 @@ msgstr "Komponenten blev stoppet, fordi hukommelsen var opbrugt. Den blev starte
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Komponenten blev stoppet, fordi hukommelsen var opbrugt. Det er ikke bekræftet, at den blev startet igen. Loginskærmen er tilgængelig."
+
+msgid "Incorrect password"
+msgstr "Forkert adgangskode"
+
+msgid "Connected"
+msgstr "Forbundet"
+
+msgid "Connected remotely"
+msgstr "Forbundet via fjernadgang"

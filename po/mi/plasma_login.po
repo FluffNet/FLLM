@@ -251,3 +251,12 @@ msgstr "I whakamutua tēnei wāhanga nā te paunga o te pūmahara. Kua tīmatahi
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "I whakamutua tēnei wāhanga nā te paunga o te pūmahara. Kāore anō kia whakaūngia kua tīmatahia anō. Kei te wātea te mata takiuru."
+
+msgid "Incorrect password"
+msgstr "He hē te kupuhipa"
+
+msgid "Connected"
+msgstr "Kua tūhono"
+
+msgid "Connected remotely"
+msgstr "Kua tūhono mamao"

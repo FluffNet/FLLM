@@ -276,3 +276,12 @@ msgstr "Este componente foi interrompido porque a memória se esgotou. Ele foi r
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Este componente foi interrompido porque a memória se esgotou. A reinicialização ainda não foi confirmada. A tela de login está disponível."
+
+msgid "Incorrect password"
+msgstr "Senha incorreta"
+
+msgid "Connected"
+msgstr "Conectado"
+
+msgid "Connected remotely"
+msgstr "Conectado remotamente"

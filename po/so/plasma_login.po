@@ -251,3 +251,12 @@ msgstr "Qaybtan waa la joojiyey sababtoo ah xusuustu way dhammaatay. Dib ayaa lo
 
 msgid "This component was stopped because of memory exhaustion. A restart has not been confirmed. The login screen is available."
 msgstr "Qaybtan waa la joojiyey sababtoo ah xusuustu way dhammaatay. Lama xaqiijin in dib loo bilaabay. Shaashadda gelitaanka waa la isticmaali karaa."
+
+msgid "Incorrect password"
+msgstr "Furaha sirta ah waa khalad"
+
+msgid "Connected"
+msgstr "Ku xiran"
+
+msgid "Connected remotely"
+msgstr "Meel fog ka ku xiran"
