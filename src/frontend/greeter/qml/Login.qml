@@ -241,6 +241,28 @@ LoginScreen {
                 value: passwordBox.showPassword ? i18nd("plasma_login", "Hide Password") : i18nd("plasma_login", "Show Password")
             }
 
+            Kirigami.Icon {
+                id: fingerprintIndicator
+                objectName: "fingerprintIndicator"
+                parent: passwordBox._rightActionsRow
+                visible: passwordBox.visible && PlasmaLogin.Authenticator.fingerprintAvailable
+                source: "fingerprint-symbolic"
+                color: passwordBox.palette.text
+                Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                Layout.preferredHeight: Layout.preferredWidth
+                Layout.alignment: Qt.AlignVCenter
+                onVisibleChanged: if (!visible) fingerprintFeedback.stop()
+
+                readonly property string description: i18nd("fprintd", "Place your finger on the fingerprint reader")
+                Accessible.role: Accessible.Graphic
+                Accessible.name: description
+                QQC2.ToolTip.visible: fingerprintHover.hovered
+                QQC2.ToolTip.text: description
+                QQC2.ToolTip.delay: 500
+
+                HoverHandler { id: fingerprintHover }
+            }
+
             PlasmaComponents3.Label {
                 color: GreeterForeground.color
                 objectName: "password-layout-code"
@@ -318,36 +340,14 @@ LoginScreen {
         }
     }
 
-    Item {
-        id: fingerprintHint
+    PlasmaComponents3.Label {
+        objectName: "fingerprintRetryMessage"
         Layout.fillWidth: true
-        implicitHeight: fingerprintRow.implicitHeight
-        visible: PlasmaLogin.Authenticator.fingerprintAvailable
-        onVisibleChanged: if (!visible) fingerprintFeedback.stop()
-
-        RowLayout {
-            id: fingerprintRow
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: Math.min(implicitWidth, Math.max(0, (root.Window.window?.width ?? parent.width)
-                - 2 * Kirigami.Units.largeSpacing))
-
-            Kirigami.Icon {
-                source: "fingerprint"
-                Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                Layout.preferredHeight: Layout.preferredWidth
-            }
-
-            PlasmaComponents3.Label {
-                text: fingerprintFeedback.running
-                    ? i18nd("fprintd", "Failed to match fingerprint")
-                    : i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:usagetip", "(or scan your fingerprint on the reader)")
-                textFormat: Text.PlainText
-                wrapMode: Text.NoWrap
-                elide: Text.ElideRight
-                Layout.fillWidth: true
-                Layout.minimumWidth: 0
-            }
-        }
+        visible: fingerprintIndicator.visible && fingerprintFeedback.running
+        text: i18nd("fprintd", "Failed to match fingerprint")
+        textFormat: Text.PlainText
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
 
         Timer {
             id: fingerprintFeedback
@@ -356,7 +356,9 @@ LoginScreen {
 
         Connections {
             target: PlasmaLogin.Authenticator
-            function onFingerprintRetry() { fingerprintFeedback.restart(); }
+            function onFingerprintRetry() {
+                if (fingerprintIndicator.visible) fingerprintFeedback.restart();
+            }
         }
     }
 
