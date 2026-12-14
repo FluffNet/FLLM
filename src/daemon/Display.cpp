@@ -24,6 +24,7 @@ extern "C" int fllm_reuse_cleanup(bool selected, bool activated);
 
 #include "DaemonApp.h"
 #include "DisplayManager.h"
+#include "Fingerprint.h"
 #include "Greeter.h"
 #include "MainConfigLoader.h"
 #include "Seat.h"
@@ -62,14 +63,15 @@ Display::Display(Seat *parent)
 
     m_socketServer->failureSeat = seat()->name();
 
-    // respond to authentication requests
-    m_auth->setVerbose(true);
-    connect(m_auth, &Auth::requestChanged, this, &Display::slotRequestChanged);
-    connect(m_auth, &Auth::authentication, this, &Display::slotAuthenticationFinished);
-    connect(m_auth, &Auth::sessionStarted, this, &Display::slotSessionStarted);
-    connect(m_auth, &Auth::finished, this, &Display::slotHelperFinished);
-    connect(m_auth, &Auth::info, this, &Display::slotAuthInfo);
-    connect(m_auth, &Auth::error, this, &Display::slotAuthError);
+    connectAuth();
+    if (m_terminalId.isValid() && seat()->name() == QLatin1String("seat0")) {
+        m_fingerprint = new Fingerprint(seat()->name(), m_terminalId.tty(), this);
+        connect(m_socketServer, &SocketServer::fingerprintSelection, this, [this](QLocalSocket *socket, quint32 serial, const QString &user) {
+            if (!m_loginCommitted) m_fingerprint->select(socket, serial, user);
+        });
+        connect(m_socketServer, &SocketServer::fingerprintCommit, m_fingerprint, &Fingerprint::commit);
+        connect(m_fingerprint, &Fingerprint::authenticated, this, &Display::finishFingerprint);
+    }
 
     // connect login signal
     connect(m_socketServer, &SocketServer::login, this, &Display::login);
@@ -89,6 +91,18 @@ Display::Display(Seat *parent)
         VirtualTerminal::jumpToVt(PLASMALOGIN_INITIAL_VT, true);
         stop();
     });
+}
+
+void Display::connectAuth()
+{
+    // respond to authentication requests
+    m_auth->setVerbose(true);
+    connect(m_auth, &Auth::requestChanged, this, &Display::slotRequestChanged);
+    connect(m_auth, &Auth::authentication, this, &Display::slotAuthenticationFinished);
+    connect(m_auth, &Auth::sessionStarted, this, &Display::slotSessionStarted);
+    connect(m_auth, &Auth::finished, this, &Display::slotHelperFinished);
+    connect(m_auth, &Auth::info, this, &Display::slotAuthInfo);
+    connect(m_auth, &Auth::error, this, &Display::slotAuthError);
 }
 
 Display::~Display()
@@ -203,6 +217,8 @@ void Display::stop()
         return;
     }
 
+    if (m_fingerprint) m_fingerprint->stop();
+
     // stop the greeter
     m_greeter->stop();
 
@@ -220,6 +236,7 @@ void Display::stop()
 
 void Display::login(QLocalSocket *socket, const QString &user, const QString &password, const Session &session)
 {
+    if (m_loginCommitted) return;
     m_socket = socket;
 
     // the PLASMALOGIN user has special privileges that skip password checking so that we can load the greeter
@@ -248,6 +265,13 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
         return false;
     }
 
+    if (!prepareAuth(user, password, session)) return false;
+    m_auth->start();
+    return true;
+}
+
+bool Display::prepareAuth(const QString &user, const QString &password, const Session &session)
+{
     m_passPhrase = password;
     LoginFailure::call(0, seat()->name(), password);
 
@@ -322,9 +346,36 @@ bool Display::startAuth(const QString &user, const QString &password, const Sess
     m_auth->setUser(user);
     m_auth->setSession(m_reuseSessionId.isEmpty() ? session.exec() : QString());
     m_auth->insertEnvironment(env);
-    m_auth->start();
 
     return true;
+}
+
+void Display::finishFingerprint(Auth *worker, QLocalSocket *socket, const QString &user, const Session &session)
+{
+    auto *password = m_auth;
+    disconnect(password, nullptr, this, nullptr);
+    if (password->isActive()) {
+        connect(password, &Auth::finished, password, &QObject::deleteLater);
+        password->cancel();
+    } else {
+        password->deleteLater();
+    }
+
+    m_auth = worker;
+    worker->setParent(this);
+    m_socket = socket;
+    if (!prepareAuth(user, QString(), session)) {
+        connect(worker, &Auth::finished, worker, &QObject::deleteLater);
+        worker->cancel();
+        m_auth = new Auth(this);
+        connectAuth();
+        return;
+    }
+
+    m_fingerprintWon = true;
+    connectAuth();
+    slotAuthenticationFinished(user, true);
+    worker->authorizeFingerprint();
 }
 
 void Display::slotAuthenticationFinished(const QString &user, bool success)
@@ -335,6 +386,8 @@ void Display::slotAuthenticationFinished(const QString &user, bool success)
     }
 
     if (success) {
+        m_loginCommitted = true;
+        if (m_fingerprint) m_fingerprint->stop();
         qDebug() << "Authentication for user " << user << " successful";
 
         if (!m_reuseSessionId.isNull()) {
@@ -410,6 +463,13 @@ void Display::slotHelperFinished(Auth::HelperExitStatus status)
         // An authentication-only reuse attempt never starts a new desktop.
         // Keep the current greeter on failed authentication/revalidation.
         m_reuseSessionId.clear();
+        m_loginCommitted = false;
+        if (m_fingerprintWon) {
+            m_auth->deleteLater();
+            m_auth = new Auth(this);
+            m_fingerprintWon = false;
+            connectAuth();
+        }
     } else if (status != Auth::HELPER_AUTH_ERROR) {
         stop();
     }

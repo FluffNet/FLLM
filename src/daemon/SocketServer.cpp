@@ -173,6 +173,20 @@ void SocketServer::readyRead()
             });
             SocketWriter(socket) << quint32(DaemonMessages::ConnectionStatuses) << statuses;
         } break;
+        case GreeterMessages::FingerprintSelection: {
+            quint32 serial;
+            QString user;
+            input >> serial >> user;
+            if (!input.commitTransaction()) return;
+            emit fingerprintSelection(socket, serial, user);
+        } break;
+        case GreeterMessages::FingerprintCommit: {
+            quint32 serial;
+            Session session;
+            input >> serial >> session;
+            if (!input.commitTransaction()) return;
+            emit fingerprintCommit(socket, serial, session);
+        } break;
         case GreeterMessages::Lockout: {
             quint32 serial; QString username;
             input >> serial >> username;
@@ -186,6 +200,7 @@ void SocketServer::readyRead()
             auto settings = FllmKeyboard::readUser(username);
             settings.insert(QStringLiteral("LockoutSupported"), true);
             settings.insert(QStringLiteral("ConnectionStatusesSupported"), true);
+            settings.insert(QStringLiteral("FingerprintSupported"), true);
             SocketWriter(socket) << quint32(DaemonMessages::KeyboardConfig) << serial
                                  << QString::fromUtf8(QJsonDocument(settings).toJson(QJsonDocument::Compact));
         } break;

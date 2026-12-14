@@ -109,7 +109,8 @@ public:
      *
      * \return true on success
      */
-    bool acctMgmt(int flags = 0);
+    bool acctMgmt(int flags = 0, bool changeExpiredPassword = true);
+    int result() const { return m_result; }
 
     /**
      * pam_chauthtok - updating authentication tokens

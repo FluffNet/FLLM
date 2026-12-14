@@ -216,7 +216,10 @@ bool PamBackend::start(const QString &user)
 
     QString service = QStringLiteral("plasmalogin");
 
-    if (user == QStringLiteral("flufflinuxlogin") && m_greeter) {
+    if (m_fingerprint) {
+        if (user.isEmpty() || user == QStringLiteral("root") || user == QStringLiteral("flufflinuxlogin")) return false;
+        service = QStringLiteral("plasmalogin-fingerprint");
+    } else if (user == QStringLiteral("flufflinuxlogin") && m_greeter) {
         service = QStringLiteral("plasmalogin-greeter");
     } else if (m_autologin) {
         service = QStringLiteral("plasmalogin-autologin");
@@ -233,10 +236,17 @@ bool PamBackend::start(const QString &user)
 bool PamBackend::authenticate()
 {
     if (!m_pam->authenticate()) {
+        m_retryFingerprint = m_fingerprint && (m_pam->result() == PAM_MAXTRIES
+            || (m_pam->result() == PAM_AUTHINFO_UNAVAIL && m_fingerprintTimedOut));
         m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);
         return false;
     }
-    if (!m_pam->acctMgmt()) {
+    return m_fingerprint || validateAccount();
+}
+
+bool PamBackend::validateAccount()
+{
+    if (!m_pam->acctMgmt(0, !m_fingerprint)) {
         m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);
         return false;
     }
@@ -327,12 +337,16 @@ int PamBackend::converse(int n, const struct pam_message **msg, struct pam_respo
         switch (msg[i]->msg_style) {
         case PAM_PROMPT_ECHO_OFF:
         case PAM_PROMPT_ECHO_ON:
+            if (m_fingerprint) return PAM_CONV_ERR;
             newRequest = m_data->insertPrompt(msg[i], n == 1);
             break;
         case PAM_ERROR_MSG:
             m_app->error(QString::fromLocal8Bit(msg[i]->msg), Auth::ERROR_AUTHENTICATION);
             break;
         case PAM_TEXT_INFO:
+            if (m_fingerprint && QByteArrayView(msg[i]->msg) == "Verification timed out") {
+                m_fingerprintTimedOut = true;
+            }
             // if there's only the info message, let's predict the prompts too
             m_app->info(QString::fromLocal8Bit(msg[i]->msg), m_data->handleInfo(msg[i], n == 1));
             break;
@@ -362,22 +376,23 @@ int PamBackend::converse(int n, const struct pam_message **msg, struct pam_respo
     }
 
     for (int i = 0; i < n; i++) {
-        QByteArray response = m_data->getResponse(msg[i]);
+        if (msg[i]->msg_style != PAM_PROMPT_ECHO_ON && msg[i]->msg_style != PAM_PROMPT_ECHO_OFF)
+            continue;
+        const QByteArray response = m_data->getResponse(msg[i]);
 
-        resp[i]->resp = (char *)malloc(response.length() + 1);
+        (*resp)[i].resp = static_cast<char *>(malloc(response.length() + 1));
         // on error, get rid of everything
-        if (!resp[i]->resp) {
+        if (!(*resp)[i].resp) {
             for (int j = 0; j < i; j++) {
-                free(resp[j]->resp);
-                resp[j]->resp = nullptr;
+                free((*resp)[j].resp);
             }
             free(*resp);
             *resp = nullptr;
             return PAM_BUF_ERR;
         }
 
-        memcpy(resp[i]->resp, response.constData(), response.length());
-        resp[i]->resp[response.length()] = '\0';
+        memcpy((*resp)[i].resp, response.constData(), response.length());
+        (*resp)[i].resp[response.length()] = '\0';
     }
 
     return PAM_SUCCESS;

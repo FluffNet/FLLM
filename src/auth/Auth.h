@@ -68,6 +68,7 @@ public:
         HELPER_SESSION_ERROR,
         HELPER_OTHER_ERROR,
         HELPER_TTY_ERROR,
+        HELPER_FINGERPRINT_RETRY,
     };
     Q_ENUM(HelperExitStatus)
 
@@ -111,6 +112,10 @@ public:
      * This will bypass authentication checks
      */
     void setGreeter(bool on = true);
+    void setFingerprint();
+    void confirmFingerprintMatch();
+    void authorizeFingerprint();
+    void cancel();
 
     /**
      * Forwards the output of the underlying authenticator to the current process
@@ -160,6 +165,7 @@ Q_SIGNALS:
      * @param success true if succeeded
      */
     void authentication(QString user, bool success);
+    void fingerprintMatched(const QString &user);
 
     /**
      * Emitted when session starting phase finishes

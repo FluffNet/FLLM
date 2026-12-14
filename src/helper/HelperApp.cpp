@@ -113,6 +113,9 @@ void HelperApp::setUp()
         m_backend->setGreeter(true);
     }
 
+    m_fingerprint = args.contains(QStringLiteral("--fingerprint"));
+    if (m_fingerprint) m_backend->setFingerprint();
+
     if (server.isEmpty() || m_id <= 0) {
         qCritical() << "This application is not supposed to be executed manually";
         exit(Auth::HELPER_OTHER_ERROR);
@@ -142,12 +145,29 @@ void HelperApp::doAuth()
     Q_ASSERT(getuid() == 0);
     if (!m_backend->authenticate()) {
         authenticated(QString());
-        exit(Auth::HELPER_AUTH_ERROR);
+        exit(m_backend->retryFingerprint() ? Auth::HELPER_FINGERPRINT_RETRY : Auth::HELPER_AUTH_ERROR);
         return;
     }
 
     m_user = m_backend->userName();
+    if (m_fingerprint) {
+        Msg response = MSG_UNKNOWN;
+        SafeDataStream match(m_socket);
+        match << FINGERPRINT_MATCH << m_user;
+        match.send();
+        match.receive();
+        match >> response;
+        if (response != FINGERPRINT_MATCH || !m_backend->validateAccount()) {
+            exit(Auth::HELPER_AUTH_ERROR);
+            return;
+        }
+        m_user = m_backend->userName();
+    }
     QProcessEnvironment env = authenticated(m_user);
+    if (m_fingerprint && !m_fingerprintAuthorized) {
+        exit(Auth::HELPER_AUTH_ERROR);
+        return;
+    }
 
     if (!m_session->path().isEmpty()) {
         env.insert(m_session->processEnvironment());
@@ -215,6 +235,12 @@ QProcessEnvironment HelperApp::authenticated(const QString &user)
     }
     str.receive();
     str >> m >> env;
+    if (m_fingerprint && m == AUTHENTICATED) {
+        QString session;
+        str >> session;
+        m_fingerprintAuthorized = str.status() == QDataStream::Ok && m_socket->isOpen();
+        if (m_fingerprintAuthorized) m_session->setPath(session);
+    }
     if (m != AUTHENTICATED) {
         env = QProcessEnvironment();
         qCritical() << "Received a wrong opcode instead of AUTHENTICATED:" << m;

@@ -36,6 +36,7 @@ class GreeterProxy : public QObject
     Q_OBJECT
     Q_PROPERTY(QString failureDetails READ failureDetails NOTIFY failureDetailsChanged)
     Q_PROPERTY(QVariantMap connectionStatuses READ connectionStatuses NOTIFY connectionStatusesChanged)
+    Q_PROPERTY(bool fingerprintAvailable READ fingerprintAvailable NOTIFY fingerprintStatusChanged)
     Q_DISABLE_COPY(GreeterProxy)
 
 public:
@@ -46,9 +47,12 @@ public:
     QString failureDetails() const { return m_failureDetails; }
     QVariantMap connectionStatuses() const { return m_connectionStatuses; }
     void setSessionModel(SessionModel *model);
+    bool fingerprintAvailable() const { return m_fingerprintAvailable; }
 
 public slots:
     void dismissFailure();
+    void selectFingerprintUser(const QString &user);
+    void confirmFingerprint(const QString &user, PLASMALOGIN::SessionType sessionType, const QString &sessionFileName);
     void requestLockout(quint32 serial, const QString &username);
     void requestKeyboardConfig(quint32 serial, const QString &username);
     void login(const QString &user, const QString &password, const PLASMALOGIN::SessionType sessionType, const QString &sessionFileName) const;
@@ -61,6 +65,9 @@ private slots:
 
 signals:
     void failureDetailsChanged();
+    void fingerprintStatusChanged();
+    void fingerprintRetry();
+    void fingerprintMatched(const QString &user);
     void connectionStatusesChanged();
     void lockoutReceived(quint32 serial, qint64 remaining);
     void keyboardConfigReceived(quint32 serial, const QString &settings);
@@ -75,6 +82,7 @@ private:
     GreeterProxyPrivate *d{nullptr};
     QString m_failureDetails;
     QVariantMap m_connectionStatuses;
+    bool m_fingerprintAvailable = false;
 };
 }
 

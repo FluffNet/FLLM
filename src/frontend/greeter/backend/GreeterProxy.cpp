@@ -32,6 +32,10 @@ class GreeterProxyPrivate
 {
 public:
     bool lockoutSupported = false;
+    bool fingerprintSupported = false;
+    bool fingerprintPending = false;
+    quint32 fingerprintSerial = 0;
+    QString fingerprintUser;
     SessionModel *sessionModel{nullptr};
     QLocalSocket *socket{nullptr};
     QTimer *connectionStatusTimer{nullptr};
@@ -89,6 +93,28 @@ void GreeterProxy::requestKeyboardConfig(quint32 serial, const QString &username
     SocketWriter(d->socket) << quint32(GreeterMessages::KeyboardConfig) << serial << username;
 }
 
+void GreeterProxy::selectFingerprintUser(const QString &user)
+{
+    if (d->fingerprintUser == user) return;
+    d->fingerprintUser = user;
+    d->fingerprintPending = false;
+    ++d->fingerprintSerial;
+    if (m_fingerprintAvailable) {
+        m_fingerprintAvailable = false;
+        Q_EMIT fingerprintStatusChanged();
+    }
+    if (d->fingerprintSupported)
+        SocketWriter(d->socket) << quint32(GreeterMessages::FingerprintSelection) << d->fingerprintSerial << user;
+}
+
+void GreeterProxy::confirmFingerprint(const QString &user, PLASMALOGIN::SessionType sessionType, const QString &sessionFileName)
+{
+    if (!d->fingerprintPending || user.isEmpty() || user != d->fingerprintUser) return;
+    d->fingerprintPending = false;
+    SocketWriter(d->socket) << quint32(GreeterMessages::FingerprintCommit) << d->fingerprintSerial
+                           << static_cast<quint32>(sessionType) << sessionFileName;
+}
+
 void GreeterProxy::dismissFailure()
 {
     SocketWriter(d->socket) << quint32(GreeterMessages::FailureDetails) << m_failureDetails;
@@ -109,6 +135,12 @@ void GreeterProxy::connected()
 void GreeterProxy::disconnected()
 {
     d->lockoutSupported = false;
+    d->fingerprintSupported = false;
+    d->fingerprintPending = false;
+    if (m_fingerprintAvailable) {
+        m_fingerprintAvailable = false;
+        Q_EMIT fingerprintStatusChanged();
+    }
     d->connectionStatusTimer->stop();
     if (!m_connectionStatuses.isEmpty()) {
         m_connectionStatuses.clear();
@@ -185,6 +217,26 @@ void GreeterProxy::readyRead()
             if (!input.commitTransaction()) return;
             emit lockoutReceived(serial, remaining);
         } break;
+        case DaemonMessages::FingerprintStatus: {
+            quint32 serial;
+            quint32 value;
+            input >> serial >> value;
+            if (!input.commitTransaction()) return;
+            if (serial != d->fingerprintSerial) break;
+            const auto status = FingerprintStatus(value);
+            const bool available = status == FingerprintStatus::Ready || status == FingerprintStatus::Retry;
+            if (available != m_fingerprintAvailable) {
+                m_fingerprintAvailable = available;
+                Q_EMIT fingerprintStatusChanged();
+            }
+            if (status == FingerprintStatus::Retry) Q_EMIT fingerprintRetry();
+            if (status == FingerprintStatus::Match) {
+                d->fingerprintPending = true;
+                Q_EMIT fingerprintMatched(d->fingerprintUser);
+            } else {
+                d->fingerprintPending = false;
+            }
+        } break;
         case DaemonMessages::KeyboardConfig: {
             quint32 serial; QString settings;
             input >> serial >> settings;
@@ -195,6 +247,11 @@ void GreeterProxy::readyRead()
                 && !d->connectionStatusTimer->isActive()) {
                 d->connectionStatusTimer->start();
                 SocketWriter(d->socket) << quint32(GreeterMessages::ConnectionStatuses);
+            }
+            if (!d->fingerprintSupported && capabilities.value(QStringLiteral("FingerprintSupported")).toBool()) {
+                d->fingerprintSupported = true;
+                SocketWriter(d->socket) << quint32(GreeterMessages::FingerprintSelection)
+                                       << d->fingerprintSerial << d->fingerprintUser;
             }
             emit keyboardConfigReceived(serial, settings);
         } break;

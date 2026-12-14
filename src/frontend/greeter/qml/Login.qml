@@ -318,6 +318,39 @@ LoginScreen {
         }
     }
 
+    RowLayout {
+        id: fingerprintHint
+        Layout.alignment: Qt.AlignHCenter
+        Layout.maximumWidth: root.width
+        visible: PlasmaLogin.Authenticator.fingerprintAvailable
+        onVisibleChanged: if (!visible) fingerprintFeedback.stop()
+
+        Kirigami.Icon {
+            source: "fingerprint"
+            Layout.preferredWidth: Kirigami.Units.iconSizes.small
+            Layout.preferredHeight: Layout.preferredWidth
+        }
+
+        PlasmaComponents3.Label {
+            text: fingerprintFeedback.running
+                ? i18nd("fprintd", "Failed to match fingerprint")
+                : i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:usagetip", "(or scan your fingerprint on the reader)")
+            textFormat: Text.PlainText
+            wrapMode: Text.WordWrap
+            Layout.fillWidth: true
+        }
+
+        Timer {
+            id: fingerprintFeedback
+            interval: Kirigami.Units.humanMoment
+        }
+
+        Connections {
+            target: PlasmaLogin.Authenticator
+            function onFingerprintRetry() { fingerprintFeedback.restart(); }
+        }
+    }
+
     SessionButton {
         Layout.fillWidth: true
     }

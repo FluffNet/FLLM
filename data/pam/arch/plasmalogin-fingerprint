@@ -1,0 +1,10 @@
+#%PAM-1.0
+# SPDX-License-Identifier: CC0-1.0
+auth       required    pam_shells.so
+auth       requisite   pam_nologin.so
+auth       requisite   pam_faillock.so preauth
+auth       requisite   pam_fprintd.so
+auth       required    pam_env.so
+account    include     plasmalogin
+password   required    pam_deny.so
+session    include     plasmalogin

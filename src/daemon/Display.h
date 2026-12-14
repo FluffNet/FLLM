@@ -36,6 +36,7 @@ class DisplayServer;
 class Seat;
 class SocketServer;
 class Greeter;
+class Fingerprint;
 
 class Display : public QObject
 {
@@ -70,6 +71,9 @@ signals:
     void loginSucceeded(QLocalSocket *socket);
 
 private:
+    void connectAuth();
+    void finishFingerprint(Auth *worker, QLocalSocket *socket, const QString &user, const Session &session);
+    bool prepareAuth(const QString &user, const QString &password, const Session &session);
     bool startAuth(const QString &user, const QString &password, const Session &session);
 
     void startSocketServerAndGreeter();
@@ -89,6 +93,9 @@ private:
     QString m_autologinUser;
 
     Auth *m_auth{nullptr};
+    Fingerprint *m_fingerprint{nullptr};
+    bool m_fingerprintWon{false};
+    bool m_loginCommitted{false};
     Seat *m_seat{nullptr};
     SocketServer *m_socketServer{nullptr};
     QPointer<QLocalSocket> m_socket;

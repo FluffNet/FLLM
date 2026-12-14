@@ -46,6 +46,8 @@ private slots:
 
 private:
     qint64 m_id{-1};
+    bool m_fingerprint{false};
+    bool m_fingerprintAuthorized{false};
     PamBackend *m_backend{nullptr};
     UserSession *m_session{nullptr};
     QLocalSocket *m_socket{nullptr};

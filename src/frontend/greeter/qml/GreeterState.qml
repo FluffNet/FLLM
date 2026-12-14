@@ -99,10 +99,12 @@ Item {
         : userPromptUsername
     onSelectedUsernameChanged: {
         clearPasswords();
+        PlasmaLogin.Authenticator.selectFingerprintUser(selectedUsername);
         PlasmaLogin.Keyboard.selectUser(selectedUsername);
         PlasmaLogin.Lockout.selectUser(selectedUsername);
     }
     Component.onCompleted: {
+        PlasmaLogin.Authenticator.selectFingerprintUser(selectedUsername);
         PlasmaLogin.Keyboard.selectUser(selectedUsername);
         PlasmaLogin.Lockout.selectUser(selectedUsername);
     }
@@ -245,6 +247,18 @@ Item {
 
     Connections {
         target: PlasmaLogin.Authenticator
+
+        function onFingerprintMatched(user) {
+            if (user !== greeterState.selectedUsername) return;
+            const session = PlasmaLogin.SessionModel.index(greeterState.sessionIndex, 0);
+            const type = PlasmaLogin.SessionModel.data(session, PlasmaLogin.SessionModel.TypeRole);
+            const filename = PlasmaLogin.SessionModel.data(session, PlasmaLogin.SessionModel.FileNameRole);
+            if (!filename) return;
+
+            greeterState.lastLoggedInUser = user;
+            greeterState.lastLoggedInSession = filename;
+            PlasmaLogin.Authenticator.confirmFingerprint(user, type, filename);
+        }
 
         function onLoginSucceeded() {
             PlasmaLogin.StateConfig.lastLoggedInUser = greeterState.lastLoggedInUser;
