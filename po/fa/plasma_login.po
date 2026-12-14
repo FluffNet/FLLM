@@ -260,3 +260,6 @@ msgstr "متصل"
 
 msgid "Connected remotely"
 msgstr "از راه دور متصل"
+
+msgid "Fingerprint does not match"
+msgstr "اثر انگشت مطابقت ندارد"

@@ -260,3 +260,6 @@ msgstr "Тоташкан"
 
 msgid "Connected remotely"
 msgstr "Ерактан тоташкан"
+
+msgid "Fingerprint does not match"
+msgstr "Бармак эзе туры килми"

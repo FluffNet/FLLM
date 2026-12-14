@@ -282,3 +282,6 @@ msgstr "متصل"
 
 msgid "Connected remotely"
 msgstr "متصل عن بُعد"
+
+msgid "Fingerprint does not match"
+msgstr "بصمة الإصبع غير مطابقة"

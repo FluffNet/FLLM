@@ -260,3 +260,6 @@ msgstr "Ku xiran"
 
 msgid "Connected remotely"
 msgstr "Meel fog ka ku xiran"
+
+msgid "Fingerprint does not match"
+msgstr "Raadka fartu isma waafaqayo"

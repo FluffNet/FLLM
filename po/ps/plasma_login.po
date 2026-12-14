@@ -258,3 +258,6 @@ msgstr "نښتی"
 
 msgid "Connected remotely"
 msgstr "له لرې نښتی"
+
+msgid "Fingerprint does not match"
+msgstr "د ګوتې نښه سمون نه خوري"

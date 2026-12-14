@@ -281,3 +281,6 @@ msgstr "연결됨"
 
 msgid "Connected remotely"
 msgstr "원격으로 연결됨"
+
+msgid "Fingerprint does not match"
+msgstr "지문이 일치하지 않습니다"

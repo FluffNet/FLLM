@@ -259,3 +259,6 @@ msgstr "જોડાયેલ છે"
 
 msgid "Connected remotely"
 msgstr "દૂરથી જોડાયેલ છે"
+
+msgid "Fingerprint does not match"
+msgstr "આંગળીની છાપ મેળ ખાતી નથી"

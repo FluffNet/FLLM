@@ -260,3 +260,6 @@ msgstr "منسلک"
 
 msgid "Connected remotely"
 msgstr "دور سے منسلک"
+
+msgid "Fingerprint does not match"
+msgstr "انگلی کا نشان میل نہیں کھاتا"

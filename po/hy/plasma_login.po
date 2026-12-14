@@ -260,3 +260,6 @@ msgstr "Միացված է"
 
 msgid "Connected remotely"
 msgstr "Հեռակա միացված է"
+
+msgid "Fingerprint does not match"
+msgstr "Մատնահետքը չի համընկնում"

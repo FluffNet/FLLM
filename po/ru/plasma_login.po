@@ -283,3 +283,6 @@ msgstr "Подключён"
 
 msgid "Connected remotely"
 msgstr "Подключён удалённо"
+
+msgid "Fingerprint does not match"
+msgstr "Отпечаток пальца не совпадает"

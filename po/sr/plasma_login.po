@@ -282,3 +282,6 @@ msgstr "Повезан"
 
 msgid "Connected remotely"
 msgstr "Удаљено повезан"
+
+msgid "Fingerprint does not match"
+msgstr "Отисак прста се не подудара"

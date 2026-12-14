@@ -260,3 +260,6 @@ msgstr "Холбогдсон"
 
 msgid "Connected remotely"
 msgstr "Алсаас холбогдсон"
+
+msgid "Fingerprint does not match"
+msgstr "Хурууны хээ таарахгүй байна"

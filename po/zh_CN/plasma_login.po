@@ -282,3 +282,6 @@ msgstr "已连接"
 
 msgid "Connected remotely"
 msgstr "已远程连接"
+
+msgid "Fingerprint does not match"
+msgstr "指纹不匹配"

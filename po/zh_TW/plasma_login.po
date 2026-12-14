@@ -281,3 +281,6 @@ msgstr "已連線"
 
 msgid "Connected remotely"
 msgstr "已遠端連線"
+
+msgid "Fingerprint does not match"
+msgstr "指紋不相符"

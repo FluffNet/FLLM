@@ -283,3 +283,6 @@ msgstr "Savienots"
 
 msgid "Connected remotely"
 msgstr "Savienots attālināti"
+
+msgid "Fingerprint does not match"
+msgstr "Pirksta nospiedums nesakrīt"

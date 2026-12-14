@@ -284,3 +284,6 @@ msgstr "დაკავშირებულია"
 
 msgid "Connected remotely"
 msgstr "დისტანციურად დაკავშირებულია"
+
+msgid "Fingerprint does not match"
+msgstr "თითის ანაბეჭდი არ ემთხვევა"

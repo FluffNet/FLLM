@@ -283,3 +283,6 @@ msgstr "Yhdistetty"
 
 msgid "Connected remotely"
 msgstr "Yhdistetty etänä"
+
+msgid "Fingerprint does not match"
+msgstr "Sormenjälki ei täsmää"

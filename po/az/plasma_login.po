@@ -283,3 +283,6 @@ msgstr "Qoşulub"
 
 msgid "Connected remotely"
 msgstr "Uzaqdan qoşulub"
+
+msgid "Fingerprint does not match"
+msgstr "Barmaq izi uyğun gəlmir"

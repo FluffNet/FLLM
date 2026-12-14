@@ -284,3 +284,6 @@ msgstr "ئۇلانغان"
 
 msgid "Connected remotely"
 msgstr "يىراقتىن ئۇلانغان"
+
+msgid "Fingerprint does not match"
+msgstr "بارماق ئىزى ماس كەلمىدى"

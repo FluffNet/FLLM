@@ -260,3 +260,6 @@ msgstr "Gekoppel"
 
 msgid "Connected remotely"
 msgstr "Op afstand gekoppel"
+
+msgid "Fingerprint does not match"
+msgstr "Die vingerafdruk stem nie ooreen nie"

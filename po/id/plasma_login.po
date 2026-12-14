@@ -283,3 +283,6 @@ msgstr "Terhubung"
 
 msgid "Connected remotely"
 msgstr "Terhubung dari jarak jauh"
+
+msgid "Fingerprint does not match"
+msgstr "Sidik jari tidak cocok"

@@ -283,3 +283,6 @@ msgstr "Połączono"
 
 msgid "Connected remotely"
 msgstr "Połączono zdalnie"
+
+msgid "Fingerprint does not match"
+msgstr "Odcisk palca nie pasuje"

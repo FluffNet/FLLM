@@ -260,3 +260,6 @@ msgstr "కనెక్ట్ అయింది"
 
 msgid "Connected remotely"
 msgstr "దూరం నుంచి కనెక్ట్ అయింది"
+
+msgid "Fingerprint does not match"
+msgstr "వేలిముద్ర సరిపోలలేదు"

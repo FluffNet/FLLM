@@ -259,3 +259,6 @@ msgstr "An haɗa"
 
 msgid "Connected remotely"
 msgstr "An haɗa daga nesa"
+
+msgid "Fingerprint does not match"
+msgstr "Sawun yatsa bai yi daidai ba"

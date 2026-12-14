@@ -286,3 +286,6 @@ msgstr "Connectat"
 
 msgid "Connected remotely"
 msgstr "Connectat remotament"
+
+msgid "Fingerprint does not match"
+msgstr "L’empremta dactilar no coincideix"

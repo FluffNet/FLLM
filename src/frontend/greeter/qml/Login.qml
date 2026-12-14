@@ -344,7 +344,7 @@ LoginScreen {
         objectName: "fingerprintRetryMessage"
         Layout.fillWidth: true
         visible: fingerprintIndicator.visible && fingerprintFeedback.running
-        text: i18nd("fprintd", "Failed to match fingerprint")
+        text: i18nd("plasma_login", "Fingerprint does not match")
         textFormat: Text.PlainText
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap

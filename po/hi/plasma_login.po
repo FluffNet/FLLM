@@ -260,3 +260,6 @@ msgstr "कनेक्ट है"
 
 msgid "Connected remotely"
 msgstr "दूर से कनेक्ट है"
+
+msgid "Fingerprint does not match"
+msgstr "फ़िंगरप्रिंट मेल नहीं खाता"

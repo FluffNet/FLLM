@@ -259,3 +259,6 @@ msgstr "បានតភ្ជាប់"
 
 msgid "Connected remotely"
 msgstr "បានតភ្ជាប់ពីចម្ងាយ"
+
+msgid "Fingerprint does not match"
+msgstr "ស្នាមម្រាមដៃមិនត្រូវគ្នា"

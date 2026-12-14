@@ -283,3 +283,6 @@ msgstr "Conectat"
 
 msgid "Connected remotely"
 msgstr "Conectat de la distanță"
+
+msgid "Fingerprint does not match"
+msgstr "Amprenta nu se potrivește"

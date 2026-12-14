@@ -260,3 +260,6 @@ msgstr "जडान भएको"
 
 msgid "Connected remotely"
 msgstr "टाढाबाट जडान भएको"
+
+msgid "Fingerprint does not match"
+msgstr "औँलाको छाप मिलेन"

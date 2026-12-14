@@ -260,3 +260,6 @@ msgstr "Uqhagamshelwe"
 
 msgid "Connected remotely"
 msgstr "Uqhagamshelwe ukude"
+
+msgid "Fingerprint does not match"
+msgstr "Uphawu lomnwe aluhambelani"

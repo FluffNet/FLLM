@@ -260,3 +260,6 @@ msgstr "Verbonnen"
 
 msgid "Connected remotely"
 msgstr "Op Distanz verbonnen"
+
+msgid "Fingerprint does not match"
+msgstr "De Fangerofdrock stëmmt net iwwereneen"

@@ -284,3 +284,6 @@ msgstr "Csatlakoztatva"
 
 msgid "Connected remotely"
 msgstr "Távolról csatlakoztatva"
+
+msgid "Fingerprint does not match"
+msgstr "Az ujjlenyomat nem egyezik"

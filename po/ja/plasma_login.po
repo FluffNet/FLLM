@@ -280,3 +280,6 @@ msgstr "接続中"
 
 msgid "Connected remotely"
 msgstr "リモート接続中"
+
+msgid "Fingerprint does not match"
+msgstr "指紋が一致しません"
