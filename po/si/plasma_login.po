@@ -260,3 +260,6 @@ msgstr "සම්බන්ධ වී ඇත"
 
 msgid "Connected remotely"
 msgstr "දුරස්ථව සම්බන්ධ වී ඇත"
+
+msgid "Fingerprint does not match"
+msgstr "ඇඟිලි සලකුණ නොගැළපේ"

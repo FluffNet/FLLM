@@ -280,3 +280,6 @@ msgstr "מחובר"
 
 msgid "Connected remotely"
 msgstr "מחובר מרחוק"
+
+msgid "Fingerprint does not match"
+msgstr "טביעת האצבע לא תואמת"

@@ -260,3 +260,6 @@ msgstr "I lidhur"
 
 msgid "Connected remotely"
 msgstr "I lidhur nga larg"
+
+msgid "Fingerprint does not match"
+msgstr "Gjurma e gishtit nuk përputhet"

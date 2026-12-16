@@ -260,3 +260,6 @@ msgstr "Ulangan"
 
 msgid "Connected remotely"
 msgstr "Masofadan ulangan"
+
+msgid "Fingerprint does not match"
+msgstr "Barmoq izi mos kelmadi"

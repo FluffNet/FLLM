@@ -258,3 +258,6 @@ msgstr "जोडला"
 
 msgid "Connected remotely"
 msgstr "पयसुल्यान जोडला"
+
+msgid "Fingerprint does not match"
+msgstr "बोटाचो ठसो जुळना"

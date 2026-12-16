@@ -283,3 +283,6 @@ msgstr "இணைக்கப்பட்டுள்ளது"
 
 msgid "Connected remotely"
 msgstr "தொலைவிலிருந்து இணைக்கப்பட்டுள்ளது"
+
+msgid "Fingerprint does not match"
+msgstr "விரல் ரேகை பொருந்தவில்லை"

@@ -259,3 +259,6 @@ msgstr "Ti sopọ̀"
 
 msgid "Connected remotely"
 msgstr "Ti sopọ̀ láti ọ̀nà jíjìn"
+
+msgid "Fingerprint does not match"
+msgstr "Àmì ìka kò bá mu"

@@ -30,6 +30,8 @@ enum class GreeterMessages {
     Lockout,
     FailureDetails,
     ConnectionStatuses,
+    FingerprintSelection,
+    FingerprintCommit,
 };
 
 enum class DaemonMessages {
@@ -40,6 +42,13 @@ enum class DaemonMessages {
     Lockout,
     FailureDetails,
     ConnectionStatuses,
+    FingerprintStatus,
+};
+enum class FingerprintStatus : quint32 {
+    Hidden,
+    Ready,
+    Retry,
+    Match,
 };
 
 enum class SessionType {

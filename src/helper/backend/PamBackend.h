@@ -53,10 +53,13 @@ public:
     int converse(int n, const struct pam_message **msg, struct pam_response **resp);
     void setAutologin(bool on = true);
     void setGreeter(bool on = true);
+    void setFingerprint() { m_fingerprint = true; }
+    bool retryFingerprint() const { return m_retryFingerprint; }
 
 public slots:
     bool start(const QString &user = QString());
     bool authenticate();
+    bool validateAccount();
     bool openSession();
     bool closeSession();
 
@@ -66,6 +69,9 @@ private:
     HelperApp *m_app{nullptr};
     bool m_autologin{false};
     bool m_greeter{false};
+    bool m_fingerprint{false};
+    bool m_fingerprintTimedOut{false};
+    bool m_retryFingerprint{false};
     PamData *m_data{nullptr};
     PamHandle *m_pam{nullptr};
 };

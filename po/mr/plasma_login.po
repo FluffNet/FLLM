@@ -260,3 +260,6 @@ msgstr "जोडलेले"
 
 msgid "Connected remotely"
 msgstr "दूरस्थपणे जोडलेले"
+
+msgid "Fingerprint does not match"
+msgstr "बोटाचा ठसा जुळत नाही"

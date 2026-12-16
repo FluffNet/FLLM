@@ -23,6 +23,7 @@
 #include <memory>
 
 #include <unistd.h>
+#include <sys/socket.h>
 
 namespace PLASMALOGIN
 {
@@ -62,6 +63,8 @@ public:
     QString user{};
     bool autologin{false};
     bool greeter{false};
+    bool fingerprint{false};
+    bool cancelled{false};
     QProcessEnvironment environment{};
     qint64 id{0};
     static qint64 lastId;
@@ -79,16 +82,25 @@ void Auth::SocketServer::handleNewConnection()
 {
     while (hasPendingConnections()) {
         Msg m = Msg::MSG_UNKNOWN;
-        qint64 id;
+        qint64 id = 0;
         QLocalSocket *socket = nextPendingConnection();
+        struct ucred peer{};
+        socklen_t size = sizeof(peer);
+        if (getsockopt(socket->socketDescriptor(), SOL_SOCKET, SO_PEERCRED, &peer, &size) != 0
+            || peer.uid != geteuid()) {
+            socket->deleteLater();
+            continue;
+        }
         SafeDataStream str(socket);
         str.receive();
         str >> m >> id;
-        if (m == Msg::HELLO && id && SocketServer::instance()->helpers.contains(id)) {
+        if (m == Msg::HELLO && id && helpers.contains(id) && !helpers[id]->cancelled && helpers[id]->child->processId() == peer.pid) {
             helpers[id]->setSocket(socket);
             if (socket->bytesAvailable() > 0) {
                 helpers[id]->dataPending();
             }
+        } else {
+            socket->deleteLater();
         }
     }
 }
@@ -98,6 +110,7 @@ Auth::SocketServer *Auth::SocketServer::instance()
     static std::unique_ptr<Auth::SocketServer> self;
     if (!self) {
         self.reset(new SocketServer());
+        self->setSocketOptions(QLocalServer::UserAccessOption);
         self->listen(QStringLiteral("plasmalogin-auth-%1").arg(QUuid::createUuid().toString(QUuid::WithoutBraces)));
     }
     return self.get();
@@ -143,7 +156,12 @@ Auth::Private::~Private()
 
 void Auth::Private::setSocket(QLocalSocket *socket)
 {
+    if (this->socket) this->socket->deleteLater();
     this->socket = socket;
+    connect(socket, &QLocalSocket::disconnected, this, [this, socket] {
+        if (this->socket == socket) this->socket = nullptr;
+        socket->deleteLater();
+    });
     connect(socket, &QLocalSocket::readyRead, this, &Auth::Private::dataPending);
 }
 
@@ -152,7 +170,7 @@ void Auth::Private::dataPending()
     Auth *auth = qobject_cast<Auth *>(parent());
     Msg m = MSG_UNKNOWN;
     SafeDataStream str(socket);
-    while (socket->bytesAvailable() > 0) {
+    while (socket && socket->bytesAvailable() > 0) {
         str.receive();
         str >> m;
         switch (m) {
@@ -176,12 +194,19 @@ void Auth::Private::dataPending()
             request->setRequest(&r);
             break;
         }
+        case FINGERPRINT_MATCH: {
+            QString user;
+            str >> user;
+            if (fingerprint && str.status() == QDataStream::Ok) Q_EMIT auth->fingerprintMatched(user);
+            return;
+        }
         case AUTHENTICATED: {
             QString user;
             str >> user;
             if (!user.isEmpty()) {
                 auth->setUser(user);
                 Q_EMIT auth->authentication(user, true);
+                if (fingerprint) return; // The daemon must explicitly authorize a session.
                 str.reset();
                 str << AUTHENTICATED << environment;
                 str.send();
@@ -217,6 +242,10 @@ void Auth::Private::dataPending()
 
 void Auth::Private::childExited(int exitCode, QProcess::ExitStatus exitStatus)
 {
+    if (cancelled) {
+        Q_EMIT qobject_cast<Auth *>(parent())->finished(HELPER_AUTH_ERROR);
+        return;
+    }
     if (exitStatus != QProcess::NormalExit) {
         qWarning("Auth: plasmalogin-helper (%s) crashed (signal %d)", qPrintable(child->arguments().join(QLatin1Char(' '))), exitCode);
         Q_EMIT qobject_cast<Auth *>(parent())->error(QStringLiteral("Helper crashed (signal %1, %2): %3").arg(exitCode).arg(QString::fromLocal8Bit(strsignal(exitCode))).arg(child->errorString()), ERROR_INTERNAL);
@@ -371,6 +400,7 @@ void Auth::setVerbose(bool on)
 
 void Auth::start()
 {
+    d->cancelled = false;
     QStringList args;
     args << QStringLiteral("--socket") << SocketServer::instance()->fullServerName();
     args << QStringLiteral("--id") << QString::number(d->id);
@@ -386,7 +416,42 @@ void Auth::start()
     if (d->greeter) {
         args << QStringLiteral("--greeter");
     }
+    if (d->fingerprint) args << QStringLiteral("--fingerprint");
     d->child->start(QStringLiteral("%1/plasmalogin-helper").arg(QStringLiteral(LIBEXEC_INSTALL_DIR)), args);
+}
+
+void Auth::setFingerprint()
+{
+    d->fingerprint = true;
+    auto env = d->child->processEnvironment();
+    env.insert(QStringLiteral("LC_ALL"), QStringLiteral("C"));
+    d->child->setProcessEnvironment(env);
+}
+
+void Auth::confirmFingerprintMatch()
+{
+    if (!d->fingerprint || !d->socket) return;
+    SafeDataStream reply(d->socket);
+    reply << FINGERPRINT_MATCH;
+    reply.send();
+}
+
+void Auth::authorizeFingerprint()
+{
+    if (!d->fingerprint || !d->socket) return;
+    SafeDataStream reply(d->socket);
+    reply << AUTHENTICATED << d->environment << d->sessionPath;
+    reply.send();
+}
+
+void Auth::cancel()
+{
+    d->cancelled = true;
+    if (d->socket) {
+        QObject::disconnect(d->socket, &QLocalSocket::readyRead, d, &Private::dataPending);
+        d->socket->abort();
+    }
+    d->child->kill();
 }
 
 void Auth::stop()

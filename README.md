@@ -23,7 +23,14 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
 
 ### Build and stage for Fluff Linux packaging
 
-Version: **2026.12-3** (`2026.12` application version, package release `3`).
+Version: **2026.12-4** (`2026.12` application version, package release `4`).
+
+On the default Fluff Linux PAM stack, a user with fingerprints enrolled in KDE
+System Settings can scan at the local greeter while the password field is
+available. Fingerprint login can open the desktop, and a password-protected
+KWallet may prompt for its password afterward. A customized password
+authentication stack that FLLM does not recognize uses the existing password
+login path.
 
 On Fluff Linux or Arch Linux, run as your normal user:
 

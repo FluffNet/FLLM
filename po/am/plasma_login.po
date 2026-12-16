@@ -258,3 +258,6 @@ msgstr "ተገናኝቷል"
 
 msgid "Connected remotely"
 msgstr "ከርቀት ተገናኝቷል"
+
+msgid "Fingerprint does not match"
+msgstr "የጣት አሻራው አይዛመድም"

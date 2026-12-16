@@ -285,3 +285,6 @@ msgstr "Tilkoblet"
 
 msgid "Connected remotely"
 msgstr "Fjerntilkoblet"
+
+msgid "Fingerprint does not match"
+msgstr "Fingeravtrykket stemmer ikke"

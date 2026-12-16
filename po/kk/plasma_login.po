@@ -260,3 +260,6 @@ msgstr "Қосылды"
 
 msgid "Connected remotely"
 msgstr "Қашықтан қосылды"
+
+msgid "Fingerprint does not match"
+msgstr "Саусақ ізі сәйкес келмейді"

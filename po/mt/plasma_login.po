@@ -260,3 +260,6 @@ msgstr "Konness"
 
 msgid "Connected remotely"
 msgstr "Konness mill-bogħod"
+
+msgid "Fingerprint does not match"
+msgstr "Il-marka tas-swaba’ ma taqbilx"

@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
+#[path = "../daemon/fingerprint.rs"]
+mod fingerprint;
+
 use std::{
     collections::BTreeMap,
     ffi::{c_char, c_int, c_void, CStr},

@@ -260,3 +260,6 @@ msgstr "Kua tūhono"
 
 msgid "Connected remotely"
 msgstr "Kua tūhono mamao"
+
+msgid "Fingerprint does not match"
+msgstr "Kāore te tapumati e ōrite"

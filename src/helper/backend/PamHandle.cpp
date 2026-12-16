@@ -62,10 +62,10 @@ bool PamHandle::chAuthTok(int flags)
     return m_result == PAM_SUCCESS;
 }
 
-bool PamHandle::acctMgmt(int flags)
+bool PamHandle::acctMgmt(int flags, bool changeExpiredPassword)
 {
     m_result = pam_acct_mgmt(m_handle, flags | m_silent);
-    if (m_result == PAM_NEW_AUTHTOK_REQD) {
+    if (m_result == PAM_NEW_AUTHTOK_REQD && changeExpiredPassword) {
         // TODO see if this should really return the value or just true regardless of the outcome
         return chAuthTok(PAM_CHANGE_EXPIRED_AUTHTOK);
     } else if (m_result != PAM_SUCCESS) {

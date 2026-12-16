@@ -54,6 +54,8 @@ public slots:
 
 signals:
     void login(QLocalSocket *socket, const QString &user, const QString &password, const Session &session);
+    void fingerprintSelection(QLocalSocket *socket, quint32 serial, const QString &user);
+    void fingerprintCommit(QLocalSocket *socket, quint32 serial, const Session &session);
     void connected();
 
 private:

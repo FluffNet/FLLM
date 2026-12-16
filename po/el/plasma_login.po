@@ -261,3 +261,6 @@ msgstr "Συνδεδεμένος"
 
 msgid "Connected remotely"
 msgstr "Συνδεδεμένος απομακρυσμένα"
+
+msgid "Fingerprint does not match"
+msgstr "Το δακτυλικό αποτύπωμα δεν ταιριάζει"

@@ -13,6 +13,7 @@ set(DAEMON_SOURCES
     UserKeyboardConfig.cpp
     DaemonApp.cpp
     Display.cpp
+    Fingerprint.cpp
     DisplayManager.cpp
     LogindDBusTypes.cpp
     Greeter.cpp
@@ -49,7 +50,10 @@ add_custom_command(OUTPUT "${connection_status_library}"
     COMMAND "${FLLM_CONNECTION_RUSTC}" --edition=2021 --crate-type=staticlib
         -C opt-level=2 -C panic=abort -C relocation-model=pic
         "${CMAKE_SOURCE_DIR}/src/common/connection_status.rs" -o "${connection_status_library}"
-    DEPENDS "${CMAKE_SOURCE_DIR}/src/common/connection_status.rs" VERBATIM)
+    DEPENDS "${CMAKE_SOURCE_DIR}/src/common/connection_status.rs"
+        "${CMAKE_CURRENT_SOURCE_DIR}/fingerprint.rs"
+        "${CMAKE_SOURCE_DIR}/data/pam/arch/plasmalogin"
+        "${CMAKE_SOURCE_DIR}/data/pam/arch/plasmalogin-fingerprint" VERBATIM)
 add_custom_target(fllm-connection-status-build DEPENDS "${connection_status_library}")
 
 add_executable(fllm ${DAEMON_SOURCES} $<TARGET_OBJECTS:plasmalogin-common>)

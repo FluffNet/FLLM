@@ -260,3 +260,6 @@ msgstr "T’inkisqa"
 
 msgid "Connected remotely"
 msgstr "Karumanta t’inkisqa"
+
+msgid "Fingerprint does not match"
+msgstr "Ruk’ana yupiy mana tupanchu"

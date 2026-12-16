@@ -2,7 +2,7 @@
 pkgname = flufflinux-login-manager
 pkgbase = flufflinux-login-manager
 xdata = pkgtype=pkg
-pkgver = 2026.12-3
+pkgver = 2026.12-4
 pkgdesc = Fluff Linux Login Manager
 url = https://github.com/FluffNet/FLLM
 builddate = 0
@@ -49,6 +49,7 @@ depend = breeze
 depend = qqc2-breeze-style
 depend = pam
 depend = pambase
+depend = fprintd
 depend = libxau
 depend = libx11
 depend = systemd

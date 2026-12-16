@@ -260,3 +260,6 @@ msgstr "جڑیا ہویا"
 
 msgid "Connected remotely"
 msgstr "دوروں جڑیا ہویا"
+
+msgid "Fingerprint does not match"
+msgstr "انگلی دا نشان میل نہیں کھاندا"

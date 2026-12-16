@@ -262,3 +262,6 @@ msgstr "Connected"
 
 msgid "Connected remotely"
 msgstr "Connected remotely"
+
+msgid "Fingerprint does not match"
+msgstr "Fingerprint does not match"

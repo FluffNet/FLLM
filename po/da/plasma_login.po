@@ -282,3 +282,6 @@ msgstr "Forbundet"
 
 msgid "Connected remotely"
 msgstr "Forbundet via fjernadgang"
+
+msgid "Fingerprint does not match"
+msgstr "Fingeraftrykket stemmer ikke overens"

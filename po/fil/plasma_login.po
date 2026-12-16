@@ -260,3 +260,6 @@ msgstr "Nakakonekta"
 
 msgid "Connected remotely"
 msgstr "Nakakonekta nang malayuan"
+
+msgid "Fingerprint does not match"
+msgstr "Hindi tugma ang fingerprint"

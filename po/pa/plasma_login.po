@@ -283,3 +283,6 @@ msgstr "ਕਨੈਕਟ ਹੈ"
 
 msgid "Connected remotely"
 msgstr "ਦੂਰੋਂ ਕਨੈਕਟ ਹੈ"
+
+msgid "Fingerprint does not match"
+msgstr "ਉਂਗਲ ਦਾ ਨਿਸ਼ਾਨ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ"

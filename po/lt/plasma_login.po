@@ -284,3 +284,6 @@ msgstr "Prisijungta"
 
 msgid "Connected remotely"
 msgstr "Prisijungta nuotoliniu būdu"
+
+msgid "Fingerprint does not match"
+msgstr "Piršto atspaudas nesutampa"

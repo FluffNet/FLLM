@@ -258,3 +258,6 @@ msgstr "เชื่อมต่อแล้ว"
 
 msgid "Connected remotely"
 msgstr "เชื่อมต่อจากระยะไกลแล้ว"
+
+msgid "Fingerprint does not match"
+msgstr "ลายนิ้วมือไม่ตรงกัน"

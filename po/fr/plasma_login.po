@@ -280,3 +280,6 @@ msgstr "Connecté"
 
 msgid "Connected remotely"
 msgstr "Connecté à distance"
+
+msgid "Fingerprint does not match"
+msgstr "L’empreinte digitale ne correspond pas"

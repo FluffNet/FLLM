@@ -283,3 +283,6 @@ msgstr "Свързан"
 
 msgid "Connected remotely"
 msgstr "Свързан отдалечено"
+
+msgid "Fingerprint does not match"
+msgstr "Пръстовият отпечатък не съвпада"

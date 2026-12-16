@@ -1,4 +1,4 @@
-FLLM / Fluff Linux Keyboard - 2026.12-3
+FLLM / Fluff Linux Keyboard - 2026.12-4
 
 Based on KDE Plasma Login Manager (derived from SDDM) and KDE Plasma Keyboard,
 including Qt keyboard code. Original copyright and license notices are

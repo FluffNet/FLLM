@@ -283,3 +283,6 @@ msgstr "Pripojené"
 
 msgid "Connected remotely"
 msgstr "Vzdialene pripojené"
+
+msgid "Fingerprint does not match"
+msgstr "Odtlačok prsta sa nezhoduje"

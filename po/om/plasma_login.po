@@ -260,3 +260,6 @@ msgstr "Wal qunname"
 
 msgid "Connected remotely"
 msgstr "Fago irraa wal qunname"
+
+msgid "Fingerprint does not match"
+msgstr "Mallattoon qubaa wal hin simu"

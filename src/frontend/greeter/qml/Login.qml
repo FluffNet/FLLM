@@ -241,6 +241,28 @@ LoginScreen {
                 value: passwordBox.showPassword ? i18nd("plasma_login", "Hide Password") : i18nd("plasma_login", "Show Password")
             }
 
+            Kirigami.Icon {
+                id: fingerprintIndicator
+                objectName: "fingerprintIndicator"
+                parent: passwordBox._rightActionsRow
+                visible: passwordBox.visible && PlasmaLogin.Authenticator.fingerprintAvailable
+                source: "fingerprint-symbolic"
+                color: passwordBox.palette.text
+                Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                Layout.preferredHeight: Layout.preferredWidth
+                Layout.alignment: Qt.AlignVCenter
+                onVisibleChanged: if (!visible) fingerprintFeedback.stop()
+
+                readonly property string description: i18nd("fprintd", "Place your finger on the fingerprint reader")
+                Accessible.role: Accessible.Graphic
+                Accessible.name: description
+                QQC2.ToolTip.visible: fingerprintHover.hovered
+                QQC2.ToolTip.text: description
+                QQC2.ToolTip.delay: 500
+
+                HoverHandler { id: fingerprintHover }
+            }
+
             PlasmaComponents3.Label {
                 color: GreeterForeground.color
                 objectName: "password-layout-code"
@@ -315,6 +337,28 @@ LoginScreen {
             onClicked: startLogin()
             Keys.onEnterPressed: clicked()
             Keys.onReturnPressed: clicked()
+        }
+    }
+
+    PlasmaComponents3.Label {
+        objectName: "fingerprintRetryMessage"
+        Layout.fillWidth: true
+        visible: fingerprintIndicator.visible && fingerprintFeedback.running
+        text: i18nd("plasma_login", "Fingerprint does not match")
+        textFormat: Text.PlainText
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.WordWrap
+
+        Timer {
+            id: fingerprintFeedback
+            interval: Kirigami.Units.humanMoment
+        }
+
+        Connections {
+            target: PlasmaLogin.Authenticator
+            function onFingerprintRetry() {
+                if (fingerprintIndicator.visible) fingerprintFeedback.restart();
+            }
         }
     }
 

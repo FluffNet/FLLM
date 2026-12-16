@@ -260,3 +260,6 @@ msgstr "Падключаны"
 
 msgid "Connected remotely"
 msgstr "Падключаны аддалена"
+
+msgid "Fingerprint does not match"
+msgstr "Адбітак пальца не супадае"

@@ -258,3 +258,6 @@ msgstr "Ejikọrọ"
 
 msgid "Connected remotely"
 msgstr "Ejikọrọ site n’ebe dị anya"
+
+msgid "Fingerprint does not match"
+msgstr "Akara mkpịsị aka ahụ adabaghị"

@@ -260,3 +260,6 @@ msgstr "Disambungkan"
 
 msgid "Connected remotely"
 msgstr "Disambungkan dari jauh"
+
+msgid "Fingerprint does not match"
+msgstr "Cap jari tidak sepadan"

@@ -283,3 +283,6 @@ msgstr "Ceangailte"
 
 msgid "Connected remotely"
 msgstr "Ceangailte go cianda"
+
+msgid "Fingerprint does not match"
+msgstr "Ní mheaitseálann an méarlorg"

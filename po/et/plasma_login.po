@@ -260,3 +260,6 @@ msgstr "Ühendatud"
 
 msgid "Connected remotely"
 msgstr "Kaugühendusega"
+
+msgid "Fingerprint does not match"
+msgstr "Sõrmejälg ei klapi"
