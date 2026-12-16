@@ -10,6 +10,7 @@
 #include "Session.h"
 
 class QLocalSocket;
+class QSocketNotifier;
 
 namespace PLASMALOGIN
 {
@@ -21,12 +22,16 @@ class Fingerprint : public QObject
     Q_OBJECT
 public:
     Fingerprint(const QString &seat, uint vt, QObject *parent);
+    ~Fingerprint() override;
     void stop();
     void select(QLocalSocket *socket, quint32 serial, const QString &user);
     void commit(QLocalSocket *socket, quint32 serial, const Session &session);
 
 Q_SIGNALS:
     void authenticated(Auth *worker, QLocalSocket *socket, const QString &user, const Session &session);
+
+private Q_SLOTS:
+    void scheduleDiscovery();
 
 private:
     bool availableOnSeat() const;
@@ -42,6 +47,9 @@ private:
     QMetaObject::Connection m_disconnected;
     QTimer m_seatTimer;
     QTimer m_commitTimer;
+    QTimer m_discoveryTimer;
+    void *m_deviceMonitor = nullptr;
+    QSocketNotifier *m_deviceNotifier = nullptr;
     Auth *m_worker = nullptr;
     QString m_user;
     Session m_confirmedSession;
@@ -51,5 +59,6 @@ private:
     bool m_seatAvailable = false;
     bool m_enrolled = false;
     bool m_cancelled = false;
+    bool m_discoveryPending = false;
 };
 }

@@ -238,7 +238,9 @@ bool PamBackend::authenticate()
     if (!m_pam->authenticate()) {
         m_retryFingerprint = m_fingerprint && (m_pam->result() == PAM_MAXTRIES
             || (m_pam->result() == PAM_AUTHINFO_UNAVAIL && m_fingerprintTimedOut));
-        m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);
+        // Scan feedback comes from the PAM conversation. An unavailable reader
+        // should disappear from the greeter without showing a scan mismatch.
+        if (!m_fingerprint) m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);
         return false;
     }
     return m_fingerprint || validateAccount();

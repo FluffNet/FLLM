@@ -93,6 +93,18 @@ extern "C" fn fllm_fingerprint_policy_supported() -> bool {
 unsafe extern "C" {
     fn sd_seat_get_active(seat: *const c_char, session: *mut *mut c_char, uid: *mut u32) -> c_int;
     fn sd_session_get_vt(session: *const c_char, vt: *mut u32) -> c_int;
+    fn sd_device_monitor_new(monitor: *mut *mut c_void) -> c_int;
+    fn sd_device_monitor_unref(monitor: *mut c_void) -> *mut c_void;
+    fn sd_device_monitor_filter_add_match_subsystem_devtype(
+        monitor: *mut c_void,
+        subsystem: *const c_char,
+        devtype: *const c_char,
+    ) -> c_int;
+    fn sd_device_monitor_filter_update(monitor: *mut c_void) -> c_int;
+    fn sd_device_monitor_get_fd(monitor: *mut c_void) -> c_int;
+    fn sd_device_monitor_receive(monitor: *mut c_void, device: *mut *mut c_void) -> c_int;
+    fn sd_device_get_action(device: *mut c_void, action: *mut i64) -> c_int;
+    fn sd_device_unref(device: *mut c_void) -> *mut c_void;
 }
 unsafe extern "C" {
     fn free(value: *mut c_void);
@@ -111,6 +123,63 @@ unsafe extern "C" fn fllm_fingerprint_active_vt(seat: *const c_char, vt: u32) ->
     let result = unsafe { sd_session_get_vt(session, &mut active_vt) };
     unsafe { free(session.cast()) };
     result >= 0 && active_vt == vt
+}
+
+#[no_mangle]
+unsafe extern "C" fn fllm_fingerprint_monitor_start(result: *mut *mut c_void) -> c_int {
+    let mut monitor = ptr::null_mut();
+    let status = unsafe { sd_device_monitor_new(&mut monitor) };
+    if status < 0 {
+        return status;
+    }
+    let filters = [
+        (c"usb".as_ptr(), c"usb_device".as_ptr()),
+        (c"spidev".as_ptr(), ptr::null()),
+        (c"hidraw".as_ptr(), ptr::null()),
+    ];
+    let fd = (|| {
+        for (subsystem, devtype) in filters {
+            let status = unsafe {
+                sd_device_monitor_filter_add_match_subsystem_devtype(monitor, subsystem, devtype)
+            };
+            if status < 0 {
+                return status;
+            }
+        }
+        let status = unsafe { sd_device_monitor_filter_update(monitor) };
+        if status < 0 {
+            return status;
+        }
+        unsafe { sd_device_monitor_get_fd(monitor) }
+    })();
+    if fd < 0 {
+        unsafe { sd_device_monitor_unref(monitor) };
+    } else {
+        unsafe { *result = monitor };
+    }
+    fd
+}
+
+#[no_mangle]
+unsafe extern "C" fn fllm_fingerprint_monitor_has_arrivals(monitor: *mut c_void) -> bool {
+    const ADD: i64 = 0;
+    const ONLINE: i64 = 4;
+    const BIND: i64 = 6;
+    let mut arrived = false;
+    let mut device = ptr::null_mut();
+    while unsafe { sd_device_monitor_receive(monitor, &mut device) } > 0 {
+        let mut action = -1;
+        if unsafe { sd_device_get_action(device, &mut action) } >= 0 {
+            arrived |= matches!(action, ADD | ONLINE | BIND);
+        }
+        unsafe { sd_device_unref(device) };
+    }
+    arrived
+}
+
+#[no_mangle]
+unsafe extern "C" fn fllm_fingerprint_monitor_stop(monitor: *mut c_void) {
+    unsafe { sd_device_monitor_unref(monitor) };
 }
 
 #[cfg(test)]

@@ -12,10 +12,14 @@
 #include <QDBusPendingCallWatcher>
 #include <QDBusPendingReply>
 #include <QLocalSocket>
+#include <QSocketNotifier>
 #include <pwd.h>
 
 extern "C" bool fllm_fingerprint_policy_supported();
 extern "C" bool fllm_fingerprint_active_vt(const char *seat, uint vt);
+extern "C" int fllm_fingerprint_monitor_start(void **monitor);
+extern "C" bool fllm_fingerprint_monitor_has_arrivals(void *monitor);
+extern "C" void fllm_fingerprint_monitor_stop(void *monitor);
 
 namespace PLASMALOGIN
 {
@@ -37,6 +41,32 @@ Fingerprint::Fingerprint(const QString &seat, uint vt, QObject *parent)
     m_commitTimer.setSingleShot(true);
     m_commitTimer.setInterval(3000);
     connect(&m_commitTimer, &QTimer::timeout, this, &Fingerprint::cancelWorker);
+
+    m_discoveryTimer.setSingleShot(true);
+    m_discoveryTimer.setInterval(500);
+    connect(&m_discoveryTimer, &QTimer::timeout, this, [this] {
+        if (!m_seatAvailable || m_worker) return;
+        m_discoveryPending = false;
+        probe();
+    });
+    QDBusConnection::systemBus().connect(fprintService, QStringLiteral("/net/reactivated/Fprint"),
+                                         QStringLiteral("org.freedesktop.DBus.ObjectManager"),
+                                         QStringLiteral("InterfacesAdded"), this, SLOT(scheduleDiscovery()));
+    // fprintd can exit while idle. A hardware arrival can start discovery even
+    // when there is no daemon to announce its D-Bus object.
+    const int fd = fllm_fingerprint_monitor_start(&m_deviceMonitor);
+    if (fd >= 0) {
+        m_deviceNotifier = new QSocketNotifier(fd, QSocketNotifier::Read, this);
+        connect(m_deviceNotifier, &QSocketNotifier::activated, this, [this] {
+            if (fllm_fingerprint_monitor_has_arrivals(m_deviceMonitor)) scheduleDiscovery();
+        });
+    }
+}
+
+Fingerprint::~Fingerprint()
+{
+    delete m_deviceNotifier;
+    if (m_deviceMonitor) fllm_fingerprint_monitor_stop(m_deviceMonitor);
 }
 
 void Fingerprint::select(QLocalSocket *socket, quint32 serial, const QString &user)
@@ -57,6 +87,8 @@ void Fingerprint::select(QLocalSocket *socket, quint32 serial, const QString &us
 void Fingerprint::stop()
 {
     m_seatTimer.stop();
+    m_discoveryTimer.stop();
+    m_discoveryPending = false;
     disconnect(m_disconnected);
     m_seatAvailable = false;
     ++m_probe;
@@ -83,13 +115,23 @@ void Fingerprint::checkSeat()
         probe();
     } else {
         ++m_probe;
+        m_discoveryTimer.stop();
+        m_discoveryPending = false;
         m_enrolled = false;
         cancelWorker();
     }
 }
 
+void Fingerprint::scheduleDiscovery()
+{
+    if (!m_seatAvailable) return;
+    m_discoveryPending = true;
+    if (!m_worker) m_discoveryTimer.start();
+}
+
 void Fingerprint::probe()
 {
+    m_enrolled = false;
     const auto generation = ++m_probe;
     const auto request = QDBusMessage::createMethodCall(fprintService, managerPath, manager, QStringLiteral("GetDevices"));
     auto *lookup = new QDBusPendingCallWatcher(QDBusConnection::systemBus().asyncCall(request, 3000), this);
@@ -155,13 +197,18 @@ void Fingerprint::startWorker()
         m_commitTimer.stop();
         m_confirmedSession = {};
         worker->deleteLater();
-        if (generation != m_probe || (!m_cancelled && status == Auth::HELPER_FINGERPRINT_RETRY)) {
-            // Starting a new PAM transaction releases the module's per-transaction
-            // attempt budget. Other errors require a new user/seat selection.
+        if (generation != m_probe) {
+            QTimer::singleShot(0, this, &Fingerprint::startWorker);
+            return;
+        }
+        if (!m_cancelled && status == Auth::HELPER_FINGERPRINT_RETRY && !m_discoveryPending) {
+            // A normal retry starts a new PAM transaction immediately.
             QTimer::singleShot(0, this, &Fingerprint::startWorker);
             return;
         }
         setStatus(FingerprintStatus::Hidden);
+        m_enrolled = false;
+        if (m_discoveryPending) m_discoveryTimer.start();
     });
     worker->start();
 }
