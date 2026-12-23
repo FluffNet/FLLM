@@ -254,8 +254,8 @@ msgstr "મેમરી ખૂટી જવાને કારણે આ ઘટ�
 msgid "Incorrect password"
 msgstr "ખોટો પાસવર્ડ"
 
-msgid "Connected"
-msgstr "જોડાયેલ છે"
+msgid "Signed in"
+msgstr "સાઇન ઇન કરેલું છે"
 
 msgid "Connected remotely"
 msgstr "દૂરથી જોડાયેલ છે"

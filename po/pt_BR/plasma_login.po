@@ -280,8 +280,8 @@ msgstr "Este componente foi interrompido porque a memória se esgotou. A reinici
 msgid "Incorrect password"
 msgstr "Senha incorreta"
 
-msgid "Connected"
-msgstr "Conectado"
+msgid "Signed in"
+msgstr "Sessão iniciada"
 
 msgid "Connected remotely"
 msgstr "Conectado remotamente"

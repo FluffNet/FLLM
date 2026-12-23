@@ -255,8 +255,8 @@ msgstr "မှတ်ဉာဏ်ကုန်သွားသောကြောင
 msgid "Incorrect password"
 msgstr "စကားဝှက် မမှန်ပါ"
 
-msgid "Connected"
-msgstr "ချိတ်ဆက်ထားသည်"
+msgid "Signed in"
+msgstr "အကောင့်ဝင်ထားသည်"
 
 msgid "Connected remotely"
 msgstr "အဝေးမှ ချိတ်ဆက်ထားသည်"

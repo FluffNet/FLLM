@@ -254,8 +254,8 @@ msgstr "Cafodd y gydran hon ei hatal am fod y cof wedi dod i ben. Nid oes cadarn
 msgid "Incorrect password"
 msgstr "Cyfrinair anghywir"
 
-msgid "Connected"
-msgstr "Wedi cysylltu"
+msgid "Signed in"
+msgstr "Wedi mewngofnodi"
 
 msgid "Connected remotely"
 msgstr "Wedi cysylltu o bell"

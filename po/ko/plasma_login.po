@@ -276,8 +276,8 @@ msgstr "메모리가 부족하여 이 구성 요소가 중지되었습니다. �
 msgid "Incorrect password"
 msgstr "비밀번호가 올바르지 않습니다"
 
-msgid "Connected"
-msgstr "연결됨"
+msgid "Signed in"
+msgstr "로그인됨"
 
 msgid "Connected remotely"
 msgstr "원격으로 연결됨"

@@ -255,8 +255,8 @@ msgstr "Ova komponenta je zaustavljena jer je ponestalo memorije. Ponovno pokret
 msgid "Incorrect password"
 msgstr "Pogrešna lozinka"
 
-msgid "Connected"
-msgstr "Povezan"
+msgid "Signed in"
+msgstr "Prijavljen"
 
 msgid "Connected remotely"
 msgstr "Udaljeno povezan"

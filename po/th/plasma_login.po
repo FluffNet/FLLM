@@ -253,8 +253,8 @@ msgstr "ส่วนประกอบนี้ถูกหยุดเนื่
 msgid "Incorrect password"
 msgstr "รหัสผ่านไม่ถูกต้อง"
 
-msgid "Connected"
-msgstr "เชื่อมต่อแล้ว"
+msgid "Signed in"
+msgstr "ลงชื่อเข้าใช้แล้ว"
 
 msgid "Connected remotely"
 msgstr "เชื่อมต่อจากระยะไกลแล้ว"

@@ -255,8 +255,8 @@ msgstr "Санах ой дууссан тул энэ бүрэлдэхүүн хэ
 msgid "Incorrect password"
 msgstr "Нууц үг буруу"
 
-msgid "Connected"
-msgstr "Холбогдсон"
+msgid "Signed in"
+msgstr "Нэвтэрсэн"
 
 msgid "Connected remotely"
 msgstr "Алсаас холбогдсон"

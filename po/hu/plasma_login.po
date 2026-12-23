@@ -279,8 +279,8 @@ msgstr "Az összetevő leállt, mert elfogyott a memória. Az újraindítást m�
 msgid "Incorrect password"
 msgstr "Helytelen jelszó"
 
-msgid "Connected"
-msgstr "Csatlakoztatva"
+msgid "Signed in"
+msgstr "Bejelentkezve"
 
 msgid "Connected remotely"
 msgstr "Távolról csatlakoztatva"

@@ -256,8 +256,8 @@ msgstr "Το στοιχείο σταμάτησε λόγω εξάντλησης �
 msgid "Incorrect password"
 msgstr "Λανθασμένος κωδικός πρόσβασης"
 
-msgid "Connected"
-msgstr "Συνδεδεμένος"
+msgid "Signed in"
+msgstr "Έχει συνδεθεί"
 
 msgid "Connected remotely"
 msgstr "Συνδεδεμένος απομακρυσμένα"

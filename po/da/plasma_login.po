@@ -277,8 +277,8 @@ msgstr "Komponenten blev stoppet, fordi hukommelsen var opbrugt. Det er ikke bek
 msgid "Incorrect password"
 msgstr "Forkert adgangskode"
 
-msgid "Connected"
-msgstr "Forbundet"
+msgid "Signed in"
+msgstr "Logget ind"
 
 msgid "Connected remotely"
 msgstr "Forbundet via fjernadgang"

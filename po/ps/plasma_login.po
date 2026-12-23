@@ -253,8 +253,8 @@ msgstr "دا برخه د حافظې د ختمېدو له امله ودرول ش�
 msgid "Incorrect password"
 msgstr "ناسم پټنوم"
 
-msgid "Connected"
-msgstr "نښتی"
+msgid "Signed in"
+msgstr "ننوتلی"
 
 msgid "Connected remotely"
 msgstr "له لرې نښتی"

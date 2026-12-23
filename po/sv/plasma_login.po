@@ -278,8 +278,8 @@ msgstr "Komponenten stoppades eftersom minnet tog slut. Det har inte bekräftats
 msgid "Incorrect password"
 msgstr "Fel lösenord"
 
-msgid "Connected"
-msgstr "Ansluten"
+msgid "Signed in"
+msgstr "Inloggad"
 
 msgid "Connected remotely"
 msgstr "Fjärransluten"

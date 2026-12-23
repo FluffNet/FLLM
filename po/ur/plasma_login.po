@@ -255,8 +255,8 @@ msgstr "میموری ختم ہونے کی وجہ سے اس جزو کو روک د
 msgid "Incorrect password"
 msgstr "پاس ورڈ غلط ہے"
 
-msgid "Connected"
-msgstr "منسلک"
+msgid "Signed in"
+msgstr "سائن اِن ہے"
 
 msgid "Connected remotely"
 msgstr "دور سے منسلک"

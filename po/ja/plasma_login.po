@@ -275,8 +275,8 @@ msgstr "メモリが不足したため、このコンポーネントは停止し
 msgid "Incorrect password"
 msgstr "パスワードが正しくありません"
 
-msgid "Connected"
-msgstr "接続中"
+msgid "Signed in"
+msgstr "サインイン済み"
 
 msgid "Connected remotely"
 msgstr "リモート接続中"

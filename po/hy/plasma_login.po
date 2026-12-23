@@ -255,8 +255,8 @@ msgstr "Այս բաղադրիչը կանգնեցվեց հիշողություն�
 msgid "Incorrect password"
 msgstr "Սխալ գաղտնաբառ"
 
-msgid "Connected"
-msgstr "Միացված է"
+msgid "Signed in"
+msgstr "Մուտք գործած"
 
 msgid "Connected remotely"
 msgstr "Հեռակա միացված է"

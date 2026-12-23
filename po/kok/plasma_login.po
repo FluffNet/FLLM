@@ -253,8 +253,8 @@ msgstr "मेमरी सोंपली देखून हो घटक थ�
 msgid "Incorrect password"
 msgstr "चुकीचो पासवर्ड"
 
-msgid "Connected"
-msgstr "जोडला"
+msgid "Signed in"
+msgstr "सत्र सुरू आसा"
 
 msgid "Connected remotely"
 msgstr "पयसुल्यान जोडला"

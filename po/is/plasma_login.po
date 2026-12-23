@@ -278,8 +278,8 @@ msgstr "Einingin var stöðvuð vegna þess að minnið kláraðist. Ekki hefur 
 msgid "Incorrect password"
 msgstr "Rangt lykilorð"
 
-msgid "Connected"
-msgstr "Tengt"
+msgid "Signed in"
+msgstr "Innskráður"
 
 msgid "Connected remotely"
 msgstr "Fjartengt"

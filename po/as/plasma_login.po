@@ -255,8 +255,8 @@ msgstr "মেমৰি শেষ হোৱাৰ বাবে এই উপা�
 msgid "Incorrect password"
 msgstr "ভুল পাছৱৰ্ড"
 
-msgid "Connected"
-msgstr "সংযুক্ত"
+msgid "Signed in"
+msgstr "ছাইন ইন কৰা হৈছে"
 
 msgid "Connected remotely"
 msgstr "দূৰৰ পৰা সংযুক্ত"

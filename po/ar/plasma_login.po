@@ -277,8 +277,8 @@ msgstr "أُوقف هذا المكوّن بسبب نفاد الذاكرة. لم 
 msgid "Incorrect password"
 msgstr "كلمة المرور غير صحيحة"
 
-msgid "Connected"
-msgstr "متصل"
+msgid "Signed in"
+msgstr "تم تسجيل الدخول"
 
 msgid "Connected remotely"
 msgstr "متصل عن بُعد"

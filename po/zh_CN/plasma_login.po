@@ -277,8 +277,8 @@ msgstr "此组件因内存耗尽而停止。尚未确认该组件是否已重新
 msgid "Incorrect password"
 msgstr "密码不正确"
 
-msgid "Connected"
-msgstr "已连接"
+msgid "Signed in"
+msgstr "已登录"
 
 msgid "Connected remotely"
 msgstr "已远程连接"

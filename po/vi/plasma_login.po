@@ -254,8 +254,8 @@ msgstr "Thành phần này đã bị dừng do hết bộ nhớ. Chưa xác nh�
 msgid "Incorrect password"
 msgstr "Mật khẩu không đúng"
 
-msgid "Connected"
-msgstr "Đã kết nối"
+msgid "Signed in"
+msgstr "Đã đăng nhập"
 
 msgid "Connected remotely"
 msgstr "Đã kết nối từ xa"

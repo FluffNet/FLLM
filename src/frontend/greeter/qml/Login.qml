@@ -49,7 +49,7 @@ LoginScreen {
             userName: model.name
             connectionStatus: {
                 switch (root.connectionStatuses[String(model.uid)]) {
-                case 1: return i18nd("plasma_login", "Connected");
+                case 1: return i18nd("plasma_login", "Signed in");
                 case 2: return i18nd("plasma_login", "Connected remotely");
                 default: return "";
                 }

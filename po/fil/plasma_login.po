@@ -255,8 +255,8 @@ msgstr "Inihinto ang bahaging ito dahil naubos ang memorya. Hindi pa kumpirmado 
 msgid "Incorrect password"
 msgstr "Maling password"
 
-msgid "Connected"
-msgstr "Nakakonekta"
+msgid "Signed in"
+msgstr "Naka-sign in"
 
 msgid "Connected remotely"
 msgstr "Nakakonekta nang malayuan"

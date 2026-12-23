@@ -278,8 +278,8 @@ msgstr "Bellek tükendiği için bu bileşen durduruldu. Yeniden başlatıldığ
 msgid "Incorrect password"
 msgstr "Parola yanlış"
 
-msgid "Connected"
-msgstr "Bağlı"
+msgid "Signed in"
+msgstr "Oturum açık"
 
 msgid "Connected remotely"
 msgstr "Uzaktan bağlı"

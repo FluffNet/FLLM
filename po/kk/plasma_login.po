@@ -255,8 +255,8 @@ msgstr "Жад таусылғандықтан, бұл құрамдас тоқт�
 msgid "Incorrect password"
 msgstr "Құпиясөз қате"
 
-msgid "Connected"
-msgstr "Қосылды"
+msgid "Signed in"
+msgstr "Жүйеге кірген"
 
 msgid "Connected remotely"
 msgstr "Қашықтан қосылды"

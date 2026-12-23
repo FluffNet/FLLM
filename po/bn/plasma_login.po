@@ -255,8 +255,8 @@ msgstr "মেমরি ফুরিয়ে যাওয়ায় এই �
 msgid "Incorrect password"
 msgstr "ভুল পাসওয়ার্ড"
 
-msgid "Connected"
-msgstr "সংযুক্ত"
+msgid "Signed in"
+msgstr "সাইন ইন করা হয়েছে"
 
 msgid "Connected remotely"
 msgstr "দূর থেকে সংযুক্ত"

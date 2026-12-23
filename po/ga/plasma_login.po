@@ -278,8 +278,8 @@ msgstr "Stopadh an chomhpháirt seo toisc gur ídíodh an chuimhne. Níl sé dei
 msgid "Incorrect password"
 msgstr "Pasfhocal mícheart"
 
-msgid "Connected"
-msgstr "Ceangailte"
+msgid "Signed in"
+msgstr "Sínithe isteach"
 
 msgid "Connected remotely"
 msgstr "Ceangailte go cianda"

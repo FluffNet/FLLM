@@ -278,8 +278,8 @@ msgstr "Komponents tika apturēts, jo pietrūka atmiņas. Nav apstiprināts, ka 
 msgid "Incorrect password"
 msgstr "Nepareiza parole"
 
-msgid "Connected"
-msgstr "Savienots"
+msgid "Signed in"
+msgstr "Pieteicies"
 
 msgid "Connected remotely"
 msgstr "Savienots attālināti"

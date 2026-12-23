@@ -254,8 +254,8 @@ msgstr "An dakatar da wannan ɓangaren domin ƙwaƙwalwar ta ƙare. Ba a tabbata
 msgid "Incorrect password"
 msgstr "Kalmar sirri ba daidai ba ce"
 
-msgid "Connected"
-msgstr "An haɗa"
+msgid "Signed in"
+msgstr "An shiga"
 
 msgid "Connected remotely"
 msgstr "An haɗa daga nesa"

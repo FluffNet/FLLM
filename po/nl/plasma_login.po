@@ -278,8 +278,8 @@ msgstr "Dit onderdeel is gestopt omdat het geheugen op was. Er is geen bevestigi
 msgid "Incorrect password"
 msgstr "Onjuist wachtwoord"
 
-msgid "Connected"
-msgstr "Verbonden"
+msgid "Signed in"
+msgstr "Aangemeld"
 
 msgid "Connected remotely"
 msgstr "Extern verbonden"

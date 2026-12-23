@@ -255,8 +255,8 @@ msgstr "Dës Komponent gouf gestoppt, well kee Späicher méi fräi war. Et gouf
 msgid "Incorrect password"
 msgstr "Falscht Passwuert"
 
-msgid "Connected"
-msgstr "Verbonnen"
+msgid "Signed in"
+msgstr "Ugemellt"
 
 msgid "Connected remotely"
 msgstr "Op Distanz verbonnen"

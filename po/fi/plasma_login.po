@@ -278,8 +278,8 @@ msgstr "Tämä osa pysäytettiin muistin loppumisen vuoksi. Uudelleenkäynnistys
 msgid "Incorrect password"
 msgstr "Väärä salasana"
 
-msgid "Connected"
-msgstr "Yhdistetty"
+msgid "Signed in"
+msgstr "Kirjautunut sisään"
 
 msgid "Connected remotely"
 msgstr "Yhdistetty etänä"

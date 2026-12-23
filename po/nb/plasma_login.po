@@ -280,8 +280,8 @@ msgstr "Komponenten ble stoppet fordi det ikke var mer minne igjen. Det er ikke 
 msgid "Incorrect password"
 msgstr "Feil passord"
 
-msgid "Connected"
-msgstr "Tilkoblet"
+msgid "Signed in"
+msgstr "Logget inn"
 
 msgid "Connected remotely"
 msgstr "Fjerntilkoblet"

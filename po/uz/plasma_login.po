@@ -255,8 +255,8 @@ msgstr "Xotira tugagani uchun bu komponent to‘xtatildi. Uning qayta ishga tush
 msgid "Incorrect password"
 msgstr "Parol noto‘g‘ri"
 
-msgid "Connected"
-msgstr "Ulangan"
+msgid "Signed in"
+msgstr "Tizimga kirgan"
 
 msgid "Connected remotely"
 msgstr "Masofadan ulangan"

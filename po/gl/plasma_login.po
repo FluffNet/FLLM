@@ -278,8 +278,8 @@ msgstr "Este compoñente detívose porque se esgotou a memoria. Non se confirmou
 msgid "Incorrect password"
 msgstr "Contrasinal incorrecto"
 
-msgid "Connected"
-msgstr "Conectado"
+msgid "Signed in"
+msgstr "Sesión iniciada"
 
 msgid "Connected remotely"
 msgstr "Conectado de forma remota"

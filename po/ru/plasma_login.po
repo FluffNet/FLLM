@@ -278,8 +278,8 @@ msgstr "Компонент был остановлен из-за исчерпа�
 msgid "Incorrect password"
 msgstr "Неверный пароль"
 
-msgid "Connected"
-msgstr "Подключён"
+msgid "Signed in"
+msgstr "Вход выполнен"
 
 msgid "Connected remotely"
 msgstr "Подключён удалённо"

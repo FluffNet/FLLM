@@ -255,8 +255,8 @@ msgstr "Kijenzi hiki kilisimamishwa kwa sababu kumbukumbu iliisha. Bado haijathi
 msgid "Incorrect password"
 msgstr "Nenosiri si sahihi"
 
-msgid "Connected"
-msgstr "Imeunganishwa"
+msgid "Signed in"
+msgstr "Ameingia"
 
 msgid "Connected remotely"
 msgstr "Imeunganishwa kwa mbali"

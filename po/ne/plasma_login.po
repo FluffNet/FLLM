@@ -255,8 +255,8 @@ msgstr "मेमोरी सकिएकाले यो अंश रोक�
 msgid "Incorrect password"
 msgstr "गलत पासवर्ड"
 
-msgid "Connected"
-msgstr "जडान भएको"
+msgid "Signed in"
+msgstr "साइन इन गरिएको छ"
 
 msgid "Connected remotely"
 msgstr "टाढाबाट जडान भएको"

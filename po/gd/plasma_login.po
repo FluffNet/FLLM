@@ -260,8 +260,8 @@ msgstr "Chaidh stad a chur air a’ phàirt seo oir chaidh a’ chuimhne a chait
 msgid "Incorrect password"
 msgstr "Facal-faire ceàrr"
 
-msgid "Connected"
-msgstr "Ceangailte"
+msgid "Signed in"
+msgstr "Air logadh a-steach"
 
 msgid "Connected remotely"
 msgstr "Ceangailte air astar"

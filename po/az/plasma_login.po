@@ -278,8 +278,8 @@ msgstr "Yaddaş tükəndiyi üçün bu komponent dayandırıldı. Yenidən başl
 msgid "Incorrect password"
 msgstr "Yanlış parol"
 
-msgid "Connected"
-msgstr "Qoşulub"
+msgid "Signed in"
+msgstr "Daxil olub"
 
 msgid "Connected remotely"
 msgstr "Uzaqdan qoşulub"

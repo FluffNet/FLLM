@@ -277,8 +277,8 @@ msgstr "Компонента је заустављена јер је понес�
 msgid "Incorrect password"
 msgstr "Погрешна лозинка"
 
-msgid "Connected"
-msgstr "Повезан"
+msgid "Signed in"
+msgstr "Пријављен"
 
 msgid "Connected remotely"
 msgstr "Удаљено повезан"

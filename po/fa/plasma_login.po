@@ -255,8 +255,8 @@ msgstr "این مؤلفه به دلیل تمام شدن حافظه متوقف ش
 msgid "Incorrect password"
 msgstr "گذرواژه نادرست است"
 
-msgid "Connected"
-msgstr "متصل"
+msgid "Signed in"
+msgstr "وارد شده"
 
 msgid "Connected remotely"
 msgstr "از راه دور متصل"

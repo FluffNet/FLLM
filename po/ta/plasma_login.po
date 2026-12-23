@@ -278,8 +278,8 @@ msgstr "நினைவகம் தீர்ந்ததால் இந்த�
 msgid "Incorrect password"
 msgstr "கடவுச்சொல் தவறானது"
 
-msgid "Connected"
-msgstr "இணைக்கப்பட்டுள்ளது"
+msgid "Signed in"
+msgstr "உள்நுழைந்துள்ளார்"
 
 msgid "Connected remotely"
 msgstr "தொலைவிலிருந்து இணைக்கப்பட்டுள்ளது"

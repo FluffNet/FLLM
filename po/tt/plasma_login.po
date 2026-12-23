@@ -255,8 +255,8 @@ msgstr "Хәтер бетү сәбәпле, бу компонент туктат
 msgid "Incorrect password"
 msgstr "Серсүз дөрес түгел"
 
-msgid "Connected"
-msgstr "Тоташкан"
+msgid "Signed in"
+msgstr "Системага кергән"
 
 msgid "Connected remotely"
 msgstr "Ерактан тоташкан"

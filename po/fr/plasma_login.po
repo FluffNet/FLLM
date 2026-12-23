@@ -275,8 +275,8 @@ msgstr "Ce composant a été arrêté faute de mémoire. Son redémarrage n’a 
 msgid "Incorrect password"
 msgstr "Mot de passe incorrect"
 
-msgid "Connected"
-msgstr "Connecté"
+msgid "Signed in"
+msgstr "Session ouverte"
 
 msgid "Connected remotely"
 msgstr "Connecté à distance"

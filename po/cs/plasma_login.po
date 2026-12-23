@@ -278,8 +278,8 @@ msgstr "Tato součást byla zastavena kvůli vyčerpání paměti. Opětovné sp
 msgid "Incorrect password"
 msgstr "Nesprávné heslo"
 
-msgid "Connected"
-msgstr "Připojeno"
+msgid "Signed in"
+msgstr "Přihlášen"
 
 msgid "Connected remotely"
 msgstr "Připojeno vzdáleně"

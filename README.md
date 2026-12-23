@@ -23,7 +23,7 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
 
 ### Build and stage for Fluff Linux packaging
 
-Version: **2026.12-4** (`2026.12` application version, package release `4`).
+Version: **2027.1-1** (`2027.1` application version, package release `1`).
 
 On the default Fluff Linux PAM stack, a user with fingerprints enrolled in KDE
 System Settings can scan at the local greeter while the password field is

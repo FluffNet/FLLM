@@ -288,8 +288,8 @@ msgstr "Memoria agortu delako gelditu da osagai hau. Ez da baieztatu berrabiaraz
 msgid "Incorrect password"
 msgstr "Pasahitz okerra"
 
-msgid "Connected"
-msgstr "Konektatuta"
+msgid "Signed in"
+msgstr "Saioa hasita"
 
 msgid "Connected remotely"
 msgstr "Urrunetik konektatuta"
