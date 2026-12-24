@@ -22,6 +22,7 @@ unsafe extern "C" {
 }
 
 unsafe extern "C" {
+    fn getuid() -> u32;
     fn free(value: *mut c_void);
 }
 
@@ -52,6 +53,18 @@ fn remote_connected(runtime: &Path, username: &str, uid: u32) -> bool {
     }
     let marker = runtime.join(format!("fnrdp-host-{username}/active"));
     fs::symlink_metadata(marker).is_ok_and(|meta| meta.is_file() && meta.uid() == uid)
+}
+
+// A locker already belongs to a graphical session. Only inspect the marker
+// for its login name, using the locker process's own UID for the owner check.
+#[no_mangle]
+pub unsafe extern "C" fn fllm_locker_remote(login: *const c_char) -> bool {
+    if login.is_null() {
+        return false;
+    }
+    unsafe { CStr::from_ptr(login) }.to_str().is_ok_and(|name| {
+        remote_connected(Path::new("/run"), name, unsafe { getuid() })
+    })
 }
 
 fn connection(session: &CStr) -> Option<(u32, bool)> {

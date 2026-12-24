@@ -10,6 +10,7 @@ export HOME="$tmp" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache"
 export XDG_RUNTIME_DIR="$tmp" XDG_STATE_HOME="$tmp/state" XDG_DATA_HOME="$tmp/data"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$tmp/no-session-bus"
 export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_FORCE_STDERR_LOGGING=1
+export QML_IMPORT_PATH="$PWD/fakeroot/usr/lib/qt6/qml"
 export XDG_DATA_DIRS="$stage/share:/usr/share"
 export PLASMA_DEFAULT_SHELL
 PLASMA_DEFAULT_SHELL=$(sed -n 's/^Environment=PLASMA_DEFAULT_SHELL=//p' \

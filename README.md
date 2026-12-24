@@ -10,7 +10,10 @@ when the next session starts. An explicit `[Shell] ShellPackage` selection in
 `plasmashellrc` takes precedence. The desktop shell and its layout are unchanged.
 
 The lock screen shares the login clock, profile, password controls and keyboard
-indicator. It uses the session's lock wallpaper, clock visibility, media settings
+indicator. The session label below the account name shows **Signed in** or
+**Connected remotely**, using the same user-owned FNRDP marker as the login
+screen. SSH connections do not change this label.
+It uses the session's lock wallpaper, clock visibility, media settings
 and keyboard layouts. KWin and KScreenLocker still enforce the lock and run
 the session owner's PAM authenticators. Unlocking resumes the same session.
 Switch User goes through Plasma's session management. Shared password and

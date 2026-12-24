@@ -47,13 +47,7 @@ LoginScreen {
             iconSource: model.iconName || "user-identity"
             name: realName || model.name
             userName: model.name
-            connectionStatus: {
-                switch (root.connectionStatuses[String(model.uid)]) {
-                case 1: return i18nd("plasma_login", "Signed in");
-                case 2: return i18nd("plasma_login", "Connected remotely");
-                default: return "";
-                }
-            }
+            connectionState: root.connectionStatuses[String(model.uid)] ?? 0
             needsPassword: model.needsPassword !== undefined ? model.needsPassword : true
             fontSize: root.userList.fontSize
             width: root.userList.userItemWidth

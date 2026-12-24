@@ -23,6 +23,7 @@ import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.private.keyboardindicator as Indicators
 import org.kde.kirigami as Kirigami
 import org.kde.kscreenlocker as ScreenLocker
+import org.flufflinux.fllm.locker as Fllm
 
 import org.kde.plasma.private.sessions
 import org.kde.breeze.components
@@ -71,6 +72,21 @@ Item {
             service: service, path: "/org/freedesktop/login1",
             iface: "org.freedesktop.login1.Manager", member: "GetSession", arguments: ["auto"]
         }, reply => { loginSession.path = String(reply.value); }, () => {})
+    }
+
+    // Match the login screen's refresh interval. A locked session is always
+    // signed in, even when logind cannot provide the account name.
+    readonly property string loginName: loginSession.properties.Name ?? ""
+    property bool remoteConnected: false
+    function updateConnectionStatus() {
+        remoteConnected = Fllm.LockSession.remoteConnected(loginName);
+    }
+    Timer {
+        interval: 3000
+        repeat: true
+        triggeredOnStart: true
+        running: root.viewVisible && !root.suspending && root.loginName.length > 0
+        onTriggered: root.updateConnectionStatus()
     }
 
     function pauseAuthentication() {
@@ -419,6 +435,7 @@ Item {
                 id: mainBlock
                 fontSize: Kirigami.Theme.defaultFont.pointSize
                 userListModel: users
+                reserveConnectionStatus: true
                 onUserSelected: credentials.field.forceActiveFocus()
 
                 userList.delegate: Component {
@@ -428,7 +445,8 @@ Item {
                         avatarPath: icon
                         iconSource: Qt.resolvedUrl("avatar.svg")
                         name: realName
-                        userName: realName
+                        userName: root.loginName || realName
+                        connectionState: root.remoteConnected ? 2 : 1
                         fontSize: mainBlock.fontSize
                         width: mainBlock.userList.userItemWidth
                         height: mainBlock.userList.userItemHeight

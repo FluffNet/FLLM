@@ -10,7 +10,14 @@ import org.kde.kirigami as Kirigami
 
 BreezeComponents.UserDelegate {
     id: avatar
-    property string connectionStatus
+    property int connectionState: 0
+    readonly property string connectionStatus: {
+        switch (connectionState) {
+        case 1: return i18nd("plasma_login", "Signed in");
+        case 2: return i18nd("plasma_login", "Connected remotely");
+        default: return "";
+        }
+    }
     Accessible.description: connectionStatus
     readonly property bool defaultAvatar: avatarPath.toString() === "qrc:/qt/qml/org/kde/plasma/login/.face.icon"
     // Retain UserDelegate's account/accessibility contract for Breeze UserList,

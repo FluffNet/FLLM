@@ -35,6 +35,16 @@ FllmScreen {
             const rtl = screen.LayoutMirroring.enabled;
             if ((button.x < field.x) !== rtl) return;
 
+            // Toggle just the display state, without touching the real RDP marker.
+            const label = driver.findChild(screen, "connectionStatusLabel");
+            if (!label || !label.visible || label.mapToItem(field, 0, label.height).y > 0) return;
+            screen.remoteConnected = false;
+            if (label.text !== i18nd("plasma_login", "Signed in")) return;
+            screen.remoteConnected = true;
+            if (label.text !== i18nd("plasma_login", "Connected remotely")) return;
+            screen.updateConnectionStatus();
+            if (field.text.length !== 2 || !field.activeFocus) return;
+
             driver.keyClick(Qt.Key_Home);
             driver.keyClick(Qt.Key_Right, Qt.ShiftModifier);
             if (field.selectionEnd - field.selectionStart !== 1) return;

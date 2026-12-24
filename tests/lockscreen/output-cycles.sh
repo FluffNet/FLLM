@@ -17,6 +17,7 @@ cleanup() {
 trap cleanup EXIT
 export HOME="$tmp" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache"
 export XDG_RUNTIME_DIR="$tmp" XDG_STATE_HOME="$tmp/state" XDG_DATA_HOME="$tmp/data"
+export QML_IMPORT_PATH="$PWD/fakeroot/usr/lib/qt6/qml"
 export XDG_DATA_DIRS="$PWD/fakeroot/usr/share:/usr/share"
 unset DISPLAY XDG_SESSION_ID DBUS_SESSION_BUS_ADDRESS WAYLAND_SOCKET
 export WAYLAND_DISPLAY=wayland-fllm-test XDG_SESSION_TYPE=wayland LANG=en_US.UTF-8

@@ -48,3 +48,19 @@ if(BUILD_TESTING)
     add_custom_target(fllm-failure-tests ALL DEPENDS "${failure_tests}")
     add_test(NAME login-failure-report COMMAND "${failure_tests}")
 endif()
+
+find_program(FLLM_CONNECTION_RUSTC rustc REQUIRED)
+set(connection_status_library "${CMAKE_CURRENT_BINARY_DIR}/libfllm_connection_status.a")
+add_custom_command(OUTPUT "${connection_status_library}"
+    COMMAND "${FLLM_CONNECTION_RUSTC}" --edition=2021 --crate-type=staticlib
+        -C opt-level=2 -C panic=abort -C relocation-model=pic
+        "${CMAKE_SOURCE_DIR}/src/common/connection_status.rs" -o "${connection_status_library}"
+    DEPENDS "${CMAKE_SOURCE_DIR}/src/common/connection_status.rs"
+        "${CMAKE_SOURCE_DIR}/src/daemon/fingerprint.rs"
+        "${CMAKE_SOURCE_DIR}/data/pam/arch/plasmalogin"
+        "${CMAKE_SOURCE_DIR}/data/pam/arch/plasmalogin-fingerprint" VERBATIM)
+add_custom_target(fllm-connection-status-build DEPENDS "${connection_status_library}")
+
+add_library(fllm-connection-status STATIC IMPORTED GLOBAL)
+set_target_properties(fllm-connection-status PROPERTIES IMPORTED_LOCATION "${connection_status_library}")
+add_dependencies(fllm-connection-status fllm-connection-status-build)
