@@ -6,7 +6,15 @@ cd "$(dirname "$0")/../.."
 cycles=${1:-40}
 [[ $cycles =~ ^[1-9][0-9]*$ ]] || exit 2
 tmp=$(mktemp -d)
-trap 'rm -rf -- "$tmp"' EXIT
+# Private portal services can take a moment to release their FUSE mounts.
+cleanup() {
+    for attempt in {1..20}; do
+        if rm -rf --one-file-system -- "$tmp" 2>/dev/null; then return; fi
+        sleep 0.1
+    done
+    rm -rf --one-file-system -- "$tmp"
+}
+trap cleanup EXIT
 export HOME="$tmp" XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache"
 export XDG_RUNTIME_DIR="$tmp" XDG_STATE_HOME="$tmp/state" XDG_DATA_HOME="$tmp/data"
 export XDG_DATA_DIRS="$PWD/fakeroot/usr/share:/usr/share"

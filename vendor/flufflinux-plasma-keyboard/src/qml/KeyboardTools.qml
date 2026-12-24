@@ -480,7 +480,7 @@ QQC2.Popup {
                 onClicked: InputContext.inputEngine.virtualKeyClick(Qt.Key_Backspace, "", 0)
             }
             QQC2.ToolButton {
-                Layout.preferredWidth: 64
+                implicitWidth: 64
                 Layout.minimumHeight: 44
                 contentItem: Item {
                     implicitWidth: 28
