@@ -7,11 +7,12 @@ Fluff Linux Login Manager provides a display manager for KDE Plasma, based on [K
 FLLM builds its own screen locker from `vendor/flufflinux-kscreenlocker`.
 Pacman replaces the standalone `kscreenlocker` package when FLLM is installed.
 The bundled library keeps the `libKScreenLocker.so.6` interface used by KWin.
-The locker and keyboard ship as modules of the same FLLM package. Staging
-versions both modules and their Plasma aliases with the full FLLM release
-from `pkgver`. The locker keeps a separate Plasma API level for CMake clients.
-Pacman compares the FLLM release numerically, so verify API compatibility
-with KWin separately when upgrading Plasma.
+The locker and keyboard ship as modules of the same FLLM package. Both
+Fluff Linux modules and the `plasma-keyboard` alias use the full FLLM release
+from `pkgver`. The `kscreenlocker` alias is unversioned. It satisfies plain
+`kscreenlocker` dependencies. A versioned requirement such as
+`kscreenlocker>=6.9` needs a separate compatibility review before upgrading.
+The locker keeps a separate Plasma API level for CMake clients.
 FLLM still uses Plasma, Qt, KDE Frameworks and system PAM. A new ABI or a
 higher minimum required by KWin may require updating the fork.
 
