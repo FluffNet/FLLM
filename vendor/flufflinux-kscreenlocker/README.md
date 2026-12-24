@@ -19,6 +19,8 @@ The FLLM unlock interface lives in `src/frontend/lockscreen` at the project root
   `org.kde.plasma.desktop/contents/lockscreen`. They ship in the FLLM shell
   so the locker can load them without looking up another shell's files.
   The configuration UI uses FLLM's defaults and the Plasma Desktop catalog.
+- The greeter selects the basic Qt Quick render loop locally while constructing
+  its views. Keep this override out of the desktop KWin service.
 - The build isolates the settings target and installation paths from the
   login manager. The default shell is `org.flufflinux.fllm`. The existing
   shell override and emergency fallback remain available.

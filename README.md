@@ -50,10 +50,11 @@ desktop's input and stops the prompt. PAM still verifies every unlock.
 Without session information, interact with the screen to start authentication.
 
 The lock screen runs inside the user's existing Wayland compositor. It starts
-no additional KWin instance and changes no desktop effect settings. The KWin
-service passes `QSG_RENDER_LOOP=basic` to the locker to avoid accumulating
-render resources as outputs disappear and return. The setting also applies
-to KWin's own Qt Quick views and children inheriting its environment.
+no additional KWin instance and changes no desktop effect settings.
+`kscreenlocker_greet` selects the basic Qt Quick render loop when constructing
+its views to avoid retaining render resources as outputs disappear and return.
+It restores the previous environment immediately after construction. KWin and
+desktop applications keep their own render loop selection.
 
 After staging, run `tests/lockscreen/bundled.sh 10` on Plasma 6 to compare the
 locker interface, test the staged greeter and worker, and run KWin on two

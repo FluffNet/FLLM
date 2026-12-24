@@ -291,8 +291,16 @@ void UnlockApp::handleScreen(QScreen *screen)
 
 QQuickView *UnlockApp::createViewForScreen(QScreen *screen)
 {
-    // create the view
+    // Qt Quick selects the process render loop when the first view is created.
+    // Avoid retaining render resources on hotplug without changing KWin or helpers.
+    const auto previousLoop = qgetenv("QSG_RENDER_LOOP");
+    qputenv("QSG_RENDER_LOOP", "basic");
     auto *view = new QQuickView(m_engine.get(), nullptr);
+    if (previousLoop.isNull()) {
+        qunsetenv("QSG_RENDER_LOOP");
+    } else {
+        qputenv("QSG_RENDER_LOOP", previousLoop);
+    }
 
     view->setColor(Qt::black);
     view->setScreen(screen);

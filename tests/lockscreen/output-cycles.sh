@@ -23,10 +23,16 @@ unset DISPLAY XDG_SESSION_ID DBUS_SESSION_BUS_ADDRESS WAYLAND_SOCKET
 export WAYLAND_DISPLAY=wayland-fllm-test XDG_SESSION_TYPE=wayland LANG=en_US.UTF-8
 export LIBGL_ALWAYS_SOFTWARE=1 QT_FORCE_STDERR_LOGGING=1 KWIN_EFFECTS_FORCE_ANIMATIONS=1
 conf=fakeroot/usr/lib/systemd/user/plasma-kwin_wayland.service.d/50-fllm.conf
-export PLASMA_DEFAULT_SHELL QSG_RENDER_LOOP
+export PLASMA_DEFAULT_SHELL
 PLASMA_DEFAULT_SHELL=$(sed -n 's/^Environment=PLASMA_DEFAULT_SHELL=//p' "$conf")
-QSG_RENDER_LOOP=$(sed -n 's/^Environment=QSG_RENDER_LOOP=//p' "$conf")
-[[ $PLASMA_DEFAULT_SHELL == org.flufflinux.fllm && $QSG_RENDER_LOOP == basic ]]
+[[ $PLASMA_DEFAULT_SHELL == org.flufflinux.fllm ]]
+if grep -q 'QSG_RENDER_LOOP' "$conf"; then
+    echo "The locker must leave KWin's render loop alone" >&2
+    exit 1
+fi
+unset QSG_RENDER_LOOP
+export QT_LOGGING_RULES='qt.scenegraph.general=true;qt.scenegraph.renderloop=false'
+export QT_MESSAGE_PATTERN='[%{pid}] %{category}: %{message}'
 shells=$XDG_DATA_HOME/plasma/shells
 mkdir -p "$shells"
 cp -R "fakeroot/usr/share/plasma/shells/$PLASMA_DEFAULT_SHELL" "$shells/"
@@ -66,6 +72,7 @@ effects loadedEffects
 screen Lock
 sleep 2
 locker=$(pgrep -P "$kwin" -x kscreenlocker_g)
+grep -F "[$locker] qt.scenegraph.general: basic render loop" "$HOME/kwin.log"
 echo 'cycle locker_KiB kwin_KiB views'
 check_effects
 sample 0
