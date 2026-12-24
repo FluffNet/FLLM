@@ -22,6 +22,9 @@ ln -s /usr/share/plasma/shells/org.kde.plasma.desktop "$shells/"
 ui="$shells/$PLASMA_DEFAULT_SHELL/contents/lockscreen"
 mv "$ui/LockScreen.qml" "$ui/FllmScreen.qml"
 cp tests/lockscreen/LockScreen.qml "$ui/"
+# Outside a graphical logind session the locker falls back to interactive use.
+active=$(busctl --system get-property org.freedesktop.login1 /org/freedesktop/login1/session/auto \
+    org.freedesktop.login1.Session Active 2>/dev/null || true)
 for locale in en_US he_IL pa_PK ur_IN; do
     expected=LTR
     if [[ $locale != en_US ]]; then expected=RTL; fi
@@ -33,6 +36,12 @@ for locale in en_US he_IL pa_PK ur_IN; do
        grep -Eq 'falling back|Binding loop|ReferenceError|TypeError|Unable to assign' "$tmp/log"; then
         cat "$tmp/log" >&2
         exit 1
+    fi
+    if [[ $active == "b true" ]]; then
+        grep -F "FLLM authentication ready before input and after Escape" "$tmp/log" || {
+            cat "$tmp/log" >&2
+            exit 1
+        }
     fi
     echo "FLLM lock smoke passed ($locale)"
 done

@@ -16,6 +16,11 @@ the session owner's PAM authenticators. Unlocking resumes the same session.
 Switch User goes through Plasma's session management. Shared password and
 fingerprint prompts use the login catalogs. The primary action says Unlock.
 KScreenLocker supplies its own PAM prompts and account restriction details.
+On an active logind session, the locker starts authentication without waiting
+for input and keeps it ready when the password controls fade. Fingerprint
+matching still uses the system locker PAM service. Switching away or suspending
+pauses authentication. Without session information, interact with the screen
+to start authentication.
 
 The lock screen runs inside the user's existing Wayland compositor. It starts
 no additional KWin instance and changes no desktop effect settings. The KWin

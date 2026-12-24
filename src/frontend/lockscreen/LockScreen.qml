@@ -18,6 +18,7 @@ import Qt5Compat.GraphicalEffects
 
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.plasma.private.accessibility
+import org.kde.plasma.workspace.dbus as DBus
 import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.private.keyboardindicator as Indicators
 import org.kde.kirigami as Kirigami
@@ -49,6 +50,39 @@ Item {
     property string failure
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
 
+    // The PAM backend is shared by all outputs. Keep one renewal timer even
+    // when the controls fade or Escape hides them. Never claim another seat's
+    // reader from an inactive session. Without logind, retain interactive use.
+    property bool suspending: false
+    readonly property bool primaryView: Qt.application.screens.length <= 1
+                                        || Screen.name === Qt.application.screens[0].name
+    readonly property bool sessionInactive: loginSession.properties.Active === false
+    readonly property bool canAuthenticate: locked && viewVisible && !suspending
+                                           && !sessionInactive && !authenticator.unlocked
+
+    DBus.Properties {
+        id: loginSession
+        busType: DBus.BusType.System
+        service: "org.freedesktop.login1"
+        iface: "org.freedesktop.login1.Session"
+
+        // PropertiesChanged uses the canonical path, not the /session/auto alias.
+        Component.onCompleted: DBus.SystemBus.asyncCall({
+            service: service, path: "/org/freedesktop/login1",
+            iface: "org.freedesktop.login1.Manager", member: "GetSession", arguments: ["auto"]
+        }, reply => { loginSession.path = String(reply.value); }, () => {})
+    }
+
+    function pauseAuthentication() {
+        root.clearPassword();
+        root.fingerprintPrompt = false;
+        root.passwordSubmitted = false;
+        lockScreenRoot.uiVisible = false;
+        if (root.primaryView) authenticator.stopAuthenticating();
+    }
+
+    onSessionInactiveChanged: if (sessionInactive) pauseAuthentication()
+
     function clearPassword() {
         Desktop.PasswordSync.password = "";
         credentials.field.showPassword = false;
@@ -56,7 +90,7 @@ Item {
     }
 
     function submit() {
-        if (!lockScreenRoot.uiVisible || !credentials.canSubmit) return;
+        if (!root.canAuthenticate || !lockScreenRoot.uiVisible || !credentials.canSubmit) return;
         root.failure = "";
         root.notification = "";
         root.passwordSubmitted = authenticator.authenticator === ScreenLocker.Authenticators.Authenticator.Regular
@@ -90,7 +124,7 @@ Item {
                 root.fingerprintPrompt = false;
                 return;
             }
-            if (kind !== ScreenLocker.Authenticator.None || !lockScreenRoot.uiVisible) {
+            if (kind !== ScreenLocker.Authenticator.None || !root.canAuthenticate || !lockScreenRoot.uiVisible) {
                 return;
             }
             // Preserve specific PAM feedback, including account restrictions.
@@ -113,6 +147,7 @@ Item {
             if (!root.expectingPrompt || authenticator.hadPrompt) {
                 Qt.quit();
             } else {
+                lockScreenRoot.uiVisible = true;
                 mainStack.replace(null, confirmUnlock, {}, StackView.Immediate);
                 mainStack.forceActiveFocus();
             }
@@ -122,7 +157,8 @@ Item {
         // knows if this user has prints. Wait for the actual scan prompt.
         function onNoninteractiveInfo(kind, worker) {
             if (kind & ScreenLocker.Authenticator.Fingerprint) {
-                root.fingerprintPrompt = lockScreenRoot.uiVisible;
+                // The first scan prompt may arrive before the first frame.
+                root.fingerprintPrompt = !root.suspending && !root.sessionInactive;
             } else {
                 root.handleMessage(worker.infoMessage);
             }
@@ -130,7 +166,9 @@ Item {
 
         function onNoninteractiveError(kind, worker) {
             if (kind & ScreenLocker.Authenticator.Fingerprint) {
-                credentials.showRetry();
+                if (!root.fingerprintPrompt || !root.canAuthenticate) return;
+                if (root.Window.window?.active) lockScreenRoot.uiVisible = true;
+                if (lockScreenRoot.uiVisible) credentials.showRetry();
             } else {
                 root.handleMessage(worker.errorMessage);
             }
@@ -173,8 +211,11 @@ Item {
     Connections {
         target: sessionManagement
         function onAboutToSuspend() {
-            root.clearPassword();
-            lockScreenRoot.uiVisible = false;
+            root.suspending = true;
+            root.pauseAuthentication();
+        }
+        function onResumingFromSuspend() {
+            root.suspending = false;
         }
     }
 
@@ -206,21 +247,26 @@ Item {
             if (uiVisible) {
                 Window.window.requestActivate();
                 if (!blockUI) fadeoutTimer.restart();
-                if (!authenticator.unlocked) authenticator.startAuthenticating();
+                if (root.canAuthenticate && loginSession.properties.Active === true) authenticator.startAuthenticating();
             } else {
                 credentials.field.showPassword = false;
                 layoutIndicator.menu.close();
                 powerMenu.close();
-                root.fingerprintPrompt = false;
                 root.passwordSubmitted = false;
-                authenticator.stopAuthenticating();
+                if (loginSession.properties.Active === undefined) {
+                    root.fingerprintPrompt = false;
+                    authenticator.stopAuthenticating();
+                }
             }
         }
 
         // Let KScreenLocker renew expired authentication transactions.
         Timer {
             interval: 1000
-            running: !authenticator.unlocked && parent.uiVisible
+            objectName: "lockAuthenticationRenewal"
+            running: root.canAuthenticate && (loginSession.properties.Active === true
+                ? root.primaryView : lockScreenRoot.uiVisible)
+            triggeredOnStart: true
             repeat: true
             onTriggered: authenticator.startAuthenticating()
         }

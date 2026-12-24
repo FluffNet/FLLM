@@ -40,7 +40,9 @@ ColumnLayout {
     signal escapeRequested()
 
     function showRetry() {
-        if (fingerprintIndicator.visible) fingerprintFeedback.restart();
+        // A failed scan may itself reveal the controls. The indicator only
+        // becomes visible on the next frame of the fade-in.
+        if (root.fingerprintAvailable) fingerprintFeedback.restart();
     }
 
     GridLayout {

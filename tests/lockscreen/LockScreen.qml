@@ -6,6 +6,9 @@ import QtTest
 FllmScreen {
     id: screen
 
+    property var renewal
+    property bool startedWithoutInput: false
+
     TestCase {
         id: driver
         when: false
@@ -15,6 +18,8 @@ FllmScreen {
         interval: 750
         running: true
         onTriggered: {
+            renewal = driver.findChild(screen, "lockAuthenticationRenewal");
+            startedWithoutInput = renewal.running && !authenticator.unlocked && screen.locked;
             driver.keyClick(Qt.Key_A);
             driver.keyClick(Qt.Key_B);
         }
@@ -36,6 +41,8 @@ FllmScreen {
             driver.keyClick(Qt.Key_Escape);
             if (field.text.length || field.showPassword || authenticator.unlocked) return;
 
+            if (startedWithoutInput && renewal.running)
+                console.log("FLLM authentication ready before input and after Escape");
             console.log("FLLM lock smoke passed", rtl ? "RTL" : "LTR");
         }
     }
