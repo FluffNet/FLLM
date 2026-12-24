@@ -27,6 +27,38 @@ Item {
         property var activeWindow: null
     }
 
+    // One controller for all greeter windows. Collapse rapid account changes
+    // and output hotplug into the latest profile, with one KWin write in flight.
+    Timer {
+        id: scaleUpdate
+        interval: 100
+        readonly property bool resolved: PlasmaLogin.Keyboard.localeResolved
+        readonly property var screens: Qt.application.screens
+        property bool busy: false
+        property bool pending: false
+        function schedule() {
+            if (!PlasmaLogin.DisplayScale.enabled || !resolved) return;
+            pending = true;
+            if (!busy) restart();
+        }
+        onResolvedChanged: schedule()
+        onScreensChanged: schedule()
+        Component.onCompleted: schedule()
+        onTriggered: {
+            if (!resolved || busy) return;
+            pending = false;
+            busy = true;
+            PlasmaLogin.DisplayScale.refresh();
+        }
+    }
+    Connections {
+        target: PlasmaLogin.DisplayScale
+        function onFinished() {
+            scaleUpdate.busy = false;
+            if (scaleUpdate.pending) scaleUpdate.schedule();
+        }
+    }
+
     Binding {
         target: PlasmaLogin.BlurScreenBridge
         property: "activeWindow"

@@ -12,15 +12,15 @@ export DBUS_SESSION_BUS_ADDRESS="unix:path=$tmp/no-session-bus"
 export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_FORCE_STDERR_LOGGING=1
 export QML_IMPORT_PATH="$PWD/fakeroot/usr/lib/qt6/qml"
 export XDG_DATA_DIRS="$stage/share:/usr/share"
-export PLASMA_DEFAULT_SHELL
-PLASMA_DEFAULT_SHELL=$(sed -n 's/^Environment=PLASMA_DEFAULT_SHELL=//p' \
-    "$stage/lib/systemd/user/plasma-kwin_wayland.service.d/50-fllm.conf")
-test "$PLASMA_DEFAULT_SHELL" = org.flufflinux.fllm
+# Exercise the fork's built-in default, including non-systemd launches.
+unset PLASMA_DEFAULT_SHELL
+shell=org.flufflinux.fllm
+locker="$stage/lib/kscreenlocker_greet"
+test -x "$locker"
 shells="$XDG_DATA_HOME/plasma/shells"
 mkdir -p "$shells"
-cp -R "$stage/share/plasma/shells/$PLASMA_DEFAULT_SHELL" "$shells/"
-ln -s /usr/share/plasma/shells/org.kde.plasma.desktop "$shells/"
-ui="$shells/$PLASMA_DEFAULT_SHELL/contents/lockscreen"
+cp -R "$stage/share/plasma/shells/$shell" "$shells/"
+ui="$shells/$shell/contents/lockscreen"
 mv "$ui/LockScreen.qml" "$ui/FllmScreen.qml"
 cp tests/lockscreen/LockScreen.qml "$ui/"
 # Outside a graphical logind session the locker falls back to interactive use.
@@ -31,7 +31,7 @@ for locale in en_US he_IL pa_PK ur_IN; do
     if [[ $locale != en_US ]]; then expected=RTL; fi
     result=0
     LC_ALL="$locale.UTF-8" LANGUAGE="$locale:${locale%_*}" \
-        timeout -k 2 3 /usr/lib/kscreenlocker_greet --testing --immediateLock >"$tmp/log" 2>&1 || result=$?
+        timeout -k 2 3 "$locker" --testing --immediateLock >"$tmp/log" 2>&1 || result=$?
     # The locker must still be running and locked when timeout fires.
     if [[ $result != 124 ]] || ! grep -Fq "FLLM lock smoke passed $expected" "$tmp/log" ||
        grep -Eq 'falling back|Binding loop|ReferenceError|TypeError|Unable to assign' "$tmp/log"; then
@@ -46,3 +46,20 @@ for locale in en_US he_IL pa_PK ur_IN; do
     fi
     echo "FLLM lock smoke passed ($locale)"
 done
+
+# Simulate FNRDP leaving the physical seat on the login screen. Replace
+# only the logind and marker inputs of this private copy, keeping real PAM
+# prompts and the real password field. Never submit the synthetic input.
+sed -i -e 's/loginSession.properties.Active/testSeatActive/g' \
+    -e 's/Fllm.LockSession.remoteConnected(loginName)/testConnected/' \
+    -e '/^import QtQuick$/a import QtTest' \
+    -e '/^    id: root$/r tests/lockscreen/RemoteProbe.qml' "$ui/FllmScreen.qml"
+mv "$ui/FllmScreen.qml" "$ui/LockScreen.qml"
+result=0
+LC_ALL=en_US.UTF-8 timeout -k 2 7 "$locker" --testing --immediateLock >"$tmp/log" 2>&1 || result=$?
+if [[ $result != 124 ]] || ! grep -Fq "FLLM remote prompt passed" "$tmp/log" ||
+   grep -Eq 'falling back|Binding loop|ReferenceError|TypeError|Unable to assign' "$tmp/log"; then
+    cat "$tmp/log" >&2
+    exit 1
+fi
+echo "FLLM remote prompt passed"

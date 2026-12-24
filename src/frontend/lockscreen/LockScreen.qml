@@ -9,7 +9,6 @@
 
 pragma ComponentBehavior: Bound
 
-import "../../../org.kde.plasma.desktop/contents/lockscreen" as Desktop
 import QtQml
 import QtQuick
 import QtQuick.Controls
@@ -39,27 +38,77 @@ Item {
     LayoutMirroring.enabled: uiLocale.textDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
+    readonly property font accountNameFont: mainBlock?.userListCurrentItem?.accountNameFont ?? Kirigami.Theme.defaultFont
+
+    component SessionAction: PlasmaComponents3.Button {
+        id: actionButton
+        flat: true
+        Accessible.name: text
+        Layout.fillWidth: true
+        Layout.minimumHeight: Kirigami.Units.gridUnit * 2.5
+        leftPadding: Kirigami.Units.largeSpacing
+        rightPadding: Kirigami.Units.largeSpacing
+        contentItem: RowLayout {
+            LayoutMirroring.enabled: root.LayoutMirroring.enabled
+            LayoutMirroring.childrenInherit: true
+            spacing: Kirigami.Units.largeSpacing
+            Text {
+                objectName: "sessionActionLabel"
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                text: actionButton.text
+                textFormat: Text.PlainText
+                LayoutMirroring.enabled: false
+                horizontalAlignment: root.LayoutMirroring.enabled ? Text.AlignLeft : Text.AlignRight
+                wrapMode: Text.Wrap
+                // Match the username without inheriting its keyboard focus underline.
+                font.family: root.accountNameFont.family
+                font.pointSize: root.accountNameFont.pointSize
+                font.weight: root.accountNameFont.weight
+                color: GreeterForeground.color
+                style: Text.Raised
+                styleColor: Qt.rgba(0, 0, 0, 0.45)
+            }
+            Kirigami.Icon {
+                objectName: "sessionActionIcon"
+                Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                source: actionButton.icon.name
+                isMask: true
+                color: GreeterForeground.color
+            }
+        }
+        Keys.onReturnPressed: clicked()
+        Keys.onEnterPressed: clicked()
+    }
+
     // KScreenLocker supplies these per view and owns the PAM conversation.
     property bool viewVisible: false
     property bool locked: false
     property bool expectingPrompt: true
     property bool showPrompt: false
     property bool passwordInputVisible: true
-    property bool fingerprintPrompt: false
-    property bool passwordSubmitted: false
     property string notification
     property string failure
+    LockoutMessage {
+        id: lockout
+        seconds: LockAttempt.remaining
+        onTextChanged: if (text) root.failure = ""
+    }
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
 
     // The PAM backend is shared by all outputs. Keep one renewal timer even
     // when the controls fade or Escape hides them. Never claim another seat's
     // reader from an inactive session. Without logind, retain interactive use.
     property bool suspending: false
-    readonly property bool primaryView: Qt.application.screens.length <= 1
-                                        || Screen.name === Qt.application.screens[0].name
+    // Screen.name can report Qt's default before this view joins its window.
+    readonly property bool primaryView: !!Window.window && Screen.name === LockAttempt.primaryOutput
+    onViewVisibleChanged: if (viewVisible) lockScreenRoot.updatePrimary()
     readonly property bool sessionInactive: loginSession.properties.Active === false
-    readonly property bool canAuthenticate: locked && viewVisible && !suspending
-                                           && !sessionInactive && !authenticator.unlocked
+    // FNRDP leaves the physical seat on the greeter. The marker allows the
+    // visible locker to request a PAM prompt, never to authorize an unlock.
+    readonly property bool canAuthenticate: primaryView && locked && viewVisible && !suspending
+                                           && (!sessionInactive || remoteConnected) && !authenticator.unlocked
 
     DBus.Properties {
         id: loginSession
@@ -85,34 +134,65 @@ Item {
         interval: 3000
         repeat: true
         triggeredOnStart: true
-        running: root.viewVisible && !root.suspending && root.loginName.length > 0
+        running: root.primaryView && root.viewVisible && !root.suspending && root.loginName.length > 0
         onTriggered: root.updateConnectionStatus()
     }
 
     function pauseAuthentication() {
+        if (!root.primaryView) return;
         root.clearPassword();
-        root.fingerprintPrompt = false;
-        root.passwordSubmitted = false;
-        lockScreenRoot.uiVisible = false;
-        if (root.primaryView) authenticator.stopAuthenticating();
+        LockAttempt.fingerprintPrompt = false;
+        LockAttempt.reset();
+        LockAttempt.controlsVisible = false;
+        authenticator.stopAuthenticating();
     }
 
     onSessionInactiveChanged: if (sessionInactive) pauseAuthentication()
+    onRemoteConnectedChanged: if (!remoteConnected && sessionInactive) pauseAuthentication()
 
     function clearPassword() {
-        Desktop.PasswordSync.password = "";
+        LockAttempt.passwordText = "";
         credentials.field.showPassword = false;
         credentials.field.forceActiveFocus();
     }
 
     function submit() {
-        if (!root.canAuthenticate || !lockScreenRoot.uiVisible || !credentials.canSubmit) return;
-        root.failure = "";
-        root.notification = "";
-        root.passwordSubmitted = authenticator.authenticator === ScreenLocker.Authenticators.Authenticator.Regular
-                                 && !root.showPrompt;
+        if (root.sessionInactive) root.updateConnectionStatus();
+        // KDE's delay flag can clear after the next prompt without notifying
+        // the QML binding. Read it live instead of latching the button off.
+        if (!root.canAuthenticate || !lockScreenRoot.uiVisible || !credentials.canSubmit
+            || authenticator.inPasswordDelay) return;
+        // KDE clears its pending prompt on respond(), but busy may stay false
+        // for the entire PAM failure delay. Close the input gap synchronously.
+        LockAttempt.promptReady = false;
+        LockAttempt.password = authenticator.authenticator === ScreenLocker.Authenticators.Authenticator.Regular
+                               && !root.showPrompt;
+        LockAttempt.pending = true;
         authenticator.respond(credentials.field.text);
         root.clearPassword();
+    }
+
+    Connections {
+        target: LockAttempt
+        function onReturnPointerToPrimary() {
+            if (root.primaryView) windowInput.centerPointer();
+        }
+        function onPendingChanged() {
+            if (!LockAttempt.pending) return;
+            notificationRemoveTimer.stop();
+            root.failure = "";
+            root.notification = "";
+        }
+    }
+
+    function showRejection() {
+        if (!root.canAuthenticate || !lockScreenRoot.uiVisible) return;
+        if (!root.notification && !lockout.text) {
+            root.failure = LockAttempt.password
+                ? i18nd("plasma_login", "Incorrect password")
+                : i18nd("plasma_login", "Authentication or account validation failed.");
+        }
+        rejectPasswordAnimation.start();
     }
 
     function handleMessage(msg) {
@@ -126,7 +206,7 @@ Item {
         } else {
             root.notification += "\n" + msg
         }
-        lockScreenRoot.uiVisible = true
+        LockAttempt.activity()
     }
 
     Kirigami.Theme.inherit: false
@@ -135,35 +215,50 @@ Item {
 
     Connections {
         target: authenticator
-        function onFailed(kind) {
+        enabled: root.primaryView
+        function onLoginFailedDelayStarted(kind) {
+            // The user can type the next password while PAM delays its reply.
+            // Only a fresh prompt can accept another submission.
+            if (kind === ScreenLocker.Authenticator.None && LockAttempt.pending && LockAttempt.password) {
+                LockAttempt.rejected = true;
+                LockAttempt.refresh();
+                root.showRejection();
+            }
+        }
+        function onFailed(kind, worker) {
             if (kind & ScreenLocker.Authenticator.Fingerprint) {
-                root.fingerprintPrompt = false;
+                LockAttempt.fingerprintPrompt = false;
                 return;
             }
-            if (kind !== ScreenLocker.Authenticator.None || !root.canAuthenticate || !lockScreenRoot.uiVisible) {
+            if (kind !== ScreenLocker.Authenticator.None) return;
+            LockAttempt.refresh();
+            LockAttempt.pending = false;
+            if (!root.canAuthenticate || !lockScreenRoot.uiVisible) return;
+            if (worker && !worker.available) {
+                root.failure = "";
+                root.handleMessage(i18nd("plasma_login", "Authentication method unavailable"));
                 return;
             }
-            // Preserve specific PAM feedback, including account restrictions.
-            // A generic rejection is only a password error for a submitted password.
-            root.failure = root.notification ? "" : root.passwordSubmitted
-                ? i18nd("plasma_login", "Incorrect password")
-                : i18nd("plasma_login", "Authentication or account validation failed.");
-            root.passwordSubmitted = false;
-            root.clearPassword();
+            // Some stacks only report the final failure. If we already
+            // showed it, the field now belongs to the next attempt.
+            if (!LockAttempt.rejected) {
+                if (!lockout.text) root.showRejection();
+                root.clearPassword();
+            }
             authenticator.startAuthenticating();
             notificationRemoveTimer.restart();
-            rejectPasswordAnimation.start();
         }
 
         function onSucceeded() {
             if (!authenticator.unlocked) return;
+            LockAttempt.reset();
             authenticator.stopAuthenticating();
             root.clearPassword();
             // Keep Plasma's explicit confirmation for passwordless accounts.
             if (!root.expectingPrompt || authenticator.hadPrompt) {
                 Qt.quit();
             } else {
-                lockScreenRoot.uiVisible = true;
+                LockAttempt.activity();
                 mainStack.replace(null, confirmUnlock, {}, StackView.Immediate);
                 mainStack.forceActiveFocus();
             }
@@ -173,8 +268,14 @@ Item {
         // knows if this user has prints. Wait for the actual scan prompt.
         function onNoninteractiveInfo(kind, worker) {
             if (kind & ScreenLocker.Authenticator.Fingerprint) {
+                // KScreenLocker starts both workers together. A remote
+                // password prompt must not keep the physical reader active.
+                if (root.sessionInactive) {
+                    worker?.cancel();
+                    return;
+                }
                 // The first scan prompt may arrive before the first frame.
-                root.fingerprintPrompt = !root.suspending && !root.sessionInactive;
+                LockAttempt.fingerprintPrompt = !root.suspending && !root.sessionInactive;
             } else {
                 root.handleMessage(worker.infoMessage);
             }
@@ -182,8 +283,8 @@ Item {
 
         function onNoninteractiveError(kind, worker) {
             if (kind & ScreenLocker.Authenticator.Fingerprint) {
-                if (!root.fingerprintPrompt || !root.canAuthenticate) return;
-                if (root.Window.window?.active) lockScreenRoot.uiVisible = true;
+                if (!LockAttempt.fingerprintPrompt || !root.canAuthenticate) return;
+                LockAttempt.activity();
                 if (lockScreenRoot.uiVisible) credentials.showRetry();
             } else {
                 root.handleMessage(worker.errorMessage);
@@ -195,13 +296,17 @@ Item {
         }
 
         function onErrorMessageChanged() {
+            if (authenticator.errorMessage) root.failure = "";
             root.handleMessage(authenticator.errorMessage);
         }
 
+        function onAuthenticatorChanged() { LockAttempt.reset(); }
         function onPromptChanged() {
+            LockAttempt.reset(true);
             root.handleMessage(authenticator.prompt);
         }
         function onPromptForSecretChanged() {
+            LockAttempt.reset(true);
             credentials.field.showPassword = false;
             credentials.field.forceActiveFocus();
             if (root.showPrompt) {
@@ -211,6 +316,24 @@ Item {
     }
 
     Keyboards.KeyboardLayout { id: keyboard }
+    // The panel is a separate Wayland surface. Its taps and hover events
+    // count as activity, but a late signal must never wake or move the cursor.
+    DBus.SignalWatcher {
+        objectName: "lockKeyboardActivity"
+        busType: DBus.BusType.Session
+        service: "org.flufflinux.LockKeyboard"
+        path: "/LockKeyboard"
+        iface: "org.flufflinux.LockKeyboard1"
+        function dbusUserActivity() {
+            if (root.locked && root.viewVisible && !root.suspending
+                && lockScreenRoot.uiVisible && credentials.keyboardVisible)
+                LockAttempt.activity();
+        }
+    }
+
+    // The lock screen's own list contains only the session owner. Use the
+    // greeter's eligible accounts to decide whether there is a choice.
+    readonly property bool showSwitchUser: sessionManagement.canSwitchUser && Fllm.LockSession.loginUserCount > 1
     SessionManagement {
         id: sessionManagement
     }
@@ -232,45 +355,66 @@ Item {
         }
         function onResumingFromSuspend() {
             root.suspending = false;
+            LockAttempt.refresh();
         }
     }
 
-    RejectPasswordAnimation {
+    // Breeze's full rejection animation disables its target. Apply only
+    // the motion so the field keeps focus and accepts the very first key.
+    RejectPasswordPathAnimation {
         id: rejectPasswordAnimation
-        target: mainBlock
+        target: Item { id: shakeOffset }
+    }
+
+    // Observe each window before its controls consume pointer and key events.
+    // Hover changes caused by a fading item are not user activity.
+    Fllm.WindowInput {
+        id: windowInput
+        window: root.Window.window
+        onInteraction: if (!root.suspending) LockAttempt.activity(true)
+        onKeyPressed: if (!root.suspending) LockAttempt.activity()
+    }
+
+    // KScreenLocker keeps a secure surface and its own wallpaper on every
+    // output. A secondary window can receive keyboard focus under Wayland.
+    // Wake the primary first and forward the original key to its input.
+    MouseArea {
+        id: wallpaperInput
+        anchors.fill: parent
+        visible: !root.primaryView
+        focus: visible
+        hoverEnabled: true
+        cursorShape: LockAttempt.controlsVisible ? Qt.ArrowCursor : Qt.BlankCursor
+        Keys.forwardTo: visible && LockAttempt.primarySurface
+            ? [LockAttempt.primarySurface, LockAttempt.primarySurface.keyTarget] : []
+        onVisibleChanged: if (visible) forceActiveFocus()
     }
 
     MouseArea {
         id: lockScreenRoot
 
-        property bool uiVisible: false
-        property bool seenPositionChange: false
-        readonly property bool blockUI: layoutIndicator.menu.opened || powerMenu.opened
-                                        || Keyboards.KWinVirtualKeyboard.visible
-                                        || (containsMouse && credentials.field.text.length > 0)
+        visible: root.primaryView
+        readonly property bool uiVisible: root.primaryView && LockAttempt.controlsVisible
+        readonly property Item keyTarget: mainStack.currentItem === mainBlock ? credentials.field : mainStack
 
         anchors.fill: parent
         hoverEnabled: true
         cursorShape: uiVisible ? Qt.ArrowCursor : Qt.BlankCursor
         drag.filterChildren: true
-        onPressed: uiVisible = true;
-        onPositionChanged: {
-            if (seenPositionChange) uiVisible = true;
-            seenPositionChange = true;
-        }
         onUiVisibleChanged: {
-            fadeoutTimer.stop();
             if (uiVisible) {
-                Window.window.requestActivate();
-                if (!blockUI) fadeoutTimer.restart();
+                if (root.sessionInactive) root.updateConnectionStatus();
+                LockAttempt.refresh();
+                Window.window?.requestActivate();
                 if (root.canAuthenticate && loginSession.properties.Active === true) authenticator.startAuthenticating();
             } else {
                 credentials.field.showPassword = false;
                 layoutIndicator.menu.close();
-                powerMenu.close();
-                root.passwordSubmitted = false;
-                if (loginSession.properties.Active === undefined) {
-                    root.fingerprintPrompt = false;
+                if (root.primaryView && Keyboards.KWinVirtualKeyboard.visible)
+                    Keyboards.KWinVirtualKeyboard.active = false;
+                if (root.primaryView && loginSession.properties.Active !== true) {
+                    LockAttempt.reset();
+                    LockAttempt.fingerprintPrompt = false;
                     authenticator.stopAuthenticating();
                 }
             }
@@ -280,54 +424,35 @@ Item {
         Timer {
             interval: 1000
             objectName: "lockAuthenticationRenewal"
-            running: root.canAuthenticate && (loginSession.properties.Active === true
-                ? root.primaryView : lockScreenRoot.uiVisible)
+            running: root.canAuthenticate && (loginSession.properties.Active === true || lockScreenRoot.uiVisible)
             triggeredOnStart: true
             repeat: true
-            onTriggered: authenticator.startAuthenticating()
+            onTriggered: {
+                if (root.sessionInactive && (LockAttempt.promptReady || LockAttempt.pending)) return;
+                authenticator.startAuthenticating();
+            }
         }
 
-        onBlockUIChanged: {
-            if (blockUI) {
-                fadeoutTimer.stop();
-            } else if (uiVisible) {
-                fadeoutTimer.restart();
+        function updatePrimary() {
+            if (visible && root.viewVisible) {
+                LockAttempt.primarySurface = lockScreenRoot;
+                credentials.field.forceActiveFocus();
+            } else if (LockAttempt.primarySurface === lockScreenRoot) {
+                LockAttempt.primarySurface = null;
             }
         }
-        ScreenLocker.ActiveScreenMonitor {
-            id: activeScreenMonitor
-            lockscreenState: ScreenLocker.LockscreenState
-            window: lockScreenRoot.Window.window
-            onActiveChanged: {
-                if (!active) {
-                    lockScreenRoot.uiVisible = false;
-                }
-            }
-        }
+        onVisibleChanged: updatePrimary()
         Keys.onEscapePressed: {
             // If the escape key is pressed, kscreenlocker will turn off the screen.
             // We do not want to show the password prompt in this case.
             if (uiVisible) {
-                uiVisible = false;
-                if (Keyboards.KWinVirtualKeyboard.visible) {
-                    Keyboards.KWinVirtualKeyboard.active = false;
-                }
+                LockAttempt.controlsVisible = false;
                 root.clearPassword();
             }
         }
         Keys.onPressed: event => {
-            uiVisible = true;
+            LockAttempt.activity();
             event.accepted = false;
-        }
-        Timer {
-            id: fadeoutTimer
-            interval: 10000
-            onTriggered: {
-                if (!lockScreenRoot.blockUI) {
-                    root.clearPassword();
-                    lockScreenRoot.uiVisible = false;
-                }
-            }
         }
         Timer {
             id: notificationRemoveTimer
@@ -347,45 +472,25 @@ Item {
             duration: Kirigami.Units.veryLongDuration * 2
         }
 
-        Component.onCompleted: launchAnimation.start();
+        Component.onCompleted: {
+            updatePrimary();
+            launchAnimation.start();
+        }
 
         WallpaperFader {
+            id: unlockFader
             anchors.fill: parent
             state: lockScreenRoot.uiVisible ? "on" : "off"
             mainStack: mainStack
             footer: footer
             clock: clock
-            alwaysShowClock: config.alwaysShowClock && !config.hideClockWhenIdle
+            alwaysShowClock: config.alwaysShowClock && (!config.hideClockWhenIdle || LockAttempt.controlsVisible)
 
-            Component.onCompleted: source = wallpaper
-        }
-
-        DropShadow {
-            id: clockShadow
-            anchors.fill: clock
-            source: clock
-            visible: !root.softwareRendering && config.alwaysShowClock
-            radius: 7
-            verticalOffset: 0.8
-            samples: 15
-            spread: 0.2
-            color : Qt.rgba(0, 0, 0, 0.7)
-            opacity: lockScreenRoot.uiVisible ? 0 : 1
-            Behavior on opacity {
-                OpacityAnimator {
-                    duration: Kirigami.Units.veryLongDuration * 2
-                    easing.type: Easing.InOutQuad
-                }
-            }
-        }
-
-        UserClock {
-            id: clock
-            property Item shadow: clockShadow
-            visible: y > 0 && config.alwaysShowClock
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: (mainBlock.userList.y + mainStack.y)/2 - height/2
-            Layout.alignment: Qt.AlignBaseline
+            // The shared QML context publishes a different wallpaper for each
+            // new window. Capture ours once, even if this view starts secondary.
+            property Item viewWallpaper
+            Component.onCompleted: viewWallpaper = wallpaper
+            source: root.primaryView ? viewWallpaper : null
         }
 
         ListModel {
@@ -429,11 +534,11 @@ Item {
             focus: true
 
             // this isn't implicit, otherwise items still get processed for the scenegraph
-            visible: opacity > 0
+            visible: lockScreenRoot.uiVisible || opacity > 0
 
             initialItem: LoginScreen {
                 id: mainBlock
-                fontSize: Kirigami.Theme.defaultFont.pointSize
+                transform: Translate { x: shakeOffset.x }
                 userListModel: users
                 reserveConnectionStatus: true
                 onUserSelected: credentials.field.forceActiveFocus()
@@ -447,7 +552,7 @@ Item {
                         name: realName
                         userName: root.loginName || realName
                         connectionState: root.remoteConnected ? 2 : 1
-                        fontSize: mainBlock.fontSize
+                        fontSize: mainBlock.userList.fontSize
                         width: mainBlock.userList.userItemWidth
                         height: mainBlock.userList.userItemHeight
                         constrainText: false
@@ -456,10 +561,10 @@ Item {
                     }
                 }
 
+                showAuthenticationTypes: authenticationTypeRepeater.count > 1
                 authenticationTypeItem: RowLayout {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.fillWidth: true
-                    visible: authenticationTypeRepeater.count > 1
 
                     Repeater {
                         id: authenticationTypeRepeater
@@ -499,7 +604,6 @@ Item {
                             function updateMethod() {
                                 if (!checked) return;
                                 root.failure = "";
-                                root.passwordSubmitted = false;
                                 root.notification = "";
                                 root.passwordInputVisible = functional && passwordField;
                                 root.expectingPrompt = expectingPrompt;
@@ -524,7 +628,7 @@ Item {
                     if (accessibilityStatus.slowKeysEnabled) {
                         parts.push(i18nd("plasma_login", "Slow Keys are enabled"));
                     }
-                    if (root.notification) {
+                    if (root.notification && !lockout.text) {
                         parts.push(root.notification);
                     }
                     return parts.join("\n");
@@ -532,27 +636,29 @@ Item {
 
                 PasswordRow {
                     id: credentials
+                    objectName: "lockCredentials"
                     visible: root.passwordInputVisible
                     submitLabel: i18nd("plasma_login", "Unlock")
-                    canSubmit: visible && field.text.length > 0 && !authenticator.unlocked && !authenticator.busy
-                               && !authenticator.inPasswordDelay
-                    fingerprintAvailable: root.fingerprintPrompt
+                    checking: LockAttempt.pending && !LockAttempt.rejected
+                    canSubmit: visible && root.canAuthenticate && LockAttempt.promptReady && !LockAttempt.pending && field.text.length > 0
+                               && !authenticator.unlocked && !authenticator.busy
+                    fingerprintAvailable: LockAttempt.fingerprintPrompt
                     layoutCode: keyboard.layoutsList.length > 1
                                 ? (keyboard.layoutsList[keyboard.layout]?.shortName ?? "").toUpperCase() : ""
-                    authenticationError: root.failure
-                    centerAuthenticationError: true
+                    authenticationError: lockout.text || root.failure
+                    centerAuthenticationError: !lockout.text
                     onSubmit: root.submit()
 
-                    // KScreenLocker creates one view per output. Only edits from
-                    // the focused view should write the shared value.
-                    Binding { target: credentials.field; property: "text"; value: Desktop.PasswordSync.password }
-                    Binding { target: credentials.field; property: "cursorVisible"; value: lockScreenRoot.uiVisible && credentials.field.activeFocus }
+                    // Preserve input across a primary change without populating
+                    // hidden fields on the other outputs.
+                    Binding { target: credentials.field; property: "text"; value: root.primaryView ? LockAttempt.passwordText : "" }
+                    Binding { target: credentials.field; property: "cursorVisible"; value: lockScreenRoot.uiVisible && !credentials.checking && credentials.field.focus }
                     Connections {
                         target: credentials.field
                         function onTextEdited() {
-                            Desktop.PasswordSync.password = credentials.field.text;
+                            LockAttempt.passwordText = credentials.field.text;
                             root.failure = "";
-                            lockScreenRoot.uiVisible = true;
+                            LockAttempt.activity();
                         }
                     }
                 }
@@ -564,15 +670,18 @@ Item {
                     Layout.fillWidth: true
                     Layout.preferredHeight: item ? item.implicitHeight : 0
                     active: config.showMediaControls
-                    source: "../../../org.kde.plasma.desktop/contents/lockscreen/MediaControls.qml"
+                    source: "MediaControls.qml"
                 }
             }
         }
 
         Loader {
             z: 2
-            active: root.viewVisible
-            source: "../../../org.kde.plasma.desktop/contents/lockscreen/LockOsd.qml"
+            active: root.primaryView && root.viewVisible
+            // The password field and layout switcher already show the layout.
+            // Filter the loader since Plasma's show() sets the item's visibility.
+            visible: item?.icon !== "keyboard-layout"
+            source: "LockOsd.qml"
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 bottom: parent.bottom
@@ -593,13 +702,14 @@ Item {
 
             KeyboardIndicator {
                 id: layoutIndicator
+                Layout.alignment: Qt.AlignBottom
                 layouts: Array.from(keyboard.layoutsList, (layout, i) => ({ id: String(i), name: layout.longName }))
                 activeIndex: keyboard.layout
                 rtl: root.LayoutMirroring.enabled
                 label: i18nd("plasma_login", "Keyboard layout")
                 uiScale: Math.min(1, root.width / 420)
                 popupAvailableWidth: root.width
-                popupAvailableHeight: Math.max(0, footer.y - 12)
+                popupAvailableHeight: Math.max(0, footer.y + y - 12)
                 popupHorizontalOffset: Math.max(-x, Math.min(rtl ? width - menu.width : 0, footer.width - x - menu.width))
                 onLayoutRequested: id => keyboard.layout = Number(id)
                 onRestoreTypingFocus: credentials.field.forceActiveFocus()
@@ -609,65 +719,85 @@ Item {
                 Layout.fillWidth: true
             }
 
-            Battery {}
+            Battery {
+                Layout.alignment: Qt.AlignBottom
+                Layout.bottomMargin: Math.max(0, (layoutIndicator.implicitHeight - implicitHeight) / 2)
+            }
 
-            PlasmaComponents3.Button {
-                id: powerButton
-                flat: true
-                visible: sessionManagement.canSuspend || sessionManagement.canHibernate || sessionManagement.canSwitchUser
-                icon.name: "system-shutdown"
-                icon.width: Kirigami.Units.iconSizes.medium
-                icon.height: Kirigami.Units.iconSizes.medium
-                Accessible.name: i18nd("plasma_login", "Power options")
-                Layout.preferredWidth: layoutIndicator.implicitHeight
-                Layout.preferredHeight: layoutIndicator.implicitHeight
-                onClicked: powerMenu.opened ? powerMenu.close() : powerMenu.open()
-                ToolTip.text: Accessible.name
-                ToolTip.visible: hovered && !powerMenu.opened
-                ToolTip.delay: 500
+            ColumnLayout {
+                Layout.alignment: Qt.AlignBottom
+                Layout.fillWidth: false
+                Layout.maximumWidth: footer.width * 0.45
+                spacing: Kirigami.Units.smallSpacing
+                visible: sessionManagement.canSuspend || sessionManagement.canHibernate || root.showSwitchUser
 
-                // Restrict actions to those Plasma offers on a locked desktop.
-                PlasmaComponents3.Menu {
-                    id: powerMenu
-                    parent: powerButton
-                    popupType: Popup.Item
-                    y: -height - Kirigami.Units.smallSpacing
-                    x: Math.max(-powerButton.x, Math.min(0, footer.width - powerButton.x - width))
-                    onClosed: credentials.field.forceActiveFocus()
-
-                    PlasmaComponents3.MenuItem {
-                        text: i18ndc("plasma_login", "Suspend to RAM", "Sleep")
-                        icon.name: "system-suspend"
-                        visible: sessionManagement.canSuspend
-                        height: visible ? implicitHeight : 0
-                        onTriggered: {
-                            root.clearPassword();
-                            sessionManagement.suspend();
-                        }
+                SessionAction {
+                    objectName: "lockSleepButton"
+                    text: i18ndc("plasma_login", "Suspend to RAM", "Sleep")
+                    icon.name: "system-suspend"
+                    visible: sessionManagement.canSuspend
+                    onClicked: {
+                        root.clearPassword();
+                        sessionManagement.suspend();
                     }
-                    PlasmaComponents3.MenuItem {
-                        text: i18ndc("plasma_login", "Suspend to disk", "Hibernate")
-                        icon.name: "system-hibernate"
-                        visible: sessionManagement.canHibernate
-                        height: visible ? implicitHeight : 0
-                        onTriggered: {
-                            root.clearPassword();
-                            sessionManagement.hibernate();
-                        }
+                }
+                SessionAction {
+                    objectName: "lockHibernateButton"
+                    text: i18ndc("plasma_login", "Suspend to disk", "Hibernate")
+                    icon.name: "system-hibernate"
+                    visible: sessionManagement.canHibernate
+                    onClicked: {
+                        root.clearPassword();
+                        sessionManagement.hibernate();
                     }
-                    PlasmaComponents3.MenuItem {
-                        text: i18nd("plasma_login", "Switch User")
-                        icon.name: "system-switch-user"
-                        visible: sessionManagement.canSwitchUser
-                        height: visible ? implicitHeight : 0
-                        onTriggered: {
-                            root.clearPassword();
-                            lockScreenRoot.uiVisible = false;
-                            sessionManagement.switchUser();
-                        }
+                }
+                SessionAction {
+                    objectName: "lockSwitchUserButton"
+                    text: i18nd("plasma_login", "Switch User")
+                    icon.name: "system-switch-user"
+                    visible: root.showSwitchUser
+                    onClicked: {
+                        root.clearPassword();
+                        LockAttempt.controlsVisible = false;
+                        sessionManagement.switchUser();
                     }
                 }
             }
+        }
+    }
+
+    // Match the greeter: each output owns a clock, independently of which
+    // surface handles authentication. Keep it above the wallpaper fader.
+    Item {
+        anchors.fill: parent
+        opacity: lockScreenRoot.opacity
+
+        DropShadow {
+            id: clockShadow
+            anchors.fill: clock
+            source: clock
+            visible: !root.softwareRendering && clock.visible
+            radius: 7
+            verticalOffset: 0.8
+            samples: 15
+            spread: 0.2
+            color : Qt.rgba(0, 0, 0, 0.7)
+            opacity: lockScreenRoot.uiVisible ? 0 : 1
+            Behavior on opacity {
+                OpacityAnimator {
+                    duration: Kirigami.Units.veryLongDuration * 2
+                    easing.type: Easing.InOutQuad
+                }
+            }
+        }
+
+        UserClock {
+            id: clock
+            property Item shadow: clockShadow
+            visible: y > 0 && config.alwaysShowClock
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: (mainBlock.userList.y + mainStack.y)/2 - height/2
+            Layout.alignment: Qt.AlignBaseline
         }
     }
 }

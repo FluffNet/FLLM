@@ -27,7 +27,12 @@ int main(int argc, char **argv)
         const auto domains = language.value().toObject();
         for (auto domain = domains.begin(); domain != domains.end(); ++domain) {
             const auto original = domain.value().toString().toUtf8();
-            translated.insert(domain.key(), i18nd(domain.key().toUtf8().constData(), original.constData()));
+            const auto name = domain.key().toUtf8();
+            // Supply the countdown argument and preserve its placeholder for
+            // direct comparison with the catalog entry.
+            translated.insert(domain.key(), original.contains("%1")
+                ? i18nd(name.constData(), original.constData(), QStringLiteral("%1"))
+                : i18nd(name.constData(), original.constData()));
         }
         results.insert(language.key(), translated);
     }

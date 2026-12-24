@@ -1,4 +1,4 @@
-FLLM / Fluff Linux Keyboard - 2027.1-1
+FLLM / Fluff Linux Keyboard / flufflinux-kscreenlocker - 2027.1-1
 
 Based on KDE Plasma Login Manager (derived from SDDM) and KDE Plasma Keyboard,
 including Qt keyboard code. Original copyright and license notices are
@@ -8,13 +8,17 @@ packaging, login behavior, keyboard UI and translations on 2026-10-27 through
 files retain their licenses. This includes the FluffSetup-derived indicator.
 
 The lock screen adapts KDE Plasma Desktop 6.8.4's LockScreenUi.qml under
-GPL-2.0-or-later. FluffNet LLC adapted its presentation and integration for
-FLLM in December 2026.
+GPL-2.0-or-later and includes its LockOsd.qml, MediaControls.qml and config.qml.
+The bundled flufflinux-kscreenlocker fork derives from KDE KScreenLocker
+6.8.4 and includes the Arch Linux kde, kde-fingerprint and kde-smartcard
+PAM profiles. FluffNet LLC adapted the build, shell selection, presentation
+and integration for FLLM in December 2026. See vendor/flufflinux-kscreenlocker
+in the accompanying source for provenance and individual notices.
 
 Per-file licenses apply. The keyboard uses the GPL-3.0-only option for
 Qt-derived files and files offering that alternative. Applicable LGPL,
 BSD and other notices remain in force. License texts accompany this file
-and are in fllm/ and plasma-keyboard/.
+and are in fllm/, plasma-keyboard/ and kscreenlocker/.
 
 Complete corresponding source and build/install scripts are included at
 /usr/share/doc/flufflinux-login-manager/source/.

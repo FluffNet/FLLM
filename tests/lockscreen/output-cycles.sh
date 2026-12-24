@@ -30,8 +30,7 @@ QSG_RENDER_LOOP=$(sed -n 's/^Environment=QSG_RENDER_LOOP=//p' "$conf")
 shells=$XDG_DATA_HOME/plasma/shells
 mkdir -p "$shells"
 cp -R "fakeroot/usr/share/plasma/shells/$PLASMA_DEFAULT_SHELL" "$shells/"
-ln -s /usr/share/plasma/shells/org.kde.plasma.desktop "$shells/"
-sed -i '/^    id: root$/a\    Component.onCompleted: console.log("FLLM_VIEW", root.objectName)' \
+sed -i -e '/^import QtQuick$/a import QtTest' -e '/^    id: root$/r tests/lockscreen/DisplayProbe.qml' \
     "$shells/$PLASMA_DEFAULT_SHELL/contents/lockscreen/LockScreen.qml"
 
 dbus-run-session -- bash -eu -s -- "$cycles" <<'SESSION'
@@ -70,8 +69,32 @@ locker=$(pgrep -P "$kwin" -x kscreenlocker_g)
 echo 'cycle locker_KiB kwin_KiB views'
 check_effects
 sample 0
+# Confirm the private KWin outputs before changing any priorities.
+[[ $WAYLAND_DISPLAY == wayland-fllm-test && -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]]
+kscreen-doctor -o >"$HOME/outputs" 2>&1
+grep -q Virtual-0 "$HOME/outputs"
+grep -q Virtual-1 "$HOME/outputs"
+check_display() {
+    local name=$1 mode=$2
+    for attempt in {1..40}; do
+        if [[ $(grep -F "FLLM_DISPLAY $name " "$HOME/kwin.log" | tail -1) == *" $mode" ]]; then
+            check_locked
+            return
+        fi
+        sleep 0.1
+    done
+    echo "Expected $name to show $mode" >&2
+    return 1
+}
+kscreen-doctor output.Virtual-0.priority.1 output.Virtual-1.priority.2 > /dev/null
+check_display Virtual-0 unlock
+check_display Virtual-1 clock
+kscreen-doctor output.Virtual-0.priority.2 output.Virtual-1.priority.1 > /dev/null
+check_display Virtual-1 unlock
+check_display Virtual-0 clock
 for ((i=1; i<=$1; i++)); do
     kscreen-doctor output.Virtual-1.disable > /dev/null
+    if (( i == 1 )); then check_display Virtual-0 unlock; fi
     check_effects
     sleep 0.15
     kscreen-doctor output.Virtual-1.enable > /dev/null
@@ -79,8 +102,11 @@ for ((i=1; i<=$1; i++)); do
     sleep 0.25
     if (( i % 5 == 0 )); then sample "$i"; fi
 done
+kscreen-doctor output.Virtual-0.priority.1 output.Virtual-1.priority.2 > /dev/null
+check_display Virtual-0 unlock
+check_display Virtual-1 clock
 sleep 8
 sample settled
 [[ $(grep -c FLLM_VIEW "$HOME/kwin.log") == $(( $1 + 2 )) ]]
-if grep -E 'falling back|Binding loop|ReferenceError|TypeError|Unable to assign' "$HOME/kwin.log"; then exit 1; fi
+if grep -E 'falling back|Binding loop|ReferenceError|TypeError|Unable to assign|ShaderEffectSource: sourceItem and ShaderEffectSource' "$HOME/kwin.log"; then exit 1; fi
 SESSION

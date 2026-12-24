@@ -86,7 +86,7 @@ static bool pamOptions(const QString &service, QStringList &options, QSet<QStrin
     return true;
 }
 
-qint64 readUser(const QString &username, const QString &pamDirectory, const QString &vendorPamDirectory)
+qint64 readUser(const QString &username, const QString &pamDirectory, const QString &vendorPamDirectory, const QString &service)
 {
     if (username.isEmpty() || username.size() > 256 || username.contains('/') || username.contains(QChar::Null) || username == "." || username == "..") return -2;
     const auto encoded = username.toLocal8Bit();
@@ -95,7 +95,7 @@ qint64 readUser(const QString &username, const QString &pamDirectory, const QStr
     const uid_t uid = account->pw_uid;
     const gid_t gid = account->pw_gid;
     QStringList options; QSet<QString> seen;
-    if (!pamOptions("plasmalogin", options, seen, pamDirectory, vendorPamDirectory) || options.isEmpty()) return -2;
+    if (!pamOptions(service, options, seen, pamDirectory, vendorPamDirectory) || options.isEmpty()) return -2;
     QString config = "/etc/security/faillock.conf";
     for (const auto &option : options) if (option.startsWith("conf=")) config = option.mid(5);
     if (!config.startsWith('/')) return -2;

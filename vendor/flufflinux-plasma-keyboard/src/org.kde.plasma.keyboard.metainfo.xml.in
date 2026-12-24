@@ -304,7 +304,6 @@
     <binary>plasma-keyboard</binary>
   </provides>
   <releases>
-    <release version="6.8.1" date="2026-10-20"/>
-    <release version="6.8.0" date="2026-10-14"/>
+    <release version="@FLLM_VERSION@" date="@FLLM_BUILD_DATE@"/>
   </releases>
 </component>

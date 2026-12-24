@@ -5,6 +5,8 @@ remove_definitions(-DQT_NO_CAST_FROM_BYTEARRAY=0)
 remove_definitions(-DQT_USE_QSTRINGBUILDER)
 
 set(LOGIN_GREETER_SRCS
+    DisplayScaleBridge.h
+    DisplayScaleBridge.cpp
     LockoutController.cpp
     KeyboardController.cpp
     main.cpp
@@ -12,6 +14,7 @@ set(LOGIN_GREETER_SRCS
     backend/GreeterProxy.cpp
     mockbackend/MockGreeterProxy.cpp
     blurscreenbridge.cpp
+    WindowInput.cpp
     greetereventfilter.cpp
 )
 
@@ -35,6 +38,7 @@ ecm_target_qml_sources(plasma-login-greeter
     SOURCES
     qml/GreeterForeground.qml
     qml/LoginScreen.qml
+    qml/LockoutMessage.qml
     qml/UserClock.qml
     qml/FailurePresentation.qml
     qml/Main.qml
@@ -73,6 +77,7 @@ target_link_libraries(plasma-login-greeter PRIVATE
     X11::X11
     LayerShellQt::Interface
     PW::KWorkspace
+    KF6::Screen
     KF6::ScreenDpms
     plasmalogin-common
 )

@@ -11,7 +11,6 @@
 #include "layoutpathhelper.h"
 #include "logging.h"
 #include "plasmakeyboardsettings.h"
-#include <plasma_keyboard_version.h>
 
 #include <KAboutData>
 #include <KConfigWatcher>

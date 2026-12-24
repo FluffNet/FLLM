@@ -20,16 +20,21 @@ InputPanelWindow {
     height: Screen.height
     width: Screen.width
     color: 'transparent'
-    greeterDisplay: GreeterLayout.enabled ? GreeterLayout.displayName : ""
+    greeterDisplay: GreeterLayout.loginSession ? GreeterLayout.displayName : ""
+    Loader {
+        active: !GreeterLayout.loginSession
+        sourceComponent: LockKeyboard {}
+    }
+    readonly property bool useXkb: GreeterLayout.loginSession || (GreeterLayout.locked && GreeterLayout.ready)
     Binding {
         target: PlasmaKeyboard.BreezeConstants
         property: "greeterViewportWidth"
-        value: GreeterLayout.enabled ? root.width : 0
+        value: root.useXkb ? root.width : 0
     }
     Binding {
         target: PlasmaKeyboard.BreezeConstants
         property: "greeterViewportHeight"
-        value: GreeterLayout.enabled ? root.height : 0
+        value: root.useXkb ? root.height : 0
     }
 
     onVisibleChanged: {
@@ -77,7 +82,7 @@ InputPanelWindow {
         id: panelWrapper
         // Keep the surface initialized for Qt input-method focus, but do not
         // render or intercept input until the greeter requests the keyboard.
-        visible: !GreeterLayout.enabled || (GreeterLayout.panelRequested && Qt.inputMethod.visible)
+        visible: !GreeterLayout.loginSession || (GreeterLayout.panelRequested && Qt.inputMethod.visible)
 
         KeyboardTools {
             id: keyboardTools
@@ -92,7 +97,7 @@ InputPanelWindow {
             style: inputPanel.keyboard.style
             keyboardPanel: inputPanel
 
-            onShowSettings: root.showSettings()
+            onShowSettings: if (!GreeterLayout.enabled) root.showSettings()
         }
 
         // Whether the panel takes the full width of the screen
@@ -138,7 +143,7 @@ InputPanelWindow {
                 ? Math.min(inputPanel.keyboard.style.aspectRatio * inputPanel.keyboard.style.targetKeyboardHeight,
                            Math.max(1, root.width - parent.padding * 2)) : 0
 
-            enabled: !GreeterLayout.enabled || GreeterLayout.ready
+            enabled: !root.useXkb || GreeterLayout.ready
             focusPolicy: Qt.NoFocus
             externalLanguageSwitchEnabled: true
             onExternalLanguageSwitch: (localeList, currentIndex) => {
@@ -146,7 +151,7 @@ InputPanelWindow {
             }
 
             function updateLocales() {
-                if (GreeterLayout.enabled) {
+                if (root.useXkb) {
                     VirtualKeyboardSettings.activeLocales = ["en_US"];
                     VirtualKeyboardSettings.locale = "en_US";
                     // The greeter owns layout switching. Keep ABC/symbol keys.
@@ -163,6 +168,35 @@ InputPanelWindow {
                     VirtualKeyboardSettings.activeLocales = [locale];
                 } else {
                     VirtualKeyboardSettings.activeLocales = PlasmaKeyboardSettings.enabledLocales;
+                }
+            }
+
+            // Save the live desktop selection, including a user-selected
+            // language that differs from the first configured locale.
+            property var desktopSettings: null
+            Connections {
+                target: root
+                function onUseXkbChanged() {
+                    if (GreeterLayout.loginSession) return;
+                    languageDialog.close();
+                    keyboardTools.close();
+                    InputContext.inputEngine.virtualKeyCancel();
+                    if (root.useXkb) {
+                        inputPanel.desktopSettings = {
+                            path: VirtualKeyboardSettings.layoutPath,
+                            locale: VirtualKeyboardSettings.locale,
+                            keys: VirtualKeyboardSettings.visibleFunctionKeys
+                        };
+                        VirtualKeyboardSettings.layoutPath = "file:///usr/share/plasma/keyboard/greeter-layouts";
+                        inputPanel.updateLocales();
+                    } else if (inputPanel.desktopSettings) {
+                        const saved = inputPanel.desktopSettings;
+                        VirtualKeyboardSettings.layoutPath = saved.path;
+                        VirtualKeyboardSettings.visibleFunctionKeys = saved.keys;
+                        inputPanel.updateLocales();
+                        VirtualKeyboardSettings.locale = saved.locale;
+                        inputPanel.desktopSettings = null;
+                    }
                 }
             }
 

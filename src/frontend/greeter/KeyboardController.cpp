@@ -72,6 +72,7 @@ void KeyboardController::selectUser(const QString &user)
     m_user = user;
     m_fallbackAttempted = false;
     m_localeResolved = false;
+    m_displaySetups.clear();
     m_dateLocale.clear();
     ++m_serial;
     m_ready = false;

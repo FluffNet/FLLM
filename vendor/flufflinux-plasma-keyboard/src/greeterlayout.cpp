@@ -1,6 +1,8 @@
 // Modified by FluffNet LLC, 2026-10-30.
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "greeterlayout.h"
+#include <KConfig>
+#include <KConfigGroup>
 #include <QDBusConnection>
 #include <QDBusMessage>
 #include <QDBusPendingCall>
@@ -15,7 +17,7 @@
 #include <QRegularExpression>
 #include <xkbcommon/xkbcommon-keysyms.h>
 
-GreeterLayout::GreeterLayout(bool enabled, QObject *parent) : QObject(parent), m_enabled(enabled)
+GreeterLayout::GreeterLayout(bool loginSession, QObject *parent) : QObject(parent), m_loginSession(loginSession)
 {
     // Reuse Plasma Desktop's installed emoji dictionary (qCompress + a
     // little-endian stream of UTF-8 entries, category and keyword arrays).
@@ -49,20 +51,47 @@ GreeterLayout::GreeterLayout(bool enabled, QObject *parent) : QObject(parent), m
             }
         }
     }
-    if (!enabled) return;
-    QCoreApplication::instance()->installEventFilter(this);
     m_context = xkb_context_new(xkb_context_flags(XKB_CONTEXT_NO_DEFAULT_INCLUDES | XKB_CONTEXT_NO_ENVIRONMENT_NAMES));
     if (!m_context) return;
     xkb_context_include_path_append(m_context, "/usr/share/X11/xkb");
     m_table = xkb_compose_table_new_from_locale(m_context, "C.UTF-8", XKB_COMPOSE_COMPILE_NO_FLAGS);
     if (m_table) m_compose = xkb_compose_state_new(m_table, XKB_COMPOSE_STATE_NO_FLAGS);
     auto bus = QDBusConnection::sessionBus();
+    if (!loginSession) {
+        // KWin keeps the input method alive outside the lock screen. Only
+        // observe it while locked, and never broadcast key timing to the bus.
+        connect(this, &GreeterLayout::lockedChanged, this, [this] {
+            if (m_locked) QCoreApplication::instance()->installEventFilter(this);
+            else QCoreApplication::instance()->removeEventFilter(this);
+        });
+        if (bus.registerService(QStringLiteral("org.flufflinux.LockKeyboard"))) {
+            connect(this, &GreeterLayout::userActivity, this, [bus] {
+                bus.send(QDBusMessage::createTargetedSignal(QStringLiteral("org.flufflinux.LockScreen"),
+                    QStringLiteral("/LockKeyboard"), QStringLiteral("org.flufflinux.LockKeyboard1"),
+                    QStringLiteral("UserActivity")));
+            });
+        }
+        return;
+    }
+    // Only the standalone login greeter accepts profile and panel requests over D-Bus.
+    QCoreApplication::instance()->installEventFilter(this);
     bus.registerObject(QStringLiteral("/Keyboard"), this, QDBusConnection::ExportAllSlots | QDBusConnection::ExportAllSignals);
     bus.registerService(QStringLiteral("org.flufflinux.PlasmaKeyboard"));
 }
+
+QJsonObject GreeterLayout::layoutConfig() const
+{
+    const KConfig config(QStringLiteral("kxkbrc"), KConfig::NoGlobals);
+    const KConfigGroup layout(&config, "Layout");
+    return {{"LayoutList", layout.readEntry("LayoutList", QString())},
+            {"VariantList", layout.readEntry("VariantList", QString())},
+            {"Model", layout.readEntry("Model", QString())},
+            {"Options", layout.readEntry("Options", QString())}};
+}
+
 bool GreeterLayout::eventFilter(QObject *watched, QEvent *event)
 {
-    if (m_panelRequested) {
+    if (m_loginSession ? m_panelRequested : (m_locked && m_panelVisible)) {
         switch (event->type()) {
         case QEvent::MouseButtonPress:
         case QEvent::MouseButtonRelease:
@@ -110,7 +139,7 @@ void GreeterLayout::setPanelVisible(bool visible)
 
 bool GreeterLayout::SetPanelRequested(bool requested)
 {
-    if (!m_enabled) return false;
+    if (!m_loginSession) return false;
     if (m_panelRequested != requested) {
         m_panelRequested = requested;
         Q_EMIT panelRequestedChanged();
@@ -121,7 +150,7 @@ bool GreeterLayout::SetPanelRequested(bool requested)
 
 bool GreeterLayout::SetDisplay(const QString &name)
 {
-    if (!m_enabled || name.size() > 128 || name.contains(QChar::Null)) return false;
+    if (!m_loginSession || name.size() > 128 || name.contains(QChar::Null)) return false;
     if (m_displayName != name) {
         m_displayName = name;
         Q_EMIT displayChanged();
@@ -137,7 +166,7 @@ bool GreeterLayout::SetProfile(uint serial, const QString &json, uint active, bo
         m_serial = 0;
     }
     const bool resetCompose = !ready || !m_ready || json != m_profile || active != m_active;
-    if (!m_enabled || !m_context || serial < m_serial || json.size() > 16384) return false;
+    if (!enabled() || !m_context || serial < m_serial || json.size() > 16384) return false;
     m_serial = serial;
     m_ready = false;
     if (!ready) { if (m_compose) xkb_compose_state_reset(m_compose); ++m_revision; Q_EMIT changed(); return true; }
@@ -166,7 +195,7 @@ bool GreeterLayout::SetProfile(uint serial, const QString &json, uint active, bo
         m_layoutIds = profile["LayoutList"].toString().split(',');
         QStringList languages;
         for (const auto &language : profile["Languages"].toArray()) languages.append(language.toString());
-        Q_EMIT languageRequested(languages);
+        if (m_loginSession) Q_EMIT languageRequested(languages);
         m_names.clear();
         for (const auto &name : profile[QStringLiteral("Names")].toArray()) m_names.append(name.toString());
     }

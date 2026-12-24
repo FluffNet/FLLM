@@ -35,6 +35,8 @@ for line in (root / 'translations/regions.tsv').read_text().splitlines():
         aliases[alias] = catalog
 prompts = [
     "Password", "Unlock", "Incorrect password", "Authentication or account validation failed.",
+    "Account locked. Try again in %1", "Account locked. Contact your administrator to unlock it.",
+    "Signed in", "Connected remotely",
     "Place your finger on the fingerprint reader", "Fingerprint does not match",
     "Authentication method unavailable", "Switch User", "Slow Keys are enabled",
     "Caps Lock is on", "Keyboard layout", "Power options", "Show Password", "Hide Password",

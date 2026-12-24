@@ -26,6 +26,7 @@ ColumnLayout {
     property bool navigateUsers: false
     property bool passwordRequired: true
     property bool ready: true
+    property bool checking: false
     required property bool canSubmit
     required property string submitLabel
     required property bool fingerprintAvailable
@@ -170,7 +171,8 @@ ColumnLayout {
             placeholderText: i18nd("plasma_login", "Password")
             focus: !root.alignWithUsername
 
-            onAccepted: root.submit()
+            readOnly: root.checking
+            onAccepted: if (!root.checking) root.submit()
             visible: root.passwordRequired
 
             Keys.onEscapePressed: event => {
@@ -194,12 +196,20 @@ ColumnLayout {
             objectName: "loginSubmitButton"
             Layout.row: 1
             Layout.column: 2
-            enabled: root.canSubmit
+            enabled: !root.checking && root.canSubmit
             Accessible.name: root.submitLabel
             Layout.preferredHeight: passwordBox.implicitHeight
             Layout.preferredWidth: text.length === 0 ? loginButton.Layout.preferredHeight : -1
 
-            icon.name: text.length === 0 ? (root.LayoutMirroring.enabled ? "go-previous" : "go-next") : ""
+            icon.name: text.length === 0 && !root.checking ? (root.LayoutMirroring.enabled ? "go-previous" : "go-next") : ""
+
+            PlasmaComponents3.BusyIndicator {
+                anchors.centerIn: parent
+                width: Kirigami.Units.iconSizes.small
+                height: width
+                running: root.checking && root.passwordRequired
+                visible: running
+            }
 
             text: root.passwordRequired ? "" : root.submitLabel
             onClicked: root.submit()

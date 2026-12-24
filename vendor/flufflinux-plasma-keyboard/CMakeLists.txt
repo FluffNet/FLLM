@@ -4,8 +4,9 @@
 
 cmake_minimum_required(VERSION 3.16)
 
-set(PROJECT_VERSION "6.8.1")
-
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    include(../../cmake/FLLMVersion.cmake)
+endif()
 project(plasma-keyboard VERSION ${PROJECT_VERSION})
 
 set(CMAKE_CXX_STANDARD 20)
@@ -24,7 +25,6 @@ include(ECMDeprecationSettings)
 include(ECMInstallIcons)
 include(ECMQmlModule)
 include(ECMQtDeclareLoggingCategory)
-include(ECMSetupVersion)
 
 include(FeatureSummary)
 
@@ -60,8 +60,6 @@ find_package(PlasmaQuick ${PROJECT_DEP_VERSION} REQUIRED)
 ecm_set_disabled_deprecation_versions(QT 6.11.0
     KF 6.29.0
 )
-
-ecm_setup_version(${PROJECT_VERSION} VARIABLE_PREFIX PLASMA_KEYBOARD VERSION_HEADER plasma_keyboard_version.h)
 
 find_package(PkgConfig REQUIRED)
 pkg_check_modules(XKBCommon REQUIRED IMPORTED_TARGET xkbcommon)
