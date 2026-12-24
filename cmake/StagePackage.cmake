@@ -42,15 +42,13 @@ endif()
 
 file(READ "${source}/.PKGINFO" metadata)
 include("${source}/cmake/FLLMVersion.cmake")
-# The FLLM release does not describe the upstream kscreenlocker version.
+# Both module names and their Plasma aliases follow pkgver, including pkgrel.
 foreach(name plasma-keyboard flufflinux-plasma-keyboard kscreenlocker flufflinux-kscreenlocker)
     file(STRINGS "${source}/.PKGINFO" entries REGEX "^provides = ${name}(=|$)")
     if(NOT entries STREQUAL "provides = ${name}")
         message(FATAL_ERROR "Expected one unversioned provides entry for ${name} in .PKGINFO.")
     endif()
-    if(NOT name STREQUAL "kscreenlocker")
-        string(REPLACE "\nprovides = ${name}\n" "\nprovides = ${name}=${FLLM_VERSION}\n" metadata "${metadata}")
-    endif()
+    string(REPLACE "\nprovides = ${name}\n" "\nprovides = ${name}=${FLLM_VERSION}\n" metadata "${metadata}")
 endforeach()
 foreach(field builddate size)
     string(REGEX MATCHALL "(^|\n)${field} = [^\n]*" fields "${metadata}")

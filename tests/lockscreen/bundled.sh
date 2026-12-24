@@ -10,9 +10,8 @@ grep -qx 'conflict = kscreenlocker' "$metadata"
 grep -qx 'replaces = kscreenlocker' "$metadata"
 release=$(sed -n 's/^pkgver = //p' .PKGINFO)
 grep -Fqx "pkgver = $release" "$metadata"
-[[ $(grep -E '^provides = kscreenlocker(=|$)' "$metadata") == 'provides = kscreenlocker' ]]
-for name in plasma-keyboard flufflinux-plasma-keyboard flufflinux-kscreenlocker; do
-    grep -Fqx "provides = $name=$release" "$metadata"
+for name in plasma-keyboard flufflinux-plasma-keyboard kscreenlocker flufflinux-kscreenlocker; do
+    [[ $(grep -E "^provides = $name(=|$)" "$metadata") == "provides = $name=$release" ]]
 done
 grep -Fq "<release version=\"$release\"" "$stage/share/metainfo/org.kde.plasma.keyboard.metainfo.xml"
 if grep -Eq '^(make)?depend = kscreenlocker([<=>]|$)' "$metadata"; then exit 1; fi
