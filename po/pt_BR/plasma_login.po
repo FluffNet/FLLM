@@ -280,11 +280,26 @@ msgstr "Este componente foi interrompido porque a memória se esgotou. A reinici
 msgid "Incorrect password"
 msgstr "Senha incorreta"
 
-msgid "Connected"
-msgstr "Conectado"
+msgid "Signed in"
+msgstr "Sessão iniciada"
 
 msgid "Connected remotely"
 msgstr "Conectado remotamente"
 
 msgid "Fingerprint does not match"
 msgstr "A impressão digital não corresponde"
+
+msgid "Unlock"
+msgstr "Desbloquear"
+
+msgid "Switch User"
+msgstr "Trocar usuário"
+
+msgid "Slow Keys are enabled"
+msgstr "As teclas lentas estão ativadas"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Coloque o dedo no leitor de impressões digitais"
+
+msgid "Authentication method unavailable"
+msgstr "Método de autenticação indisponível"

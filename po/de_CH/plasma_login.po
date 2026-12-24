@@ -282,11 +282,26 @@ msgstr "Diese Komponente wurde beendet, weil der Speicher erschöpft war. Ein Ne
 msgid "Incorrect password"
 msgstr "Falsches Passwort"
 
-msgid "Connected"
-msgstr "Verbunden"
+msgid "Signed in"
+msgstr "Angemeldet"
 
 msgid "Connected remotely"
 msgstr "Remote verbunden"
 
 msgid "Fingerprint does not match"
 msgstr "Der Fingerabdruck stimmt nicht überein"
+
+msgid "Unlock"
+msgstr "Entsperren"
+
+msgid "Switch User"
+msgstr "Benutzer wechseln"
+
+msgid "Slow Keys are enabled"
+msgstr "Verlangsamte Tasten sind aktiviert"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Legen Sie Ihren Finger auf den Fingerabdruckleser"
+
+msgid "Authentication method unavailable"
+msgstr "Authentifizierungsmethode nicht verfügbar"

@@ -254,11 +254,26 @@ msgstr "Thành phần này đã bị dừng do hết bộ nhớ. Chưa xác nh�
 msgid "Incorrect password"
 msgstr "Mật khẩu không đúng"
 
-msgid "Connected"
-msgstr "Đã kết nối"
+msgid "Signed in"
+msgstr "Đã đăng nhập"
 
 msgid "Connected remotely"
 msgstr "Đã kết nối từ xa"
 
 msgid "Fingerprint does not match"
 msgstr "Dấu vân tay không khớp"
+
+msgid "Unlock"
+msgstr "Mở khóa"
+
+msgid "Switch User"
+msgstr "Chuyển người dùng"
+
+msgid "Slow Keys are enabled"
+msgstr "Phím chậm đang bật"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Đặt ngón tay lên đầu đọc dấu vân tay"
+
+msgid "Authentication method unavailable"
+msgstr "Phương thức xác thực không khả dụng"

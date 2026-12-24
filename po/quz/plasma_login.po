@@ -253,13 +253,28 @@ msgid "This component was stopped because of memory exhaustion. A restart has no
 msgstr "Memoria tukukuptinmi kay rakiyta sayachirqanku. Manaraqmi yapamanta qallarisqanta takyachinkuchu. Yaykuna pantallata llamk'achiyta atinki."
 
 msgid "Incorrect password"
-msgstr "Pakayasqa simi pantasqa"
+msgstr "Kichana simi pantasqa"
 
-msgid "Connected"
-msgstr "T’inkisqa"
+msgid "Signed in"
+msgstr "Sesión qallarisqa"
 
 msgid "Connected remotely"
 msgstr "Karumanta t’inkisqa"
 
 msgid "Fingerprint does not match"
 msgstr "Ruk’ana yupiy mana tupanchu"
+
+msgid "Unlock"
+msgstr "Kichay"
+
+msgid "Switch User"
+msgstr "Llamk'achiqta tikray"
+
+msgid "Slow Keys are enabled"
+msgstr "Allillamanta ñit’inakuna kachkan"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Ruk’anaykita ruk’ana yupiy ñawiriqman churay"
+
+msgid "Authentication method unavailable"
+msgstr "Chiqaqchana ñan mana kanchu"

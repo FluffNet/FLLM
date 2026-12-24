@@ -255,11 +255,26 @@ msgstr "Dës Komponent gouf gestoppt, well kee Späicher méi fräi war. Et gouf
 msgid "Incorrect password"
 msgstr "Falscht Passwuert"
 
-msgid "Connected"
-msgstr "Verbonnen"
+msgid "Signed in"
+msgstr "Ugemellt"
 
 msgid "Connected remotely"
 msgstr "Op Distanz verbonnen"
 
 msgid "Fingerprint does not match"
 msgstr "De Fangerofdrock stëmmt net iwwereneen"
+
+msgid "Unlock"
+msgstr "Entspären"
+
+msgid "Switch User"
+msgstr "Benotzer wiesselen"
+
+msgid "Slow Keys are enabled"
+msgstr "Lues Taste sinn aktivéiert"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Leet Äre Fanger op de Fangerofdrocklieser"
+
+msgid "Authentication method unavailable"
+msgstr "D’Authentifikatiounsmethod ass net disponibel"

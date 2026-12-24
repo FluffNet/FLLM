@@ -276,13 +276,28 @@ msgid "This component was stopped because of memory exhaustion. A restart has no
 msgstr "Yaddaş tükəndiyi üçün bu komponent dayandırıldı. Yenidən başladılması təsdiqlənməyib. Giriş ekranı əlçatandır."
 
 msgid "Incorrect password"
-msgstr "Yanlış parol"
+msgstr "Yanlış şifrə"
 
-msgid "Connected"
-msgstr "Qoşulub"
+msgid "Signed in"
+msgstr "Daxil olub"
 
 msgid "Connected remotely"
 msgstr "Uzaqdan qoşulub"
 
 msgid "Fingerprint does not match"
 msgstr "Barmaq izi uyğun gəlmir"
+
+msgid "Unlock"
+msgstr "Kilidi aç"
+
+msgid "Switch User"
+msgstr "İstifadəçini dəyiş"
+
+msgid "Slow Keys are enabled"
+msgstr "Yavaş düymələr aktivdir"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Barmağınızı barmaq izi oxuyucusuna qoyun"
+
+msgid "Authentication method unavailable"
+msgstr "Kimlik doğrulama üsulu əlçatan deyil"

@@ -278,11 +278,26 @@ msgstr "Komponents tika apturēts, jo pietrūka atmiņas. Nav apstiprināts, ka 
 msgid "Incorrect password"
 msgstr "Nepareiza parole"
 
-msgid "Connected"
-msgstr "Savienots"
+msgid "Signed in"
+msgstr "Pieteicies"
 
 msgid "Connected remotely"
 msgstr "Savienots attālināti"
 
 msgid "Fingerprint does not match"
 msgstr "Pirksta nospiedums nesakrīt"
+
+msgid "Unlock"
+msgstr "Atbloķēt"
+
+msgid "Switch User"
+msgstr "Mainīt lietotāju"
+
+msgid "Slow Keys are enabled"
+msgstr "Ir ieslēgti lēnie taustiņi"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Novietojiet pirkstu uz pirkstu nospiedumu lasītāja"
+
+msgid "Authentication method unavailable"
+msgstr "Autentifikācijas metode nav pieejama"

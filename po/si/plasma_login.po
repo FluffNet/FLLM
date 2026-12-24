@@ -255,11 +255,26 @@ msgstr "මතකය අවසන් වූ නිසා මෙම සංරච�
 msgid "Incorrect password"
 msgstr "මුරපදය වැරදියි"
 
-msgid "Connected"
-msgstr "සම්බන්ධ වී ඇත"
+msgid "Signed in"
+msgstr "පිවිසී ඇත"
 
 msgid "Connected remotely"
 msgstr "දුරස්ථව සම්බන්ධ වී ඇත"
 
 msgid "Fingerprint does not match"
 msgstr "ඇඟිලි සලකුණ නොගැළපේ"
+
+msgid "Unlock"
+msgstr "අගුල අරින්න"
+
+msgid "Switch User"
+msgstr "පරිශීලක මාරු කරන්න"
+
+msgid "Slow Keys are enabled"
+msgstr "මන්දගාමී යතුරු සක්‍රියයි"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ඇඟිලි සලකුණු කියවනය මත ඔබේ ඇඟිල්ල තබන්න"
+
+msgid "Authentication method unavailable"
+msgstr "සත්‍යාපන ක්‍රමය ලබා ගත නොහැක"

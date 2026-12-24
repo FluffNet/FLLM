@@ -276,11 +276,26 @@ msgstr "此元件因記憶體耗盡而停止。尚未確認元件是否已重新
 msgid "Incorrect password"
 msgstr "密碼不正確"
 
-msgid "Connected"
-msgstr "已連線"
+msgid "Signed in"
+msgstr "已登入"
 
 msgid "Connected remotely"
 msgstr "已遠端連線"
 
 msgid "Fingerprint does not match"
 msgstr "指紋不相符"
+
+msgid "Unlock"
+msgstr "解鎖"
+
+msgid "Switch User"
+msgstr "切換使用者"
+
+msgid "Slow Keys are enabled"
+msgstr "已啟用慢速鍵"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "請將手指放在指紋辨識器上"
+
+msgid "Authentication method unavailable"
+msgstr "此驗證方式無法使用"

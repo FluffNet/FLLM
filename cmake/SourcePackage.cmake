@@ -71,4 +71,4 @@ set(destination "${FLLM_STAGING_DIR}/usr/share/doc/flufflinux-login-manager/sour
 file(MAKE_DIRECTORY "${destination}")
 configure_file("${archive}" "${destination}/${name}.tar.gz" COPYONLY)
 configure_file("${FLLM_SOURCE_DIR}/release-sources/${name}.tar.gz.sha256" "${destination}/${name}.tar.gz.sha256" COPYONLY)
-file(WRITE "${destination}/README.txt" "This is the corresponding source used to build FLLM ${FLLM_VERSION}, including its bundled keyboard.\nExtract it and run make fakeroot on Fluff Linux/Arch Linux with the dependencies in .PKGINFO.\nVerify the extracted files with sha256sum -c SOURCE-MANIFEST.sha256.\nWhen redistributing the binary, keep this source archive included. A separate download copy is optional.\n")
+file(WRITE "${destination}/README.txt" "This is the corresponding source used to build FLLM ${FLLM_VERSION}, including its bundled keyboard and screen locker.\nExtract it and run make fakeroot on Fluff Linux/Arch Linux with the dependencies in .PKGINFO.\nVerify the extracted files with sha256sum -c SOURCE-MANIFEST.sha256.\nWhen redistributing the binary, keep this source archive included. A separate download copy is optional.\n")

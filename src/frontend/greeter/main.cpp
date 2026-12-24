@@ -29,6 +29,7 @@
 #include "mockbackend/MockGreeterProxy.h"
 
 #include "blurscreenbridge.h"
+#include "DisplayScaleBridge.h"
 #include "KeyboardController.h"
 #include "LockoutController.h"
 #include "LoginDisplay.h"
@@ -262,6 +263,7 @@ int main(int argc, char *argv[])
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Lockout", new LockoutController(authenticator));
     auto *keyboard = new KeyboardController(authenticator);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Keyboard", keyboard);
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "DisplayScale", new DisplayScaleBridge(keyboard, !LoginGreeter::testModeEnabled(), &app));
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionModel", new SessionModel);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "UserModel", new UserModel);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionManagement", new SessionManagement());

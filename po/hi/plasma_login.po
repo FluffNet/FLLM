@@ -255,11 +255,26 @@ msgstr "मेमोरी समाप्त होने के कारण �
 msgid "Incorrect password"
 msgstr "गलत पासवर्ड"
 
-msgid "Connected"
-msgstr "कनेक्ट है"
+msgid "Signed in"
+msgstr "साइन इन है"
 
 msgid "Connected remotely"
 msgstr "दूर से कनेक्ट है"
 
 msgid "Fingerprint does not match"
 msgstr "फ़िंगरप्रिंट मेल नहीं खाता"
+
+msgid "Unlock"
+msgstr "अनलॉक करें"
+
+msgid "Switch User"
+msgstr "उपयोगकर्ता बदलें"
+
+msgid "Slow Keys are enabled"
+msgstr "धीमी कुंजियाँ चालू हैं"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "फ़िंगरप्रिंट रीडर पर अपनी उँगली रखें"
+
+msgid "Authentication method unavailable"
+msgstr "प्रमाणीकरण विधि उपलब्ध नहीं है"

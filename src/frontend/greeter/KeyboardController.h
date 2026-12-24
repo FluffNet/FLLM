@@ -20,7 +20,6 @@ class KeyboardController : public QObject
     Q_PROPERTY(QString error READ error NOTIFY changed)
     Q_PROPERTY(QVariantList layouts READ layouts NOTIFY changed)
     Q_PROPERTY(int activeIndex READ activeIndex NOTIFY changed)
-    Q_PROPERTY(QString shortCode READ shortCode NOTIFY changed)
 public:
     void setLoginDisplay(const QString &name);
     Q_INVOKABLE void requestVirtualKeyboard(bool visible);
@@ -33,7 +32,6 @@ public:
     QString error() const { return m_error; }
     QVariantList layouts() const { return m_ready ? m_layouts : QVariantList{}; }
     int activeIndex() const { return m_active; }
-    QString shortCode() const;
     Q_INVOKABLE void selectUser(const QString &user);
     Q_INVOKABLE void switchLayout(int index);
 signals:

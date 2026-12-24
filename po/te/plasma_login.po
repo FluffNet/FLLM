@@ -255,11 +255,26 @@ msgstr "మెమరీ అయిపోయినందున ఈ భాగాన
 msgid "Incorrect password"
 msgstr "తప్పు సంకేతపదం"
 
-msgid "Connected"
-msgstr "కనెక్ట్ అయింది"
+msgid "Signed in"
+msgstr "సైన్ ఇన్ అయి ఉంది"
 
 msgid "Connected remotely"
 msgstr "దూరం నుంచి కనెక్ట్ అయింది"
 
 msgid "Fingerprint does not match"
 msgstr "వేలిముద్ర సరిపోలలేదు"
+
+msgid "Unlock"
+msgstr "తాళం తెరవండి"
+
+msgid "Switch User"
+msgstr "వినియోగదారుని మార్చండి"
+
+msgid "Slow Keys are enabled"
+msgstr "నెమ్మది కీలు ప్రారంభించబడ్డాయి"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "వేలిముద్ర రీడర్‌పై మీ వేలిని ఉంచండి"
+
+msgid "Authentication method unavailable"
+msgstr "ప్రామాణీకరణ పద్ధతి అందుబాటులో లేదు"

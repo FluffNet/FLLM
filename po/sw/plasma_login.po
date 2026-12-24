@@ -255,11 +255,26 @@ msgstr "Kijenzi hiki kilisimamishwa kwa sababu kumbukumbu iliisha. Bado haijathi
 msgid "Incorrect password"
 msgstr "Nenosiri si sahihi"
 
-msgid "Connected"
-msgstr "Imeunganishwa"
+msgid "Signed in"
+msgstr "Ameingia"
 
 msgid "Connected remotely"
 msgstr "Imeunganishwa kwa mbali"
 
 msgid "Fingerprint does not match"
 msgstr "Alama ya kidole hailingani"
+
+msgid "Unlock"
+msgstr "Fungua kufuli"
+
+msgid "Switch User"
+msgstr "Badilisha mtumiaji"
+
+msgid "Slow Keys are enabled"
+msgstr "Vitufe vya polepole vimewashwa"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Weka kidole chako kwenye kisomaji cha alama za vidole"
+
+msgid "Authentication method unavailable"
+msgstr "Njia ya uthibitishaji haipatikani"

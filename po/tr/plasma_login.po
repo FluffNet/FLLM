@@ -278,11 +278,26 @@ msgstr "Bellek tükendiği için bu bileşen durduruldu. Yeniden başlatıldığ
 msgid "Incorrect password"
 msgstr "Parola yanlış"
 
-msgid "Connected"
-msgstr "Bağlı"
+msgid "Signed in"
+msgstr "Oturum açık"
 
 msgid "Connected remotely"
 msgstr "Uzaktan bağlı"
 
 msgid "Fingerprint does not match"
 msgstr "Parmak izi eşleşmiyor"
+
+msgid "Unlock"
+msgstr "Kilidi aç"
+
+msgid "Switch User"
+msgstr "Kullanıcı değiştir"
+
+msgid "Slow Keys are enabled"
+msgstr "Yavaş tuşlar etkin"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Parmağınızı parmak izi okuyucuya yerleştirin"
+
+msgid "Authentication method unavailable"
+msgstr "Kimlik doğrulama yöntemi kullanılamıyor"

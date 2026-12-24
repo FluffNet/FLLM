@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Id": "org.flufflinux.fllm",
+        "Name": "FLLM",
+        "License": "GPL-2.0-or-later"
+    },
+    "X-Plasma-APIVersion": "2"
+}

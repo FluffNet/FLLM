@@ -278,11 +278,26 @@ msgstr "Składnik został zatrzymany z powodu wyczerpania pamięci. Nie potwierd
 msgid "Incorrect password"
 msgstr "Nieprawidłowe hasło"
 
-msgid "Connected"
-msgstr "Połączono"
+msgid "Signed in"
+msgstr "Zalogowano"
 
 msgid "Connected remotely"
 msgstr "Połączono zdalnie"
 
 msgid "Fingerprint does not match"
 msgstr "Odcisk palca nie pasuje"
+
+msgid "Unlock"
+msgstr "Odblokuj"
+
+msgid "Switch User"
+msgstr "Przełącz użytkownika"
+
+msgid "Slow Keys are enabled"
+msgstr "Wolne klawisze są włączone"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Przyłóż palec do czytnika linii papilarnych"
+
+msgid "Authentication method unavailable"
+msgstr "Metoda uwierzytelniania jest niedostępna"

@@ -254,11 +254,26 @@ msgstr "An dakatar da wannan ɓangaren domin ƙwaƙwalwar ta ƙare. Ba a tabbata
 msgid "Incorrect password"
 msgstr "Kalmar sirri ba daidai ba ce"
 
-msgid "Connected"
-msgstr "An haɗa"
+msgid "Signed in"
+msgstr "An shiga"
 
 msgid "Connected remotely"
 msgstr "An haɗa daga nesa"
 
 msgid "Fingerprint does not match"
 msgstr "Sawun yatsa bai yi daidai ba"
+
+msgid "Unlock"
+msgstr "Buɗe kulle"
+
+msgid "Switch User"
+msgstr "Canja mai amfani"
+
+msgid "Slow Keys are enabled"
+msgstr "An kunna maɓallan jinkiri"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Sanya yatsanka a kan na’urar karanta sawun yatsa"
+
+msgid "Authentication method unavailable"
+msgstr "Babu hanyar tantancewa"

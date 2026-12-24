@@ -255,11 +255,26 @@ msgstr "Այս բաղադրիչը կանգնեցվեց հիշողություն�
 msgid "Incorrect password"
 msgstr "Սխալ գաղտնաբառ"
 
-msgid "Connected"
-msgstr "Միացված է"
+msgid "Signed in"
+msgstr "Մուտք գործած"
 
 msgid "Connected remotely"
 msgstr "Հեռակա միացված է"
 
 msgid "Fingerprint does not match"
 msgstr "Մատնահետքը չի համընկնում"
+
+msgid "Unlock"
+msgstr "Ապակողպել"
+
+msgid "Switch User"
+msgstr "Փոխել օգտատիրոջը"
+
+msgid "Slow Keys are enabled"
+msgstr "Դանդաղ ստեղները միացված են"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Մատը դրեք մատնահետքի ընթերցիչի վրա"
+
+msgid "Authentication method unavailable"
+msgstr "Նույնականացման եղանակը հասանելի չէ"

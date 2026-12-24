@@ -253,13 +253,28 @@ msgid "This component was stopped because of memory exhaustion. A restart has no
 msgstr "मेमरी संपल्यामुळे हा घटक थांबवण्यात आला. तो पुन्हा सुरू झाल्याची पुष्टी झालेली नाही. लॉगिन पडदा उपलब्ध आहे."
 
 msgid "Incorrect password"
-msgstr "चुकीचा पासवर्ड"
+msgstr "चुकीचा गुप्तशब्द"
 
-msgid "Connected"
-msgstr "जोडलेले"
+msgid "Signed in"
+msgstr "साइन इन केले आहे"
 
 msgid "Connected remotely"
 msgstr "दूरस्थपणे जोडलेले"
 
 msgid "Fingerprint does not match"
 msgstr "बोटाचा ठसा जुळत नाही"
+
+msgid "Unlock"
+msgstr "लॉक उघडा"
+
+msgid "Switch User"
+msgstr "वापरकर्ता बदला"
+
+msgid "Slow Keys are enabled"
+msgstr "संथ कळा सुरू आहेत"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "बोटांचे ठसे वाचणाऱ्या उपकरणावर बोट ठेवा"
+
+msgid "Authentication method unavailable"
+msgstr "प्रमाणीकरण पद्धत उपलब्ध नाही"

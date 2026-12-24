@@ -255,11 +255,26 @@ msgstr "Inihinto ang bahaging ito dahil naubos ang memorya. Hindi pa kumpirmado 
 msgid "Incorrect password"
 msgstr "Maling password"
 
-msgid "Connected"
-msgstr "Nakakonekta"
+msgid "Signed in"
+msgstr "Naka-sign in"
 
 msgid "Connected remotely"
 msgstr "Nakakonekta nang malayuan"
 
 msgid "Fingerprint does not match"
 msgstr "Hindi tugma ang fingerprint"
+
+msgid "Unlock"
+msgstr "I-unlock"
+
+msgid "Switch User"
+msgstr "Lumipat ng user"
+
+msgid "Slow Keys are enabled"
+msgstr "Naka-on ang mababagal na key"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Ipatong ang daliri sa fingerprint reader"
+
+msgid "Authentication method unavailable"
+msgstr "Hindi magagamit ang paraan ng pagpapatunay"

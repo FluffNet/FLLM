@@ -253,13 +253,28 @@ msgid "This component was stopped because of memory exhaustion. A restart has no
 msgstr "Qaybtan waa la joojiyey sababtoo ah xusuustu way dhammaatay. Lama xaqiijin in dib loo bilaabay. Shaashadda gelitaanka waa la isticmaali karaa."
 
 msgid "Incorrect password"
-msgstr "Furaha sirta ah waa khalad"
+msgstr "Erayga sirta ah waa khalad"
 
-msgid "Connected"
-msgstr "Ku xiran"
+msgid "Signed in"
+msgstr "Waa la soo galay"
 
 msgid "Connected remotely"
 msgstr "Meel fog ka ku xiran"
 
 msgid "Fingerprint does not match"
 msgstr "Raadka fartu isma waafaqayo"
+
+msgid "Unlock"
+msgstr "Fur qufulka"
+
+msgid "Switch User"
+msgstr "Beddel isticmaalaha"
+
+msgid "Slow Keys are enabled"
+msgstr "Furayaasha gaabiska ah waa shidan yihiin"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Fartaada saar akhriyaha faraha"
+
+msgid "Authentication method unavailable"
+msgstr "Habka xaqiijinta lama heli karo"

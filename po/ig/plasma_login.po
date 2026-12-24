@@ -253,11 +253,26 @@ msgstr "A kwụsịrị akụkụ a n'ihi na ebe nchekwa agwụla. A kabatabegh�
 msgid "Incorrect password"
 msgstr "Okwuntughe ezighi ezi"
 
-msgid "Connected"
-msgstr "Ejikọrọ"
+msgid "Signed in"
+msgstr "Abanyela"
 
 msgid "Connected remotely"
 msgstr "Ejikọrọ site n’ebe dị anya"
 
 msgid "Fingerprint does not match"
 msgstr "Akara mkpịsị aka ahụ adabaghị"
+
+msgid "Unlock"
+msgstr "Mepee mkpọchi"
+
+msgid "Switch User"
+msgstr "Gbanwee onye ọrụ"
+
+msgid "Slow Keys are enabled"
+msgstr "Agbanyere igodo nwayọọ"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Tinye mkpịsị aka gị na ngwaọrụ na-agụ akara mkpịsị aka"
+
+msgid "Authentication method unavailable"
+msgstr "Usoro nkwenye njirimara adịghị"

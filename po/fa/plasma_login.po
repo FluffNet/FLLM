@@ -255,11 +255,26 @@ msgstr "این مؤلفه به دلیل تمام شدن حافظه متوقف ش
 msgid "Incorrect password"
 msgstr "گذرواژه نادرست است"
 
-msgid "Connected"
-msgstr "متصل"
+msgid "Signed in"
+msgstr "وارد شده"
 
 msgid "Connected remotely"
 msgstr "از راه دور متصل"
 
 msgid "Fingerprint does not match"
 msgstr "اثر انگشت مطابقت ندارد"
+
+msgid "Unlock"
+msgstr "باز کردن قفل"
+
+msgid "Switch User"
+msgstr "تغییر کاربر"
+
+msgid "Slow Keys are enabled"
+msgstr "کلیدهای آهسته فعال هستند"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "انگشت خود را روی حسگر اثر انگشت بگذارید"
+
+msgid "Authentication method unavailable"
+msgstr "روش احراز هویت در دسترس نیست"

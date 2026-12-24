@@ -278,11 +278,26 @@ msgstr "Komponenten stoppades eftersom minnet tog slut. Det har inte bekräftats
 msgid "Incorrect password"
 msgstr "Fel lösenord"
 
-msgid "Connected"
-msgstr "Ansluten"
+msgid "Signed in"
+msgstr "Inloggad"
 
 msgid "Connected remotely"
 msgstr "Fjärransluten"
 
 msgid "Fingerprint does not match"
 msgstr "Fingeravtrycket stämmer inte överens"
+
+msgid "Unlock"
+msgstr "Lås upp"
+
+msgid "Switch User"
+msgstr "Byt användare"
+
+msgid "Slow Keys are enabled"
+msgstr "Långsamma tangenter är aktiverade"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Lägg fingret på fingeravtrycksläsaren"
+
+msgid "Authentication method unavailable"
+msgstr "Autentiseringsmetoden är inte tillgänglig"

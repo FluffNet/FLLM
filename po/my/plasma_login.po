@@ -255,11 +255,26 @@ msgstr "မှတ်ဉာဏ်ကုန်သွားသောကြောင
 msgid "Incorrect password"
 msgstr "စကားဝှက် မမှန်ပါ"
 
-msgid "Connected"
-msgstr "ချိတ်ဆက်ထားသည်"
+msgid "Signed in"
+msgstr "အကောင့်ဝင်ထားသည်"
 
 msgid "Connected remotely"
 msgstr "အဝေးမှ ချိတ်ဆက်ထားသည်"
 
 msgid "Fingerprint does not match"
 msgstr "လက်ဗွေ မကိုက်ညီပါ"
+
+msgid "Unlock"
+msgstr "လော့ခ်ဖွင့်ရန်"
+
+msgid "Switch User"
+msgstr "အသုံးပြုသူပြောင်းရန်"
+
+msgid "Slow Keys are enabled"
+msgstr "နှေးကွေးသော ခလုတ်များကို ဖွင့်ထားသည်"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "လက်ဗွေဖတ်စက်ပေါ်တွင် လက်ချောင်းကို တင်ပါ"
+
+msgid "Authentication method unavailable"
+msgstr "အထောက်အထားစစ်ဆေးနည်းကို အသုံးမပြုနိုင်ပါ"

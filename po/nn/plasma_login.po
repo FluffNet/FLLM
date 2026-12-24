@@ -280,11 +280,26 @@ msgstr "Komponenten vart stoppa fordi det ikkje var meir minne att. Det er ikkje
 msgid "Incorrect password"
 msgstr "Feil passord"
 
-msgid "Connected"
-msgstr "Tilkopla"
+msgid "Signed in"
+msgstr "Logga inn"
 
 msgid "Connected remotely"
 msgstr "Fjerntilkopla"
 
 msgid "Fingerprint does not match"
 msgstr "Fingeravtrykket stemmer ikkje"
+
+msgid "Unlock"
+msgstr "Lås opp"
+
+msgid "Switch User"
+msgstr "Byt brukar"
+
+msgid "Slow Keys are enabled"
+msgstr "Trege tastar er slått på"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Legg fingeren på fingeravtrykkslesaren"
+
+msgid "Authentication method unavailable"
+msgstr "Autentiseringsmetoden er ikkje tilgjengeleg"

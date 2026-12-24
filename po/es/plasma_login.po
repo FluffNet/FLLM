@@ -280,11 +280,26 @@ msgstr "El componente se detuvo porque se agotó la memoria. No se ha confirmado
 msgid "Incorrect password"
 msgstr "Contraseña incorrecta"
 
-msgid "Connected"
-msgstr "Conectado"
+msgid "Signed in"
+msgstr "Sesión iniciada"
 
 msgid "Connected remotely"
 msgstr "Conectado de forma remota"
 
 msgid "Fingerprint does not match"
 msgstr "La huella dactilar no coincide"
+
+msgid "Unlock"
+msgstr "Desbloquear"
+
+msgid "Switch User"
+msgstr "Cambiar de usuario"
+
+msgid "Slow Keys are enabled"
+msgstr "Las teclas lentas están activadas"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Coloque el dedo en el lector de huellas digitales"
+
+msgid "Authentication method unavailable"
+msgstr "Método de autenticación no disponible"

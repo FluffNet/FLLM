@@ -13,17 +13,17 @@ import QtQuick.Layouts 1.15
 import QtQuick.Controls 2.15 as QQC2
 
 import org.kde.plasma.components 3.0 as PlasmaComponents3
-import org.kde.plasma.extras 2.0 as PlasmaExtras
 import org.kde.kirigami 2.20 as Kirigami
 
-import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.login as PlasmaLogin
 
 LoginScreen {
     id: root
+    readonly property alias passwordBox: credentials.field
+    readonly property alias loginButton: credentials.button
     property Item mainPasswordBox: passwordBox
-    property alias authenticationError: authenticationErrorLabel.text
-    property bool centerAuthenticationError: false
+    property alias authenticationError: credentials.authenticationError
+    property alias centerAuthenticationError: credentials.centerAuthenticationError
     readonly property var connectionStatuses: PlasmaLogin.Authenticator.connectionStatuses
     reserveConnectionStatus: Object.keys(connectionStatuses).length > 0
 
@@ -47,13 +47,7 @@ LoginScreen {
             iconSource: model.iconName || "user-identity"
             name: realName || model.name
             userName: model.name
-            connectionStatus: {
-                switch (root.connectionStatuses[String(model.uid)]) {
-                case 1: return i18nd("plasma_login", "Connected");
-                case 2: return i18nd("plasma_login", "Connected remotely");
-                default: return "";
-                }
-            }
+            connectionState: root.connectionStatuses[String(model.uid)] ?? 0
             needsPassword: model.needsPassword !== undefined ? model.needsPassword : true
             fontSize: root.userList.fontSize
             width: root.userList.userItemWidth
@@ -159,206 +153,32 @@ LoginScreen {
         }
     }
 
-    GridLayout {
-        columns: 3
-        Layout.fillWidth: true
-        // In the username form, place the side buttons outside the field width.
-        Layout.leftMargin: root.showUsernamePrompt ? (onScreenKeyboardButton.visible ? -(onScreenKeyboardButton.width + columnSpacing) : 0) : -3
-        Layout.rightMargin: root.showUsernamePrompt ? (loginButton.visible ? -(loginButton.width + columnSpacing) : 0) : -3
-
-        Item {
-            visible: passwordBox.visible && authenticationErrorLabel.text.length > 0
-            implicitHeight: authenticationErrorLabel.implicitHeight
-            Layout.row: 0
-            Layout.column: 1
-            Layout.columnSpan: 2
-            Layout.fillWidth: true
-
-            PlasmaComponents3.Label {
-                id: authenticationErrorLabel
-                objectName: "authenticationErrorLabel"
-                anchors.left: parent.left
-                anchors.leftMargin: root.centerAuthenticationError ? Math.max(0, (passwordBox.width - width) / 2) : 0
-                width: Math.min(implicitWidth, parent.width)
-                readonly property bool lightBackground:
-                    0.2126 * passwordBox.palette.base.r
-                    + 0.7152 * passwordBox.palette.base.g
-                    + 0.0722 * passwordBox.palette.base.b >= 0.5
-                color: lightBackground ? "#912027" : "#ff9c96"
-                background: Rectangle {
-                    color: authenticationErrorLabel.lightBackground ? "#ffffff" : "#292127"
-                    radius: Kirigami.Units.smallSpacing
-                }
-                padding: Kirigami.Units.smallSpacing
-                readonly property var messageLocale: Qt.uiLanguage.length ? Qt.locale(Qt.uiLanguage) : Qt.locale()
-                font.pointSize: root.fontSize + (root.centerAuthenticationError && messageLocale.name.split("_")[0] === "he" ? 1 : 0)
-                horizontalAlignment: root.centerAuthenticationError ? Text.AlignHCenter : Text.AlignLeft
-                textFormat: Text.PlainText
-                wrapMode: Text.WordWrap
-            }
-        }
-
-        PlasmaComponents3.ToolButton {
-            id: onScreenKeyboardButton
-            Layout.row: 1
-            Layout.column: 0
-            focusPolicy: Qt.NoFocus
-            visible: passwordBox.visible
-            enabled: PlasmaLogin.Keyboard.ready
-            readonly property string actionLabel: PlasmaLogin.Keyboard.virtualKeyboardVisible
-                ? i18nd("plasma_login", "Hide On-Screen Keyboard")
-                : i18nd("plasma_login", "Show On-Screen Keyboard")
-            display: QQC2.AbstractButton.IconOnly
-            Accessible.name: actionLabel
-            QQC2.ToolTip.visible: hovered
-            QQC2.ToolTip.text: actionLabel
-            QQC2.ToolTip.delay: 500
-            icon.name: PlasmaLogin.Keyboard.virtualKeyboardVisible ? "input-keyboard-virtual-hide" : "input-keyboard-virtual-show"
-            Layout.preferredHeight: passwordBox.implicitHeight
-            Layout.preferredWidth: passwordBox.implicitHeight
-            onClicked: {
-                passwordBox.forceActiveFocus();
-                if (PlasmaLogin.Keyboard.virtualKeyboardVisible) {
-                    PlasmaLogin.Keyboard.requestVirtualKeyboard(false);
-                    Keyboards.KWinVirtualKeyboard.active = false;
-                } else {
-                    PlasmaLogin.Keyboard.requestVirtualKeyboard(true);
-                    Keyboards.KWinVirtualKeyboard.forceActivate();
-                }
-            }
-            Keys.onEnterPressed: clicked()
-            Keys.onReturnPressed: clicked()
-        }
-
-        PlasmaExtras.PasswordField {
-            id: passwordBox
-            objectName: "loginPasswordField"
-            Layout.row: 1
-            Layout.column: 1
-            Binding {
-                target: passwordBox.rightActions[0]
-                property: "text"
-                value: passwordBox.showPassword ? i18nd("plasma_login", "Hide Password") : i18nd("plasma_login", "Show Password")
-            }
-
-            Kirigami.Icon {
-                id: fingerprintIndicator
-                objectName: "fingerprintIndicator"
-                parent: passwordBox._rightActionsRow
-                visible: passwordBox.visible && PlasmaLogin.Authenticator.fingerprintAvailable
-                source: "fingerprint-symbolic"
-                color: passwordBox.palette.text
-                Layout.preferredWidth: Kirigami.Units.iconSizes.small
-                Layout.preferredHeight: Layout.preferredWidth
-                Layout.alignment: Qt.AlignVCenter
-                onVisibleChanged: if (!visible) fingerprintFeedback.stop()
-
-                readonly property string description: i18nd("fprintd", "Place your finger on the fingerprint reader")
-                Accessible.role: Accessible.Graphic
-                Accessible.name: description
-                QQC2.ToolTip.visible: fingerprintHover.hovered
-                QQC2.ToolTip.text: description
-                QQC2.ToolTip.delay: 500
-
-                HoverHandler { id: fingerprintHover }
-            }
-
-            PlasmaComponents3.Label {
-                color: GreeterForeground.color
-                objectName: "password-layout-code"
-                parent: passwordBox._rightActionsRow
-                text: PlasmaLogin.Keyboard.shortCode
-                Layout.preferredWidth: implicitWidth + Kirigami.Units.smallSpacing
-                visible: passwordBox.visible && PlasmaLogin.Keyboard.layouts.length > 1
-                Layout.fillHeight: true
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-                font.pointSize: Math.max(8, root.fontSize - 2)
-                font.weight: Font.Medium
-                Accessible.name: i18nd("plasma_login", "Active keyboard layout: %1", text)
-            }
-
-            enabled: PlasmaLogin.Keyboard.ready
-            font.pointSize: fontSize + 1
-            Layout.fillWidth: true
-
-
-            placeholderText: i18nd("plasma_login", "Password")
-            focus: !showUsernamePrompt
-
-            onAccepted: {
-                if (root.loginScreenUiVisible) {
-                    startLogin();
-                }
-            }
-
-            visible: root.showUsernamePrompt || (userList.currentItem && userList.currentItem.needsPassword)
-
-            Keys.onEscapePressed: {
-                mainStack.currentItem.forceActiveFocus();
-            }
-
-            //if empty and left or right is pressed change selection in user switch
-            //this cannot be in keys.onLeftPressed as then it doesn't reach the password box
-            Keys.onPressed: event => {
-                if (event.key === Qt.Key_Left && !text) {
-                    userList.decrementCurrentIndex();
-                    event.accepted = true
-                }
-                if (event.key === Qt.Key_Right && !text) {
-                    userList.incrementCurrentIndex();
-                    event.accepted = true
-                }
-            }
-
-            Connections {
-                target: PlasmaLogin.Authenticator
-
-                function onLoginFailed() {
-                    passwordBox.selectAll()
-                    passwordBox.forceActiveFocus()
-                }
-            }
-        }
-
-        PlasmaComponents3.Button {
-            id: loginButton
-            objectName: "loginSubmitButton"
-            Layout.row: 1
-            Layout.column: 2
-            enabled: root.canSubmit
-            Accessible.name: i18nd("plasma_login", "Log In")
-            Layout.preferredHeight: passwordBox.implicitHeight
-            Layout.preferredWidth: text.length === 0 ? loginButton.Layout.preferredHeight : -1
-
-            icon.name: text.length === 0 ? (root.LayoutMirroring.enabled ? "go-previous" : "go-next") : ""
-
-            text: root.showUsernamePrompt || (userList.currentItem && userList.currentItem.needsPassword) ? "" : i18n("Log In")
-            onClicked: startLogin()
-            Keys.onEnterPressed: clicked()
-            Keys.onReturnPressed: clicked()
-        }
-    }
-
-    PlasmaComponents3.Label {
-        objectName: "fingerprintRetryMessage"
-        Layout.fillWidth: true
-        visible: fingerprintIndicator.visible && fingerprintFeedback.running
-        text: i18nd("plasma_login", "Fingerprint does not match")
-        textFormat: Text.PlainText
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.WordWrap
-
-        Timer {
-            id: fingerprintFeedback
-            interval: Kirigami.Units.humanMoment
-        }
+    PasswordRow {
+        id: credentials
+        fontSize: root.fontSize
+        alignWithUsername: root.showUsernamePrompt
+        navigateUsers: true
+        passwordRequired: root.passwordRequired
+        ready: PlasmaLogin.Keyboard.ready
+        canSubmit: root.canSubmit
+        submitLabel: i18nd("plasma_login", "Log In")
+        fingerprintAvailable: PlasmaLogin.Authenticator.fingerprintAvailable
+        layouts: PlasmaLogin.Keyboard.layouts
+        activeLayout: PlasmaLogin.Keyboard.activeIndex
+        keyboardVisible: PlasmaLogin.Keyboard.virtualKeyboardVisible
+        onKeyboardRequested: visible => PlasmaLogin.Keyboard.requestVirtualKeyboard(visible)
+        onSubmit: if (root.loginScreenUiVisible) root.startLogin()
+        onEscapeRequested: mainStack.currentItem.forceActiveFocus()
+        onPreviousUser: root.userList.decrementCurrentIndex()
+        onNextUser: root.userList.incrementCurrentIndex()
 
         Connections {
             target: PlasmaLogin.Authenticator
-            function onFingerprintRetry() {
-                if (fingerprintIndicator.visible) fingerprintFeedback.restart();
+            function onLoginFailed() {
+                passwordBox.selectAll();
+                passwordBox.forceActiveFocus();
             }
+            function onFingerprintRetry() { credentials.showRetry(); }
         }
     }
 

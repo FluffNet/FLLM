@@ -255,11 +255,26 @@ msgstr "Хәтер бетү сәбәпле, бу компонент туктат
 msgid "Incorrect password"
 msgstr "Серсүз дөрес түгел"
 
-msgid "Connected"
-msgstr "Тоташкан"
+msgid "Signed in"
+msgstr "Системага кергән"
 
 msgid "Connected remotely"
 msgstr "Ерактан тоташкан"
 
 msgid "Fingerprint does not match"
 msgstr "Бармак эзе туры килми"
+
+msgid "Unlock"
+msgstr "Бикне ачу"
+
+msgid "Switch User"
+msgstr "Кулланучыны алыштыру"
+
+msgid "Slow Keys are enabled"
+msgstr "Акрын төймәләр кабызылган"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Бармак эзен уку җайланмасына бармагыгызны куегыз"
+
+msgid "Authentication method unavailable"
+msgstr "Шәхесне раслау ысулы мөмкин түгел"

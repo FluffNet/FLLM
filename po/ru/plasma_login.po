@@ -278,11 +278,26 @@ msgstr "Компонент был остановлен из-за исчерпа�
 msgid "Incorrect password"
 msgstr "Неверный пароль"
 
-msgid "Connected"
-msgstr "Подключён"
+msgid "Signed in"
+msgstr "Вход выполнен"
 
 msgid "Connected remotely"
 msgstr "Подключён удалённо"
 
 msgid "Fingerprint does not match"
 msgstr "Отпечаток пальца не совпадает"
+
+msgid "Unlock"
+msgstr "Разблокировать"
+
+msgid "Switch User"
+msgstr "Сменить пользователя"
+
+msgid "Slow Keys are enabled"
+msgstr "Включены медленные клавиши"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Приложите палец к сканеру отпечатков пальцев"
+
+msgid "Authentication method unavailable"
+msgstr "Способ аутентификации недоступен"

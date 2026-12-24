@@ -61,17 +61,12 @@ KeyboardController::KeyboardController(PLASMALOGIN::GreeterProxy *proxy, QObject
     }
 }
 
-QString KeyboardController::shortCode() const
-{
-    if (!m_ready || m_active < 0 || m_active >= m_layouts.size()) return QString();
-    return m_layouts[m_active].toMap().value("code").toString();
-}
-
 void KeyboardController::selectUser(const QString &user)
 {
     m_user = user;
     m_fallbackAttempted = false;
     m_localeResolved = false;
+    m_displaySetups.clear();
     m_dateLocale.clear();
     ++m_serial;
     m_ready = false;
@@ -154,11 +149,7 @@ bool KeyboardController::validate(QJsonObject &profile, QVariantList &layouts)
         // the arrangement. Translating a combined invented string loses the
         // installed xkeyboard-config translation (notably English (US)).
         if (ids[i] == "us" && variants[i].isEmpty()) name += " (QWERTY)";
-        QString code = ids[i].toUpper();
-        if (ids[i] == "us" || ids[i] == "gb") code = "EN";
-        if (ids[i] == "il") code = "HE";
-        if (ids[i] == "ara") code = "AR";
-        layouts.append(QVariantMap{{"id", QString::number(i)}, {"name", name}, {"code", code},
+        layouts.append(QVariantMap{{"id", QString::number(i)}, {"name", name}, {"shortName", ids[i]},
                                   {"originalName", originalName}, {"translatedName", translatedName}});
     }
     xkb_keymap_unref(keymap);

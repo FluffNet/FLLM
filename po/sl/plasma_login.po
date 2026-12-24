@@ -278,11 +278,26 @@ msgstr "Sestavni del je bil ustavljen, ker je zmanjkalo pomnilnika. Ponovni zago
 msgid "Incorrect password"
 msgstr "Napačno geslo"
 
-msgid "Connected"
-msgstr "Povezan"
+msgid "Signed in"
+msgstr "Prijavljen"
 
 msgid "Connected remotely"
 msgstr "Oddaljeno povezan"
 
 msgid "Fingerprint does not match"
 msgstr "Prstni odtis se ne ujema"
+
+msgid "Unlock"
+msgstr "Odkleni"
+
+msgid "Switch User"
+msgstr "Preklopi uporabnika"
+
+msgid "Slow Keys are enabled"
+msgstr "Počasne tipke so omogočene"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Položite prst na bralnik prstnih odtisov"
+
+msgid "Authentication method unavailable"
+msgstr "Način overjanja ni na voljo"

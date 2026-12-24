@@ -278,11 +278,26 @@ msgstr "ਮੈਮੋਰੀ ਮੁੱਕ ਜਾਣ ਕਰਕੇ ਇਸ ਹਿੱ�
 msgid "Incorrect password"
 msgstr "ਗਲਤ ਪਾਸਵਰਡ"
 
-msgid "Connected"
-msgstr "ਕਨੈਕਟ ਹੈ"
+msgid "Signed in"
+msgstr "ਸਾਈਨ ਇਨ ਕੀਤਾ ਹੋਇਆ ਹੈ"
 
 msgid "Connected remotely"
 msgstr "ਦੂਰੋਂ ਕਨੈਕਟ ਹੈ"
 
 msgid "Fingerprint does not match"
 msgstr "ਉਂਗਲ ਦਾ ਨਿਸ਼ਾਨ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ"
+
+msgid "Unlock"
+msgstr "ਲਾਕ ਖੋਲ੍ਹੋ"
+
+msgid "Switch User"
+msgstr "ਵਰਤੋਂਕਾਰ ਬਦਲੋ"
+
+msgid "Slow Keys are enabled"
+msgstr "ਹੌਲੀਆਂ ਕੁੰਜੀਆਂ ਚਾਲੂ ਹਨ"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ਉਂਗਲ ਦੇ ਨਿਸ਼ਾਨ ਪੜ੍ਹਨ ਵਾਲੇ ਯੰਤਰ ਉੱਤੇ ਆਪਣੀ ਉਂਗਲ ਰੱਖੋ"
+
+msgid "Authentication method unavailable"
+msgstr "ਪਛਾਣ ਦੀ ਪੁਸ਼ਟੀ ਦਾ ਢੰਗ ਉਪਲਬਧ ਨਹੀਂ ਹੈ"

@@ -278,11 +278,26 @@ msgstr "நினைவகம் தீர்ந்ததால் இந்த�
 msgid "Incorrect password"
 msgstr "கடவுச்சொல் தவறானது"
 
-msgid "Connected"
-msgstr "இணைக்கப்பட்டுள்ளது"
+msgid "Signed in"
+msgstr "உள்நுழைந்துள்ளார்"
 
 msgid "Connected remotely"
 msgstr "தொலைவிலிருந்து இணைக்கப்பட்டுள்ளது"
 
 msgid "Fingerprint does not match"
 msgstr "விரல் ரேகை பொருந்தவில்லை"
+
+msgid "Unlock"
+msgstr "பூட்டைத் திற"
+
+msgid "Switch User"
+msgstr "பயனரை மாற்று"
+
+msgid "Slow Keys are enabled"
+msgstr "மெதுவான விசைகள் இயக்கப்பட்டுள்ளன"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "கைரேகை வாசிப்பானில் உங்கள் விரலை வைக்கவும்"
+
+msgid "Authentication method unavailable"
+msgstr "அங்கீகார முறை கிடைக்கவில்லை"

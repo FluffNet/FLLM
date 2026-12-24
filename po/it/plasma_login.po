@@ -279,11 +279,26 @@ msgstr "Il componente è stato arrestato perché la memoria era esaurita. Il ria
 msgid "Incorrect password"
 msgstr "Password errata"
 
-msgid "Connected"
-msgstr "Connesso"
+msgid "Signed in"
+msgstr "Accesso effettuato"
 
 msgid "Connected remotely"
 msgstr "Connesso da remoto"
 
 msgid "Fingerprint does not match"
 msgstr "L’impronta digitale non corrisponde"
+
+msgid "Unlock"
+msgstr "Sblocca"
+
+msgid "Switch User"
+msgstr "Cambia utente"
+
+msgid "Slow Keys are enabled"
+msgstr "I tasti lenti sono attivi"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Appoggia il dito sul lettore di impronte digitali"
+
+msgid "Authentication method unavailable"
+msgstr "Metodo di autenticazione non disponibile"

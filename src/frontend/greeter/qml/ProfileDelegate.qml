@@ -10,7 +10,16 @@ import org.kde.kirigami as Kirigami
 
 BreezeComponents.UserDelegate {
     id: avatar
-    property string connectionStatus
+    readonly property alias accountNameFont: accountNameLabel.font
+    readonly property real statusOverflow: Math.max(0, statusLabel.y + statusLabel.implicitHeight - height)
+    property int connectionState: 0
+    readonly property string connectionStatus: {
+        switch (connectionState) {
+        case 1: return i18nd("plasma_login", "Signed in");
+        case 2: return i18nd("plasma_login", "Connected remotely");
+        default: return "";
+        }
+    }
     Accessible.description: connectionStatus
     readonly property bool defaultAvatar: avatarPath.toString() === "qrc:/qt/qml/org/kde/plasma/login/.face.icon"
     // Retain UserDelegate's account/accessibility contract for Breeze UserList,
@@ -97,9 +106,10 @@ BreezeComponents.UserDelegate {
             horizontalAlignment: Text.AlignHCenter
         }
         PlasmaComponents.Label {
+            id: statusLabel
             objectName: "connectionStatusLabel"
             anchors.top: accountNameLabel.bottom
-            anchors.topMargin: Kirigami.Units.smallSpacing
+            anchors.topMargin: avatar.constrainText ? Kirigami.Units.smallSpacing : 0
             anchors.horizontalCenter: parent.horizontalCenter
             width: avatar.constrainText ? parent.width : undefined
             visible: text.length > 0

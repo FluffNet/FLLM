@@ -278,11 +278,26 @@ msgstr "Komponen ini dihentikan karena memori habis. Belum ada konfirmasi bahwa 
 msgid "Incorrect password"
 msgstr "Kata sandi salah"
 
-msgid "Connected"
-msgstr "Terhubung"
+msgid "Signed in"
+msgstr "Sudah masuk"
 
 msgid "Connected remotely"
 msgstr "Terhubung dari jarak jauh"
 
 msgid "Fingerprint does not match"
 msgstr "Sidik jari tidak cocok"
+
+msgid "Unlock"
+msgstr "Buka kunci"
+
+msgid "Switch User"
+msgstr "Ganti pengguna"
+
+msgid "Slow Keys are enabled"
+msgstr "Tombol lambat aktif"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Letakkan jari Anda pada pembaca sidik jari"
+
+msgid "Authentication method unavailable"
+msgstr "Metode autentikasi tidak tersedia"

@@ -254,11 +254,26 @@ msgstr "A dá ẹ̀yà yìí dúró nítorí pé ìrántí tán. Kò tíì sí �
 msgid "Incorrect password"
 msgstr "Ọ̀rọ̀ aṣínà kò tọ́"
 
-msgid "Connected"
-msgstr "Ti sopọ̀"
+msgid "Signed in"
+msgstr "Ó ti wọlé"
 
 msgid "Connected remotely"
 msgstr "Ti sopọ̀ láti ọ̀nà jíjìn"
 
 msgid "Fingerprint does not match"
 msgstr "Àmì ìka kò bá mu"
+
+msgid "Unlock"
+msgstr "Ṣí ìtìpa"
+
+msgid "Switch User"
+msgstr "Yí aṣàmúlò padà"
+
+msgid "Slow Keys are enabled"
+msgstr "Àwọn kọ́kọ́rọ́ lọ́ra ti ṣiṣẹ́"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Gbé ìka rẹ sí orí ẹ̀rọ ìkà àmì ìka"
+
+msgid "Authentication method unavailable"
+msgstr "Ọ̀nà ìmúdájú kò sí"

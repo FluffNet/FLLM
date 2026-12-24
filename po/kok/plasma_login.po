@@ -253,11 +253,26 @@ msgstr "मेमरी सोंपली देखून हो घटक थ�
 msgid "Incorrect password"
 msgstr "चुकीचो पासवर्ड"
 
-msgid "Connected"
-msgstr "जोडला"
+msgid "Signed in"
+msgstr "सत्र सुरू आसा"
 
 msgid "Connected remotely"
 msgstr "पयसुल्यान जोडला"
 
 msgid "Fingerprint does not match"
 msgstr "बोटाचो ठसो जुळना"
+
+msgid "Unlock"
+msgstr "कुलूप उगडात"
+
+msgid "Switch User"
+msgstr "वापरपी बदलात"
+
+msgid "Slow Keys are enabled"
+msgstr "मंद कळीं चालू आसात"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "बोटाचो ठसो वाचपी यंत्राचेर तुमचें बोट दवरात"
+
+msgid "Authentication method unavailable"
+msgstr "प्रमाणीकरणाची पद्दत उपलब्ध ना"

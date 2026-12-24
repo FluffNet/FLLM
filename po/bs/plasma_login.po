@@ -255,11 +255,26 @@ msgstr "Ova komponenta je zaustavljena jer je ponestalo memorije. Ponovno pokret
 msgid "Incorrect password"
 msgstr "Pogrešna lozinka"
 
-msgid "Connected"
-msgstr "Povezan"
+msgid "Signed in"
+msgstr "Prijavljen"
 
 msgid "Connected remotely"
 msgstr "Udaljeno povezan"
 
 msgid "Fingerprint does not match"
 msgstr "Otisak prsta se ne podudara"
+
+msgid "Unlock"
+msgstr "Otključaj"
+
+msgid "Switch User"
+msgstr "Promijeni korisnika"
+
+msgid "Slow Keys are enabled"
+msgstr "Spore tipke su uključene"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Stavite prst na čitač otisaka prstiju"
+
+msgid "Authentication method unavailable"
+msgstr "Način provjere identiteta nije dostupan"

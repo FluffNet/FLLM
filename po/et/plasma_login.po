@@ -255,11 +255,26 @@ msgstr "See komponent peatati, sest mälu sai otsa. Taaskäivitamist pole kinnit
 msgid "Incorrect password"
 msgstr "Vale parool"
 
-msgid "Connected"
-msgstr "Ühendatud"
+msgid "Signed in"
+msgstr "Sisse logitud"
 
 msgid "Connected remotely"
 msgstr "Kaugühendusega"
 
 msgid "Fingerprint does not match"
 msgstr "Sõrmejälg ei klapi"
+
+msgid "Unlock"
+msgstr "Ava lukk"
+
+msgid "Switch User"
+msgstr "Vaheta kasutajat"
+
+msgid "Slow Keys are enabled"
+msgstr "Aeglased klahvid on sisse lülitatud"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Aseta sõrm sõrmejäljelugejale"
+
+msgid "Authentication method unavailable"
+msgstr "Autentimisviis pole saadaval"

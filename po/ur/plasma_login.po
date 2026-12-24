@@ -255,11 +255,26 @@ msgstr "میموری ختم ہونے کی وجہ سے اس جزو کو روک د
 msgid "Incorrect password"
 msgstr "پاس ورڈ غلط ہے"
 
-msgid "Connected"
-msgstr "منسلک"
+msgid "Signed in"
+msgstr "سائن اِن ہے"
 
 msgid "Connected remotely"
 msgstr "دور سے منسلک"
 
 msgid "Fingerprint does not match"
 msgstr "انگلی کا نشان میل نہیں کھاتا"
+
+msgid "Unlock"
+msgstr "لاک کھولیں"
+
+msgid "Switch User"
+msgstr "صارف تبدیل کریں"
+
+msgid "Slow Keys are enabled"
+msgstr "سست کلیدیں فعال ہیں"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "فنگر پرنٹ ریڈر پر اپنی انگلی رکھیں"
+
+msgid "Authentication method unavailable"
+msgstr "تصدیق کا طریقہ دستیاب نہیں ہے"

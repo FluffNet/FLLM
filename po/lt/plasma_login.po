@@ -279,7 +279,7 @@ msgstr "Komponentas buvo sustabdytas, nes baigėsi atmintis. Nepatvirtinta, kad 
 msgid "Incorrect password"
 msgstr "Neteisingas slaptažodis"
 
-msgid "Connected"
+msgid "Signed in"
 msgstr "Prisijungta"
 
 msgid "Connected remotely"
@@ -287,3 +287,18 @@ msgstr "Prisijungta nuotoliniu būdu"
 
 msgid "Fingerprint does not match"
 msgstr "Piršto atspaudas nesutampa"
+
+msgid "Unlock"
+msgstr "Atrakinti"
+
+msgid "Switch User"
+msgstr "Perjungti naudotoją"
+
+msgid "Slow Keys are enabled"
+msgstr "Lėtieji klavišai įjungti"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Uždėkite pirštą ant pirštų atspaudų skaitytuvo"
+
+msgid "Authentication method unavailable"
+msgstr "Tapatybės patvirtinimo būdas neprieinamas"

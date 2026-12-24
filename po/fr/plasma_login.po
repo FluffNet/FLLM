@@ -275,11 +275,26 @@ msgstr "Ce composant a été arrêté faute de mémoire. Son redémarrage n’a 
 msgid "Incorrect password"
 msgstr "Mot de passe incorrect"
 
-msgid "Connected"
-msgstr "Connecté"
+msgid "Signed in"
+msgstr "Session ouverte"
 
 msgid "Connected remotely"
 msgstr "Connecté à distance"
 
 msgid "Fingerprint does not match"
 msgstr "L’empreinte digitale ne correspond pas"
+
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+msgid "Switch User"
+msgstr "Changer d’utilisateur"
+
+msgid "Slow Keys are enabled"
+msgstr "Les touches lentes sont activées"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Posez votre doigt sur le lecteur d’empreintes digitales"
+
+msgid "Authentication method unavailable"
+msgstr "Méthode d’authentification indisponible"

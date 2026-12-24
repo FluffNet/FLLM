@@ -279,11 +279,26 @@ msgstr "ئىچكى ساقلىغۇچ تۈگەپ كەتكەنلىكتىن بۇ ب�
 msgid "Incorrect password"
 msgstr "ئىم خاتا"
 
-msgid "Connected"
-msgstr "ئۇلانغان"
+msgid "Signed in"
+msgstr "كىرگەن"
 
 msgid "Connected remotely"
 msgstr "يىراقتىن ئۇلانغان"
 
 msgid "Fingerprint does not match"
 msgstr "بارماق ئىزى ماس كەلمىدى"
+
+msgid "Unlock"
+msgstr "قۇلۇپ ئاچ"
+
+msgid "Switch User"
+msgstr "ئىشلەتكۈچى ئالماشتۇر"
+
+msgid "Slow Keys are enabled"
+msgstr "ئاستا كۇنۇپكىلار قوزغىتىلغان"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "بارمىقىڭىزنى بارماق ئىزى ئوقۇغۇچقا قويۇڭ"
+
+msgid "Authentication method unavailable"
+msgstr "دەلىللەش ئۇسۇلىنى ئىشلەتكىلى بولمايدۇ"

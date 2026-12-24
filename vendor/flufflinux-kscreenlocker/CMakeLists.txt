@@ -1,0 +1,268 @@
+cmake_minimum_required(VERSION 3.16)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    include(../../cmake/FLLMVersion.cmake)
+endif()
+project(flufflinux-kscreenlocker VERSION ${PROJECT_VERSION})
+set(CMAKE_C_STANDARD 99)
+
+set(PROJECT_DEP_VERSION "6.8.0")
+set(QT_MIN_VERSION "6.11.0")
+set(KF6_MIN_VERSION "6.30.0")
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(ECM ${KF6_MIN_VERSION} REQUIRED NO_MODULE)
+set(CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake ${ECM_MODULE_PATH} )
+
+include(KDEInstallDirs)
+# Keep Arch's libexec paths local to the locker subproject.
+set(KDE_INSTALL_LIBEXECDIR "${KDE_INSTALL_LIBDIR}")
+set(CMAKE_INSTALL_FULL_LIBEXECDIR "${CMAKE_INSTALL_FULL_LIBDIR}")
+include(KDECMakeSettings)
+include(KDECompilerSettings NO_POLICY_SCOPE)
+include(ECMGenerateHeaders)
+include(CheckIncludeFiles)
+include(ECMMarkNonGuiExecutable)
+include(CMakePackageConfigHelpers)
+include(FeatureSummary)
+include(GenerateExportHeader)
+include(KDEClangFormat)
+include(KDEGitCommitHooks)
+include(ECMDeprecationSettings)
+include(ECMQmlModule)
+
+find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS DBus Widgets Quick Test)
+
+find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
+    Crash
+    KCMUtils
+    KIO
+    GlobalAccel
+    I18n
+    IdleTime
+    Notifications
+    Solid
+    WindowSystem
+    XmlGui
+    Svg
+)
+
+find_package(PlasmaQuick ${PROJECT_DEP_VERSION} REQUIRED)
+
+find_package(LayerShellQt REQUIRED)
+find_package(KF6Screen REQUIRED)
+
+find_package(loginctl)
+set_package_properties(loginctl PROPERTIES
+    URL "https://www.freedesktop.org/software/systemd/man/loginctl.html"
+    DESCRIPTION "Send control commands to the login manager"
+    TYPE RUNTIME
+)
+set(HAVE_LOGINCTL ${loginctl_FOUND})
+
+if (NOT HAVE_LOGINCTL)
+    find_package(ConsoleKit)
+    set_package_properties(ConsoleKit PROPERTIES
+        URL "https://github.com/ConsoleKit2/ConsoleKit2"
+        DESCRIPTION "Framework for tracking user login sessions"
+        TYPE RECOMMENDED
+    )
+    set(HAVE_CONSOLEKIT ${ConsoleKit_FOUND})
+endif ()
+
+if (HAVE_LOGINCTL OR HAVE_CONSOLEKIT)
+    set(HAVE_UNLOCK_CAPABILITY TRUE)
+endif ()
+
+add_feature_info("Unlock broken screenlocker"
+                 HAVE_UNLOCK_CAPABILITY
+                 "Needed for emergency unlock in case that the greeter is broken. In case your distribution does not provide loginctl or consolekit please contact plasma-devel@kde.org to discuss alternatives.")
+
+find_package(PAM REQUIRED)
+set_package_properties(PAM PROPERTIES DESCRIPTION "PAM Libraries"
+                       URL "https://www.kernel.org/pub/linux/libs/pam/"
+                       TYPE REQUIRED
+                       PURPOSE "Required for screen unlocking"
+                      )
+macro(define_pam_service APP)
+    string(TOUPPER ${APP}_PAM_SERVICE var)
+    set(cvar ${var})
+    set(${cvar} "kde" CACHE STRING "The PAM service to use for ${APP}.")
+    mark_as_advanced(${cvar})
+    set(${var} "\"${${cvar}}\"")
+    message(STATUS "The PAM service used by ${APP} will be ${${var}}")
+endmacro(define_pam_service)
+
+define_pam_service(KScreenLocker)
+
+set(CMAKE_EXTRA_INCLUDE_FILES sys/socket.h)
+
+configure_file(config-unix.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-unix.h )
+
+if (HAVE_CONSOLEKIT)
+    configure_file(ck-unlock-session.cmake ${CMAKE_CURRENT_BINARY_DIR}/ck-unlock-session)
+endif ()
+
+# Plasma build clients ask for a KDE API level, independent of our release.
+write_basic_package_version_file("${CMAKE_CURRENT_BINARY_DIR}/KScreenLockerConfigVersion.cmake"
+    VERSION 6.8.4 COMPATIBILITY SameMajorVersion)
+
+configure_file(config-kscreenlocker.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-kscreenlocker.h)
+include_directories(${CMAKE_CURRENT_BINARY_DIR})
+
+set(KSLD_INCLUDEDIR "${KDE_INSTALL_INCLUDEDIR}/KScreenLocker")
+
+include(ECMQtDeclareLoggingCategory)
+
+ecm_set_disabled_deprecation_versions(QT 6.11.0
+    KF 6.27.0
+)
+
+add_subdirectory(greeter)
+add_subdirectory(kcm)
+add_subdirectory(settings)
+
+add_definitions(-DTRANSLATION_DOMAIN=\"kscreenlocker\")
+
+set(screensaver_dbusXML dbus/org.freedesktop.ScreenSaver.xml)
+set(kscreensaver_dbusXML dbus/org.kde.screensaver.xml)
+set(powerdevilpolicyagent_xml dbus/kf6_org.kde.Solid.PowerManagement.PolicyAgent.xml)
+
+set(ksld_SRCS
+   emergencywindow.cpp
+   globalaccel.cpp
+   interface.cpp
+   ksldapp.cpp
+   logind.cpp
+   powermanagement_inhibition.cpp
+   emergencywindow.h
+   globalaccel.h
+   interface.h
+   ksldapp.h
+   logind.h
+   powermanagement_inhibition.h
+)
+
+ecm_qt_declare_logging_category(ksld_SRCS
+    HEADER kscreenlocker_logging.h
+    IDENTIFIER KSCREENLOCKER
+    CATEGORY_NAME kscreenlocker
+    DESCRIPTION "KScreenLocker"
+    EXPORT KSCREENLOCKER
+)
+
+qt_add_dbus_adaptor(ksld_SRCS ${screensaver_dbusXML} interface.h ScreenLocker::Interface)
+qt_add_dbus_adaptor(ksld_SRCS ${kscreensaver_dbusXML} interface.h ScreenLocker::Interface kscreensaveradaptor KScreenSaverAdaptor)
+qt_add_dbus_interface(ksld_SRCS ${powerdevilpolicyagent_xml} powerdevilpolicyagent)
+
+add_library(KScreenLocker SHARED ${ksld_SRCS})
+
+target_link_libraries(KScreenLocker
+PUBLIC
+   Qt::Core
+PRIVATE
+   fllm_locker_settings
+   Qt::DBus
+   KF6::I18n
+   KF6::IdleTime
+   KF6::GlobalAccel
+   KF6::Notifications
+   KF6::CoreAddons
+   KF6::ConfigGui
+   KF6::Package
+   KF6::WindowSystem
+)
+
+set(kscreenlocker_greet_bin_abs ${CMAKE_INSTALL_FULL_LIBEXECDIR}/kscreenlocker_greet)
+# The file path of kscreenlocker_greet must be relative to the KScreenLocker library.
+file(RELATIVE_PATH kscreenlocker_greet_bin_rel ${CMAKE_INSTALL_FULL_LIBDIR} ${kscreenlocker_greet_bin_abs})
+target_compile_definitions(KScreenLocker PRIVATE
+    KSCREENLOCKER_GREET_BIN_ABS="${kscreenlocker_greet_bin_abs}"
+    KSCREENLOCKER_GREET_BIN_REL="${kscreenlocker_greet_bin_rel}"
+)
+
+target_include_directories(KScreenLocker INTERFACE "$<INSTALL_INTERFACE:${KSLD_INCLUDEDIR}>")
+
+# Needed to compile on Arm target.
+set_target_properties(KScreenLocker PROPERTIES COMPILE_FLAGS "-fPIC")
+
+add_library(PW::KScreenLocker ALIAS KScreenLocker)
+
+install(FILES pam/kde pam/kde-fingerprint pam/kde-smartcard DESTINATION ${PAM_CONFIG_DIR})
+install(FILES shell/LockOsd.qml shell/MediaControls.qml shell/config.qml
+    DESTINATION ${KDE_INSTALL_DATADIR}/plasma/shells/org.flufflinux.fllm/contents/lockscreen)
+install(DIRECTORY LICENSES/ DESTINATION ${KDE_INSTALL_DATADIR}/licenses/flufflinux-login-manager/kscreenlocker)
+install(FILES COPYING DESTINATION ${KDE_INSTALL_DATADIR}/licenses/flufflinux-login-manager/kscreenlocker)
+
+generate_export_header(KScreenLocker
+    BASE_NAME KScreenLocker
+    EXPORT_MACRO_NAME KSCREENLOCKER_EXPORT
+    EXPORT_FILE_NAME KScreenLocker/kscreenlocker_export.h
+)
+
+configure_package_config_file(ScreenSaverDBusInterfaceConfig.cmake.in
+    ${CMAKE_CURRENT_BINARY_DIR}/ScreenSaverDBusInterfaceConfig.cmake
+    PATH_VARS KDE_INSTALL_DBUSINTERFACEDIR
+    INSTALL_DESTINATION "${KDE_INSTALL_CMAKEPACKAGEDIR}/ScreenSaverDBusInterface")
+
+set_target_properties(KScreenLocker PROPERTIES VERSION "${FLLM_VERSION}" SOVERSION 6)
+
+install(FILES
+    ${CMAKE_CURRENT_BINARY_DIR}/ScreenSaverDBusInterfaceConfig.cmake
+    DESTINATION "${KDE_INSTALL_CMAKEPACKAGEDIR}/ScreenSaverDBusInterface")
+
+configure_package_config_file("${CMAKE_CURRENT_SOURCE_DIR}/KScreenLockerConfig.cmake.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/KScreenLockerConfig.cmake"
+    PATH_VARS KDE_INSTALL_DBUSINTERFACEDIR
+    INSTALL_DESTINATION "${KDE_INSTALL_CMAKEPACKAGEDIR}/KScreenLocker")
+
+if (HAVE_CONSOLEKIT)
+  install(PROGRAMS ${CMAKE_CURRENT_BINARY_DIR}/ck-unlock-session DESTINATION ${KDE_INSTALL_BINDIR})
+endif ()
+
+install(TARGETS KScreenLocker EXPORT KScreenLockerTargets ${KDE_INSTALL_TARGETS_DEFAULT_ARGS} LIBRARY)
+install(EXPORT KScreenLockerTargets DESTINATION "${KDE_INSTALL_CMAKEPACKAGEDIR}/KScreenLocker" FILE KScreenLockerTargets.cmake NAMESPACE PW::)
+
+ecm_generate_headers(KScreenLocker_CamelCase_HEADERS
+    HEADER_NAMES
+        KsldApp
+    REQUIRED_HEADERS KScreenLocker_HEADERS)
+
+install(
+    FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/KScreenLocker/kscreenlocker_export.h
+        ${KScreenLocker_CamelCase_HEADERS}
+        ${KScreenLocker_HEADERS}
+    DESTINATION
+        ${KSLD_INCLUDEDIR}/KScreenLocker
+    COMPONENT Devel)
+
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/KScreenLockerConfig.cmake"
+			  "${CMAKE_CURRENT_BINARY_DIR}/KScreenLockerConfigVersion.cmake"
+		DESTINATION "${KDE_INSTALL_CMAKEPACKAGEDIR}/KScreenLocker"
+		COMPONENT Devel)
+
+ecm_qt_install_logging_categories(
+    EXPORT KSCREENLOCKER
+    FILE kscreenlocker.categories
+    DESTINATION ${KDE_INSTALL_LOGGINGCATEGORIESDIR}
+)
+
+install(FILES kscreenlocker.notifyrc  DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR} RENAME ksmserver.notifyrc)
+install(FILES ${screensaver_dbusXML}
+        DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR}
+        RENAME kf6_org.freedesktop.ScreenSaver.xml)
+
+install(FILES ${kscreensaver_dbusXML}
+        DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR})
+
+if(BUILD_TESTING)
+   add_subdirectory(autotests)
+   add_subdirectory(tests)
+endif()
+
+ki18n_install(po)
+
+feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)

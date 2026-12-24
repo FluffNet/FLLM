@@ -2,6 +2,76 @@
 
 Fluff Linux Login Manager provides a display manager for KDE Plasma, based on [KDE’s login manager](https://invent.kde.org/plasma/plasma-login-manager), originally forked from [SDDM](https://github.com/sddm/sddm), with a frontend providing a greeter, wallpaper plugin integration and System Settings module (KCM).
 
+## Locking a Plasma Wayland session
+
+FLLM builds its own screen locker from `vendor/flufflinux-kscreenlocker`.
+Pacman replaces the standalone `kscreenlocker` package when FLLM is installed.
+The bundled library keeps the `libKScreenLocker.so.6` interface used by KWin.
+The locker and keyboard ship as modules of the same FLLM package. Both
+modules and their `kscreenlocker` and `plasma-keyboard` aliases use the full
+FLLM release from `pkgver`. Pacman compares this release numerically against
+version requirements. For example, `2027.1-1` satisfies `kscreenlocker>=6.9`.
+Check compatibility with KWin separately when upgrading Plasma.
+The locker keeps a separate Plasma API level for CMake clients.
+FLLM still uses Plasma, Qt, KDE Frameworks and system PAM. A new ABI or a
+higher minimum required by KWin may require updating the fork.
+
+The locker defaults to the FLLM shell even outside a systemd-managed session.
+The package adds a default shell to the KWin user service. It takes effect
+when the next session starts. An explicit `[Shell] ShellPackage` selection in
+`plasmashellrc` takes precedence. The desktop shell and its layout are unchanged.
+
+The lock screen shares the login clock, profile, password controls and keyboard
+indicator. The session label below the account name shows **Signed in** or
+**Connected remotely**, using the same user-owned FNRDP marker as the login
+screen. SSH connections do not change this label.
+The clock and date appear over the wallpaper on every display with enough room
+when the lock screen clock is enabled. Unlock controls stay on Plasma's primary
+display. If it disappears, the controls move to the next connected display in
+Plasma's output order. Input on either display restarts a fixed 30-second
+timer. When it expires, the locker clears the password and hides the controls.
+Pointer activity that wakes the controls centers the pointer on the primary
+display when supported by the compositor. Typing leaves the pointer in place.
+
+The lock screen uses the session's lock wallpaper, clock visibility, media settings
+and keyboard layouts. KWin and the bundled screen locker enforce the lock and run
+the session owner's PAM authenticators. Unlocking resumes the same session.
+The lock screen shows **Switch User** only when Plasma allows switching and
+FLLM's login screen lists at least two eligible accounts. Shared password
+and fingerprint prompts use the login catalogs. The primary action says Unlock.
+The locker supplies PAM prompts and account restriction details.
+On an active logind session, the locker starts authentication without waiting
+for input and keeps it ready when the password controls fade. Fingerprint
+matching still uses the system locker PAM service. Switching away or suspending
+pauses authentication. FNRDP keeps the physical seat on the greeter, so an
+inactive desktop with an active FNRDP connection can request a password prompt
+while its unlock controls are visible. Disconnecting clears the inactive
+desktop's input and stops the prompt. PAM still verifies every unlock.
+Without session information, interact with the screen to start authentication.
+
+The lock screen runs inside the user's existing Wayland compositor. It starts
+no additional KWin instance and changes no desktop effect settings.
+`kscreenlocker_greet` selects the basic Qt Quick render loop when constructing
+its views to avoid retaining render resources as outputs disappear and return.
+It restores the previous environment immediately after construction. KWin and
+desktop applications keep their own render loop selection.
+
+After staging, run `tests/lockscreen/bundled.sh 10` on Plasma 6 to compare the
+locker interface, test the staged greeter and worker, and run KWin on two
+virtual displays. This test uses Bubblewrap and binutils without root access.
+It hides the host's session sockets and leaves the installed packages alone.
+
+Run `tests/lockscreen/smoke.sh` for a quick check of both
+layout directions with the real locker in offscreen test mode. The test uses
+synthetic input, never submits a password and does not lock the desktop.
+
+Run `tests/lockscreen/output-cycles.sh 160` in a Plasma test VM to exercise a
+private KWin session with two virtual displays and software OpenGL. The test
+samples active effects with animations enabled, checks the lock and the number
+of views created, and prints process RSS in KiB. Compare the settled value
+with the samples after warmup. For the shared language inventory run
+`python3 tests/translations/check.py --inventory /path/to/languages.md`.
+
 ## Systemd
 
 Systemd is a hard requirement for future plans, see 
@@ -23,7 +93,7 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
 
 ### Build and stage for Fluff Linux packaging
 
-Version: **2026.12-4** (`2026.12` application version, package release `4`).
+Version: **2027.1-1** (`2027.1` application version, package release `1`).
 
 On the default Fluff Linux PAM stack, a user with fingerprints enrolled in KDE
 System Settings can scan at the local greeter while the password field is
@@ -58,7 +128,7 @@ make fakeroot BUILD_DIR=build-package JOBS=4
 The default is two build jobs. `make build` compiles without staging. Keep the
 build directory separate from the source root and outside `fakeroot/`.
 
-Build requirements include CMake 3.24+, a C++20 compiler, gettext, pkgconf,
+Build requirements include CMake 3.24+, a C++23 compiler, gettext, pkgconf,
 extra-cmake-modules 6.30+, Qt 6.11+ (including tools and shader tools), and the
 KDE/PAM/systemd development dependencies specified in `CMakeLists.txt`.
 The bundled Plasma Keyboard also needs Qt Virtual Keyboard, Qt Wayland private
@@ -70,6 +140,12 @@ The package installs `/usr/bin/fllm` and `fllm.service`, and uses Arch PAM confi
 `plasma-login-manager`, and conflicts with it because their installed paths overlap.
 
 ### Configuration
+
+Selecting an account applies its saved KDE display scales to the greeter's
+KWin session. FLLM matches enabled connectors in `kwinoutputconfig.json` and
+keeps adjacent monitors together. Missing or unusable scales fall back to
+the greeter's initial scale for that monitor. The greeter keeps its own
+display modes and leaves the user's desktop settings unchanged.
 
 Login Screen > Appearance includes idle delays. Controls hide after 30 seconds by default; displays turn off 60 seconds after the controls hide (90 seconds total). Set the display-off delay to 0 to keep displays on. The corresponding `[Greeter]` keys are `ControlsTimeout` and `ScreenOffTimeout`, in seconds. Existing explicit settings are preserved. Pointer movement after idle restores the controls and returns the cursor to the login display; while active, the cursor can move freely across displays.
 
@@ -122,16 +198,20 @@ Keyboard 6.8.1. It builds and stages together with FLLM through `make fakeroot`.
 The package provides `plasma-keyboard` and conflicts with the standalone
 package, retaining its executable and desktop integration paths.
 
-Only FLLM's KWin session enables `FLLM_GREETER_KEYBOARD=1`. In that session,
-the native Plasma Keyboard uses the validated selected-user XKB profile and
-follows KWin's active layout. The tablet layout includes a wide spacebar, ABC/symbol controls, the installed Plasma emoji
+Only FLLM's KWin session enables `FLLM_GREETER_KEYBOARD=1` and accepts the
+selected user's validated XKB profile over D-Bus. During a Plasma screen lock,
+the bundled keyboard switches to the same tablet layout using the session's
+active KWin layout and matching XKB variants. Unlocking restores the desktop
+keyboard. FLLM suppresses the lock screen's duplicate layout popup while
+keeping the field indicator, layout switcher and other Plasma notifications.
+The tablet layout includes a wide spacebar, ABC/symbol controls, the installed Plasma emoji
 catalog (with a bundled fallback palette) and a language picker beside the spacebar. Downward flicks enter the
 small printed symbols; holding a key opens available alternatives. Normal desktop
 sessions retain Plasma Keyboard's existing locale settings and language picker.
 No virtual-keyboard selection writes the user's preferences.
 
 The emoji picker has horizontally swipeable categories and a bottom control row.
-Login sessions never create emoji history or show a recent/popular group. Regular
+Login and lock screens never create emoji history or show a recent/popular group. Regular
 desktop sessions keep a local list of the 48 most recently selected emoji.
 
 Hold an emoji with the small variant marker to choose a skin tone. The chooser

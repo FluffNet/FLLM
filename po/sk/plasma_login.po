@@ -278,11 +278,26 @@ msgstr "Komponent bol zastavený pre vyčerpanie pamäte. Opätovné spustenie n
 msgid "Incorrect password"
 msgstr "Nesprávne heslo"
 
-msgid "Connected"
-msgstr "Pripojené"
+msgid "Signed in"
+msgstr "Prihlásený"
 
 msgid "Connected remotely"
 msgstr "Vzdialene pripojené"
 
 msgid "Fingerprint does not match"
 msgstr "Odtlačok prsta sa nezhoduje"
+
+msgid "Unlock"
+msgstr "Odomknúť"
+
+msgid "Switch User"
+msgstr "Prepnúť používateľa"
+
+msgid "Slow Keys are enabled"
+msgstr "Pomalé klávesy sú zapnuté"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Priložte prst k čítačke odtlačkov prstov"
+
+msgid "Authentication method unavailable"
+msgstr "Spôsob overenia nie je dostupný"

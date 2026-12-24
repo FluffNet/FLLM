@@ -255,11 +255,26 @@ msgstr "Xotira tugagani uchun bu komponent to‘xtatildi. Uning qayta ishga tush
 msgid "Incorrect password"
 msgstr "Parol noto‘g‘ri"
 
-msgid "Connected"
-msgstr "Ulangan"
+msgid "Signed in"
+msgstr "Tizimga kirgan"
 
 msgid "Connected remotely"
 msgstr "Masofadan ulangan"
 
 msgid "Fingerprint does not match"
 msgstr "Barmoq izi mos kelmadi"
+
+msgid "Unlock"
+msgstr "Qulfni ochish"
+
+msgid "Switch User"
+msgstr "Foydalanuvchini almashtirish"
+
+msgid "Slow Keys are enabled"
+msgstr "Sekin tugmalar yoqilgan"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Barmog‘ingizni barmoq izi o‘quvchisiga qo‘ying"
+
+msgid "Authentication method unavailable"
+msgstr "Tasdiqlash usuli mavjud emas"

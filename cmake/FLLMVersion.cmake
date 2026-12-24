@@ -1,5 +1,8 @@
 # Modified by FluffNet LLC, 2026-10-30.
 # Package metadata is the single source of truth for the FLLM release.
+if(NOT CMAKE_SCRIPT_MODE_FILE)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_CURRENT_LIST_DIR}/../.PKGINFO")
+endif()
 file(STRINGS "${CMAKE_CURRENT_LIST_DIR}/../.PKGINFO" version_lines
     REGEX "^pkgver = ")
 list(LENGTH version_lines version_count)

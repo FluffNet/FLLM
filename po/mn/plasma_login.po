@@ -255,11 +255,26 @@ msgstr "Санах ой дууссан тул энэ бүрэлдэхүүн хэ
 msgid "Incorrect password"
 msgstr "Нууц үг буруу"
 
-msgid "Connected"
-msgstr "Холбогдсон"
+msgid "Signed in"
+msgstr "Нэвтэрсэн"
 
 msgid "Connected remotely"
 msgstr "Алсаас холбогдсон"
 
 msgid "Fingerprint does not match"
 msgstr "Хурууны хээ таарахгүй байна"
+
+msgid "Unlock"
+msgstr "Түгжээг тайлах"
+
+msgid "Switch User"
+msgstr "Хэрэглэгч солих"
+
+msgid "Slow Keys are enabled"
+msgstr "Удаан товчлуур идэвхтэй байна"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Хурууны хээ уншигч дээр хуруугаа тавина уу"
+
+msgid "Authentication method unavailable"
+msgstr "Баталгаажуулах арга боломжгүй байна"

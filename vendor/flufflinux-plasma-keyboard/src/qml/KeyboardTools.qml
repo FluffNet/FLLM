@@ -49,7 +49,7 @@ QQC2.Popup {
     readonly property var headings: GreeterLayout.enabled ? groupHeadings : [i18n("Recently Used")].concat(groupHeadings)
     readonly property var categoryIcons: GreeterLayout.enabled ? groupIcons : ["◷"].concat(groupIcons)
     readonly property var sections: GreeterLayout.enabled ? compactGroups : [history.item ? history.item.recent.join(" ") : ""].concat(compactGroups)
-    // Never instantiate persistent history in the login session.
+    // Neither the login nor the lock screen should display or update history.
     Loader {
         id: history
         active: !GreeterLayout.enabled
@@ -451,7 +451,7 @@ QQC2.Popup {
                     }
                     focusPolicy: Qt.NoFocus
                     checked: root.category === index
-                    Accessible.name: root.headings[index]
+                    Accessible.name: root.headings[index] ?? ""
                     onClicked: { emojiSections.goToGroup(index); root.category = index; }
                 }
             }
@@ -480,7 +480,7 @@ QQC2.Popup {
                 onClicked: InputContext.inputEngine.virtualKeyClick(Qt.Key_Backspace, "", 0)
             }
             QQC2.ToolButton {
-                Layout.preferredWidth: 64
+                implicitWidth: 64
                 Layout.minimumHeight: 44
                 contentItem: Item {
                     implicitWidth: 28

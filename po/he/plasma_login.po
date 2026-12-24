@@ -275,11 +275,26 @@ msgstr "רכיב זה נעצר עקב מחסור בזיכרון. טרם התקב
 msgid "Incorrect password"
 msgstr "סיסמה שגויה"
 
-msgid "Connected"
-msgstr "מחובר"
+msgid "Signed in"
+msgstr "מחובר למערכת"
 
 msgid "Connected remotely"
 msgstr "מחובר מרחוק"
 
 msgid "Fingerprint does not match"
 msgstr "טביעת האצבע לא תואמת"
+
+msgid "Unlock"
+msgstr "ביטול נעילה"
+
+msgid "Switch User"
+msgstr "החלפת משתמש"
+
+msgid "Slow Keys are enabled"
+msgstr "מקשים איטיים מופעלים"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "יש להניח את האצבע על קורא טביעות האצבע"
+
+msgid "Authentication method unavailable"
+msgstr "שיטת האימות אינה זמינה"

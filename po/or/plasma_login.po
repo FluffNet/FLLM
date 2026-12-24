@@ -255,11 +255,26 @@ msgstr "ମେମୋରି ଶେଷ ହେବାରୁ ଏହି ଉପାଦ�
 msgid "Incorrect password"
 msgstr "ଭୁଲ ପାସୱାର୍ଡ"
 
-msgid "Connected"
-msgstr "ସଂଯୁକ୍ତ"
+msgid "Signed in"
+msgstr "ସାଇନ୍ ଇନ୍ ହୋଇଛି"
 
 msgid "Connected remotely"
 msgstr "ଦୂରରୁ ସଂଯୁକ୍ତ"
 
 msgid "Fingerprint does not match"
 msgstr "ଆଙ୍ଗୁଠି ଛାପ ମେଳ ଖାଉନାହିଁ"
+
+msgid "Unlock"
+msgstr "ଲକ୍ ଖୋଲନ୍ତୁ"
+
+msgid "Switch User"
+msgstr "ବ୍ୟବହାରକାରୀ ବଦଳାନ୍ତୁ"
+
+msgid "Slow Keys are enabled"
+msgstr "ଧୀର କୀଗୁଡ଼ିକ ସକ୍ରିୟ ଅଛି"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ଆଙ୍ଗୁଠି ଛାପ ପାଠକ ଉପରେ ଆଙ୍ଗୁଠି ରଖନ୍ତୁ"
+
+msgid "Authentication method unavailable"
+msgstr "ପ୍ରମାଣୀକରଣ ପଦ୍ଧତି ଉପଲବ୍ଧ ନାହିଁ"

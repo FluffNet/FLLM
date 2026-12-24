@@ -10,23 +10,19 @@ import QtQuick
 import QtQuick.Layouts
 
 import org.kde.plasma.clock as PlasmaClock
-import org.kde.plasma.login as PlasmaLogin
 import org.kde.plasma.components as PlasmaComponents3
 import org.kde.kirigami as Kirigami
 
 ColumnLayout {
     id: root
 
-    // Reserve the clock geometry while the selected account locale is loading.
-    opacity: PlasmaLogin.Keyboard.localeResolved ? 1 : 0
-
-    readonly property var dateLocale: PlasmaLogin.Keyboard.dateLocale.length
-        ? Qt.locale(PlasmaLogin.Keyboard.dateLocale) : Qt.locale()
+    property var dateLocale: Qt.locale()
+    property string clockPreference: ""
     // Weekday words follow the live interface language, independently of
     // the selected regional date and time formats.
     readonly property var weekdayLocale: Qt.uiLanguage.length ? Qt.locale(Qt.uiLanguage) : Qt.locale()
-    readonly property string clockFormat: PlasmaLogin.Settings.clockFormat === "24h" ? "HH:mm"
-        : PlasmaLogin.Settings.clockFormat === "12h" ? "h:mm AP" : dateLocale.timeFormat(Locale.ShortFormat)
+    readonly property string clockFormat: root.clockPreference === "24h" ? "HH:mm"
+        : root.clockPreference === "12h" ? "h:mm AP" : dateLocale.timeFormat(Locale.ShortFormat)
     readonly property string numericDateFormat: dateLocale.name.startsWith("he_")
         ? "dd/MM/yyyy" : dateLocale.dateFormat(Locale.ShortFormat)
     function dateText(date) {
