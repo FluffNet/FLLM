@@ -643,8 +643,8 @@ Item {
                     canSubmit: visible && root.canAuthenticate && LockAttempt.promptReady && !LockAttempt.pending && field.text.length > 0
                                && !authenticator.unlocked && !authenticator.busy
                     fingerprintAvailable: LockAttempt.fingerprintPrompt
-                    layoutCode: keyboard.layoutsList.length > 1
-                                ? (keyboard.layoutsList[keyboard.layout]?.shortName ?? "").toUpperCase() : ""
+                    layouts: keyboard.layoutsList
+                    activeLayout: keyboard.layout
                     authenticationError: lockout.text || root.failure
                     centerAuthenticationError: !lockout.text
                     onSubmit: root.submit()

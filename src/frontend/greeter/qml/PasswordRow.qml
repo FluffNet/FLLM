@@ -30,7 +30,18 @@ ColumnLayout {
     required property bool canSubmit
     required property string submitLabel
     required property bool fingerprintAvailable
-    property string layoutCode
+    required property var layouts
+    required property int activeLayout
+    // Both the greeter and KWin supply XKB identifiers. Only the field
+    // abbreviates them, so the picker can still distinguish US and UK.
+    readonly property string layoutCode: {
+        if (layouts.length <= 1 || activeLayout < 0 || activeLayout >= layouts.length) return "";
+        const code = (layouts[activeLayout]?.shortName ?? "").toUpperCase();
+        if (code === "US" || code === "GB") return "EN";
+        if (code === "IL") return "HE";
+        if (code === "ARA") return "AR";
+        return code;
+    }
     property real fontSize: Kirigami.Theme.defaultFont.pointSize
     property bool keyboardVisible: Keyboards.KWinVirtualKeyboard.visible
 

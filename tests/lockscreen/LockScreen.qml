@@ -45,6 +45,22 @@ FllmScreen {
             const rtl = screen.LayoutMirroring.enabled;
             if ((button.x < field.x) !== rtl) return;
 
+            // Change the test row's layout model without changing the host's
+            // keyboard. Exercise the actual field indicator in both directions.
+            const panel = driver.findChild(screen, "lockCredentials");
+            const badge = driver.findChild(screen, "password-layout-code");
+            panel.layouts = ["us", "gb", "il", "ara", "de"].map(id => ({shortName: id}));
+            const expected = ["EN", "EN", "HE", "AR", "DE"];
+            for (let i = 0; i < expected.length; ++i) {
+                panel.activeLayout = i;
+                if (!badge.visible || badge.text !== expected[i]) return;
+            }
+            panel.activeLayout = -1;
+            if (badge.visible || badge.text) return;
+            panel.activeLayout = 0;
+            panel.layouts = [{shortName: "us"}];
+            if (badge.visible || badge.text || !field.activeFocus || field.text.length !== 2) return;
+
             // Exercise Plasma's real LockOsd without switching the host keyboard.
             const osd = driver.findChild(screen, "onScreenDisplay");
             if (!osd) return;
@@ -185,7 +201,6 @@ FllmScreen {
             if (!LockAttempt.controlsVisible || field.text.length !== 1 || screen.pointerReturns !== 1) return;
             // Simulate the separate panel's activity without entering text.
             // Only a visible keyboard on active controls may renew the timer.
-            const panel = driver.findChild(screen, "lockCredentials");
             const watcher = driver.findChild(screen, "lockKeyboardActivity");
             LockAttempt.idleTimer.stop();
             panel.keyboardVisible = false;

@@ -163,7 +163,8 @@ LoginScreen {
         canSubmit: root.canSubmit
         submitLabel: i18nd("plasma_login", "Log In")
         fingerprintAvailable: PlasmaLogin.Authenticator.fingerprintAvailable
-        layoutCode: PlasmaLogin.Keyboard.layouts.length > 1 ? PlasmaLogin.Keyboard.shortCode : ""
+        layouts: PlasmaLogin.Keyboard.layouts
+        activeLayout: PlasmaLogin.Keyboard.activeIndex
         keyboardVisible: PlasmaLogin.Keyboard.virtualKeyboardVisible
         onKeyboardRequested: visible => PlasmaLogin.Keyboard.requestVirtualKeyboard(visible)
         onSubmit: if (root.loginScreenUiVisible) root.startLogin()
