@@ -262,3 +262,18 @@ msgstr "បានតភ្ជាប់ពីចម្ងាយ"
 
 msgid "Fingerprint does not match"
 msgstr "ស្នាមម្រាមដៃមិនត្រូវគ្នា"
+
+msgid "Unlock"
+msgstr "ដោះសោ"
+
+msgid "Switch User"
+msgstr "ប្ដូរអ្នកប្រើ"
+
+msgid "Slow Keys are enabled"
+msgstr "បានបើកគ្រាប់ចុចយឺត"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ដាក់ម្រាមដៃរបស់អ្នកលើឧបករណ៍អានស្នាមម្រាមដៃ"
+
+msgid "Authentication method unavailable"
+msgstr "មិនមានវិធីផ្ទៀងផ្ទាត់អត្តសញ្ញាណនេះទេ"

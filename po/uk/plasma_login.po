@@ -286,3 +286,18 @@ msgstr "Підключено віддалено"
 
 msgid "Fingerprint does not match"
 msgstr "Відбиток пальця не збігається"
+
+msgid "Unlock"
+msgstr "Розблокувати"
+
+msgid "Switch User"
+msgstr "Змінити користувача"
+
+msgid "Slow Keys are enabled"
+msgstr "Увімкнено повільні клавіші"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Прикладіть палець до сканера відбитків пальців"
+
+msgid "Authentication method unavailable"
+msgstr "Спосіб автентифікації недоступний"

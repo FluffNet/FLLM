@@ -287,3 +287,18 @@ msgstr "Távolról csatlakoztatva"
 
 msgid "Fingerprint does not match"
 msgstr "Az ujjlenyomat nem egyezik"
+
+msgid "Unlock"
+msgstr "Feloldás"
+
+msgid "Switch User"
+msgstr "Felhasználóváltás"
+
+msgid "Slow Keys are enabled"
+msgstr "A lassú billentyűk be vannak kapcsolva"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Helyezze az ujját az ujjlenyomat-olvasóra"
+
+msgid "Authentication method unavailable"
+msgstr "A hitelesítési mód nem érhető el"

@@ -264,3 +264,18 @@ msgstr "Συνδεδεμένος απομακρυσμένα"
 
 msgid "Fingerprint does not match"
 msgstr "Το δακτυλικό αποτύπωμα δεν ταιριάζει"
+
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
+
+msgid "Switch User"
+msgstr "Αλλαγή χρήστη"
+
+msgid "Slow Keys are enabled"
+msgstr "Τα αργά πλήκτρα είναι ενεργά"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Τοποθετήστε το δάχτυλό σας στον αναγνώστη δακτυλικών αποτυπωμάτων"
+
+msgid "Authentication method unavailable"
+msgstr "Η μέθοδος ταυτοποίησης δεν είναι διαθέσιμη"

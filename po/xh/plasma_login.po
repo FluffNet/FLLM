@@ -263,3 +263,18 @@ msgstr "Uqhagamshelwe ukude"
 
 msgid "Fingerprint does not match"
 msgstr "Uphawu lomnwe aluhambelani"
+
+msgid "Unlock"
+msgstr "Vula isitshixo"
+
+msgid "Switch User"
+msgstr "Tshintsha umsebenzisi"
+
+msgid "Slow Keys are enabled"
+msgstr "Amaqhosha acothayo avuliwe"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Beka umnwe wakho kwisifundi seminwe"
+
+msgid "Authentication method unavailable"
+msgstr "Indlela yokuqinisekisa ayifumaneki"

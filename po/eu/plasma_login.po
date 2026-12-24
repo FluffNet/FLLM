@@ -296,3 +296,18 @@ msgstr "Urrunetik konektatuta"
 
 msgid "Fingerprint does not match"
 msgstr "Hatz-marka ez dator bat"
+
+msgid "Unlock"
+msgstr "Desblokeatu"
+
+msgid "Switch User"
+msgstr "Aldatu erabiltzailea"
+
+msgid "Slow Keys are enabled"
+msgstr "Tekla motelak gaituta daude"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Jarri hatza hatz-marken irakurgailuan"
+
+msgid "Authentication method unavailable"
+msgstr "Autentifikazio-metodoa ez dago erabilgarri"

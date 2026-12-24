@@ -263,3 +263,18 @@ msgstr "Поврзан оддалечено"
 
 msgid "Fingerprint does not match"
 msgstr "Отпечатокот од прст не се совпаѓа"
+
+msgid "Unlock"
+msgstr "Отклучи"
+
+msgid "Switch User"
+msgstr "Смени корисник"
+
+msgid "Slow Keys are enabled"
+msgstr "Бавните копчиња се вклучени"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Ставете го прстот на читачот за отпечатоци"
+
+msgid "Authentication method unavailable"
+msgstr "Методот за автентикација не е достапен"

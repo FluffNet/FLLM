@@ -275,7 +275,7 @@ msgid "This component was stopped because of memory exhaustion. A restart has no
 msgstr "أُوقف هذا المكوّن بسبب نفاد الذاكرة. لم تتأكد إعادة تشغيله بعد. شاشة تسجيل الدخول متاحة."
 
 msgid "Incorrect password"
-msgstr "كلمة المرور غير صحيحة"
+msgstr "كلمة السر غير صحيحة"
 
 msgid "Signed in"
 msgstr "تم تسجيل الدخول"
@@ -285,3 +285,18 @@ msgstr "متصل عن بُعد"
 
 msgid "Fingerprint does not match"
 msgstr "بصمة الإصبع غير مطابقة"
+
+msgid "Unlock"
+msgstr "إلغاء القفل"
+
+msgid "Switch User"
+msgstr "تبديل المستخدم"
+
+msgid "Slow Keys are enabled"
+msgstr "المفاتيح البطيئة مفعّلة"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ضع إصبعك على قارئ بصمات الأصابع"
+
+msgid "Authentication method unavailable"
+msgstr "طريقة المصادقة غير متاحة"

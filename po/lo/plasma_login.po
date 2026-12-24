@@ -261,3 +261,18 @@ msgstr "ເຊື່ອມຕໍ່ຈາກໄລຍະໄກ"
 
 msgid "Fingerprint does not match"
 msgstr "ລາຍນິ້ວມືບໍ່ກົງກັນ"
+
+msgid "Unlock"
+msgstr "ປົດລັອກ"
+
+msgid "Switch User"
+msgstr "ປ່ຽນຜູ້ໃຊ້"
+
+msgid "Slow Keys are enabled"
+msgstr "ເປີດໃຊ້ປຸ່ມຊ້າແລ້ວ"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ວາງນິ້ວມືຂອງທ່ານເທິງເຄື່ອງອ່ານລາຍນິ້ວມື"
+
+msgid "Authentication method unavailable"
+msgstr "ວິທີຢືນຢັນຕົວຕົນນີ້ໃຊ້ບໍ່ໄດ້"

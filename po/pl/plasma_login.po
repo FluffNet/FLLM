@@ -286,3 +286,18 @@ msgstr "Połączono zdalnie"
 
 msgid "Fingerprint does not match"
 msgstr "Odcisk palca nie pasuje"
+
+msgid "Unlock"
+msgstr "Odblokuj"
+
+msgid "Switch User"
+msgstr "Przełącz użytkownika"
+
+msgid "Slow Keys are enabled"
+msgstr "Wolne klawisze są włączone"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Przyłóż palec do czytnika linii papilarnych"
+
+msgid "Authentication method unavailable"
+msgstr "Metoda uwierzytelniania jest niedostępna"

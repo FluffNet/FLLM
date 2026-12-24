@@ -263,3 +263,18 @@ msgstr "দূর থেকে সংযুক্ত"
 
 msgid "Fingerprint does not match"
 msgstr "আঙুলের ছাপ মেলেনি"
+
+msgid "Unlock"
+msgstr "আনলক করুন"
+
+msgid "Switch User"
+msgstr "ব্যবহারকারী বদলান"
+
+msgid "Slow Keys are enabled"
+msgstr "ধীর কী চালু আছে"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "আঙুলের ছাপ পাঠকের ওপর আঙুল রাখুন"
+
+msgid "Authentication method unavailable"
+msgstr "পরিচয় যাচাইয়ের পদ্ধতি উপলব্ধ নেই"

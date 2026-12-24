@@ -22,11 +22,11 @@ ln -s /usr/share/plasma/shells/org.kde.plasma.desktop "$shells/"
 ui="$shells/$PLASMA_DEFAULT_SHELL/contents/lockscreen"
 mv "$ui/LockScreen.qml" "$ui/FllmScreen.qml"
 cp tests/lockscreen/LockScreen.qml "$ui/"
-for locale in en_US he_IL; do
+for locale in en_US he_IL pa_PK ur_IN; do
     expected=LTR
-    if [[ $locale == he_IL ]]; then expected=RTL; fi
+    if [[ $locale != en_US ]]; then expected=RTL; fi
     result=0
-    LC_ALL="$locale.UTF-8" LANGUAGE="${locale%_*}" \
+    LC_ALL="$locale.UTF-8" LANGUAGE="$locale:${locale%_*}" \
         timeout -k 2 3 /usr/lib/kscreenlocker_greet --testing --immediateLock >"$tmp/log" 2>&1 || result=$?
     # The locker must still be running and locked when timeout fires.
     if [[ $result != 124 ]] || ! grep -Fq "FLLM lock smoke passed $expected" "$tmp/log" ||

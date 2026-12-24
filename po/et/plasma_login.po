@@ -263,3 +263,18 @@ msgstr "Kaugühendusega"
 
 msgid "Fingerprint does not match"
 msgstr "Sõrmejälg ei klapi"
+
+msgid "Unlock"
+msgstr "Ava lukk"
+
+msgid "Switch User"
+msgstr "Vaheta kasutajat"
+
+msgid "Slow Keys are enabled"
+msgstr "Aeglased klahvid on sisse lülitatud"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Aseta sõrm sõrmejäljelugejale"
+
+msgid "Authentication method unavailable"
+msgstr "Autentimisviis pole saadaval"

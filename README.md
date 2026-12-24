@@ -13,11 +13,26 @@ The lock screen shares the login clock, profile, password controls and keyboard
 indicator. It uses the session's lock wallpaper, clock visibility, media settings
 and keyboard layouts. KWin and KScreenLocker still enforce the lock and run
 the session owner's PAM authenticators. Unlocking resumes the same session.
-Switch User goes through Plasma's session management.
+Switch User goes through Plasma's session management. Shared password and
+fingerprint prompts use the login catalogs. The primary action says Unlock.
+KScreenLocker supplies its own PAM prompts and account restriction details.
+
+The lock screen runs inside the user's existing Wayland compositor. It starts
+no additional KWin instance and changes no desktop effect settings. The KWin
+service passes `QSG_RENDER_LOOP=basic` to the locker to avoid accumulating
+render resources as outputs disappear and return. The setting also applies
+to KWin's own Qt Quick views and children inheriting its environment.
 
 After staging, run `tests/lockscreen/smoke.sh` on Plasma 6.8 to check both
 layout directions with the real locker in offscreen test mode. The test uses
 synthetic input, never submits a password and does not lock the desktop.
+
+Run `tests/lockscreen/output-cycles.sh 160` in a Plasma test VM to exercise a
+private KWin session with two virtual displays and software OpenGL. The test
+samples active effects with animations enabled, checks the lock and the number
+of views created, and prints process RSS in KiB. Compare the settled value
+with the samples after warmup. For the shared language inventory run
+`python3 tests/translations/check.py --inventory /path/to/languages.md`.
 
 ## Systemd
 

@@ -288,3 +288,18 @@ msgstr "Fjerntilkoblet"
 
 msgid "Fingerprint does not match"
 msgstr "Fingeravtrykket stemmer ikke"
+
+msgid "Unlock"
+msgstr "Lås opp"
+
+msgid "Switch User"
+msgstr "Bytt bruker"
+
+msgid "Slow Keys are enabled"
+msgstr "Trege taster er aktivert"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Legg fingeren på fingeravtrykksleseren"
+
+msgid "Authentication method unavailable"
+msgstr "Autentiseringsmetoden er ikke tilgjengelig"

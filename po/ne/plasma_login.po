@@ -263,3 +263,18 @@ msgstr "टाढाबाट जडान भएको"
 
 msgid "Fingerprint does not match"
 msgstr "औँलाको छाप मिलेन"
+
+msgid "Unlock"
+msgstr "लक खोल्नुहोस्"
+
+msgid "Switch User"
+msgstr "प्रयोगकर्ता बदल्नुहोस्"
+
+msgid "Slow Keys are enabled"
+msgstr "ढिलो कुञ्जीहरू सक्रिय छन्"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "औँलाको छाप पढ्ने यन्त्रमा औँला राख्नुहोस्"
+
+msgid "Authentication method unavailable"
+msgstr "प्रमाणीकरण विधि उपलब्ध छैन"

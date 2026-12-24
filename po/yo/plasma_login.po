@@ -262,3 +262,18 @@ msgstr "Ti sopọ̀ láti ọ̀nà jíjìn"
 
 msgid "Fingerprint does not match"
 msgstr "Àmì ìka kò bá mu"
+
+msgid "Unlock"
+msgstr "Ṣí ìtìpa"
+
+msgid "Switch User"
+msgstr "Yí aṣàmúlò padà"
+
+msgid "Slow Keys are enabled"
+msgstr "Àwọn kọ́kọ́rọ́ lọ́ra ti ṣiṣẹ́"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Gbé ìka rẹ sí orí ẹ̀rọ ìkà àmì ìka"
+
+msgid "Authentication method unavailable"
+msgstr "Ọ̀nà ìmúdájú kò sí"

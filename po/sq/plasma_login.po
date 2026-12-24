@@ -263,3 +263,18 @@ msgstr "I lidhur nga larg"
 
 msgid "Fingerprint does not match"
 msgstr "Gjurma e gishtit nuk përputhet"
+
+msgid "Unlock"
+msgstr "Shkyç"
+
+msgid "Switch User"
+msgstr "Ndërro përdoruesin"
+
+msgid "Slow Keys are enabled"
+msgstr "Tastet e ngadalta janë aktive"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Vendosni gishtin mbi lexuesin e gjurmëve të gishtave"
+
+msgid "Authentication method unavailable"
+msgstr "Metoda e vërtetimit nuk është e disponueshme"

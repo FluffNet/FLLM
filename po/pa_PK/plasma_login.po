@@ -263,3 +263,18 @@ msgstr "دوروں جڑیا ہویا"
 
 msgid "Fingerprint does not match"
 msgstr "انگلی دا نشان میل نہیں کھاندا"
+
+msgid "Unlock"
+msgstr "لاک کھولو"
+
+msgid "Switch User"
+msgstr "ورتن والا بدلو"
+
+msgid "Slow Keys are enabled"
+msgstr "ہولیاں کنجیاں چالو نیں"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "انگلی دے نشان پڑھن والے آلے اُتے اپنی انگلی رکھو"
+
+msgid "Authentication method unavailable"
+msgstr "تصدیق دا طریقہ دستیاب نئیں"

@@ -137,7 +137,7 @@ ColumnLayout {
                 Layout.alignment: Qt.AlignVCenter
                 onVisibleChanged: if (!visible) fingerprintFeedback.stop()
 
-                readonly property string description: i18nd("fprintd", "Place your finger on the fingerprint reader")
+                readonly property string description: i18nd("plasma_login", "Place your finger on the fingerprint reader")
                 Accessible.role: Accessible.Graphic
                 Accessible.name: description
                 QQC2.ToolTip.visible: fingerprintHover.hovered

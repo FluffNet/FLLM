@@ -285,3 +285,18 @@ msgstr "已远程连接"
 
 msgid "Fingerprint does not match"
 msgstr "指纹不匹配"
+
+msgid "Unlock"
+msgstr "解锁"
+
+msgid "Switch User"
+msgstr "切换用户"
+
+msgid "Slow Keys are enabled"
+msgstr "慢速键已启用"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "请将手指放在指纹识别器上"
+
+msgid "Authentication method unavailable"
+msgstr "此身份验证方式不可用"

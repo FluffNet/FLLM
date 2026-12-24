@@ -263,3 +263,18 @@ msgstr "വിദൂരമായി ബന്ധിപ്പിച്ചിര�
 
 msgid "Fingerprint does not match"
 msgstr "വിരലടയാളം പൊരുത്തപ്പെടുന്നില്ല"
+
+msgid "Unlock"
+msgstr "ലോക്ക് തുറക്കുക"
+
+msgid "Switch User"
+msgstr "ഉപയോക്താവിനെ മാറ്റുക"
+
+msgid "Slow Keys are enabled"
+msgstr "വേഗം കുറഞ്ഞ കീകൾ പ്രവർത്തനക്ഷമമാണ്"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "വിരലടയാളം വായിക്കുന്ന ഉപകരണത്തിൽ വിരൽ വയ്ക്കുക"
+
+msgid "Authentication method unavailable"
+msgstr "പ്രാമാണീകരണ രീതി ലഭ്യമല്ല"

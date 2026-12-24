@@ -286,3 +286,18 @@ msgstr "Fjärransluten"
 
 msgid "Fingerprint does not match"
 msgstr "Fingeravtrycket stämmer inte överens"
+
+msgid "Unlock"
+msgstr "Lås upp"
+
+msgid "Switch User"
+msgstr "Byt användare"
+
+msgid "Slow Keys are enabled"
+msgstr "Långsamma tangenter är aktiverade"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Lägg fingret på fingeravtrycksläsaren"
+
+msgid "Authentication method unavailable"
+msgstr "Autentiseringsmetoden är inte tillgänglig"

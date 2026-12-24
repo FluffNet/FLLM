@@ -286,3 +286,18 @@ msgstr "Yhdistetty etänä"
 
 msgid "Fingerprint does not match"
 msgstr "Sormenjälki ei täsmää"
+
+msgid "Unlock"
+msgstr "Avaa lukitus"
+
+msgid "Switch User"
+msgstr "Vaihda käyttäjää"
+
+msgid "Slow Keys are enabled"
+msgstr "Hitaat näppäimet ovat käytössä"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Aseta sormi sormenjälkilukijalle"
+
+msgid "Authentication method unavailable"
+msgstr "Tunnistautumistapa ei ole käytettävissä"

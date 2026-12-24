@@ -263,3 +263,18 @@ msgstr "Kua tūhono mamao"
 
 msgid "Fingerprint does not match"
 msgstr "Kāore te tapumati e ōrite"
+
+msgid "Unlock"
+msgstr "Wetekina"
+
+msgid "Switch User"
+msgstr "Huri kaiwhakamahi"
+
+msgid "Slow Keys are enabled"
+msgstr "Kua whakahohea ngā pātuhi pōturi"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Whakatakotoria tō matimati ki runga i te pūrere pānui tapumati"
+
+msgid "Authentication method unavailable"
+msgstr "Kāore te tikanga motuhēhēnga i te wātea"

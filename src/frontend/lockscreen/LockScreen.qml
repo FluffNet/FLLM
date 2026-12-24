@@ -22,7 +22,6 @@ import org.kde.plasma.workspace.keyboardlayout as Keyboards
 import org.kde.plasma.private.keyboardindicator as Indicators
 import org.kde.kirigami as Kirigami
 import org.kde.kscreenlocker as ScreenLocker
-import org.kde.ki18n
 
 import org.kde.plasma.private.sessions
 import org.kde.breeze.components
@@ -32,7 +31,10 @@ Item {
     objectName: "fllmLockScreen"
     implicitWidth: 800
     implicitHeight: 600
-    LayoutMirroring.enabled: Application.layoutDirection === Qt.RightToLeft
+    // Qt may leave the application LTR when a Qt translation is missing.
+    // The UI language still carries the script, including Punjabi Shahmukhi.
+    readonly property var uiLocale: Qt.locale(Qt.uiLanguage || Qt.locale().uiLanguages[0])
+    LayoutMirroring.enabled: uiLocale.textDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
     // KScreenLocker supplies these per view and owns the PAM conversation.
@@ -42,6 +44,7 @@ Item {
     property bool showPrompt: false
     property bool passwordInputVisible: true
     property bool fingerprintPrompt: false
+    property bool passwordSubmitted: false
     property string notification
     property string failure
     readonly property bool softwareRendering: GraphicsInfo.api === GraphicsInfo.Software
@@ -56,6 +59,8 @@ Item {
         if (!lockScreenRoot.uiVisible || !credentials.canSubmit) return;
         root.failure = "";
         root.notification = "";
+        root.passwordSubmitted = authenticator.authenticator === ScreenLocker.Authenticators.Authenticator.Regular
+                                 && !root.showPrompt;
         authenticator.respond(credentials.field.text);
         root.clearPassword();
     }
@@ -88,7 +93,12 @@ Item {
             if (kind !== ScreenLocker.Authenticator.None || !lockScreenRoot.uiVisible) {
                 return;
             }
-            root.failure = i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:status", "Unlocking failed");
+            // Preserve specific PAM feedback, including account restrictions.
+            // A generic rejection is only a password error for a submitted password.
+            root.failure = root.notification ? "" : root.passwordSubmitted
+                ? i18nd("plasma_login", "Incorrect password")
+                : i18nd("plasma_login", "Authentication or account validation failed.");
+            root.passwordSubmitted = false;
             root.clearPassword();
             authenticator.startAuthenticating();
             notificationRemoveTimer.restart();
@@ -103,8 +113,7 @@ Item {
             if (!root.expectingPrompt || authenticator.hadPrompt) {
                 Qt.quit();
             } else {
-                mainStack.replace(null, Qt.resolvedUrl("../../../org.kde.plasma.desktop/contents/lockscreen/NoPasswordUnlock.qml"),
-                                  { userListModel: users }, StackView.Immediate);
+                mainStack.replace(null, confirmUnlock, {}, StackView.Immediate);
                 mainStack.forceActiveFocus();
             }
         }
@@ -203,6 +212,7 @@ Item {
                 layoutIndicator.menu.close();
                 powerMenu.close();
                 root.fingerprintPrompt = false;
+                root.passwordSubmitted = false;
                 authenticator.stopAuthenticating();
             }
         }
@@ -330,6 +340,23 @@ Item {
             }
         }
 
+        // Keep passwordless confirmation in the same translation domain.
+        Component {
+            id: confirmUnlock
+            SessionManagementScreen {
+                focus: true
+                userListModel: users
+                PlasmaComponents3.Button {
+                    focus: true
+                    text: i18nd("plasma_login", "Unlock")
+                    icon.name: "unlock"
+                    onClicked: if (authenticator.unlocked) Qt.quit()
+                    Keys.onEnterPressed: clicked()
+                    Keys.onReturnPressed: clicked()
+                }
+            }
+        }
+
         StackView {
             id: mainStack
             anchors {
@@ -391,10 +418,7 @@ Item {
                                 }
                                 root.notification = ""
                                 root.passwordInputVisible = false
-                                root.handleMessage(KI18n.i18ndc(
-                                    "plasma_shell_org.kde.plasma.desktop",
-                                    "@info:status",
-                                    "This authentication method is not functioning correctly. Please try another method, and check your system configuration."))
+                                root.handleMessage(i18nd("plasma_login", "Authentication method unavailable"));
                             }
 
                             enabled: functional
@@ -411,6 +435,7 @@ Item {
                             function updateMethod() {
                                 if (!checked) return;
                                 root.failure = "";
+                                root.passwordSubmitted = false;
                                 root.notification = "";
                                 root.passwordInputVisible = functional && passwordField;
                                 root.expectingPrompt = expectingPrompt;
@@ -430,10 +455,10 @@ Item {
                 notificationMessage: {
                     const parts = [];
                     if (capsLockState.locked) {
-                        parts.push(i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:status", "Caps Lock is on"));
+                        parts.push(i18nd("plasma_login", "Caps Lock is on"));
                     }
                     if (accessibilityStatus.slowKeysEnabled) {
-                        parts.push(i18ndc("plasma_shell_org.kde.plasma.desktop", "@info:status", "Slow Keys are enabled"));
+                        parts.push(i18nd("plasma_login", "Slow Keys are enabled"));
                     }
                     if (root.notification) {
                         parts.push(root.notification);
@@ -444,7 +469,7 @@ Item {
                 PasswordRow {
                     id: credentials
                     visible: root.passwordInputVisible
-                    submitLabel: i18ndc("plasma_shell_org.kde.plasma.desktop", "@action:button accessible only", "Unlock")
+                    submitLabel: i18nd("plasma_login", "Unlock")
                     canSubmit: visible && field.text.length > 0 && !authenticator.unlocked && !authenticator.busy
                                && !authenticator.inPasswordDelay
                     fingerprintAvailable: root.fingerprintPrompt
@@ -506,7 +531,7 @@ Item {
                 id: layoutIndicator
                 layouts: Array.from(keyboard.layoutsList, (layout, i) => ({ id: String(i), name: layout.longName }))
                 activeIndex: keyboard.layout
-                rtl: Application.layoutDirection === Qt.RightToLeft
+                rtl: root.LayoutMirroring.enabled
                 label: i18nd("plasma_login", "Keyboard layout")
                 uiScale: Math.min(1, root.width / 420)
                 popupAvailableWidth: root.width
@@ -567,7 +592,7 @@ Item {
                         }
                     }
                     PlasmaComponents3.MenuItem {
-                        text: i18ndc("plasma_shell_org.kde.plasma.desktop", "@action:button", "Switch &User")
+                        text: i18nd("plasma_login", "Switch User")
                         icon.name: "system-switch-user"
                         visible: sessionManagement.canSwitchUser
                         height: visible ? implicitHeight : 0

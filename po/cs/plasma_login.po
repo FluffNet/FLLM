@@ -286,3 +286,18 @@ msgstr "Připojeno vzdáleně"
 
 msgid "Fingerprint does not match"
 msgstr "Otisk prstu se neshoduje"
+
+msgid "Unlock"
+msgstr "Odemknout"
+
+msgid "Switch User"
+msgstr "Přepnout uživatele"
+
+msgid "Slow Keys are enabled"
+msgstr "Pomalé klávesy jsou zapnuté"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Přiložte prst ke čtečce otisků prstů"
+
+msgid "Authentication method unavailable"
+msgstr "Metoda ověření není dostupná"

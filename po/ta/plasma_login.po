@@ -286,3 +286,18 @@ msgstr "தொலைவிலிருந்து இணைக்கப்ப�
 
 msgid "Fingerprint does not match"
 msgstr "விரல் ரேகை பொருந்தவில்லை"
+
+msgid "Unlock"
+msgstr "பூட்டைத் திற"
+
+msgid "Switch User"
+msgstr "பயனரை மாற்று"
+
+msgid "Slow Keys are enabled"
+msgstr "மெதுவான விசைகள் இயக்கப்பட்டுள்ளன"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "கைரேகை வாசிப்பானில் உங்கள் விரலை வைக்கவும்"
+
+msgid "Authentication method unavailable"
+msgstr "அங்கீகார முறை கிடைக்கவில்லை"

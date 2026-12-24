@@ -285,3 +285,18 @@ msgstr "Forbundet via fjernadgang"
 
 msgid "Fingerprint does not match"
 msgstr "Fingeraftrykket stemmer ikke overens"
+
+msgid "Unlock"
+msgstr "Lås op"
+
+msgid "Switch User"
+msgstr "Skift bruger"
+
+msgid "Slow Keys are enabled"
+msgstr "Langsomme taster er aktiveret"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Læg fingeren på fingeraftrykslæseren"
+
+msgid "Authentication method unavailable"
+msgstr "Godkendelsesmetoden er ikke tilgængelig"

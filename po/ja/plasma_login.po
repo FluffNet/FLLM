@@ -283,3 +283,18 @@ msgstr "リモート接続中"
 
 msgid "Fingerprint does not match"
 msgstr "指紋が一致しません"
+
+msgid "Unlock"
+msgstr "ロック解除"
+
+msgid "Switch User"
+msgstr "ユーザーを切り替え"
+
+msgid "Slow Keys are enabled"
+msgstr "スローキーが有効です"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "指紋リーダーに指を置いてください"
+
+msgid "Authentication method unavailable"
+msgstr "この認証方法は利用できません"

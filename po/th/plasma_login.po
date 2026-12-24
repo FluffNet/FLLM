@@ -261,3 +261,18 @@ msgstr "เชื่อมต่อจากระยะไกลแล้ว"
 
 msgid "Fingerprint does not match"
 msgstr "ลายนิ้วมือไม่ตรงกัน"
+
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+msgid "Switch User"
+msgstr "สลับผู้ใช้"
+
+msgid "Slow Keys are enabled"
+msgstr "เปิดใช้แป้นช้าอยู่"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "วางนิ้วบนเครื่องอ่านลายนิ้วมือ"
+
+msgid "Authentication method unavailable"
+msgstr "ไม่สามารถใช้วิธียืนยันตัวตนนี้ได้"

@@ -261,3 +261,18 @@ msgstr "له لرې نښتی"
 
 msgid "Fingerprint does not match"
 msgstr "د ګوتې نښه سمون نه خوري"
+
+msgid "Unlock"
+msgstr "قلف پرانیزئ"
+
+msgid "Switch User"
+msgstr "کارن بدل کړئ"
+
+msgid "Slow Keys are enabled"
+msgstr "ورو کیلي فعالې دي"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "خپله ګوته د ګوتې د نښې پر لوستونکي کېږدئ"
+
+msgid "Authentication method unavailable"
+msgstr "د هویت تصدیق طریقه شتون نه لري"

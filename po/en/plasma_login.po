@@ -265,3 +265,18 @@ msgstr "Connected remotely"
 
 msgid "Fingerprint does not match"
 msgstr "Fingerprint does not match"
+
+msgid "Unlock"
+msgstr "Unlock"
+
+msgid "Switch User"
+msgstr "Switch User"
+
+msgid "Slow Keys are enabled"
+msgstr "Slow Keys are enabled"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Place your finger on the fingerprint reader"
+
+msgid "Authentication method unavailable"
+msgstr "Authentication method unavailable"

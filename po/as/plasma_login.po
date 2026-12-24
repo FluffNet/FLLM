@@ -263,3 +263,18 @@ msgstr "দূৰৰ পৰা সংযুক্ত"
 
 msgid "Fingerprint does not match"
 msgstr "আঙুলিৰ ছাপ নিমিলে"
+
+msgid "Unlock"
+msgstr "লক খোলক"
+
+msgid "Switch User"
+msgstr "ব্যৱহাৰকাৰী সলনি কৰক"
+
+msgid "Slow Keys are enabled"
+msgstr "লেহেমীয়া কীবোৰ সক্ৰিয় হৈ আছে"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "আঙুলিৰ ছাপ পঢ়া যন্ত্ৰত আপোনাৰ আঙুলিটো ৰাখক"
+
+msgid "Authentication method unavailable"
+msgstr "প্ৰমাণীকৰণ পদ্ধতি উপলব্ধ নহয়"

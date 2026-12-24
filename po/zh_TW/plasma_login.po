@@ -284,3 +284,18 @@ msgstr "已遠端連線"
 
 msgid "Fingerprint does not match"
 msgstr "指紋不相符"
+
+msgid "Unlock"
+msgstr "解鎖"
+
+msgid "Switch User"
+msgstr "切換使用者"
+
+msgid "Slow Keys are enabled"
+msgstr "已啟用慢速鍵"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "請將手指放在指紋辨識器上"
+
+msgid "Authentication method unavailable"
+msgstr "此驗證方式無法使用"

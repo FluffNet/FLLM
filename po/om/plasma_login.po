@@ -263,3 +263,18 @@ msgstr "Fago irraa wal qunname"
 
 msgid "Fingerprint does not match"
 msgstr "Mallattoon qubaa wal hin simu"
+
+msgid "Unlock"
+msgstr "Qulfii bani"
+
+msgid "Switch User"
+msgstr "Fayyadamaa jijjiiri"
+
+msgid "Slow Keys are enabled"
+msgstr "Furtuuwwan suuta hojjetan banamaniiru"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Quba kee dubbisaa ashaaraa qubaa irra kaa’i"
+
+msgid "Authentication method unavailable"
+msgstr "Malli mirkaneessaa hin jiru"

@@ -261,3 +261,18 @@ msgstr "ከርቀት ተገናኝቷል"
 
 msgid "Fingerprint does not match"
 msgstr "የጣት አሻራው አይዛመድም"
+
+msgid "Unlock"
+msgstr "መቆለፊያውን ክፈት"
+
+msgid "Switch User"
+msgstr "ተጠቃሚ ቀይር"
+
+msgid "Slow Keys are enabled"
+msgstr "ዝግ ያሉ ቁልፎች ነቅተዋል"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ጣትዎን በጣት አሻራ አንባቢው ላይ ያድርጉ"
+
+msgid "Authentication method unavailable"
+msgstr "የማረጋገጫ ዘዴው አይገኝም"

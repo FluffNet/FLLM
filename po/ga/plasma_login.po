@@ -67,7 +67,7 @@ msgstr "Ainm Úsáideora"
 #: qml/Login.qml:105
 #, kde-format
 msgid "Password"
-msgstr "Focail Faire"
+msgstr "Focal Faire"
 
 #: qml/Login.qml:145 qml/Login.qml:151
 #, kde-format
@@ -286,3 +286,18 @@ msgstr "Ceangailte go cianda"
 
 msgid "Fingerprint does not match"
 msgstr "Ní mheaitseálann an méarlorg"
+
+msgid "Unlock"
+msgstr "Díghlasáil"
+
+msgid "Switch User"
+msgstr "Athraigh úsáideoir"
+
+msgid "Slow Keys are enabled"
+msgstr "Tá eochracha malla cumasaithe"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Cuir do mhéar ar an léitheoir méarloirg"
+
+msgid "Authentication method unavailable"
+msgstr "Níl an modh fíordheimhnithe ar fáil"

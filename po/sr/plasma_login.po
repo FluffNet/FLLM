@@ -285,3 +285,18 @@ msgstr "Удаљено повезан"
 
 msgid "Fingerprint does not match"
 msgstr "Отисак прста се не подудара"
+
+msgid "Unlock"
+msgstr "Откључај"
+
+msgid "Switch User"
+msgstr "Промени корисника"
+
+msgid "Slow Keys are enabled"
+msgstr "Спори тастери су укључени"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Ставите прст на читач отисака прстију"
+
+msgid "Authentication method unavailable"
+msgstr "Начин потврде идентитета није доступан"

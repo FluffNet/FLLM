@@ -68,7 +68,7 @@ msgstr "Notandanafn"
 #: qml/Login.qml:105
 #, kde-format
 msgid "Password"
-msgstr "Notandanafn"
+msgstr "Lykilorð"
 
 #: qml/Login.qml:145 qml/Login.qml:151
 #, kde-format
@@ -286,3 +286,18 @@ msgstr "Fjartengt"
 
 msgid "Fingerprint does not match"
 msgstr "Fingrafarið passar ekki"
+
+msgid "Unlock"
+msgstr "Aflæsa"
+
+msgid "Switch User"
+msgstr "Skipta um notanda"
+
+msgid "Slow Keys are enabled"
+msgstr "Hægir lyklar eru virkir"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Leggðu fingurinn á fingrafaralesarann"
+
+msgid "Authentication method unavailable"
+msgstr "Auðkenningaraðferðin er ekki tiltæk"

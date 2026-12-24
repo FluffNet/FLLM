@@ -290,3 +290,18 @@ msgstr "Remote verbunden"
 
 msgid "Fingerprint does not match"
 msgstr "Der Fingerabdruck stimmt nicht überein"
+
+msgid "Unlock"
+msgstr "Entsperren"
+
+msgid "Switch User"
+msgstr "Benutzer wechseln"
+
+msgid "Slow Keys are enabled"
+msgstr "Verlangsamte Tasten sind aktiviert"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Legen Sie Ihren Finger auf den Fingerabdruckleser"
+
+msgid "Authentication method unavailable"
+msgstr "Authentifizierungsmethode nicht verfügbar"

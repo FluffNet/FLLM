@@ -287,3 +287,18 @@ msgstr "დისტანციურად დაკავშირებუ�
 
 msgid "Fingerprint does not match"
 msgstr "თითის ანაბეჭდი არ ემთხვევა"
+
+msgid "Unlock"
+msgstr "განბლოკვა"
+
+msgid "Switch User"
+msgstr "მომხმარებლის შეცვლა"
+
+msgid "Slow Keys are enabled"
+msgstr "ნელი კლავიშები ჩართულია"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "დაადეთ თითი თითის ანაბეჭდის წამკითხველს"
+
+msgid "Authentication method unavailable"
+msgstr "ავთენტიფიკაციის მეთოდი მიუწვდომელია"

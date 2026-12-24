@@ -262,3 +262,18 @@ msgstr "Đã kết nối từ xa"
 
 msgid "Fingerprint does not match"
 msgstr "Dấu vân tay không khớp"
+
+msgid "Unlock"
+msgstr "Mở khóa"
+
+msgid "Switch User"
+msgstr "Chuyển người dùng"
+
+msgid "Slow Keys are enabled"
+msgstr "Phím chậm đang bật"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Đặt ngón tay lên đầu đọc dấu vân tay"
+
+msgid "Authentication method unavailable"
+msgstr "Phương thức xác thực không khả dụng"

@@ -286,3 +286,18 @@ msgstr "Conectado de forma remota"
 
 msgid "Fingerprint does not match"
 msgstr "A pegada dixital non coincide"
+
+msgid "Unlock"
+msgstr "Desbloquear"
+
+msgid "Switch User"
+msgstr "Cambiar de persoa usuaria"
+
+msgid "Slow Keys are enabled"
+msgstr "As teclas lentas están activadas"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Poña o dedo no lector de pegadas dixitais"
+
+msgid "Authentication method unavailable"
+msgstr "O método de autenticación non está dispoñíbel"

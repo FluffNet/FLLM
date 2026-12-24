@@ -263,3 +263,18 @@ msgstr "Op afstand gekoppel"
 
 msgid "Fingerprint does not match"
 msgstr "Die vingerafdruk stem nie ooreen nie"
+
+msgid "Unlock"
+msgstr "Ontsluit"
+
+msgid "Switch User"
+msgstr "Wissel gebruiker"
+
+msgid "Slow Keys are enabled"
+msgstr "Stadige sleutels is aan"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Plaas jou vinger op die vingerafdrukleser"
+
+msgid "Authentication method unavailable"
+msgstr "Stawingsmetode nie beskikbaar nie"

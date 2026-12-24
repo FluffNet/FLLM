@@ -263,3 +263,18 @@ msgstr "Ji dûr ve girêdayî"
 
 msgid "Fingerprint does not match"
 msgstr "Şopa tiliyê li hev nayê"
+
+msgid "Unlock"
+msgstr "Kilîtê veke"
+
+msgid "Switch User"
+msgstr "Bikarhêner biguherîne"
+
+msgid "Slow Keys are enabled"
+msgstr "Bişkokên hêdî çalak in"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Tiliya xwe li ser xwînerê şopa tiliyan deynin"
+
+msgid "Authentication method unavailable"
+msgstr "Rêbaza piştrastkirina nasnameyê ne berdest e"

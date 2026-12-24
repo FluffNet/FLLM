@@ -274,7 +274,7 @@ msgid "This component was stopped because of memory exhaustion. A restart has no
 msgstr "메모리가 부족하여 이 구성 요소가 중지되었습니다. 다시 시작되었는지는 확인되지 않았습니다. 로그인 화면을 사용할 수 있습니다."
 
 msgid "Incorrect password"
-msgstr "비밀번호가 올바르지 않습니다"
+msgstr "암호가 올바르지 않습니다"
 
 msgid "Signed in"
 msgstr "로그인됨"
@@ -284,3 +284,18 @@ msgstr "원격으로 연결됨"
 
 msgid "Fingerprint does not match"
 msgstr "지문이 일치하지 않습니다"
+
+msgid "Unlock"
+msgstr "잠금 해제"
+
+msgid "Switch User"
+msgstr "사용자 전환"
+
+msgid "Slow Keys are enabled"
+msgstr "느린 키가 켜져 있습니다"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "지문 인식기에 손가락을 올려놓으세요"
+
+msgid "Authentication method unavailable"
+msgstr "이 인증 방법을 사용할 수 없습니다"

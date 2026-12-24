@@ -263,3 +263,18 @@ msgstr "Disambungkan dari jauh"
 
 msgid "Fingerprint does not match"
 msgstr "Cap jari tidak sepadan"
+
+msgid "Unlock"
+msgstr "Buka kunci"
+
+msgid "Switch User"
+msgstr "Tukar pengguna"
+
+msgid "Slow Keys are enabled"
+msgstr "Kekunci perlahan diaktifkan"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Letakkan jari anda pada pembaca cap jari"
+
+msgid "Authentication method unavailable"
+msgstr "Kaedah pengesahan tidak tersedia"

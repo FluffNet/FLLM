@@ -263,3 +263,18 @@ msgstr "Konness mill-bogħod"
 
 msgid "Fingerprint does not match"
 msgstr "Il-marka tas-swaba’ ma taqbilx"
+
+msgid "Unlock"
+msgstr "Iftaħ is-serratura"
+
+msgid "Switch User"
+msgstr "Ibdel l-utent"
+
+msgid "Slow Keys are enabled"
+msgstr "It-tasti bil-mod huma attivati"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Poġġi subgħek fuq il-qarrej tal-marki tas-swaba’"
+
+msgid "Authentication method unavailable"
+msgstr "Il-metodu ta’ awtentikazzjoni mhux disponibbli"

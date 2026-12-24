@@ -263,3 +263,18 @@ msgstr "Қашықтан қосылды"
 
 msgid "Fingerprint does not match"
 msgstr "Саусақ ізі сәйкес келмейді"
+
+msgid "Unlock"
+msgstr "Құлыпты ашу"
+
+msgid "Switch User"
+msgstr "Пайдаланушыны ауыстыру"
+
+msgid "Slow Keys are enabled"
+msgstr "Баяу пернелер қосулы"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Саусағыңызды саусақ ізін оқу құрылғысына қойыңыз"
+
+msgid "Authentication method unavailable"
+msgstr "Аутентификация әдісі қолжетімсіз"

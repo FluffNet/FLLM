@@ -286,3 +286,18 @@ msgstr "Conectat de la distanță"
 
 msgid "Fingerprint does not match"
 msgstr "Amprenta nu se potrivește"
+
+msgid "Unlock"
+msgstr "Deblochează"
+
+msgid "Switch User"
+msgstr "Schimbă utilizatorul"
+
+msgid "Slow Keys are enabled"
+msgstr "Tastele lente sunt activate"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Așezați degetul pe cititorul de amprente"
+
+msgid "Authentication method unavailable"
+msgstr "Metoda de autentificare nu este disponibilă"

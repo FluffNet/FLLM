@@ -268,3 +268,18 @@ msgstr "Ceangailte air astar"
 
 msgid "Fingerprint does not match"
 msgstr "Chan eil an lorg-meòir a’ freagairt"
+
+msgid "Unlock"
+msgstr "Thoir a’ ghlas dheth"
+
+msgid "Switch User"
+msgstr "Atharraich an cleachdaiche"
+
+msgid "Slow Keys are enabled"
+msgstr "Tha na h-iuchraichean slaodach an comas"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Cuir do mheur air leughadair nan lorgan-meòir"
+
+msgid "Authentication method unavailable"
+msgstr "Chan eil an dòigh dearbhaidh ri fhaighinn"

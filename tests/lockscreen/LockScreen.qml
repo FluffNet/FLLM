@@ -27,7 +27,7 @@ FllmScreen {
             const button = driver.findChild(screen, "loginSubmitButton");
             if (!screen.viewVisible || !screen.locked || !field.visible || !field.activeFocus
                 || field.text.length !== 2 || field.showPassword || authenticator.unlocked) return;
-            const rtl = Application.layoutDirection === Qt.RightToLeft;
+            const rtl = screen.LayoutMirroring.enabled;
             if ((button.x < field.x) !== rtl) return;
 
             driver.keyClick(Qt.Key_Home);

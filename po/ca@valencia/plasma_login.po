@@ -289,3 +289,18 @@ msgstr "Connectat remotament"
 
 msgid "Fingerprint does not match"
 msgstr "L’empremta dactilar no coincidix"
+
+msgid "Unlock"
+msgstr "Desbloqueja"
+
+msgid "Switch User"
+msgstr "Canvia d’usuari"
+
+msgid "Slow Keys are enabled"
+msgstr "Les tecles lentes estan activades"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Poseu el dit al lector d’empremtes dactilars"
+
+msgid "Authentication method unavailable"
+msgstr "El mètode d’autenticació no està disponible"

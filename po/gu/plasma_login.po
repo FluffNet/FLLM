@@ -262,3 +262,18 @@ msgstr "દૂરથી જોડાયેલ છે"
 
 msgid "Fingerprint does not match"
 msgstr "આંગળીની છાપ મેળ ખાતી નથી"
+
+msgid "Unlock"
+msgstr "તાળું ખોલો"
+
+msgid "Switch User"
+msgstr "વપરાશકર્તા બદલો"
+
+msgid "Slow Keys are enabled"
+msgstr "ધીમી કીઓ ચાલુ છે"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "આંગળીની છાપના રીડર પર તમારી આંગળી મૂકો"
+
+msgid "Authentication method unavailable"
+msgstr "પ્રમાણીકરણ પદ્ધતિ ઉપલબ્ધ નથી"

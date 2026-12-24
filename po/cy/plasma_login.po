@@ -262,3 +262,18 @@ msgstr "Wedi cysylltu o bell"
 
 msgid "Fingerprint does not match"
 msgstr "Nid yw’r ôl bys yn cyfateb"
+
+msgid "Unlock"
+msgstr "Datgloi"
+
+msgid "Switch User"
+msgstr "Newid defnyddiwr"
+
+msgid "Slow Keys are enabled"
+msgstr "Mae bysellau araf ymlaen"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Rhowch eich bys ar y darllenydd olion bysedd"
+
+msgid "Authentication method unavailable"
+msgstr "Nid yw’r dull dilysu ar gael"
