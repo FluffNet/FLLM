@@ -9,6 +9,10 @@ The FLLM unlock interface lives in `src/frontend/lockscreen` at the project root
 
 - The base is [KScreenLocker 6.8.4](https://download.kde.org/stable/plasma/6.8.4/kscreenlocker-6.8.4.tar.xz).
   The archive SHA-256 is `e8fac565c4d97a2805ebb89991f8fc67329bad74f4999cb3c722fe5848875393`.
+- The Wayland socket backports belong together. [a607f91](https://github.com/KDE/kscreenlocker/commit/a607f912afccc22cdd5b0cb2f35c9371ca84a72f)
+  passes the descriptor to the greeter without duplicating it in KWin.
+  [e70cab8](https://github.com/KDE/kscreenlocker/commit/e70cab882be5f0e451d9fa8f80fa6e7bdd166d5d)
+  makes `KSldApp` close the descriptor on replacement, unlock or destruction.
 - The profiles under `pam/` match the [Arch Linux 6.8.4-1 recipe](https://gitlab.archlinux.org/archlinux/packaging/packages/kscreenlocker/-/blob/6.8.4-1/PKGBUILD).
   Keep the service names and the administrator override path under `/etc/pam.d`.
 - The files under `shell/` come from Plasma Desktop 6.8.4's
