@@ -2,6 +2,23 @@
 
 Fluff Linux Login Manager provides a display manager for KDE Plasma, based on [KDE’s login manager](https://invent.kde.org/plasma/plasma-login-manager), originally forked from [SDDM](https://github.com/sddm/sddm), with a frontend providing a greeter, wallpaper plugin integration and System Settings module (KCM).
 
+## Locking a Plasma Wayland session
+
+FLLM supplies the lock screen for the systemd-managed Plasma Wayland session.
+The package adds a default shell to the KWin user service. It takes effect
+when the next session starts. An explicit `[Shell] ShellPackage` selection in
+`plasmashellrc` takes precedence. The desktop shell and its layout are unchanged.
+
+The lock screen shares the login clock, profile, password controls and keyboard
+indicator. It uses the session's lock wallpaper, clock visibility, media settings
+and keyboard layouts. KWin and KScreenLocker still enforce the lock and run
+the session owner's PAM authenticators. Unlocking resumes the same session.
+Switch User goes through Plasma's session management.
+
+After staging, run `tests/lockscreen/smoke.sh` on Plasma 6.8 to check both
+layout directions with the real locker in offscreen test mode. The test uses
+synthetic input, never submits a password and does not lock the desktop.
+
 ## Systemd
 
 Systemd is a hard requirement for future plans, see 

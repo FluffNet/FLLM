@@ -39,6 +39,7 @@ ecm_target_qml_sources(plasma-login-greeter
     qml/FailurePresentation.qml
     qml/Main.qml
     qml/Login.qml
+    qml/PasswordRow.qml
     qml/ProfileDelegate.qml
     qml/SessionButton.qml
     qml/KeyboardButton.qml

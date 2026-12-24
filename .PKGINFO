@@ -43,6 +43,8 @@ depend = kwindowsystem
 depend = kirigami
 depend = libplasma>=6.8.0
 depend = layer-shell-qt>=6.7.90
+depend = plasma-desktop>=6.8.0
+depend = kscreenlocker>=6.8.0
 depend = plasma-workspace>=6.7.90
 depend = libkscreen>=6.7.90
 depend = breeze

@@ -169,6 +169,9 @@ Item {
 
         UserClock {
             id: clock
+            opacity: PlasmaLogin.Keyboard.localeResolved ? 1 : 0
+            dateLocale: PlasmaLogin.Keyboard.dateLocale.length ? Qt.locale(PlasmaLogin.Keyboard.dateLocale) : Qt.locale()
+            clockPreference: PlasmaLogin.Settings.clockFormat
             property Item shadow: clockShadow
             visible: y > 0 && Settings.showClock
             anchors.horizontalCenter: parent.horizontalCenter

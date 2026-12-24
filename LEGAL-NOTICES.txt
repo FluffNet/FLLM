@@ -7,6 +7,10 @@ packaging, login behavior, keyboard UI and translations on 2026-10-27 through
 2026-10-30. FluffNet's original contributions are GPL-2.0-or-later; existing
 files retain their licenses. This includes the FluffSetup-derived indicator.
 
+The lock screen adapts KDE Plasma Desktop 6.8.4's LockScreenUi.qml under
+GPL-2.0-or-later. FluffNet LLC adapted its presentation and integration for
+FLLM in December 2026.
+
 Per-file licenses apply. The keyboard uses the GPL-3.0-only option for
 Qt-derived files and files offering that alternative. Applicable LGPL,
 BSD and other notices remain in force. License texts accompany this file
