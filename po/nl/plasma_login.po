@@ -278,11 +278,46 @@ msgstr "Dit onderdeel is gestopt omdat het geheugen op was. Er is geen bevestigi
 msgid "Incorrect password"
 msgstr "Onjuist wachtwoord"
 
-msgid "Connected"
-msgstr "Verbonden"
+msgid "Signed in"
+msgstr "Aangemeld"
 
 msgid "Connected remotely"
 msgstr "Extern verbonden"
 
 msgid "Fingerprint does not match"
 msgstr "De vingerafdruk komt niet overeen"
+
+msgid "Unlock"
+msgstr "Ontgrendelen"
+
+msgid "Switch User"
+msgstr "Van gebruiker wisselen"
+
+msgid "Slow Keys are enabled"
+msgstr "Trage toetsen zijn ingeschakeld"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Plaats uw vinger op de vingerafdruklezer"
+
+msgid "Authentication method unavailable"
+msgstr "De verificatiemethode is niet beschikbaar"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Deze computer opnieuw opstarten?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Deze computer afsluiten?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Iedereen die is aangemeld kan niet-opgeslagen werk kwijtraken."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Iedereen die is aangemeld, ook op afstand, kan niet-opgeslagen werk kwijtraken."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Annuleren"

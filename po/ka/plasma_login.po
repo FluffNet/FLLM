@@ -279,11 +279,46 @@ msgstr "კომპონენტი შეჩერდა მეხსიე�
 msgid "Incorrect password"
 msgstr "არასწორი პაროლი"
 
-msgid "Connected"
-msgstr "დაკავშირებულია"
+msgid "Signed in"
+msgstr "სისტემაში შესულია"
 
 msgid "Connected remotely"
 msgstr "დისტანციურად დაკავშირებულია"
 
 msgid "Fingerprint does not match"
 msgstr "თითის ანაბეჭდი არ ემთხვევა"
+
+msgid "Unlock"
+msgstr "განბლოკვა"
+
+msgid "Switch User"
+msgstr "მომხმარებლის შეცვლა"
+
+msgid "Slow Keys are enabled"
+msgstr "ნელი კლავიშები ჩართულია"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "დაადეთ თითი თითის ანაბეჭდის წამკითხველს"
+
+msgid "Authentication method unavailable"
+msgstr "ავთენტიფიკაციის მეთოდი მიუწვდომელია"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "გადაიტვირთოს ეს კომპიუტერი?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "გამოირთოს ეს კომპიუტერი?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "სისტემაში შესულმა ნებისმიერმა მომხმარებელმა შეიძლება დაკარგოს შეუნახავი ნამუშევარი."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "სისტემაში შესულმა ნებისმიერმა მომხმარებელმა, მათ შორის დისტანციურად დაკავშირებულმა, შეიძლება დაკარგოს შეუნახავი ნამუშევარი."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "გაუქმება"

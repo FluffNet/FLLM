@@ -255,11 +255,46 @@ msgstr "این مؤلفه به دلیل تمام شدن حافظه متوقف ش
 msgid "Incorrect password"
 msgstr "گذرواژه نادرست است"
 
-msgid "Connected"
-msgstr "متصل"
+msgid "Signed in"
+msgstr "وارد شده"
 
 msgid "Connected remotely"
 msgstr "از راه دور متصل"
 
 msgid "Fingerprint does not match"
 msgstr "اثر انگشت مطابقت ندارد"
+
+msgid "Unlock"
+msgstr "باز کردن قفل"
+
+msgid "Switch User"
+msgstr "تغییر کاربر"
+
+msgid "Slow Keys are enabled"
+msgstr "کلیدهای آهسته فعال هستند"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "انگشت خود را روی حسگر اثر انگشت بگذارید"
+
+msgid "Authentication method unavailable"
+msgstr "روش احراز هویت در دسترس نیست"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "این رایانه بازراه‌اندازی شود؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "این رایانه خاموش شود؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "همهٔ کاربرانی که وارد شده‌اند ممکن است کارهای ذخیره‌نشدهٔ خود را از دست بدهند."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "همهٔ کاربرانی که وارد شده‌اند، حتی کاربران راه دور، ممکن است کارهای ذخیره‌نشدهٔ خود را از دست بدهند."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "لغو"

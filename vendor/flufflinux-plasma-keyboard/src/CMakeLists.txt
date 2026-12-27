@@ -16,11 +16,7 @@ add_custom_command(OUTPUT "${accent_policy_object}"
     DEPENDS overlay/longpresspolicy.rs VERBATIM)
 set_source_files_properties("${accent_policy_object}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
 add_executable(plasma-keyboard "${accent_policy_object}")
-if(DEFINED FLLM_VERSION)
-    target_compile_definitions(plasma-keyboard PRIVATE FLLM_KEYBOARD_RELEASE="${FLLM_VERSION}")
-else()
-    target_compile_definitions(plasma-keyboard PRIVATE FLLM_KEYBOARD_RELEASE="${PROJECT_VERSION}")
-endif()
+target_compile_definitions(plasma-keyboard PRIVATE FLLM_KEYBOARD_RELEASE="${FLLM_VERSION}")
 
 ecm_add_qtwayland_client_protocol(plasma-keyboard PROTOCOL ${WaylandProtocols_DATADIR}/unstable/input-method/input-method-unstable-v1.xml BASENAME input-method-unstable-v1)
 ecm_add_qtwayland_client_protocol(plasma-keyboard PROTOCOL ${WaylandProtocols_DATADIR}/unstable/text-input/text-input-unstable-v1.xml BASENAME text-input-unstable-v1)
@@ -98,6 +94,7 @@ ecm_add_qml_module(plasma-keyboard
 
 ecm_target_qml_sources(plasma-keyboard SOURCES
     qml/main.qml
+    qml/LockKeyboard.qml
     qml/KeyboardTools.qml
     qml/EmojiVariants.js
     qml/LanguagePopup.qml
@@ -146,8 +143,10 @@ install(DIRECTORY overlay/diacritics DESTINATION ${CMAKE_INSTALL_PREFIX}/share/p
 
 install(FILES plasmakeyboardsettings.kcfg DESTINATION ${KDE_INSTALL_KCFGDIR})
 
+string(TIMESTAMP FLLM_BUILD_DATE "%Y-%m-%d" UTC)
+configure_file(org.kde.plasma.keyboard.metainfo.xml.in org.kde.plasma.keyboard.metainfo.xml @ONLY)
 install(
-    FILES ${CMAKE_CURRENT_SOURCE_DIR}/org.kde.plasma.keyboard.metainfo.xml
+    FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.plasma.keyboard.metainfo.xml
     DESTINATION ${KDE_INSTALL_METAINFODIR}
 )
 

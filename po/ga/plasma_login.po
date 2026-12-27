@@ -67,7 +67,7 @@ msgstr "Ainm Úsáideora"
 #: qml/Login.qml:105
 #, kde-format
 msgid "Password"
-msgstr "Focail Faire"
+msgstr "Focal Faire"
 
 #: qml/Login.qml:145 qml/Login.qml:151
 #, kde-format
@@ -278,11 +278,46 @@ msgstr "Stopadh an chomhpháirt seo toisc gur ídíodh an chuimhne. Níl sé dei
 msgid "Incorrect password"
 msgstr "Pasfhocal mícheart"
 
-msgid "Connected"
-msgstr "Ceangailte"
+msgid "Signed in"
+msgstr "Sínithe isteach"
 
 msgid "Connected remotely"
 msgstr "Ceangailte go cianda"
 
 msgid "Fingerprint does not match"
 msgstr "Ní mheaitseálann an méarlorg"
+
+msgid "Unlock"
+msgstr "Díghlasáil"
+
+msgid "Switch User"
+msgstr "Athraigh úsáideoir"
+
+msgid "Slow Keys are enabled"
+msgstr "Tá eochracha malla cumasaithe"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Cuir do mhéar ar an léitheoir méarloirg"
+
+msgid "Authentication method unavailable"
+msgstr "Níl an modh fíordheimhnithe ar fáil"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "An bhfuil fonn ort an ríomhaire seo a atosú?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "An bhfuil fonn ort an ríomhaire seo a mhúchadh?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "D’fhéadfadh aon duine atá logáilte isteach obair nár sábháladh a chailleadh."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "D’fhéadfadh aon duine atá logáilte isteach, úsáideoirí cianda san áireamh, obair nár sábháladh a chailleadh."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Cealaigh"

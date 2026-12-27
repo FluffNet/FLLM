@@ -279,11 +279,46 @@ msgstr "Il componente è stato arrestato perché la memoria era esaurita. Il ria
 msgid "Incorrect password"
 msgstr "Password errata"
 
-msgid "Connected"
-msgstr "Connesso"
+msgid "Signed in"
+msgstr "Accesso effettuato"
 
 msgid "Connected remotely"
 msgstr "Connesso da remoto"
 
 msgid "Fingerprint does not match"
 msgstr "L’impronta digitale non corrisponde"
+
+msgid "Unlock"
+msgstr "Sblocca"
+
+msgid "Switch User"
+msgstr "Cambia utente"
+
+msgid "Slow Keys are enabled"
+msgstr "I tasti lenti sono attivi"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Appoggia il dito sul lettore di impronte digitali"
+
+msgid "Authentication method unavailable"
+msgstr "Metodo di autenticazione non disponibile"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Riavviare questo computer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Spegnere questo computer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Chiunque abbia effettuato l’accesso potrebbe perdere il lavoro non salvato."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Chiunque abbia effettuato l’accesso, anche da remoto, potrebbe perdere il lavoro non salvato."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Annulla"

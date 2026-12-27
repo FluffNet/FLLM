@@ -1,3 +1,4 @@
+mod display_scale;
 mod greeter_lifecycle;
 mod session_reuse;
 // SPDX-FileCopyrightText: 2026 FluffNet LLC

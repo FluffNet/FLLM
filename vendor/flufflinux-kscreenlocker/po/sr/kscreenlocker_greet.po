@@ -1,0 +1,120 @@
+# Translation of kscreenlocker_greet.po into Serbian.
+# Chusslove Illich <caslav.ilic@gmx.net>, 2012, 2013, 2014, 2015, 2016.
+# Nemanja Hiršl <nemhirsl@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: kscreenlocker_greet\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-09-15 02:47+0000\n"
+"PO-Revision-Date: 2026-10-03 22:09+0200\n"
+"Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
+"Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
+"Language: sr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
+"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Accelerator-Marker: &\n"
+"X-Text-Markup: kde4\n"
+"X-Environment: kde\n"
+
+#: fallbacktheme/Greeter.qml:59
+msgid "Warning: Caps Lock on"
+msgstr "Упозорење: CapsLock укључен"
+
+#: fallbacktheme/Greeter.qml:75
+msgid "The session is locked"
+msgstr "Сесија је закључана"
+
+#: fallbacktheme/Greeter.qml:76
+msgid "The session has been locked by %1"
+msgstr "Сесију закључа %1"
+
+#: fallbacktheme/Greeter.qml:83
+msgid "Password"
+msgstr "Лозинка"
+
+#: fallbacktheme/Greeter.qml:101
+msgid "(or place your fingerprint on the reader)"
+msgstr "(или ставите прст на читач)"
+
+#: fallbacktheme/Greeter.qml:107
+msgid "(or use your smartcard)"
+msgstr "(или употребите своју смарт-картицу)"
+
+#: fallbacktheme/Greeter.qml:116
+msgid "&Switch Users"
+msgstr "&Промени кориснике"
+
+#: fallbacktheme/Greeter.qml:123
+msgid "Un&lock"
+msgstr "&Откључај"
+
+#: fallbacktheme/Greeter.qml:135
+msgid "Unlocking failed"
+msgstr "Откључавање пропало"
+
+# rewrite-msgid: /KDE Plasma Workspaces//
+#: main.cpp:102
+#, kde-format
+msgid "Greeter for the KDE Plasma Workspaces Screen locker"
+msgstr "Поздравни дијалог закључавача екрана"
+
+#: main.cpp:106
+#, kde-format
+msgid "Starts the greeter in testing mode"
+msgstr "Покреће поздравни дијалог у пробном режиму"
+
+#: main.cpp:109
+#, kde-format
+msgid "Starts the greeter with the selected shell theme (only in Testing mode)"
+msgstr ""
+"Покреће поздравни дијалог са изабраном темом шкољке (само у пробном режиму)"
+
+#: main.cpp:113
+#, kde-format
+msgid "Lock immediately, ignoring any grace time etc."
+msgstr "Закључај одмах, занемаривши допусно време, итд."
+
+#: main.cpp:115
+#, kde-format
+msgid "Delay till the lock user interface gets shown in milliseconds."
+msgstr "Застој пре приказивања закључаног сучеља, у милисекундама."
+
+#: main.cpp:118
+#, kde-format
+msgid "Don't show any lock user interface."
+msgstr "Без приказивања закључаног сучеља."
+
+#: pamauthenticatormodel.cpp:51
+#, kde-format
+msgctxt "authentication type in unlock dialogs"
+msgid "Password"
+msgstr "Лозинка"
+
+#: pamauthenticatormodel.cpp:60
+#, kde-format
+msgctxt "authentication type in unlock dialogs"
+msgid "Smartcard"
+msgstr "Смарт-картица"
+
+#: pamauthenticatormodel.cpp:67
+#, kde-format
+msgctxt "authentication type in unlock dialogs"
+msgid "Fingerprint"
+msgstr "Отисак прста"
+
+#: pamauthenticatormodel.cpp:74
+#, kde-format
+msgctxt "authentication type in unlock dialogs - facial authentication"
+msgid "Face"
+msgstr "Лице"
+
+#: pamauthenticatormodel.cpp:82
+#, kde-format
+msgctxt ""
+"authentication type in unlock dialogs - universal 2 factor authentication "
+"(yubikey etc)"
+msgid "Universal 2 Factor"
+msgstr "Универзални други фактор"

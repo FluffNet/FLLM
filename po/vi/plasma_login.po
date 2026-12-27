@@ -254,11 +254,46 @@ msgstr "Thành phần này đã bị dừng do hết bộ nhớ. Chưa xác nh�
 msgid "Incorrect password"
 msgstr "Mật khẩu không đúng"
 
-msgid "Connected"
-msgstr "Đã kết nối"
+msgid "Signed in"
+msgstr "Đã đăng nhập"
 
 msgid "Connected remotely"
 msgstr "Đã kết nối từ xa"
 
 msgid "Fingerprint does not match"
 msgstr "Dấu vân tay không khớp"
+
+msgid "Unlock"
+msgstr "Mở khóa"
+
+msgid "Switch User"
+msgstr "Chuyển người dùng"
+
+msgid "Slow Keys are enabled"
+msgstr "Phím chậm đang bật"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Đặt ngón tay lên đầu đọc dấu vân tay"
+
+msgid "Authentication method unavailable"
+msgstr "Phương thức xác thực không khả dụng"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Khởi động lại máy tính này?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Tắt máy tính này?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Bất kỳ ai đã đăng nhập đều có thể mất công việc chưa lưu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Bất kỳ ai đã đăng nhập, kể cả người dùng từ xa, đều có thể mất công việc chưa lưu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Hủy"

@@ -254,11 +254,46 @@ msgstr "Cafodd y gydran hon ei hatal am fod y cof wedi dod i ben. Nid oes cadarn
 msgid "Incorrect password"
 msgstr "Cyfrinair anghywir"
 
-msgid "Connected"
-msgstr "Wedi cysylltu"
+msgid "Signed in"
+msgstr "Wedi mewngofnodi"
 
 msgid "Connected remotely"
 msgstr "Wedi cysylltu o bell"
 
 msgid "Fingerprint does not match"
 msgstr "Nid yw’r ôl bys yn cyfateb"
+
+msgid "Unlock"
+msgstr "Datgloi"
+
+msgid "Switch User"
+msgstr "Newid defnyddiwr"
+
+msgid "Slow Keys are enabled"
+msgstr "Mae bysellau araf ymlaen"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Rhowch eich bys ar y darllenydd olion bysedd"
+
+msgid "Authentication method unavailable"
+msgstr "Nid yw’r dull dilysu ar gael"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Ailgychwyn y cyfrifiadur hwn?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Diffodd y cyfrifiadur hwn?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Gallai unrhyw un sydd wedi mewngofnodi golli gwaith heb ei gadw."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Gallai unrhyw un sydd wedi mewngofnodi, gan gynnwys defnyddwyr o bell, golli gwaith heb ei gadw."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Diddymu"

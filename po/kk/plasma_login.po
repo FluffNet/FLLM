@@ -255,11 +255,46 @@ msgstr "Жад таусылғандықтан, бұл құрамдас тоқт�
 msgid "Incorrect password"
 msgstr "Құпиясөз қате"
 
-msgid "Connected"
-msgstr "Қосылды"
+msgid "Signed in"
+msgstr "Жүйеге кірген"
 
 msgid "Connected remotely"
 msgstr "Қашықтан қосылды"
 
 msgid "Fingerprint does not match"
 msgstr "Саусақ ізі сәйкес келмейді"
+
+msgid "Unlock"
+msgstr "Құлыпты ашу"
+
+msgid "Switch User"
+msgstr "Пайдаланушыны ауыстыру"
+
+msgid "Slow Keys are enabled"
+msgstr "Баяу пернелер қосулы"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Саусағыңызды саусақ ізін оқу құрылғысына қойыңыз"
+
+msgid "Authentication method unavailable"
+msgstr "Аутентификация әдісі қолжетімсіз"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Бұл компьютерді қайта іске қосу керек пе?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Бұл компьютерді өшіру керек пе?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Жүйеге кірген барлық пайдаланушылар сақталмаған жұмысын жоғалтуы мүмкін."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Жүйеге кірген барлық пайдаланушылар, соның ішінде қашықтан қосылғандар, сақталмаған жұмысын жоғалтуы мүмкін."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Бас тарту"

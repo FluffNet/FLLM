@@ -253,11 +253,46 @@ msgstr "ສ່ວນປະກອບນີ້ຖືກຢຸດເພາະໜ່
 msgid "Incorrect password"
 msgstr "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ"
 
-msgid "Connected"
-msgstr "ເຊື່ອມຕໍ່ແລ້ວ"
+msgid "Signed in"
+msgstr "ເຂົ້າລະບົບແລ້ວ"
 
 msgid "Connected remotely"
 msgstr "ເຊື່ອມຕໍ່ຈາກໄລຍະໄກ"
 
 msgid "Fingerprint does not match"
 msgstr "ລາຍນິ້ວມືບໍ່ກົງກັນ"
+
+msgid "Unlock"
+msgstr "ປົດລັອກ"
+
+msgid "Switch User"
+msgstr "ປ່ຽນຜູ້ໃຊ້"
+
+msgid "Slow Keys are enabled"
+msgstr "ເປີດໃຊ້ປຸ່ມຊ້າແລ້ວ"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ວາງນິ້ວມືຂອງທ່ານເທິງເຄື່ອງອ່ານລາຍນິ້ວມື"
+
+msgid "Authentication method unavailable"
+msgstr "ວິທີຢືນຢັນຕົວຕົນນີ້ໃຊ້ບໍ່ໄດ້"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ເລີ່ມຄອມພິວເຕີນີ້ໃໝ່ບໍ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ປິດຄອມພິວເຕີນີ້ບໍ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ຜູ້ທີ່ເຂົ້າລະບົບທຸກຄົນ ອາດສູນເສຍວຽກທີ່ຍັງບໍ່ໄດ້ບັນທຶກ."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ຜູ້ທີ່ເຂົ້າລະບົບທຸກຄົນ ລວມທັງຜູ້ທີ່ເຊື່ອມຕໍ່ຈາກທາງໄກ ອາດສູນເສຍວຽກທີ່ຍັງບໍ່ໄດ້ບັນທຶກ."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ຍົກເລີກ"

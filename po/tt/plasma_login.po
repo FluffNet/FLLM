@@ -255,11 +255,46 @@ msgstr "Хәтер бетү сәбәпле, бу компонент туктат
 msgid "Incorrect password"
 msgstr "Серсүз дөрес түгел"
 
-msgid "Connected"
-msgstr "Тоташкан"
+msgid "Signed in"
+msgstr "Системага кергән"
 
 msgid "Connected remotely"
 msgstr "Ерактан тоташкан"
 
 msgid "Fingerprint does not match"
 msgstr "Бармак эзе туры килми"
+
+msgid "Unlock"
+msgstr "Бикне ачу"
+
+msgid "Switch User"
+msgstr "Кулланучыны алыштыру"
+
+msgid "Slow Keys are enabled"
+msgstr "Акрын төймәләр кабызылган"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Бармак эзен уку җайланмасына бармагыгызны куегыз"
+
+msgid "Authentication method unavailable"
+msgstr "Шәхесне раслау ысулы мөмкин түгел"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Бу санакны яңадан эшләтеп җибәрергәме?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Бу санакны сүндерергәме?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Системага кергән барлык кулланучылар сакланмаган эшләрен югалтырга мөмкин."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Системага кергән барлык кулланучылар, шул исәптән читтән тоташканнар да, сакланмаган эшләрен югалтырга мөмкин."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Баш тарту"

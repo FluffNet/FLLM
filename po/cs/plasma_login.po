@@ -278,11 +278,46 @@ msgstr "Tato součást byla zastavena kvůli vyčerpání paměti. Opětovné sp
 msgid "Incorrect password"
 msgstr "Nesprávné heslo"
 
-msgid "Connected"
-msgstr "Připojeno"
+msgid "Signed in"
+msgstr "Přihlášen"
 
 msgid "Connected remotely"
 msgstr "Připojeno vzdáleně"
 
 msgid "Fingerprint does not match"
 msgstr "Otisk prstu se neshoduje"
+
+msgid "Unlock"
+msgstr "Odemknout"
+
+msgid "Switch User"
+msgstr "Přepnout uživatele"
+
+msgid "Slow Keys are enabled"
+msgstr "Pomalé klávesy jsou zapnuté"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Přiložte prst ke čtečce otisků prstů"
+
+msgid "Authentication method unavailable"
+msgstr "Metoda ověření není dostupná"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Restartovat tento počítač?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Vypnout tento počítač?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Všichni přihlášení uživatelé mohou přijít o neuloženou práci."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Všichni přihlášení uživatelé včetně vzdálených mohou přijít o neuloženou práci."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Zrušit"

@@ -76,6 +76,7 @@ QJsonArray parseDisplaySetups(const QByteArray &contents)
     for (const auto &entry : setups) {
         const auto setup = entry.toObject();
         QJsonArray names;
+        QJsonObject scales;
         QSet<QString> seen;
         QString primary;
         int priority = std::numeric_limits<int>::max();
@@ -91,9 +92,12 @@ QJsonArray parseDisplaySetups(const QByteArray &contents)
             if (name.isEmpty() || name.size() > 128 || name.contains(QChar::Null) || seen.contains(name)) { valid = false; break; }
             seen.insert(name);
             names.append(name);
+            // Pass only the numeric scale for this setup's enabled connector.
+            const auto scale = outputs[index].toObject().value("scale");
+            if (scale.isDouble()) scales.insert(name, scale);
             if (rank < priority) { primary = name; priority = rank; }
         }
-        if (valid && !primary.isEmpty()) result.append(QJsonObject{{"outputs", names}, {"primary", primary}});
+        if (valid && !primary.isEmpty()) result.append(QJsonObject{{"outputs", names}, {"primary", primary}, {"scales", scales}});
     }
     return result;
 }

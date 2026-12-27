@@ -280,11 +280,46 @@ msgstr "El componente se detuvo porque se agotó la memoria. No se ha confirmado
 msgid "Incorrect password"
 msgstr "Contraseña incorrecta"
 
-msgid "Connected"
-msgstr "Conectado"
+msgid "Signed in"
+msgstr "Sesión iniciada"
 
 msgid "Connected remotely"
 msgstr "Conectado de forma remota"
 
 msgid "Fingerprint does not match"
 msgstr "La huella dactilar no coincide"
+
+msgid "Unlock"
+msgstr "Desbloquear"
+
+msgid "Switch User"
+msgstr "Cambiar de usuario"
+
+msgid "Slow Keys are enabled"
+msgstr "Las teclas lentas están activadas"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Coloque el dedo en el lector de huellas digitales"
+
+msgid "Authentication method unavailable"
+msgstr "Método de autenticación no disponible"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "¿Reiniciar este equipo?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "¿Apagar este equipo?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Quienes hayan iniciado sesión podrían perder el trabajo que no hayan guardado."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Quienes hayan iniciado sesión, incluso de forma remota, podrían perder el trabajo que no hayan guardado."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Cancelar"

@@ -255,11 +255,46 @@ msgstr "ಮೆಮೊರಿ ಖಾಲಿಯಾದ ಕಾರಣ ಈ ಘಟಕವ�
 msgid "Incorrect password"
 msgstr "ತಪ್ಪಾದ ಗುಪ್ತಪದ"
 
-msgid "Connected"
-msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+msgid "Signed in"
+msgstr "ಸೈನ್ ಇನ್ ಆಗಿದೆ"
 
 msgid "Connected remotely"
 msgstr "ದೂರದಿಂದ ಸಂಪರ್ಕಗೊಂಡಿದೆ"
 
 msgid "Fingerprint does not match"
 msgstr "ಬೆರಳಚ್ಚು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ"
+
+msgid "Unlock"
+msgstr "ಲಾಕ್ ತೆರೆಯಿರಿ"
+
+msgid "Switch User"
+msgstr "ಬಳಕೆದಾರರನ್ನು ಬದಲಿಸಿ"
+
+msgid "Slow Keys are enabled"
+msgstr "ನಿಧಾನ ಕೀಲಿಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲಾಗಿದೆ"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "ಬೆರಳಚ್ಚು ಓದುಗದ ಮೇಲೆ ನಿಮ್ಮ ಬೆರಳನ್ನು ಇರಿಸಿ"
+
+msgid "Authentication method unavailable"
+msgstr "ದೃಢೀಕರಣ ವಿಧಾನ ಲಭ್ಯವಿಲ್ಲ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ಈ ಗಣಕವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಬೇಕೇ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ಈ ಗಣಕವನ್ನು ಸ್ಥಗಿತಗೊಳಿಸಬೇಕೇ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ಪ್ರವೇಶಿಸಿರುವ ಎಲ್ಲ ಬಳಕೆದಾರರು ಉಳಿಸದ ಕೆಲಸವನ್ನು ಕಳೆದುಕೊಳ್ಳಬಹುದು."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ದೂರದಿಂದ ಸಂಪರ್ಕಿಸಿರುವವರೂ ಸೇರಿದಂತೆ ಪ್ರವೇಶಿಸಿರುವ ಎಲ್ಲ ಬಳಕೆದಾರರು ಉಳಿಸದ ಕೆಲಸವನ್ನು ಕಳೆದುಕೊಳ್ಳಬಹುದು."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ರದ್ದುಮಾಡಿ"

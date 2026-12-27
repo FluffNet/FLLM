@@ -255,11 +255,46 @@ msgstr "Ova je komponenta zaustavljena jer je ponestalo memorije. Ponovno pokret
 msgid "Incorrect password"
 msgstr "Pogrešna lozinka"
 
-msgid "Connected"
-msgstr "Povezan"
+msgid "Signed in"
+msgstr "Prijavljen"
 
 msgid "Connected remotely"
 msgstr "Udaljeno povezan"
 
 msgid "Fingerprint does not match"
 msgstr "Otisak prsta se ne podudara"
+
+msgid "Unlock"
+msgstr "Otključaj"
+
+msgid "Switch User"
+msgstr "Promijeni korisnika"
+
+msgid "Slow Keys are enabled"
+msgstr "Spore tipke su uključene"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Stavite prst na čitač otisaka prstiju"
+
+msgid "Authentication method unavailable"
+msgstr "Način provjere autentičnosti nije dostupan"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Ponovno pokrenuti ovo računalo?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Isključiti ovo računalo?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Svi prijavljeni korisnici mogu izgubiti nespremljeni rad."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Svi prijavljeni korisnici, uključujući one povezane na daljinu, mogu izgubiti nespremljeni rad."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Odustani"

@@ -6,10 +6,10 @@
 #include <QStringList>
 #include <QVariant>
 
-inline QString loginDisplayName(const QStringList &connected, const QString &fallback, const QVariantList &setups)
+inline QVariantMap loginDisplaySetup(const QStringList &connected, const QVariantList &setups)
 {
     const QSet<QString> available(connected.begin(), connected.end());
-    QString preferred;
+    QVariantMap preferred;
     int bestOverlap = 0;
     int bestDifference = 0;
     for (const auto &value : setups) {
@@ -18,17 +18,23 @@ inline QString loginDisplayName(const QStringList &connected, const QString &fal
         for (const auto &name : setup.value("outputs").toList()) names.insert(name.toString());
         const auto primary = setup.value("primary").toString();
         if (!available.contains(primary)) continue;
-        if (names == available) return primary;
+        if (names == available) return setup;
         // During wake/hotplug the connected set can be incomplete, or contain
         // a new output. Keep the closest saved setup's primary when present.
         const int overlap = int((names & available).size());
         const int difference = int(names.size() + available.size()) - 2 * overlap;
         if (overlap > bestOverlap || (overlap == bestOverlap && difference < bestDifference)) {
-            preferred = primary;
+            preferred = setup;
             bestOverlap = overlap;
             bestDifference = difference;
         }
     }
-    if (!preferred.isEmpty()) return preferred;
-    return available.contains(fallback) ? fallback : connected.value(0);
+    return preferred;
+}
+
+inline QString loginDisplayName(const QStringList &connected, const QString &fallback, const QVariantList &setups)
+{
+    const auto preferred = loginDisplaySetup(connected, setups);
+    if (!preferred.isEmpty()) return preferred.value("primary").toString();
+    return connected.contains(fallback) ? fallback : connected.value(0);
 }

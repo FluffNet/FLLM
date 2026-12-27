@@ -255,11 +255,46 @@ msgstr "Komponen ini dihentikan kerana kehabisan memori. Belum ada pengesahan ba
 msgid "Incorrect password"
 msgstr "Kata laluan salah"
 
-msgid "Connected"
-msgstr "Disambungkan"
+msgid "Signed in"
+msgstr "Telah log masuk"
 
 msgid "Connected remotely"
 msgstr "Disambungkan dari jauh"
 
 msgid "Fingerprint does not match"
 msgstr "Cap jari tidak sepadan"
+
+msgid "Unlock"
+msgstr "Buka kunci"
+
+msgid "Switch User"
+msgstr "Tukar pengguna"
+
+msgid "Slow Keys are enabled"
+msgstr "Kekunci perlahan diaktifkan"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Letakkan jari anda pada pembaca cap jari"
+
+msgid "Authentication method unavailable"
+msgstr "Kaedah pengesahan tidak tersedia"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Mulakan semula komputer ini?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Matikan komputer ini?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Semua pengguna yang mendaftar masuk mungkin kehilangan kerja yang belum disimpan."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Semua pengguna yang mendaftar masuk, termasuk pengguna jarak jauh, mungkin kehilangan kerja yang belum disimpan."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Batal"

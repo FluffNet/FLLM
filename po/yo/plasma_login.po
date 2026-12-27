@@ -254,11 +254,46 @@ msgstr "A dá ẹ̀yà yìí dúró nítorí pé ìrántí tán. Kò tíì sí �
 msgid "Incorrect password"
 msgstr "Ọ̀rọ̀ aṣínà kò tọ́"
 
-msgid "Connected"
-msgstr "Ti sopọ̀"
+msgid "Signed in"
+msgstr "Ó ti wọlé"
 
 msgid "Connected remotely"
 msgstr "Ti sopọ̀ láti ọ̀nà jíjìn"
 
 msgid "Fingerprint does not match"
 msgstr "Àmì ìka kò bá mu"
+
+msgid "Unlock"
+msgstr "Ṣí ìtìpa"
+
+msgid "Switch User"
+msgstr "Yí aṣàmúlò padà"
+
+msgid "Slow Keys are enabled"
+msgstr "Àwọn kọ́kọ́rọ́ lọ́ra ti ṣiṣẹ́"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Gbé ìka rẹ sí orí ẹ̀rọ ìkà àmì ìka"
+
+msgid "Authentication method unavailable"
+msgstr "Ọ̀nà ìmúdájú kò sí"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Ṣé kí kọ̀ǹpútà yìí tún bẹ̀rẹ̀?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Ṣé kí kọ̀ǹpútà yìí kú?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Ẹnikẹ́ni tó wọlé lè pàdánù iṣẹ́ tí kò tíì fipamọ́."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Ẹnikẹ́ni tó wọlé, títí kan àwọn tó sopọ̀ láti ọ̀nà jíjìn, lè pàdánù iṣẹ́ tí kò tíì fipamọ́."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Fagilé"

@@ -255,11 +255,46 @@ msgstr "Le ngxenye imisiwe ngoba inkumbulo iphelile. Akukaqinisekiswa ukuthi iqa
 msgid "Incorrect password"
 msgstr "Iphasiwedi ayilungile"
 
-msgid "Connected"
-msgstr "Uxhunyiwe"
+msgid "Signed in"
+msgstr "Ungenile"
 
 msgid "Connected remotely"
 msgstr "Uxhunyiwe ukude"
 
 msgid "Fingerprint does not match"
 msgstr "Uphawu lomunwe alufani"
+
+msgid "Unlock"
+msgstr "Vula ingidi"
+
+msgid "Switch User"
+msgstr "Shintsha umsebenzisi"
+
+msgid "Slow Keys are enabled"
+msgstr "Okhiye abahamba kancane bavuliwe"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Beka umunwe wakho esifundini sezigxivizo zeminwe"
+
+msgid "Authentication method unavailable"
+msgstr "Indlela yokuqinisekisa ayitholakali"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Uyiqalise kabusha le khompyutha?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Uyivale le khompyutha?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Noma ubani ongene ngemvume angalahlekelwa umsebenzi ongakalondolozwa."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Noma ubani ongene ngemvume, kuhlanganise nabaxhumeke bekude, angalahlekelwa umsebenzi ongakalondolozwa."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Khansela"

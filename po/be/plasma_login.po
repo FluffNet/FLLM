@@ -255,11 +255,46 @@ msgstr "Гэты кампанент быў спынены, бо скончыла
 msgid "Incorrect password"
 msgstr "Няправільны пароль"
 
-msgid "Connected"
-msgstr "Падключаны"
+msgid "Signed in"
+msgstr "Уваход выкананы"
 
 msgid "Connected remotely"
 msgstr "Падключаны аддалена"
 
 msgid "Fingerprint does not match"
 msgstr "Адбітак пальца не супадае"
+
+msgid "Unlock"
+msgstr "Разблакіраваць"
+
+msgid "Switch User"
+msgstr "Змяніць карыстальніка"
+
+msgid "Slow Keys are enabled"
+msgstr "Павольныя клавішы ўключаны"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Прыкладзіце палец да сканера адбіткаў пальцаў"
+
+msgid "Authentication method unavailable"
+msgstr "Спосаб аўтэнтыфікацыі недаступны"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Перазапусціць гэты камп’ютар?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Выключыць гэты камп’ютар?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Усе, хто ўвайшоў у сістэму, могуць страціць незахаваныя даныя."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Усе, хто ўвайшоў у сістэму, у тым ліку аддалена, могуць страціць незахаваныя даныя."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Скасаваць"

@@ -67,6 +67,7 @@ FocusScope {
      * The item used to indicate the type of authentication required, e.g. a password or fingerprint icon.
      */
     property Item authenticationTypeItem: null
+    property bool showAuthenticationTypes: false
 
     default property alias _children: innerLayout.children
 
@@ -84,10 +85,13 @@ FocusScope {
         visible: root.showUserList && y > 0
         anchors {
             bottom: parent.verticalCenter
-            // We only need an extra bottom margin when text is constrained,
-            // since only in this case can the username label be a multi-line
-            // string that would otherwise overflow.
-            bottomMargin: Kirigami.Units.gridUnit * ((constrainText ? 3 : 0) + (root.reserveConnectionStatus ? 2 : 0))
+            // Keep multi-user tiles aligned when names or statuses wrap.
+            // A single profile needs only the space its status actually uses.
+            bottomMargin: {
+                if (constrainText) return Kirigami.Units.gridUnit * (root.reserveConnectionStatus ? 5 : 3);
+                if (!root.reserveConnectionStatus) return 0;
+                return Math.max(0, (currentItem?.statusOverflow ?? 0) - prompts.anchors.topMargin);
+            }
             left: parent.left
             right: parent.right
         }
@@ -108,18 +112,21 @@ FocusScope {
         anchors.bottom: parent.bottom
 
         RowLayout {
+            objectName: "authenticationTypeRow"
             Layout.maximumWidth: Kirigami.Units.gridUnit * 16
             Layout.alignment: Qt.AlignHCenter
             Layout.fillWidth: true
             Layout.fillHeight: false
             Layout.topMargin: Kirigami.Units.largeSpacing
             spacing: 0
-            visible: root.authenticationTypeItem !== null
+            visible: root.showAuthenticationTypes
             children: [root.authenticationTypeItem]
         }
 
         PlasmaComponents3.Label {
             id: notificationsLabel
+            objectName: "loginNotificationLabel"
+            visible: text.length > 0
             color: GreeterForeground.color
             font.pointSize: root.fontSize
             Layout.maximumWidth: Kirigami.Units.gridUnit * 16
@@ -152,6 +159,8 @@ FocusScope {
             }
         }
         ColumnLayout {
+            // Keep just the normal row gap when there is no notification.
+            Layout.topMargin: notificationsLabel.visible || root.showAuthenticationTypes ? 0 : prompts.spacing
             Layout.minimumHeight: implicitHeight
             Layout.maximumHeight: Kirigami.Units.gridUnit * 10
             Layout.maximumWidth: Kirigami.Units.gridUnit * 16

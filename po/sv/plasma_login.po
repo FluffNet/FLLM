@@ -278,11 +278,46 @@ msgstr "Komponenten stoppades eftersom minnet tog slut. Det har inte bekräftats
 msgid "Incorrect password"
 msgstr "Fel lösenord"
 
-msgid "Connected"
-msgstr "Ansluten"
+msgid "Signed in"
+msgstr "Inloggad"
 
 msgid "Connected remotely"
 msgstr "Fjärransluten"
 
 msgid "Fingerprint does not match"
 msgstr "Fingeravtrycket stämmer inte överens"
+
+msgid "Unlock"
+msgstr "Lås upp"
+
+msgid "Switch User"
+msgstr "Byt användare"
+
+msgid "Slow Keys are enabled"
+msgstr "Långsamma tangenter är aktiverade"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Lägg fingret på fingeravtrycksläsaren"
+
+msgid "Authentication method unavailable"
+msgstr "Autentiseringsmetoden är inte tillgänglig"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Starta om den här datorn?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Stänga av den här datorn?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Alla som är inloggade kan förlora arbete som inte har sparats."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Alla som är inloggade, även på distans, kan förlora arbete som inte har sparats."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Avbryt"

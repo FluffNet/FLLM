@@ -3,6 +3,7 @@
 """Validate all supported catalogs against freshly extracted FLLM strings.
 Requires Python's standard library and gettext (xgettext/msgfmt), no pip modules.
 """
+import argparse
 import ast
 import collections
 import configparser
@@ -15,7 +16,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 DOMAINS = {
-    'plasma_login': ('po', ['src/frontend/greeter', 'src/frontend/settings']),
+    'plasma_login': ('po', ['src/frontend/greeter', 'src/frontend/lockscreen', 'src/frontend/settings']),
     'kcm_plasmalogin': ('po', ['src/frontend/kcm']),
     'plasma-keyboard': ('vendor/flufflinux-plasma-keyboard/po', ['vendor/flufflinux-plasma-keyboard/src']),
     'kcm_plasmakeyboard': ('vendor/flufflinux-plasma-keyboard/po', ['vendor/flufflinux-plasma-keyboard/kcm']),
@@ -47,10 +48,45 @@ def markup(value):
     return collections.Counter(re.findall(r'</?([A-Za-z][A-Za-z0-9]*)\b', value))
 
 
+def check_inventory(path, languages, failures):
+    # The shared inventory is maintained outside the repository.
+    document = path.read_text().split("## Languages\n", 1)[1]
+    rows, regional = document.split("## Regional choices\n", 1)
+    reference = {}
+    for line in rows.splitlines():
+        if line.startswith("| `"):
+            code, _, _, locale, direction = [x.strip(" `") for x in line.strip("|").split("|")]
+            reference[code] = (locale, direction)
+    choices = {code: (locale, direction) for code, _, locale, direction in languages
+               if code not in ("de_CH", "pt_BR")}
+    if not reference or reference != choices:
+        failures.append(f"Language, default locale or direction mismatch: {set(reference.items()) ^ set(choices.items())}")
+
+    locales = {locale for locale, _ in reference.values()}
+    locales.update(re.findall(r"`(\w+_\w+\.UTF-8(?:@\w+)?)`", regional))
+    expected = {name.replace(".UTF-8", "") for name in locales}
+    regions = dict(line.split("\t") for line in (ROOT / "translations/regions.tsv").read_text().splitlines()
+                   if line and not line.startswith("#"))
+    if expected != set(regions):
+        failures.append(f"Regional choices differ: {expected ^ set(regions)}")
+    defaults = {locale.replace(".UTF-8", ""): catalog for _, catalog, locale, _ in languages}
+    defaults.update(zh_HK="zh_TW", zh_SG="zh_CN")
+    for name, catalog in regions.items():
+        if catalog != defaults.get(name, name.split("_")[0]):
+            failures.append(f"{name}: unexpected regional catalog {catalog}")
+    if not failures:
+        print(f"PASS: {len(reference)} language/script choices and {len(expected)} locales match {path.name}.")
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", type=Path, help="path to the shared languages.md")
+    options = parser.parse_args()
     languages = [line.split('\t') for line in (ROOT / 'translations/languages.tsv').read_text().splitlines()
                  if line and not line.startswith('#')]
     failures, checked, messages = [], 0, 0
+    if options.inventory:
+        check_inventory(options.inventory, languages, failures)
     for path in ('src/frontend/kcm/kcm_plasmalogin.json',
                  'vendor/flufflinux-plasma-keyboard/kcm/kcm_plasmakeyboard.json'):
         metadata = json.loads((ROOT / path).read_text())['KPlugin']
@@ -96,6 +132,8 @@ def main():
                     continue
                 with output.open('rb') as stream:
                     compiled = gettext.GNUTranslations(stream)
+                if domain == "plasma_login" and compiled.gettext("Username") == compiled.gettext("Password"):
+                    failures.append(f"{code}: username and password prompts must differ")
                 for context, original in entries:
                     key = context + '\x04' + original if context else original
                     translated = compiled._catalog.get(key)

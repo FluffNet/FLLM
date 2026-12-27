@@ -5,34 +5,26 @@
  *  SPDX-License-Identifier: LGPL-2.0-or-later
  */
 
-#include <QQuickWindow>
+#pragma once
+#include "WindowInput.h"
 #include <QQuickItem>
 
 namespace KScreen { class Dpms; }
 
-class GreeterEventFilter : public QObject
+class GreeterEventFilter : public WindowInput
 {
     Q_OBJECT
     QML_ELEMENT
-    Q_PROPERTY(QQuickWindow *window READ window WRITE setWindow NOTIFY windowChanged)
 
 public:
-    explicit GreeterEventFilter(QObject *parent = nullptr);
-
-    QQuickWindow *window() const;
-    void setWindow(QQuickWindow *window);
+    using WindowInput::WindowInput;
 
     Q_INVOKABLE void turnOffScreens();
-    Q_INVOKABLE void centerPointer();
     Q_INVOKABLE void ownDialogButtonVisuals(QQuickItem *content);
     Q_INVOKABLE QString memoryIncident() const;
     Q_INVOKABLE void dismissMemoryIncident(const QString &token);
 
 Q_SIGNALS:
-    void windowChanged();
-
-    void interaction();
-    void keyPressed();
     void escapeKeyPressed();
 
 protected:
@@ -40,5 +32,4 @@ protected:
 
 private:
     KScreen::Dpms *m_dpms = nullptr;
-    QPointer<QQuickWindow> m_window = nullptr;
 };

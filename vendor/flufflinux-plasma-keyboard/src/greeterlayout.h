@@ -3,6 +3,7 @@
 #pragma once
 #include <QObject>
 #include <QElapsedTimer>
+#include <QJsonObject>
 #include <QDBusContext>
 #include <QStringList>
 #include <xkbcommon/xkbcommon.h>
@@ -14,7 +15,9 @@ class GreeterLayout : public QObject, protected QDBusContext {
     Q_PROPERTY(QStringList emojiGroups READ emojiGroups CONSTANT)
     Q_PROPERTY(bool panelRequested READ panelRequested NOTIFY panelRequestedChanged)
     Q_PROPERTY(QString displayName READ displayName NOTIFY displayChanged)
-    Q_PROPERTY(bool enabled READ enabled CONSTANT)
+    Q_PROPERTY(bool loginSession READ loginSession CONSTANT)
+    Q_PROPERTY(bool locked MEMBER m_locked NOTIFY lockedChanged)
+    Q_PROPERTY(bool enabled READ enabled NOTIFY lockedChanged)
     Q_PROPERTY(bool ready READ ready NOTIFY changed)
     Q_PROPERTY(uint revision READ revision NOTIFY changed)
     Q_PROPERTY(QStringList names READ names NOTIFY changed)
@@ -22,7 +25,7 @@ class GreeterLayout : public QObject, protected QDBusContext {
     Q_PROPERTY(QString activeLayout READ activeLayout NOTIFY changed)
     Q_PROPERTY(QString activeName READ activeName NOTIFY changed)
 public:
-    explicit GreeterLayout(bool enabled, QObject *parent = nullptr);
+    explicit GreeterLayout(bool loginSession, QObject *parent = nullptr);
     ~GreeterLayout() override;
     QStringList emojiGroups() const { return m_emojiGroups; }
     QStringList names() const { return m_ready ? m_names : QStringList{}; }
@@ -31,7 +34,9 @@ public:
     void setPanelVisible(bool visible);
     bool panelRequested() const { return m_panelRequested; }
     QString displayName() const { return m_displayName; }
-    bool enabled() const { return m_enabled; }
+    bool loginSession() const { return m_loginSession; }
+    bool enabled() const { return m_loginSession || m_locked; }
+    Q_INVOKABLE QJsonObject layoutConfig() const;
     bool ready() const { return m_ready; }
     uint revision() const { return m_revision; }
     QString activeLayout() const { return m_layoutIds.value(int(m_active)); }
@@ -45,6 +50,7 @@ public Q_SLOTS:
     bool SetPanelRequested(bool requested);
     bool SetProfile(uint serial, const QString &profile, uint active, bool ready);
 Q_SIGNALS:
+    void lockedChanged();
     void displayChanged();
     void panelRequestedChanged();
     void userActivity();
@@ -61,7 +67,7 @@ protected:
 private:
     QElapsedTimer m_activityTimer;
     void modifiers(bool shift);
-    bool m_enabled, m_ready = false, m_panelVisible = false, m_panelRequested = false;
+    bool m_loginSession, m_locked = false, m_ready = false, m_panelVisible = false, m_panelRequested = false;
     uint m_serial = 0, m_active = 0, m_revision = 0;
     QString m_profile, m_sender, m_displayName;
     QStringList m_names, m_emojiGroups, m_layoutIds;

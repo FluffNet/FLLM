@@ -278,11 +278,46 @@ msgstr "Składnik został zatrzymany z powodu wyczerpania pamięci. Nie potwierd
 msgid "Incorrect password"
 msgstr "Nieprawidłowe hasło"
 
-msgid "Connected"
-msgstr "Połączono"
+msgid "Signed in"
+msgstr "Zalogowano"
 
 msgid "Connected remotely"
 msgstr "Połączono zdalnie"
 
 msgid "Fingerprint does not match"
 msgstr "Odcisk palca nie pasuje"
+
+msgid "Unlock"
+msgstr "Odblokuj"
+
+msgid "Switch User"
+msgstr "Przełącz użytkownika"
+
+msgid "Slow Keys are enabled"
+msgstr "Wolne klawisze są włączone"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Przyłóż palec do czytnika linii papilarnych"
+
+msgid "Authentication method unavailable"
+msgstr "Metoda uwierzytelniania jest niedostępna"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Uruchomić ten komputer ponownie?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Wyłączyć ten komputer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Wszyscy zalogowani użytkownicy mogą utracić niezapisaną pracę."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Wszyscy zalogowani użytkownicy, również połączeni zdalnie, mogą utracić niezapisaną pracę."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Anuluj"

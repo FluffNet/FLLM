@@ -275,11 +275,46 @@ msgstr "Ce composant a été arrêté faute de mémoire. Son redémarrage n’a 
 msgid "Incorrect password"
 msgstr "Mot de passe incorrect"
 
-msgid "Connected"
-msgstr "Connecté"
+msgid "Signed in"
+msgstr "Session ouverte"
 
 msgid "Connected remotely"
 msgstr "Connecté à distance"
 
 msgid "Fingerprint does not match"
 msgstr "L’empreinte digitale ne correspond pas"
+
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+msgid "Switch User"
+msgstr "Changer d’utilisateur"
+
+msgid "Slow Keys are enabled"
+msgstr "Les touches lentes sont activées"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Posez votre doigt sur le lecteur d’empreintes digitales"
+
+msgid "Authentication method unavailable"
+msgstr "Méthode d’authentification indisponible"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Redémarrer cet ordinateur ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Éteindre cet ordinateur ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Toute personne connectée risque de perdre son travail non enregistré."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Toute personne connectée, même à distance, risque de perdre son travail non enregistré."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Annuler"

@@ -255,11 +255,46 @@ msgstr "میموری مُک جان کرکے ایس حصے نوں روک دِتا
 msgid "Incorrect password"
 msgstr "پاس ورڈ غلط اے"
 
-msgid "Connected"
-msgstr "جڑیا ہویا"
+msgid "Signed in"
+msgstr "لاگ اِن ہویا اے"
 
 msgid "Connected remotely"
 msgstr "دوروں جڑیا ہویا"
 
 msgid "Fingerprint does not match"
 msgstr "انگلی دا نشان میل نہیں کھاندا"
+
+msgid "Unlock"
+msgstr "لاک کھولو"
+
+msgid "Switch User"
+msgstr "ورتن والا بدلو"
+
+msgid "Slow Keys are enabled"
+msgstr "ہولیاں کنجیاں چالو نیں"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "انگلی دے نشان پڑھن والے آلے اُتے اپنی انگلی رکھو"
+
+msgid "Authentication method unavailable"
+msgstr "تصدیق دا طریقہ دستیاب نئیں"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ایہ کمپیوٹر فیر شروع کریے؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ایہ کمپیوٹر بند کریے؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "لاگ اِن کیتے سارے لوکاں دا ان سیو کیتا کم ضائع ہو سکدا اے۔"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "دوروں جڑے ورتن والیاں سمیت لاگ اِن کیتے سارے لوکاں دا ان سیو کیتا کم ضائع ہو سکدا اے۔"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "منسوخ کرو"

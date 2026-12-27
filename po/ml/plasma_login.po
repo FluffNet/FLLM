@@ -255,11 +255,46 @@ msgstr "മെമ്മറി തീർന്നതിനാൽ ഈ ഘടകം
 msgid "Incorrect password"
 msgstr "തെറ്റായ പാസ്‌വേഡ്"
 
-msgid "Connected"
-msgstr "ബന്ധിപ്പിച്ചിരിക്കുന്നു"
+msgid "Signed in"
+msgstr "സൈൻ ഇൻ ചെയ്തിട്ടുണ്ട്"
 
 msgid "Connected remotely"
 msgstr "വിദൂരമായി ബന്ധിപ്പിച്ചിരിക്കുന്നു"
 
 msgid "Fingerprint does not match"
 msgstr "വിരലടയാളം പൊരുത്തപ്പെടുന്നില്ല"
+
+msgid "Unlock"
+msgstr "ലോക്ക് തുറക്കുക"
+
+msgid "Switch User"
+msgstr "ഉപയോക്താവിനെ മാറ്റുക"
+
+msgid "Slow Keys are enabled"
+msgstr "വേഗം കുറഞ്ഞ കീകൾ പ്രവർത്തനക്ഷമമാണ്"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "വിരലടയാളം വായിക്കുന്ന ഉപകരണത്തിൽ വിരൽ വയ്ക്കുക"
+
+msgid "Authentication method unavailable"
+msgstr "പ്രാമാണീകരണ രീതി ലഭ്യമല്ല"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ഈ കമ്പ്യൂട്ടർ വീണ്ടും തുടങ്ങണോ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ഈ കമ്പ്യൂട്ടർ ഓഫ് ചെയ്യണോ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ലോഗിൻ ചെയ്ത ആർക്കും സംരക്ഷിക്കാത്ത ജോലി നഷ്ടപ്പെട്ടേക്കാം."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "വിദൂരമായി ബന്ധിപ്പിച്ചവർ ഉൾപ്പെടെ ലോഗിൻ ചെയ്ത ആർക്കും സംരക്ഷിക്കാത്ത ജോലി നഷ്ടപ്പെട്ടേക്കാം."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "റദ്ദാക്കുക"

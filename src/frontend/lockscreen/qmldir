@@ -1,0 +1,2 @@
+singleton GreeterForeground 1.0 GreeterForeground.qml
+singleton LockAttempt 1.0 LockAttempt.qml

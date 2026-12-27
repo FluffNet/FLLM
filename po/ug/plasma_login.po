@@ -279,11 +279,46 @@ msgstr "ئىچكى ساقلىغۇچ تۈگەپ كەتكەنلىكتىن بۇ ب�
 msgid "Incorrect password"
 msgstr "ئىم خاتا"
 
-msgid "Connected"
-msgstr "ئۇلانغان"
+msgid "Signed in"
+msgstr "كىرگەن"
 
 msgid "Connected remotely"
 msgstr "يىراقتىن ئۇلانغان"
 
 msgid "Fingerprint does not match"
 msgstr "بارماق ئىزى ماس كەلمىدى"
+
+msgid "Unlock"
+msgstr "قۇلۇپ ئاچ"
+
+msgid "Switch User"
+msgstr "ئىشلەتكۈچى ئالماشتۇر"
+
+msgid "Slow Keys are enabled"
+msgstr "ئاستا كۇنۇپكىلار قوزغىتىلغان"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "بارمىقىڭىزنى بارماق ئىزى ئوقۇغۇچقا قويۇڭ"
+
+msgid "Authentication method unavailable"
+msgstr "دەلىللەش ئۇسۇلىنى ئىشلەتكىلى بولمايدۇ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "بۇ كومپيۇتېرنى قايتا قوزغىتامسىز؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "بۇ كومپيۇتېرنى تاقامسىز؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "تىزىمغا كىرگەن بارلىق ئىشلەتكۈچىلەر ساقلىمىغان خىزمىتىنى يوقىتىپ قويۇشى مۇمكىن."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "يىراقتىن ئۇلانغان ئىشلەتكۈچىلەرنىمۇ ئۆز ئىچىگە ئالغان بارلىق تىزىمغا كىرگەنلەر ساقلىمىغان خىزمىتىنى يوقىتىپ قويۇشى مۇمكىن."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ۋاز كەچ"

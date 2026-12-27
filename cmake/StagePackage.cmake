@@ -41,6 +41,15 @@ if(build_in_destination OR build STREQUAL source)
 endif()
 
 file(READ "${source}/.PKGINFO" metadata)
+include("${source}/cmake/FLLMVersion.cmake")
+# Both module names and their Plasma aliases follow pkgver, including pkgrel.
+foreach(name plasma-keyboard flufflinux-plasma-keyboard kscreenlocker flufflinux-kscreenlocker)
+    file(STRINGS "${source}/.PKGINFO" entries REGEX "^provides = ${name}(=|$)")
+    if(NOT entries STREQUAL "provides = ${name}")
+        message(FATAL_ERROR "Expected one unversioned provides entry for ${name} in .PKGINFO.")
+    endif()
+    string(REPLACE "\nprovides = ${name}\n" "\nprovides = ${name}=${FLLM_VERSION}\n" metadata "${metadata}")
+endforeach()
 foreach(field builddate size)
     string(REGEX MATCHALL "(^|\n)${field} = [^\n]*" fields "${metadata}")
     list(LENGTH fields count)
@@ -69,6 +78,19 @@ if(NOT installed STREQUAL "0")
     message(FATAL_ERROR "Staging failed; the previous fakeroot was left unchanged.")
 endif()
 
+# A provider without the locker runtime would leave KWin unable to lock.
+# Check these before replacing the last successful packaging tree.
+foreach(path lib/libKScreenLocker.so.6 lib/kscreenlocker_greet lib/kscreenlocker_worker
+        lib/qt6/plugins/plasma/kcms/systemsettings/kcm_screenlocker.so
+        lib/qt6/qml/org/kde/kscreenlocker/qmldir
+        lib/pam.d/kde lib/pam.d/kde-fingerprint lib/pam.d/kde-smartcard
+        share/plasma/shells/org.flufflinux.fllm/contents/lockscreen/LockScreen.qml)
+    if(NOT EXISTS "${staging}/usr/${path}")
+        file(REMOVE_RECURSE "${staging}")
+        message(FATAL_ERROR "Incomplete bundled screen locker. Missing usr/${path}")
+    endif()
+endforeach()
+
 # Verify the compiled inputs and include their complete corresponding source.
 execute_process(COMMAND "${CMAKE_COMMAND}"
     "-DFLLM_SOURCE_DIR=${source}" "-DFLLM_BUILD_DIR=${build}"
@@ -79,8 +101,7 @@ if(NOT source_result STREQUAL "0")
     message(FATAL_ERROR "Could not package corresponding source; previous fakeroot preserved.")
 endif()
 
-# Copy the maintained package identity, version and dependencies. Only generated
-# fields change; metadata is not counted as installed payload. Do not follow
+# Metadata is not counted as installed payload. Do not follow
 # symlinks out of the package tree when measuring its regular files.
 set(size 0)
 file(GLOB_RECURSE payload LIST_DIRECTORIES FALSE "${staging}/*")

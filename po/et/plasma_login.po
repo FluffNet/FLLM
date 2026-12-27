@@ -255,11 +255,46 @@ msgstr "See komponent peatati, sest mälu sai otsa. Taaskäivitamist pole kinnit
 msgid "Incorrect password"
 msgstr "Vale parool"
 
-msgid "Connected"
-msgstr "Ühendatud"
+msgid "Signed in"
+msgstr "Sisse logitud"
 
 msgid "Connected remotely"
 msgstr "Kaugühendusega"
 
 msgid "Fingerprint does not match"
 msgstr "Sõrmejälg ei klapi"
+
+msgid "Unlock"
+msgstr "Ava lukk"
+
+msgid "Switch User"
+msgstr "Vaheta kasutajat"
+
+msgid "Slow Keys are enabled"
+msgstr "Aeglased klahvid on sisse lülitatud"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Aseta sõrm sõrmejäljelugejale"
+
+msgid "Authentication method unavailable"
+msgstr "Autentimisviis pole saadaval"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Kas taaskäivitada see arvuti?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Kas lülitada see arvuti välja?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Kõik sisse loginud kasutajad võivad kaotada salvestamata töö."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Kõik sisse loginud kasutajad, ka kaugühenduse kaudu, võivad kaotada salvestamata töö."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Loobu"

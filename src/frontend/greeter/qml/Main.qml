@@ -60,14 +60,8 @@ Item {
         property: "color"
         value: root.Kirigami.Theme.textColor
     }
-    readonly property string lockoutMessage: {
-        const seconds = PlasmaLogin.Lockout.remaining;
-        if (seconds === -1) return i18nd("plasma_login", "Account locked. Contact your administrator to unlock it.");
-        if (seconds <= 0) return "";
-        const minutes = Math.floor(seconds / 60);
-        const countdown = minutes.toLocaleString(Qt.locale(), 'f', 0) + ":" + (seconds % 60).toLocaleString(Qt.locale(), 'f', 0).padStart(2, (0).toLocaleString(Qt.locale(), 'f', 0));
-        return i18nd("plasma_login", "Account locked. Try again in %1", "\u2068" + countdown + "\u2069");
-    }
+    LockoutMessage { id: lockout; seconds: PlasmaLogin.Lockout.remaining }
+    readonly property string lockoutMessage: lockout.text
 
     property string notificationMessage
     property bool loginRejected: false
@@ -101,8 +95,13 @@ Item {
         }
 
         onEscapeKeyPressed: {
-            if (failureDialog.visible) return;
             if (!root.loginDisplay) return;
+            if (footer.confirming) {
+                footer.dismissConfirmation();
+                return;
+            }
+            greeterEventFilter.turnOffScreens();
+            if (failureDialog.visible) return;
             PlasmaLogin.GreeterState.timeoutWindow(loginScreenRoot.Window.window);
             if (PlasmaLogin.Keyboard.virtualKeyboardVisible) {
                 PlasmaLogin.Keyboard.requestVirtualKeyboard(false);
@@ -169,6 +168,9 @@ Item {
 
         UserClock {
             id: clock
+            opacity: PlasmaLogin.Keyboard.localeResolved ? 1 : 0
+            dateLocale: PlasmaLogin.Keyboard.dateLocale.length ? Qt.locale(PlasmaLogin.Keyboard.dateLocale) : Qt.locale()
+            clockPreference: PlasmaLogin.Settings.clockFormat
             property Item shadow: clockShadow
             visible: y > 0 && Settings.showClock
             anchors.horizontalCenter: parent.horizontalCenter
@@ -367,8 +369,10 @@ Item {
 
         Footer {
             id: footer
+            accountNameFont: mainStack.currentItem?.userListCurrentItem?.accountNameFont ?? Kirigami.Theme.defaultFont
             visible: loginScreenRoot.uiVisible
 
+            onSelectUsername: mainStack.currentItem.selectUsername()
             onOskActivated: {
                 if (mainStack.currentItem && mainStack.currentItem.mainPasswordBox)
                     mainStack.currentItem.mainPasswordBox.forceActiveFocus();
@@ -503,8 +507,10 @@ Item {
             mainStack.enabled = true;
             footer.enabled = true;
             PlasmaLogin.GreeterState.activateWindow(root.Window.window);
+            footer.dismissConfirmation();
             failureDialog.open();
         } else if (root.loginDisplay && root.Window.window?.visible && failureDialog.showsMemory) {
+            footer.dismissConfirmation();
             failureDialog.open();
         } else {
             failureDialog.close();
@@ -550,6 +556,8 @@ Item {
 
         function onLoginSucceeded() {
             mainStack.opacity = 0;
+            footer.enabled = false;
+            footer.dismissConfirmation();
             footer.opacity = 0;
         }
     }

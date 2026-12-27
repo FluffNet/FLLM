@@ -278,11 +278,46 @@ msgstr "Компонент был остановлен из-за исчерпа�
 msgid "Incorrect password"
 msgstr "Неверный пароль"
 
-msgid "Connected"
-msgstr "Подключён"
+msgid "Signed in"
+msgstr "Вход выполнен"
 
 msgid "Connected remotely"
 msgstr "Подключён удалённо"
 
 msgid "Fingerprint does not match"
 msgstr "Отпечаток пальца не совпадает"
+
+msgid "Unlock"
+msgstr "Разблокировать"
+
+msgid "Switch User"
+msgstr "Сменить пользователя"
+
+msgid "Slow Keys are enabled"
+msgstr "Включены медленные клавиши"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Приложите палец к сканеру отпечатков пальцев"
+
+msgid "Authentication method unavailable"
+msgstr "Способ аутентификации недоступен"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Перезагрузить этот компьютер?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Выключить этот компьютер?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Все вошедшие в систему пользователи могут потерять несохранённые данные."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Все вошедшие в систему пользователи, в том числе подключённые удалённо, могут потерять несохранённые данные."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Отмена"

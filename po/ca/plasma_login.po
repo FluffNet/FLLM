@@ -281,11 +281,46 @@ msgstr "Aquest component s'ha aturat perquè s'ha esgotat la memòria. No s'ha c
 msgid "Incorrect password"
 msgstr "Contrasenya incorrecta"
 
-msgid "Connected"
-msgstr "Connectat"
+msgid "Signed in"
+msgstr "Sessió iniciada"
 
 msgid "Connected remotely"
 msgstr "Connectat remotament"
 
 msgid "Fingerprint does not match"
 msgstr "L’empremta dactilar no coincideix"
+
+msgid "Unlock"
+msgstr "Desbloca"
+
+msgid "Switch User"
+msgstr "Canvia d’usuari"
+
+msgid "Slow Keys are enabled"
+msgstr "Les tecles lentes estan activades"
+
+msgid "Place your finger on the fingerprint reader"
+msgstr "Poseu el dit al lector d’empremtes dactilars"
+
+msgid "Authentication method unavailable"
+msgstr "El mètode d’autenticació no està disponible"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Voleu reiniciar aquest ordinador?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Voleu apagar aquest ordinador?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Tothom que hagi iniciat sessió podria perdre la feina no desada."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Tothom que hagi iniciat sessió, fins i tot a distància, podria perdre la feina no desada."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Cancel·la"
