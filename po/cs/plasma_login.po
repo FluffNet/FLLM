@@ -301,3 +301,23 @@ msgstr "Přiložte prst ke čtečce otisků prstů"
 
 msgid "Authentication method unavailable"
 msgstr "Metoda ověření není dostupná"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Restartovat tento počítač?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Vypnout tento počítač?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Všichni přihlášení uživatelé mohou přijít o neuloženou práci."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Všichni přihlášení uživatelé včetně vzdálených mohou přijít o neuloženou práci."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Zrušit"

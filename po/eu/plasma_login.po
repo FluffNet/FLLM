@@ -311,3 +311,23 @@ msgstr "Jarri hatza hatz-marken irakurgailuan"
 
 msgid "Authentication method unavailable"
 msgstr "Autentifikazio-metodoa ez dago erabilgarri"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Ordenagailu hau berrabiarazi?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Ordenagailu hau itzali?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Saioa hasi duten guztiek gorde gabeko lana gal dezakete."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Saioa hasi duten guztiek, urrunetik konektatutakoek ere, gorde gabeko lana gal dezakete."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Utzi"

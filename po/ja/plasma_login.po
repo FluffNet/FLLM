@@ -298,3 +298,23 @@ msgstr "指紋リーダーに指を置いてください"
 
 msgid "Authentication method unavailable"
 msgstr "この認証方法は利用できません"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "このコンピューターを再起動しますか？"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "このコンピューターをシャットダウンしますか？"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "サインイン中のすべてのユーザーが未保存の作業を失うおそれがあります。"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "リモート接続を含め、サインイン中のすべてのユーザーが未保存の作業を失うおそれがあります。"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "キャンセル"

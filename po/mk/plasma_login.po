@@ -278,3 +278,23 @@ msgstr "Ставете го прстот на читачот за отпечат
 
 msgid "Authentication method unavailable"
 msgstr "Методот за автентикација не е достапен"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Да се рестартира компјутеров?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Да се исклучи компјутеров?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Сите најавени корисници може да ја изгубат незачуваната работа."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Сите најавени корисници, вклучително и оние поврзани оддалеку, може да ја изгубат незачуваната работа."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Откажи"

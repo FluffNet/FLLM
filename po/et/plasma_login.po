@@ -278,3 +278,23 @@ msgstr "Aseta sõrm sõrmejäljelugejale"
 
 msgid "Authentication method unavailable"
 msgstr "Autentimisviis pole saadaval"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Kas taaskäivitada see arvuti?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Kas lülitada see arvuti välja?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Kõik sisse loginud kasutajad võivad kaotada salvestamata töö."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Kõik sisse loginud kasutajad, ka kaugühenduse kaudu, võivad kaotada salvestamata töö."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Loobu"

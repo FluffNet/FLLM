@@ -278,3 +278,23 @@ msgstr "ಬೆರಳಚ್ಚು ಓದುಗದ ಮೇಲೆ ನಿಮ್ಮ �
 
 msgid "Authentication method unavailable"
 msgstr "ದೃಢೀಕರಣ ವಿಧಾನ ಲಭ್ಯವಿಲ್ಲ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ಈ ಗಣಕವನ್ನು ಮರುಪ್ರಾರಂಭಿಸಬೇಕೇ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ಈ ಗಣಕವನ್ನು ಸ್ಥಗಿತಗೊಳಿಸಬೇಕೇ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ಪ್ರವೇಶಿಸಿರುವ ಎಲ್ಲ ಬಳಕೆದಾರರು ಉಳಿಸದ ಕೆಲಸವನ್ನು ಕಳೆದುಕೊಳ್ಳಬಹುದು."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ದೂರದಿಂದ ಸಂಪರ್ಕಿಸಿರುವವರೂ ಸೇರಿದಂತೆ ಪ್ರವೇಶಿಸಿರುವ ಎಲ್ಲ ಬಳಕೆದಾರರು ಉಳಿಸದ ಕೆಲಸವನ್ನು ಕಳೆದುಕೊಳ್ಳಬಹುದು."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ರದ್ದುಮಾಡಿ"

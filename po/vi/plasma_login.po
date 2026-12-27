@@ -277,3 +277,23 @@ msgstr "Đặt ngón tay lên đầu đọc dấu vân tay"
 
 msgid "Authentication method unavailable"
 msgstr "Phương thức xác thực không khả dụng"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Khởi động lại máy tính này?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Tắt máy tính này?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Bất kỳ ai đã đăng nhập đều có thể mất công việc chưa lưu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Bất kỳ ai đã đăng nhập, kể cả người dùng từ xa, đều có thể mất công việc chưa lưu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Hủy"

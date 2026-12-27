@@ -33,6 +33,7 @@
 #include "KeyboardController.h"
 #include "LockoutController.h"
 #include "LoginDisplay.h"
+#include "SessionInfo.h"
 #include "greetereventfilter.h"
 #include "MemoryDiagnostics.h"
 #include "models/sessionmodel.h"
@@ -266,6 +267,7 @@ int main(int argc, char *argv[])
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "DisplayScale", new DisplayScaleBridge(keyboard, !LoginGreeter::testModeEnabled(), &app));
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionModel", new SessionModel);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "UserModel", new UserModel);
+    qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionInfo", new SessionInfo);
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "SessionManagement", new SessionManagement());
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "Settings", &PlasmaLoginSettings::getInstance());
     qmlRegisterSingletonInstance("org.kde.plasma.login", 0, 1, "StateConfig", StateConfig::self());

@@ -278,3 +278,23 @@ msgstr "Хурууны хээ уншигч дээр хуруугаа тавин�
 
 msgid "Authentication method unavailable"
 msgstr "Баталгаажуулах арга боломжгүй байна"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Энэ компьютерыг дахин эхлүүлэх үү?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Энэ компьютерыг унтраах уу?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Нэвтэрсэн бүх хүн хадгалаагүй ажлаа алдаж болзошгүй."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Алсаас холбогдсон хэрэглэгчдийг оролцуулан нэвтэрсэн бүх хүн хадгалаагүй ажлаа алдаж болзошгүй."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Цуцлах"

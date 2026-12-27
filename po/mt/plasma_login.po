@@ -278,3 +278,23 @@ msgstr "Poġġi subgħek fuq il-qarrej tal-marki tas-swaba’"
 
 msgid "Authentication method unavailable"
 msgstr "Il-metodu ta’ awtentikazzjoni mhux disponibbli"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Trid terġa’ tħaddem dan il-kompjuter?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Trid titfi dan il-kompjuter?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Kull min daħal fis-sistema jista’ jitlef ix-xogħol li ma ssejvjax."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Kull min daħal fis-sistema, inklużi dawk imqabbdin mill-bogħod, jista’ jitlef ix-xogħol li ma ssejvjax."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Ikkanċella"

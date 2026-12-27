@@ -301,3 +301,23 @@ msgstr "Letakkan jari Anda pada pembaca sidik jari"
 
 msgid "Authentication method unavailable"
 msgstr "Metode autentikasi tidak tersedia"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Mulai ulang komputer ini?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Matikan komputer ini?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Semua pengguna yang masuk bisa kehilangan pekerjaan yang belum disimpan."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Semua pengguna yang masuk, termasuk pengguna jarak jauh, bisa kehilangan pekerjaan yang belum disimpan."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Batal"

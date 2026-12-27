@@ -278,3 +278,23 @@ msgstr "আঙুলের ছাপ পাঠকের ওপর আঙুল �
 
 msgid "Authentication method unavailable"
 msgstr "পরিচয় যাচাইয়ের পদ্ধতি উপলব্ধ নেই"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "এই কম্পিউটারটি পুনরায় চালু করবেন?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "এই কম্পিউটারটি বন্ধ করবেন?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "সাইন ইন করে থাকা যে কেউ অসংরক্ষিত কাজ হারাতে পারেন।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "দূর থেকে সংযুক্ত ব্যবহারকারীসহ সাইন ইন করে থাকা যে কেউ অসংরক্ষিত কাজ হারাতে পারেন।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "বাতিল"

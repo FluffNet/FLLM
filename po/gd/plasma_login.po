@@ -283,3 +283,23 @@ msgstr "Cuir do mheur air leughadair nan lorgan-meòir"
 
 msgid "Authentication method unavailable"
 msgstr "Chan eil an dòigh dearbhaidh ri fhaighinn"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "A bheil thu airson an coimpiutair seo ath-thòiseachadh?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "A bheil thu airson an coimpiutair seo a chur dheth?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Dh’fhaodadh duine sam bith a tha air logadh a-steach obair nach deach a shàbhaladh a chall."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Dh’fhaodadh duine sam bith a tha air logadh a-steach, fiù ’s o chian, obair nach deach a shàbhaladh a chall."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Sguir dheth"

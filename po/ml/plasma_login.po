@@ -278,3 +278,23 @@ msgstr "വിരലടയാളം വായിക്കുന്ന ഉപക�
 
 msgid "Authentication method unavailable"
 msgstr "പ്രാമാണീകരണ രീതി ലഭ്യമല്ല"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ഈ കമ്പ്യൂട്ടർ വീണ്ടും തുടങ്ങണോ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ഈ കമ്പ്യൂട്ടർ ഓഫ് ചെയ്യണോ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ലോഗിൻ ചെയ്ത ആർക്കും സംരക്ഷിക്കാത്ത ജോലി നഷ്ടപ്പെട്ടേക്കാം."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "വിദൂരമായി ബന്ധിപ്പിച്ചവർ ഉൾപ്പെടെ ലോഗിൻ ചെയ്ത ആർക്കും സംരക്ഷിക്കാത്ത ജോലി നഷ്ടപ്പെട്ടേക്കാം."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "റദ്ദാക്കുക"

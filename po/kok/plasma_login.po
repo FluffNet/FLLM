@@ -276,3 +276,23 @@ msgstr "बोटाचो ठसो वाचपी यंत्राचेर
 
 msgid "Authentication method unavailable"
 msgstr "प्रमाणीकरणाची पद्दत उपलब्ध ना"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "हो संगणक परत सुरू करचो?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "हो संगणक बंद करचो?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "लॉग इन केल्ल्या सगळ्यांचें जतन करूंक नाशिल्लें काम वचूं येता."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "पयसून जोडिल्ल्या वापरप्यांसयत लॉग इन केल्ल्या सगळ्यांचें जतन करूंक नाशिल्लें काम वचूं येता."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "रद्द करात"

@@ -278,3 +278,23 @@ msgstr "Fartaada saar akhriyaha faraha"
 
 msgid "Authentication method unavailable"
 msgstr "Habka xaqiijinta lama heli karo"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Dib ma loo bilaabaa kombiyuutarkan?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Ma la damiyaa kombiyuutarkan?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Qof kasta oo soo galay waxa uu lumin karaa shaqo uusan kaydin."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Qof kasta oo soo galay, oo ay ku jiraan kuwa meel fog ka soo xirmay, waxa uu lumin karaa shaqo uusan kaydin."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Jooji"

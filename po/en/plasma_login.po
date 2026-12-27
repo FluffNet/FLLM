@@ -280,3 +280,23 @@ msgstr "Place your finger on the fingerprint reader"
 
 msgid "Authentication method unavailable"
 msgstr "Authentication method unavailable"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Restart this computer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Shut down this computer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Anyone signed in could lose unsaved work."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Anyone signed in, including remote users, could lose unsaved work."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Cancel"

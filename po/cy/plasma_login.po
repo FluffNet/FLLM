@@ -277,3 +277,23 @@ msgstr "Rhowch eich bys ar y darllenydd olion bysedd"
 
 msgid "Authentication method unavailable"
 msgstr "Nid yw’r dull dilysu ar gael"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Ailgychwyn y cyfrifiadur hwn?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Diffodd y cyfrifiadur hwn?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Gallai unrhyw un sydd wedi mewngofnodi golli gwaith heb ei gadw."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Gallai unrhyw un sydd wedi mewngofnodi, gan gynnwys defnyddwyr o bell, golli gwaith heb ei gadw."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Diddymu"

@@ -278,3 +278,23 @@ msgstr "వేలిముద్ర రీడర్‌పై మీ వేలి
 
 msgid "Authentication method unavailable"
 msgstr "ప్రామాణీకరణ పద్ధతి అందుబాటులో లేదు"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ఈ కంప్యూటర్‌ను మళ్లీ ప్రారంభించాలా?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ఈ కంప్యూటర్‌ను ఆపివేయాలా?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "సైన్ ఇన్ చేసిన వారందరూ సేవ్ చేయని పనిని కోల్పోవచ్చు."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "దూరం నుంచి కనెక్ట్ అయిన వారితో సహా సైన్ ఇన్ చేసిన వారందరూ సేవ్ చేయని పనిని కోల్పోవచ్చు."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "రద్దు చేయి"

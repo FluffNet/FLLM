@@ -279,3 +279,23 @@ msgstr "Τοποθετήστε το δάχτυλό σας στον αναγνώ�
 
 msgid "Authentication method unavailable"
 msgstr "Η μέθοδος ταυτοποίησης δεν είναι διαθέσιμη"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Επανεκκίνηση αυτού του υπολογιστή;"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Τερματισμός λειτουργίας αυτού του υπολογιστή;"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Όλοι οι συνδεδεμένοι χρήστες ενδέχεται να χάσουν μη αποθηκευμένη εργασία."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Όλοι οι συνδεδεμένοι χρήστες, ακόμη και όσοι έχουν συνδεθεί απομακρυσμένα, ενδέχεται να χάσουν μη αποθηκευμένη εργασία."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Ακύρωση"

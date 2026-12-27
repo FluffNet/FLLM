@@ -278,3 +278,23 @@ msgstr "Whakatakotoria tō matimati ki runga i te pūrere pānui tapumati"
 
 msgid "Authentication method unavailable"
 msgstr "Kāore te tikanga motuhēhēnga i te wātea"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Me tīmata anō tēnei rorohiko?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Me whakaweto tēnei rorohiko?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Ka ngaro pea ngā mahi kāore anō kia tiakina a te hunga kua takiuru."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Ka ngaro pea ngā mahi kāore anō kia tiakina a te hunga kua takiuru, tae atu ki ngā kaiwhakamahi mamao."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Whakakore"

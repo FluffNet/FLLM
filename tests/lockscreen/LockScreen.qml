@@ -23,6 +23,114 @@ FllmScreen {
     }
     SessionManagement { id: capabilities }
 
+    // Replace the backend before opening a popup. This test must never send
+    // a request to the desktop, even when the host supports all power states.
+    QtObject {
+        id: mockPower
+        property bool canSuspend: true
+        property bool canHibernate: true
+        property bool canReboot: true
+        property bool canShutdown: true
+        property int status: 0
+        property string calls: ""
+        function requestReboot(mode) { calls += mode === 0 ? "r" : "!"; }
+        function requestShutdown(mode) { calls += mode === 0 ? "s" : "!"; }
+    }
+
+    function testPower(rtl) {
+        const actions = driver.findChild(screen, "sessionActions");
+        actions.session = mockPower;
+        actions.checkSessions = () => mockPower.status;
+        if (actions.session !== mockPower) return false;
+        const popup = driver.findChild(actions, "powerConfirmation");
+        const restart = driver.findChild(actions, "lockRestartButton");
+        const shutdown = driver.findChild(actions, "lockShutdownButton");
+        const hibernate = driver.findChild(actions, "lockHibernateButton");
+        const accept = driver.findChild(popup.contentItem, "confirmPower");
+        const cancel = driver.findChild(popup.contentItem, "cancelPower");
+        const warning = driver.findChild(popup.contentItem, "powerWarning");
+        if (!hibernate.visible || !restart.visible || !shutdown.visible) return false;
+        shutdown.clicked();
+        driver.wait(40);
+        driver.mouseClick(screen, 10, 10);
+        driver.wait(40);
+        if (popup.visible || !shutdown.visible || mockPower.calls) return false;
+        restart.clicked();
+        driver.wait(40);
+        if (!popup.opened || !popup.warning || !cancel.activeFocus || mockPower.calls) return false;
+        const localWarning = warning.text;
+        if (!warning.visible || popup.desktopStatus !== 1) return false;
+        if (actions.children.some(item => item.visible && item.objectName.endsWith("Button"))) return false;
+        if ((popup.x < screen.width / 2 - popup.width / 2) !== rtl ||
+            popup.y + popup.height > screen.height || screen.height - popup.y - popup.height > 24) return false;
+        driver.keyClick(Qt.Key_Escape);
+        driver.wait(40);
+        if (popup.visible || !restart.visible || mockPower.calls || !LockAttempt.controlsVisible) return false;
+
+        // Pointer-opened prompts must show keyboard focus immediately.
+        restart.clicked();
+        driver.wait(40);
+        if (!cancel.visualFocus) return false;
+        driver.keyClick(Qt.Key_Tab);
+        if (!accept.visualFocus) return false;
+        driver.keyClick(Qt.Key_Tab);
+        if (!cancel.visualFocus) return false;
+        driver.keyClick(Qt.Key_Return);
+        driver.wait(40);
+        if (popup.visible || !restart.visible || mockPower.calls) return false;
+
+        // A fingerprint match can dismiss the prompt between press and release.
+        // A late activation must not execute the previously selected action.
+        restart.clicked();
+        driver.wait(40);
+        driver.keyClick(Qt.Key_Tab);
+        if (!accept.visualFocus) return false;
+        driver.keyPress(Qt.Key_Return);
+        if (!popup.opened || mockPower.calls) return false;
+        actions.dismiss();
+        driver.keyRelease(Qt.Key_Return);
+        accept.clicked();
+        driver.wait(40);
+        if (popup.visible || accept.activeFocus || mockPower.calls) return false;
+
+        // The same component on the login screen, with no desktop initially.
+        actions.lockScreen = false;
+        if (hibernate.visible) return false;
+        shutdown.clicked();
+        driver.wait(40);
+        if (!popup.opened || popup.warning || !cancel.visualFocus) return false;
+        driver.keyClick(Qt.Key_Tab);
+        if (!accept.visualFocus) return false;
+        mockPower.status = 1;
+        driver.keyClick(Qt.Key_Return);
+        if (!popup.warning || !popup.opened || !cancel.visualFocus || mockPower.calls) return false;
+        if (warning.text !== localWarning) return false;
+        driver.keyClick(Qt.Key_Tab);
+        mockPower.status = 2;
+        driver.keyClick(Qt.Key_Return);
+        if (warning.text === localWarning || !cancel.visualFocus || mockPower.calls) return false;
+        mockPower.status = 1;
+        popup.refreshWarning();
+        if (warning.text !== localWarning) return false;
+        driver.keyClick(Qt.Key_Tab);
+        driver.keyClick(Qt.Key_Enter);
+        driver.wait(40);
+        if (popup.visible || mockPower.calls !== "s") return false;
+        restart.clicked();
+        driver.wait(40);
+        if (!cancel.visualFocus) return false;
+        driver.keyClick(Qt.Key_Enter);
+        driver.wait(40);
+        if (!restart.visible || mockPower.calls !== "s") return false;
+        restart.clicked();
+        driver.wait(40);
+        if (!cancel.visualFocus) return false;
+        driver.keyClick(Qt.Key_Tab);
+        if (!accept.visualFocus) return false;
+        driver.keyClick(Qt.Key_Return);
+        return mockPower.calls === "sr";
+    }
+
     Timer {
         interval: 750
         running: true
@@ -137,10 +245,10 @@ FllmScreen {
             const accounts = Fllm.LockSession.loginUserCount;
             if (!switchUser || !Number.isInteger(accounts)) return;
             console.log("FLLM switch user", accounts, capabilities.canSwitchUser, switchUser.visible);
-            if (switchUser.visible !== (accounts >= 2 && capabilities.canSwitchUser)) return;
+            if (switchUser.visible !== ((accounts >= 2 || Fllm.SessionInfo.directoryLogins) && capabilities.canSwitchUser)) return;
             const nameFont = screen.accountNameFont;
             let previous = null;
-            for (const id of ["lockSleepButton", "lockHibernateButton", "lockSwitchUserButton"]) {
+            for (const id of ["lockSleepButton", "lockHibernateButton", "lockRestartButton", "lockShutdownButton", "lockSwitchUserButton"]) {
                 const action = driver.findChild(screen, id);
                 if (!action) return;
                 if (!action.visible) continue;
@@ -214,6 +322,11 @@ FllmScreen {
             if (LockAttempt.idleTimer.running || screen.pointerReturns !== 1) return;
             if (LockAttempt.controlsVisible || field.text.length || !screen.locked) return;
 
+            driver.keyClick(Qt.Key_A);
+            if (!screen.testPower(rtl)) {
+                console.error("Power confirmation test failed");
+                return;
+            }
             if (startedWithoutInput && renewal.running)
                 console.log("FLLM authentication ready before input and after Escape");
             console.log("FLLM lock smoke passed", rtl ? "RTL" : "LTR");

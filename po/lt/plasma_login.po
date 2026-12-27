@@ -302,3 +302,23 @@ msgstr "Uždėkite pirštą ant pirštų atspaudų skaitytuvo"
 
 msgid "Authentication method unavailable"
 msgstr "Tapatybės patvirtinimo būdas neprieinamas"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Paleisti šį kompiuterį iš naujo?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Išjungti šį kompiuterį?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Visi prisijungę naudotojai gali prarasti neįrašytą darbą."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Visi prisijungę naudotojai, įskaitant prisijungusius nuotoliniu būdu, gali prarasti neįrašytą darbą."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Atsisakyti"

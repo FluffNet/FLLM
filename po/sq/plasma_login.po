@@ -278,3 +278,23 @@ msgstr "Vendosni gishtin mbi lexuesin e gjurmëve të gishtave"
 
 msgid "Authentication method unavailable"
 msgstr "Metoda e vërtetimit nuk është e disponueshme"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Të riniset ky kompjuter?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Të fiket ky kompjuter?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Kushdo që ka hyrë në sistem mund të humbasë punën e paruajtur."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Kushdo që ka hyrë në sistem, edhe nga larg, mund të humbasë punën e paruajtur."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Anulo"

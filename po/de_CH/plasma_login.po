@@ -305,3 +305,23 @@ msgstr "Legen Sie Ihren Finger auf den Fingerabdruckleser"
 
 msgid "Authentication method unavailable"
 msgstr "Authentifizierungsmethode nicht verfügbar"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Diesen Computer neu starten?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Diesen Computer herunterfahren?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Alle angemeldeten Benutzer können ungespeicherte Arbeit verlieren."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Alle angemeldeten Benutzer, auch über eine Fernverbindung, können ungespeicherte Arbeit verlieren."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Abbrechen"

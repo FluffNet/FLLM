@@ -287,6 +287,8 @@ Item {
             const filename = PlasmaLogin.SessionModel.data(session, PlasmaLogin.SessionModel.FileNameRole);
             if (!filename) return;
 
+            // Invalidate pending power actions before handing the match to the daemon.
+            greeterState.dismissMenus();
             greeterState.lastLoggedInUser = user;
             greeterState.lastLoggedInSession = filename;
             PlasmaLogin.Authenticator.confirmFingerprint(user, type, filename);

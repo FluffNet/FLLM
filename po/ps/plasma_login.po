@@ -276,3 +276,23 @@ msgstr "خپله ګوته د ګوتې د نښې پر لوستونکي کېږدئ
 
 msgid "Authentication method unavailable"
 msgstr "د هویت تصدیق طریقه شتون نه لري"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "دا کمپیوټر بیا چالان شي؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "دا کمپیوټر بند شي؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ټول ننوتلي کارنان ښايي خپل ناخوندي شوی کار له لاسه ورکړي."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ټول ننوتلي کارنان، د لرې وصل شویو کارنانو په ګډون، ښايي خپل ناخوندي شوی کار له لاسه ورکړي."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "لغوه کول"

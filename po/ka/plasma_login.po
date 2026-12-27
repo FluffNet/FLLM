@@ -302,3 +302,23 @@ msgstr "დაადეთ თითი თითის ანაბეჭდი
 
 msgid "Authentication method unavailable"
 msgstr "ავთენტიფიკაციის მეთოდი მიუწვდომელია"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "გადაიტვირთოს ეს კომპიუტერი?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "გამოირთოს ეს კომპიუტერი?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "სისტემაში შესულმა ნებისმიერმა მომხმარებელმა შეიძლება დაკარგოს შეუნახავი ნამუშევარი."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "სისტემაში შესულმა ნებისმიერმა მომხმარებელმა, მათ შორის დისტანციურად დაკავშირებულმა, შეიძლება დაკარგოს შეუნახავი ნამუშევარი."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "გაუქმება"

@@ -278,3 +278,23 @@ msgstr "औँलाको छाप पढ्ने यन्त्रमा �
 
 msgid "Authentication method unavailable"
 msgstr "प्रमाणीकरण विधि उपलब्ध छैन"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "यो कम्प्युटर पुनः सुरु गर्ने हो?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "यो कम्प्युटर बन्द गर्ने हो?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "साइन इन गरेका सबैको बचत नगरिएको काम हराउन सक्छ।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "टाढाबाट जडान भएका प्रयोगकर्तासहित साइन इन गरेका सबैको बचत नगरिएको काम हराउन सक्छ।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "रद्द गर्नुहोस्"

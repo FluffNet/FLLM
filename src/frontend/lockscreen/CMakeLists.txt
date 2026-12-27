@@ -7,6 +7,7 @@ install(FILES metadata.json DESTINATION "${shell_dir}")
 install(FILES LockScreen.qml LockAttempt.qml qmldir config.xml
     "${greeter}/GreeterForeground.qml"
     "${greeter}/LoginScreen.qml"
+    "${greeter}/SessionActions.qml"
     "${greeter}/LockoutMessage.qml"
     "${greeter}/PasswordRow.qml"
     "${greeter}/ProfileDelegate.qml"
@@ -21,10 +22,10 @@ ecm_add_qml_module(fllmlocker URI org.flufflinux.fllm.locker GENERATE_PLUGIN_SOU
 find_package(Qt6 REQUIRED COMPONENTS Concurrent)
 find_package(Qt6WaylandClientPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
 target_sources(fllmlocker PRIVATE LockSession.h ../../daemon/UserLockout.cpp
-    ../greeter/WindowInput.cpp ../greeter/WindowInput.h)
+    ../greeter/SessionInfo.h ../greeter/WindowInput.cpp ../greeter/WindowInput.h)
 target_include_directories(fllmlocker PRIVATE ../greeter)
 target_link_libraries(fllmlocker PRIVATE Qt6::Qml Qt6::Quick Qt6::DBus Qt6::WaylandClientPrivate
-    Qt6::Concurrent KF6::CoreAddons PW::KWorkspace fllm-connection-status settings)
+    Qt6::Concurrent KF6::CoreAddons PW::KWorkspace fllm-connection-status PkgConfig::LIBSYSTEMD settings)
 # Keep the daemon's unused Rust entry points out of the QML plugin.
 target_link_options(fllmlocker PRIVATE "LINKER:--exclude-libs,libfllm_connection_status.a" "LINKER:--gc-sections")
 ecm_finalize_qml_module(fllmlocker)

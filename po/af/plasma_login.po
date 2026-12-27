@@ -278,3 +278,23 @@ msgstr "Plaas jou vinger op die vingerafdrukleser"
 
 msgid "Authentication method unavailable"
 msgstr "Stawingsmetode nie beskikbaar nie"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Herbegin hierdie rekenaar?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Skakel hierdie rekenaar af?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Enigiemand wat aangemeld is, kan werk verloor wat nie gestoor is nie."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Enigiemand wat aangemeld is, ook van elders af, kan werk verloor wat nie gestoor is nie."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Kanselleer"

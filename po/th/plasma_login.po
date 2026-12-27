@@ -276,3 +276,23 @@ msgstr "วางนิ้วบนเครื่องอ่านลายน
 
 msgid "Authentication method unavailable"
 msgstr "ไม่สามารถใช้วิธียืนยันตัวตนนี้ได้"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "เริ่มการทำงานของคอมพิวเตอร์เครื่องนี้ใหม่หรือไม่"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ปิดคอมพิวเตอร์เครื่องนี้หรือไม่"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ผู้ที่ลงชื่อเข้าใช้ทุกคนอาจสูญเสียงานที่ยังไม่ได้บันทึก"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ผู้ที่ลงชื่อเข้าใช้ทุกคน รวมถึงผู้ใช้ที่เชื่อมต่อจากระยะไกล อาจสูญเสียงานที่ยังไม่ได้บันทึก"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ยกเลิก"

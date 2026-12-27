@@ -277,3 +277,23 @@ msgstr "ដាក់ម្រាមដៃរបស់អ្នកលើឧបក
 
 msgid "Authentication method unavailable"
 msgstr "មិនមានវិធីផ្ទៀងផ្ទាត់អត្តសញ្ញាណនេះទេ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ចាប់ផ្ដើមកុំព្យូទ័រនេះឡើងវិញឬ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "បិទកុំព្យូទ័រនេះឬ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "អ្នកដែលបានចូលទាំងអស់ អាចបាត់បង់ការងារដែលមិនទាន់បានរក្សាទុក។"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "អ្នកដែលបានចូលទាំងអស់ រួមទាំងអ្នកភ្ជាប់ពីចម្ងាយ អាចបាត់បង់ការងារដែលមិនទាន់បានរក្សាទុក។"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "បោះបង់"

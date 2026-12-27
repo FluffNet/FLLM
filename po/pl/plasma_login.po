@@ -301,3 +301,23 @@ msgstr "Przyłóż palec do czytnika linii papilarnych"
 
 msgid "Authentication method unavailable"
 msgstr "Metoda uwierzytelniania jest niedostępna"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Uruchomić ten komputer ponownie?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Wyłączyć ten komputer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Wszyscy zalogowani użytkownicy mogą utracić niezapisaną pracę."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Wszyscy zalogowani użytkownicy, również połączeni zdalnie, mogą utracić niezapisaną pracę."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Anuluj"

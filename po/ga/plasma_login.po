@@ -301,3 +301,23 @@ msgstr "Cuir do mhéar ar an léitheoir méarloirg"
 
 msgid "Authentication method unavailable"
 msgstr "Níl an modh fíordheimhnithe ar fáil"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "An bhfuil fonn ort an ríomhaire seo a atosú?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "An bhfuil fonn ort an ríomhaire seo a mhúchadh?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "D’fhéadfadh aon duine atá logáilte isteach obair nár sábháladh a chailleadh."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "D’fhéadfadh aon duine atá logáilte isteach, úsáideoirí cianda san áireamh, obair nár sábháladh a chailleadh."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Cealaigh"

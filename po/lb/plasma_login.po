@@ -278,3 +278,23 @@ msgstr "Leet Äre Fanger op de Fangerofdrocklieser"
 
 msgid "Authentication method unavailable"
 msgstr "D’Authentifikatiounsmethod ass net disponibel"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Dëse Computer nei starten?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Dëse Computer ausschalten?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Jiddereen, deen ugemellt ass, kann net gespäichert Aarbecht verléieren."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Jiddereen, deen ugemellt ass, och iwwer eng Fernverbindung, kann net gespäichert Aarbecht verléieren."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Ofbriechen"

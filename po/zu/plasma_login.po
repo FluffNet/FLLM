@@ -278,3 +278,23 @@ msgstr "Beka umunwe wakho esifundini sezigxivizo zeminwe"
 
 msgid "Authentication method unavailable"
 msgstr "Indlela yokuqinisekisa ayitholakali"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Uyiqalise kabusha le khompyutha?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Uyivale le khompyutha?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Noma ubani ongene ngemvume angalahlekelwa umsebenzi ongakalondolozwa."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Noma ubani ongene ngemvume, kuhlanganise nabaxhumeke bekude, angalahlekelwa umsebenzi ongakalondolozwa."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Khansela"

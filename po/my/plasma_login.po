@@ -278,3 +278,23 @@ msgstr "လက်ဗွေဖတ်စက်ပေါ်တွင် လက်�
 
 msgid "Authentication method unavailable"
 msgstr "အထောက်အထားစစ်ဆေးနည်းကို အသုံးမပြုနိုင်ပါ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ဤကွန်ပျူတာကို ပြန်လည်စတင်မလား။"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ဤကွန်ပျူတာကို ပိတ်မလား။"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ဝင်ရောက်ထားသူအားလုံး၏ မသိမ်းရသေးသော အလုပ်များ ဆုံးရှုံးနိုင်သည်။"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "အဝေးမှ ချိတ်ဆက်ထားသူများအပါအဝင် ဝင်ရောက်ထားသူအားလုံး၏ မသိမ်းရသေးသော အလုပ်များ ဆုံးရှုံးနိုင်သည်။"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "မလုပ်တော့ပါ"

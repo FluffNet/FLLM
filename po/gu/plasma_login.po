@@ -277,3 +277,23 @@ msgstr "આંગળીની છાપના રીડર પર તમાર�
 
 msgid "Authentication method unavailable"
 msgstr "પ્રમાણીકરણ પદ્ધતિ ઉપલબ્ધ નથી"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "આ કમ્પ્યુટર ફરીથી શરૂ કરવું છે?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "આ કમ્પ્યુટર બંધ કરવું છે?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "સાઇન ઇન કરેલા બધા લોકો તેમનું સાચવ્યા વગરનું કામ ગુમાવી શકે છે."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "દૂરથી જોડાયેલા વપરાશકર્તાઓ સહિત સાઇન ઇન કરેલા બધા લોકો તેમનું સાચવ્યા વગરનું કામ ગુમાવી શકે છે."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "રદ કરો"

@@ -301,3 +301,23 @@ msgstr "Aseta sormi sormenjälkilukijalle"
 
 msgid "Authentication method unavailable"
 msgstr "Tunnistautumistapa ei ole käytettävissä"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Käynnistetäänkö tietokone uudelleen?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Sammutetaanko tietokone?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Kaikki kirjautuneet käyttäjät voivat menettää tallentamattomat työnsä."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Kaikki kirjautuneet käyttäjät, myös etäkäyttäjät, voivat menettää tallentamattomat työnsä."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Peru"

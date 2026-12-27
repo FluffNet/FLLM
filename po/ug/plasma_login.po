@@ -302,3 +302,23 @@ msgstr "بارمىقىڭىزنى بارماق ئىزى ئوقۇغۇچقا قوي
 
 msgid "Authentication method unavailable"
 msgstr "دەلىللەش ئۇسۇلىنى ئىشلەتكىلى بولمايدۇ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "بۇ كومپيۇتېرنى قايتا قوزغىتامسىز؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "بۇ كومپيۇتېرنى تاقامسىز؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "تىزىمغا كىرگەن بارلىق ئىشلەتكۈچىلەر ساقلىمىغان خىزمىتىنى يوقىتىپ قويۇشى مۇمكىن."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "يىراقتىن ئۇلانغان ئىشلەتكۈچىلەرنىمۇ ئۆز ئىچىگە ئالغان بارلىق تىزىمغا كىرگەنلەر ساقلىمىغان خىزمىتىنى يوقىتىپ قويۇشى مۇمكىن."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ۋاز كەچ"

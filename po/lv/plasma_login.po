@@ -301,3 +301,23 @@ msgstr "Novietojiet pirkstu uz pirkstu nospiedumu lasītāja"
 
 msgid "Authentication method unavailable"
 msgstr "Autentifikācijas metode nav pieejama"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Pārstartēt šo datoru?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Izslēgt šo datoru?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Visi, kas ir ierakstījušies sistēmā, var zaudēt nesaglabāto darbu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Visi, kas ir ierakstījušies sistēmā, arī attālināti, var zaudēt nesaglabāto darbu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Atcelt"

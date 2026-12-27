@@ -278,3 +278,23 @@ msgstr "Barmog‘ingizni barmoq izi o‘quvchisiga qo‘ying"
 
 msgid "Authentication method unavailable"
 msgstr "Tasdiqlash usuli mavjud emas"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Bu kompyuter qayta ishga tushirilsinmi?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Bu kompyuter oʻchirilsinmi?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Tizimga kirgan barcha foydalanuvchilar saqlanmagan ishlarini yoʻqotishi mumkin."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Tizimga kirgan barcha foydalanuvchilar, jumladan masofadan ulanganlar ham, saqlanmagan ishlarini yoʻqotishi mumkin."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Bekor qilish"

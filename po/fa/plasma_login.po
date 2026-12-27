@@ -278,3 +278,23 @@ msgstr "انگشت خود را روی حسگر اثر انگشت بگذارید"
 
 msgid "Authentication method unavailable"
 msgstr "روش احراز هویت در دسترس نیست"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "این رایانه بازراه‌اندازی شود؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "این رایانه خاموش شود؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "همهٔ کاربرانی که وارد شده‌اند ممکن است کارهای ذخیره‌نشدهٔ خود را از دست بدهند."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "همهٔ کاربرانی که وارد شده‌اند، حتی کاربران راه دور، ممکن است کارهای ذخیره‌نشدهٔ خود را از دست بدهند."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "لغو"

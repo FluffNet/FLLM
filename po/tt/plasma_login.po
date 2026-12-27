@@ -278,3 +278,23 @@ msgstr "Бармак эзен уку җайланмасына бармагыгы
 
 msgid "Authentication method unavailable"
 msgstr "Шәхесне раслау ысулы мөмкин түгел"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Бу санакны яңадан эшләтеп җибәрергәме?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Бу санакны сүндерергәме?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Системага кергән барлык кулланучылар сакланмаган эшләрен югалтырга мөмкин."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Системага кергән барлык кулланучылар, шул исәптән читтән тоташканнар да, сакланмаган эшләрен югалтырга мөмкин."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Баш тарту"

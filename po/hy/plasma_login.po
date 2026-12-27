@@ -278,3 +278,23 @@ msgstr "Մատը դրեք մատնահետքի ընթերցիչի վրա"
 
 msgid "Authentication method unavailable"
 msgstr "Նույնականացման եղանակը հասանելի չէ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Վերագործարկե՞լ այս համակարգիչը։"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Անջատե՞լ այս համակարգիչը։"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Համակարգ մուտք գործած բոլոր օգտվողները կարող են կորցնել չպահված աշխատանքը։"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Համակարգ մուտք գործած բոլոր օգտվողները, այդ թվում՝ հեռակա միացածները, կարող են կորցնել չպահված աշխատանքը։"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Չեղարկել"

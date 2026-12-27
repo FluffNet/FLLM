@@ -278,3 +278,23 @@ msgstr "ඇඟිලි සලකුණු කියවනය මත ඔබේ �
 
 msgid "Authentication method unavailable"
 msgstr "සත්‍යාපන ක්‍රමය ලබා ගත නොහැක"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "මෙම පරිගණකය යළි අරඹන්නද?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "මෙම පරිගණකය වසා දමන්නද?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "පිවිසී සිටින සැමට සුරැකූ නැති වැඩ අහිමි විය හැකිය."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "දුරස්ථව සම්බන්ධ වූ අය ඇතුළු පිවිසී සිටින සැමට සුරැකූ නැති වැඩ අහිමි විය හැකිය."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "අවලංගු කරන්න"

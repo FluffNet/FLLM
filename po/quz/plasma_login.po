@@ -278,3 +278,23 @@ msgstr "Ruk’anaykita ruk’ana yupiy ñawiriqman churay"
 
 msgid "Authentication method unavailable"
 msgstr "Chiqaqchana ñan mana kanchu"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Kay kumputadurata wakmanta qallarichiychu?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Kay kumputadurata wañuchiychu?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Tukuy yaykuqkuna mana waqaychasqa llamk’ayninkuta chinkachinkuman."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Tukuy yaykuqkuna, karumanta tinkisqakunapas, mana waqaychasqa llamk’ayninkuta chinkachinkuman."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Amaña"

@@ -552,7 +552,17 @@ bool UnlockApp::eventFilter(QObject *obj, QEvent *event)
         QKeyEvent *ke = static_cast<QKeyEvent *>(event);
         if (ke->key() != Qt::Key_Escape) {
             return false; // irrelevant
-        } else if (!m_testing) { // don't turn screen off in testing mode.
+        }
+        // The confirmation can be on another output. Let the owning QML view
+        // consume Escape instead of blanking all displays on key release.
+        for (auto *view : std::as_const(m_views)) {
+            auto *root = view->rootObject();
+            if (root && root->property("powerConfirmationVisible").toBool()) {
+                QMetaObject::invokeMethod(root, "dismissPowerConfirmation");
+                return true;
+            }
+        }
+        if (!m_testing) { // don't turn screen off in testing mode.
             auto dpms = new KScreen::Dpms(this);
             if (dpms->isSupported()) {
                 connect(dpms, &KScreen::Dpms::hasPendingChangesChanged, this, [dpms](bool hasPendingChanges) {

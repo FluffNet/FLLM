@@ -301,3 +301,23 @@ msgstr "Plaats uw vinger op de vingerafdruklezer"
 
 msgid "Authentication method unavailable"
 msgstr "De verificatiemethode is niet beschikbaar"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Deze computer opnieuw opstarten?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Deze computer afsluiten?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Iedereen die is aangemeld kan niet-opgeslagen werk kwijtraken."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Iedereen die is aangemeld, ook op afstand, kan niet-opgeslagen werk kwijtraken."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Annuleren"

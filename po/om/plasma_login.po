@@ -278,3 +278,23 @@ msgstr "Quba kee dubbisaa ashaaraa qubaa irra kaa’i"
 
 msgid "Authentication method unavailable"
 msgstr "Malli mirkaneessaa hin jiru"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Kompiyuutara kana irra deebi’ii jalqabsiisuu?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Kompiyuutara kana dhaamsuu?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Namni seene hundi hojii hin olkaa’in dhabuu danda’a."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Namni seene hundi, warra fageenya irraa walqabatan dabalatee, hojii hin olkaa’in dhabuu danda’a."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Haqi"

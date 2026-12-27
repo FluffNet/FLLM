@@ -278,3 +278,23 @@ msgstr "ଆଙ୍ଗୁଠି ଛାପ ପାଠକ ଉପରେ ଆଙ୍ଗ�
 
 msgid "Authentication method unavailable"
 msgstr "ପ୍ରମାଣୀକରଣ ପଦ୍ଧତି ଉପଲବ୍ଧ ନାହିଁ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ଏହି କମ୍ପ୍ୟୁଟରକୁ ପୁଣି ଆରମ୍ଭ କରିବେ କି?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ଏହି କମ୍ପ୍ୟୁଟରକୁ ବନ୍ଦ କରିବେ କି?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ସାଇନ୍ ଇନ୍ କରିଥିବା ସମସ୍ତେ ଅସଂରକ୍ଷିତ କାମ ହରାଇପାରନ୍ତି।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ଦୂରରୁ ସଂଯୁକ୍ତ ବ୍ୟବହାରକାରୀଙ୍କ ସମେତ ସାଇନ୍ ଇନ୍ କରିଥିବା ସମସ୍ତେ ଅସଂରକ୍ଷିତ କାମ ହରାଇପାରନ୍ତି।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ବାତିଲ କରନ୍ତୁ"

@@ -278,3 +278,23 @@ msgstr "فنگر پرنٹ ریڈر پر اپنی انگلی رکھیں"
 
 msgid "Authentication method unavailable"
 msgstr "تصدیق کا طریقہ دستیاب نہیں ہے"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "کیا اس کمپیوٹر کو دوبارہ شروع کریں؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "کیا اس کمپیوٹر کو بند کریں؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "سائن ان کیے ہوئے تمام صارفین کا غیر محفوظ شدہ کام ضائع ہو سکتا ہے۔"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "دور سے منسلک صارفین سمیت سائن ان کیے ہوئے تمام صارفین کا غیر محفوظ شدہ کام ضائع ہو سکتا ہے۔"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "منسوخ کریں"

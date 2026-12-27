@@ -301,3 +301,23 @@ msgstr "ਉਂਗਲ ਦੇ ਨਿਸ਼ਾਨ ਪੜ੍ਹਨ ਵਾਲੇ ਯ�
 
 msgid "Authentication method unavailable"
 msgstr "ਪਛਾਣ ਦੀ ਪੁਸ਼ਟੀ ਦਾ ਢੰਗ ਉਪਲਬਧ ਨਹੀਂ ਹੈ"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ਇਸ ਕੰਪਿਊਟਰ ਨੂੰ ਮੁੜ ਚਾਲੂ ਕਰਨਾ ਹੈ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ਇਸ ਕੰਪਿਊਟਰ ਨੂੰ ਬੰਦ ਕਰਨਾ ਹੈ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ਸਾਈਨ ਇਨ ਕੀਤੇ ਸਾਰੇ ਲੋਕਾਂ ਦਾ ਨਾ ਸੰਭਾਲਿਆ ਕੰਮ ਗੁਆਚ ਸਕਦਾ ਹੈ।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ਦੂਰੋਂ ਜੁੜੇ ਵਰਤੋਂਕਾਰਾਂ ਸਮੇਤ ਸਾਈਨ ਇਨ ਕੀਤੇ ਸਾਰੇ ਲੋਕਾਂ ਦਾ ਨਾ ਸੰਭਾਲਿਆ ਕੰਮ ਗੁਆਚ ਸਕਦਾ ਹੈ।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ਰੱਦ ਕਰੋ"

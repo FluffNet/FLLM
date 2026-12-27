@@ -278,3 +278,23 @@ msgstr "Tiliya xwe li ser xwînerê şopa tiliyan deynin"
 
 msgid "Authentication method unavailable"
 msgstr "Rêbaza piştrastkirina nasnameyê ne berdest e"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Bila ev kompîtur ji nû ve dest pê bike?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Bila ev kompîtur were vemirandin?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Hemû bikarhênerên ku têketine dikarin karê xwe yê nehilanîn winda bikin."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Hemû bikarhênerên ku têketine, di nav wan de yên ku ji dûr ve girêdayî ne, dikarin karê xwe yê nehilanîn winda bikin."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Betal bike"

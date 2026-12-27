@@ -278,3 +278,23 @@ msgstr "Прыкладзіце палец да сканера адбіткаў �
 
 msgid "Authentication method unavailable"
 msgstr "Спосаб аўтэнтыфікацыі недаступны"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Перазапусціць гэты камп’ютар?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Выключыць гэты камп’ютар?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Усе, хто ўвайшоў у сістэму, могуць страціць незахаваныя даныя."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Усе, хто ўвайшоў у сістэму, у тым ліку аддалена, могуць страціць незахаваныя даныя."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Скасаваць"

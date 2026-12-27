@@ -301,3 +301,23 @@ msgstr "கைரேகை வாசிப்பானில் உங்கள�
 
 msgid "Authentication method unavailable"
 msgstr "அங்கீகார முறை கிடைக்கவில்லை"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "இந்தக் கணினியை மீண்டும் தொடங்கவா?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "இந்தக் கணினியை அணைக்கவா?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "உள்நுழைந்துள்ள அனைவரும் சேமிக்காத பணியை இழக்க நேரிடலாம்."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "தொலைவிலிருந்து இணைந்தவர்கள் உட்பட உள்நுழைந்துள்ள அனைவரும் சேமிக்காத பணியை இழக்க நேரிடலாம்."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ரத்துசெய்"

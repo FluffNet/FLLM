@@ -301,3 +301,23 @@ msgstr "Поставете пръста си върху четеца за пръ
 
 msgid "Authentication method unavailable"
 msgstr "Методът за удостоверяване не е наличен"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Рестартиране на компютъра?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Изключване на компютъра?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Всички влезли потребители може да загубят незаписаната си работа."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Всички влезли потребители, включително свързаните отдалечено, може да загубят незаписаната си работа."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Отказ"

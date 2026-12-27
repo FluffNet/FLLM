@@ -38,49 +38,11 @@ Item {
     LayoutMirroring.enabled: uiLocale.textDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
 
-    readonly property font accountNameFont: mainBlock?.userListCurrentItem?.accountNameFont ?? Kirigami.Theme.defaultFont
+    // Escape is delivered by the locker before its normal display-off action.
+    readonly property bool powerConfirmationVisible: actions.confirming
+    function dismissPowerConfirmation() { actions.dismiss(); }
 
-    component SessionAction: PlasmaComponents3.Button {
-        id: actionButton
-        flat: true
-        Accessible.name: text
-        Layout.fillWidth: true
-        Layout.minimumHeight: Kirigami.Units.gridUnit * 2.5
-        leftPadding: Kirigami.Units.largeSpacing
-        rightPadding: Kirigami.Units.largeSpacing
-        contentItem: RowLayout {
-            LayoutMirroring.enabled: root.LayoutMirroring.enabled
-            LayoutMirroring.childrenInherit: true
-            spacing: Kirigami.Units.largeSpacing
-            Text {
-                objectName: "sessionActionLabel"
-                Layout.fillWidth: true
-                Layout.minimumWidth: 0
-                text: actionButton.text
-                textFormat: Text.PlainText
-                LayoutMirroring.enabled: false
-                horizontalAlignment: root.LayoutMirroring.enabled ? Text.AlignLeft : Text.AlignRight
-                wrapMode: Text.Wrap
-                // Match the username without inheriting its keyboard focus underline.
-                font.family: root.accountNameFont.family
-                font.pointSize: root.accountNameFont.pointSize
-                font.weight: root.accountNameFont.weight
-                color: GreeterForeground.color
-                style: Text.Raised
-                styleColor: Qt.rgba(0, 0, 0, 0.45)
-            }
-            Kirigami.Icon {
-                objectName: "sessionActionIcon"
-                Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                source: actionButton.icon.name
-                isMask: true
-                color: GreeterForeground.color
-            }
-        }
-        Keys.onReturnPressed: clicked()
-        Keys.onEnterPressed: clicked()
-    }
+    readonly property font accountNameFont: mainBlock?.userListCurrentItem?.accountNameFont ?? Kirigami.Theme.defaultFont
 
     // KScreenLocker supplies these per view and owns the PAM conversation.
     property bool viewVisible: false
@@ -251,6 +213,7 @@ Item {
 
         function onSucceeded() {
             if (!authenticator.unlocked) return;
+            actions.dismiss();
             LockAttempt.reset();
             authenticator.stopAuthenticating();
             root.clearPassword();
@@ -333,7 +296,8 @@ Item {
 
     // The lock screen's own list contains only the session owner. Use the
     // greeter's eligible accounts to decide whether there is a choice.
-    readonly property bool showSwitchUser: sessionManagement.canSwitchUser && Fllm.LockSession.loginUserCount > 1
+    readonly property bool showSwitchUser: sessionManagement.canSwitchUser
+        && (Fllm.LockSession.loginUserCount > 1 || Fllm.SessionInfo.directoryLogins)
     SessionManagement {
         id: sessionManagement
     }
@@ -443,6 +407,7 @@ Item {
         }
         onVisibleChanged: updatePrimary()
         Keys.onEscapePressed: {
+            if (actions.confirming) return;
             // If the escape key is pressed, kscreenlocker will turn off the screen.
             // We do not want to show the password prompt in this case.
             if (uiVisible) {
@@ -724,44 +689,20 @@ Item {
                 Layout.bottomMargin: Math.max(0, (layoutIndicator.implicitHeight - implicitHeight) / 2)
             }
 
-            ColumnLayout {
-                Layout.alignment: Qt.AlignBottom
-                Layout.fillWidth: false
-                Layout.maximumWidth: footer.width * 0.45
-                spacing: Kirigami.Units.smallSpacing
-                visible: sessionManagement.canSuspend || sessionManagement.canHibernate || root.showSwitchUser
-
-                SessionAction {
-                    objectName: "lockSleepButton"
-                    text: i18ndc("plasma_login", "Suspend to RAM", "Sleep")
-                    icon.name: "system-suspend"
-                    visible: sessionManagement.canSuspend
-                    onClicked: {
-                        root.clearPassword();
-                        sessionManagement.suspend();
-                    }
+            SessionActions {
+                id: actions
+                session: sessionManagement
+                lockScreen: true
+                checkSessions: () => Fllm.SessionInfo.desktopStatus()
+                accountNameFont: root.accountNameFont
+                canChangeUser: root.showSwitchUser
+                enabled: root.viewVisible && !root.suspending && !authenticator.unlocked
+                onClearInput: root.clearPassword()
+                onChangeUser: {
+                    LockAttempt.controlsVisible = false;
+                    sessionManagement.switchUser();
                 }
-                SessionAction {
-                    objectName: "lockHibernateButton"
-                    text: i18ndc("plasma_login", "Suspend to disk", "Hibernate")
-                    icon.name: "system-hibernate"
-                    visible: sessionManagement.canHibernate
-                    onClicked: {
-                        root.clearPassword();
-                        sessionManagement.hibernate();
-                    }
-                }
-                SessionAction {
-                    objectName: "lockSwitchUserButton"
-                    text: i18nd("plasma_login", "Switch User")
-                    icon.name: "system-switch-user"
-                    visible: root.showSwitchUser
-                    onClicked: {
-                        root.clearPassword();
-                        LockAttempt.controlsVisible = false;
-                        sessionManagement.switchUser();
-                    }
-                }
+                onDismissed: if (lockScreenRoot.uiVisible && !authenticator.unlocked) credentials.field.forceActiveFocus()
             }
         }
     }

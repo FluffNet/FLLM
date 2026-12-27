@@ -95,8 +95,13 @@ Item {
         }
 
         onEscapeKeyPressed: {
-            if (failureDialog.visible) return;
             if (!root.loginDisplay) return;
+            if (footer.confirming) {
+                footer.dismissConfirmation();
+                return;
+            }
+            greeterEventFilter.turnOffScreens();
+            if (failureDialog.visible) return;
             PlasmaLogin.GreeterState.timeoutWindow(loginScreenRoot.Window.window);
             if (PlasmaLogin.Keyboard.virtualKeyboardVisible) {
                 PlasmaLogin.Keyboard.requestVirtualKeyboard(false);
@@ -364,8 +369,10 @@ Item {
 
         Footer {
             id: footer
+            accountNameFont: mainStack.currentItem?.userListCurrentItem?.accountNameFont ?? Kirigami.Theme.defaultFont
             visible: loginScreenRoot.uiVisible
 
+            onSelectUsername: mainStack.currentItem.selectUsername()
             onOskActivated: {
                 if (mainStack.currentItem && mainStack.currentItem.mainPasswordBox)
                     mainStack.currentItem.mainPasswordBox.forceActiveFocus();
@@ -500,8 +507,10 @@ Item {
             mainStack.enabled = true;
             footer.enabled = true;
             PlasmaLogin.GreeterState.activateWindow(root.Window.window);
+            footer.dismissConfirmation();
             failureDialog.open();
         } else if (root.loginDisplay && root.Window.window?.visible && failureDialog.showsMemory) {
+            footer.dismissConfirmation();
             failureDialog.open();
         } else {
             failureDialog.close();
@@ -547,6 +556,8 @@ Item {
 
         function onLoginSucceeded() {
             mainStack.opacity = 0;
+            footer.enabled = false;
+            footer.dismissConfirmation();
             footer.opacity = 0;
         }
     }

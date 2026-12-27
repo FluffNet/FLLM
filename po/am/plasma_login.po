@@ -276,3 +276,23 @@ msgstr "ጣትዎን በጣት አሻራ አንባቢው ላይ ያድርጉ"
 
 msgid "Authentication method unavailable"
 msgstr "የማረጋገጫ ዘዴው አይገኝም"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ይህ ኮምፒውተር እንደገና ይጀመር?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ይህ ኮምፒውተር ይጥፋ?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "ወደ ስርዓቱ የገቡ ሁሉ ያላስቀመጡትን ሥራ ሊያጡ ይችላሉ።"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "ከርቀት የተገናኙትን ጨምሮ ወደ ስርዓቱ የገቡ ሁሉ ያላስቀመጡትን ሥራ ሊያጡ ይችላሉ።"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "ይቅር"

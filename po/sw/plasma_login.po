@@ -278,3 +278,23 @@ msgstr "Weka kidole chako kwenye kisomaji cha alama za vidole"
 
 msgid "Authentication method unavailable"
 msgstr "Njia ya uthibitishaji haipatikani"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Uwasha upya kompyuta hii?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Uzime kompyuta hii?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Mtu yeyote aliyeingia anaweza kupoteza kazi ambayo hajahifadhi."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Mtu yeyote aliyeingia, hata aliyeunganishwa kutoka mbali, anaweza kupoteza kazi ambayo hajahifadhi."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Ghairi"

@@ -302,3 +302,23 @@ msgstr "Helyezze az ujját az ujjlenyomat-olvasóra"
 
 msgid "Authentication method unavailable"
 msgstr "A hitelesítési mód nem érhető el"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Újraindítja a számítógépet?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Leállítja a számítógépet?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Minden bejelentkezett felhasználó elveszítheti a nem mentett munkáját."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Minden bejelentkezett felhasználó, a távolról csatlakozók is, elveszítheti a nem mentett munkáját."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Mégse"

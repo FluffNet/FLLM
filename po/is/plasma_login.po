@@ -301,3 +301,23 @@ msgstr "Leggðu fingurinn á fingrafaralesarann"
 
 msgid "Authentication method unavailable"
 msgstr "Auðkenningaraðferðin er ekki tiltæk"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Endurræsa þessa tölvu?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Slökkva á þessari tölvu?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Allir sem eru skráðir inn gætu tapað óvistaðri vinnu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Allir sem eru skráðir inn, einnig í fjartengingu, gætu tapað óvistaðri vinnu."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Hætta við"

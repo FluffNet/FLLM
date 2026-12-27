@@ -278,3 +278,23 @@ msgstr "Stavite prst na čitač otisaka prstiju"
 
 msgid "Authentication method unavailable"
 msgstr "Način provjere identiteta nije dostupan"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Ponovo pokrenuti ovaj računar?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Isključiti ovaj računar?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Svi prijavljeni korisnici mogu izgubiti nesačuvani rad."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Svi prijavljeni korisnici, uključujući one povezane na daljinu, mogu izgubiti nesačuvani rad."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Otkaži"

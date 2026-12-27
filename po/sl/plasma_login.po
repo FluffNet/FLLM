@@ -301,3 +301,23 @@ msgstr "Položite prst na bralnik prstnih odtisov"
 
 msgid "Authentication method unavailable"
 msgstr "Način overjanja ni na voljo"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Ali želite znova zagnati ta računalnik?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Ali želite izklopiti ta računalnik?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Vsi prijavljeni uporabniki lahko izgubijo neshranjeno delo."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Vsi prijavljeni uporabniki, tudi tisti, ki so povezani na daljavo, lahko izgubijo neshranjeno delo."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Prekliči"

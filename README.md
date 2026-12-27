@@ -36,8 +36,23 @@ display when supported by the compositor. Typing leaves the pointer in place.
 The lock screen uses the session's lock wallpaper, clock visibility, media settings
 and keyboard layouts. KWin and the bundled screen locker enforce the lock and run
 the session owner's PAM authenticators. Unlocking resumes the same session.
-The lock screen shows **Switch User** only when Plasma allows switching and
-FLLM's login screen lists at least two eligible accounts. Shared password
+The login and lock screens stack the available actions in the bottom corner.
+**Hibernate** is available only on the lock screen. **Switch User** appears
+for multiple eligible users or directory logins (LDAP, Winbind or SSSD in
+the NSS passwd sources). On the lock screen Plasma must also allow switching.
+The login screen opens the username form, with **List Users** to return to
+the account list. If the form is already the only view, switching clears it.
+
+**Restart** and **Shut Down** temporarily replace the actions with a confirmation.
+**Cancel** is highlighted first. Enter cancels, while Tab followed by Enter
+confirms the selected action. The locker always warns about unsaved work. The
+login screen warns when a desktop is in use. Only an active FNRDP connection
+adds the remote warning. SSH alone does not trigger it. Both screens recheck
+before accepting and refocus Cancel if the warning changes. A successful
+fingerprint match dismisses a pending confirmation. The normal system power
+permissions still apply.
+
+Shared password
 and fingerprint prompts use the login catalogs. The primary action says Unlock.
 The locker supplies PAM prompts and account restriction details.
 On an active logind session, the locker starts authentication without waiting

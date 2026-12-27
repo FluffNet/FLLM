@@ -278,3 +278,23 @@ msgstr "Саусағыңызды саусақ ізін оқу құрылғысы
 
 msgid "Authentication method unavailable"
 msgstr "Аутентификация әдісі қолжетімсіз"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Бұл компьютерді қайта іске қосу керек пе?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Бұл компьютерді өшіру керек пе?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Жүйеге кірген барлық пайдаланушылар сақталмаған жұмысын жоғалтуы мүмкін."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Жүйеге кірген барлық пайдаланушылар, соның ішінде қашықтан қосылғандар, сақталмаған жұмысын жоғалтуы мүмкін."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Бас тарту"

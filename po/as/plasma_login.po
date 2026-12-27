@@ -278,3 +278,23 @@ msgstr "আঙুলিৰ ছাপ পঢ়া যন্ত্ৰত আপ�
 
 msgid "Authentication method unavailable"
 msgstr "প্ৰমাণীকৰণ পদ্ধতি উপলব্ধ নহয়"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "এই কম্পিউটাৰটো পুনৰাৰম্ভ কৰিবনে?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "এই কম্পিউটাৰটো বন্ধ কৰিবনে?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "প্ৰৱেশ কৰি থকা সকলোৱে সংৰক্ষণ নকৰা কাম হেৰুৱাব পাৰে।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "দূৰৱৰ্তী ব্যৱহাৰকাৰীকে ধৰি প্ৰৱেশ কৰি থকা সকলোৱে সংৰক্ষণ নকৰা কাম হেৰুৱাব পাৰে।"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "বাতিল কৰক"

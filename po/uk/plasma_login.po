@@ -301,3 +301,23 @@ msgstr "Прикладіть палець до сканера відбитків
 
 msgid "Authentication method unavailable"
 msgstr "Спосіб автентифікації недоступний"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Перезавантажити цей комп’ютер?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Вимкнути цей комп’ютер?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Усі користувачі, які ввійшли до системи, можуть втратити незбережені дані."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Усі користувачі, які ввійшли до системи, зокрема й віддалено, можуть втратити незбережені дані."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Скасувати"

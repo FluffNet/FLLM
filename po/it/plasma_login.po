@@ -302,3 +302,23 @@ msgstr "Appoggia il dito sul lettore di impronte digitali"
 
 msgid "Authentication method unavailable"
 msgstr "Metodo di autenticazione non disponibile"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Riavviare questo computer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Spegnere questo computer?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Chiunque abbia effettuato l’accesso potrebbe perdere il lavoro non salvato."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Chiunque abbia effettuato l’accesso, anche da remoto, potrebbe perdere il lavoro non salvato."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Annulla"

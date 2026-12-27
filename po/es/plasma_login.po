@@ -303,3 +303,23 @@ msgstr "Coloque el dedo en el lector de huellas digitales"
 
 msgid "Authentication method unavailable"
 msgstr "Método de autenticación no disponible"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "¿Reiniciar este equipo?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "¿Apagar este equipo?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Quienes hayan iniciado sesión podrían perder el trabajo que no hayan guardado."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Quienes hayan iniciado sesión, incluso de forma remota, podrían perder el trabajo que no hayan guardado."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Cancelar"

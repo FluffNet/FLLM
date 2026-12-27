@@ -299,3 +299,23 @@ msgstr "請將手指放在指紋辨識器上"
 
 msgid "Authentication method unavailable"
 msgstr "此驗證方式無法使用"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "要重新啟動這台電腦嗎？"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "要關閉這台電腦嗎？"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "所有已登入的使用者都可能會遺失尚未儲存的工作。"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "所有已登入的使用者（包括遠端使用者）都可能會遺失尚未儲存的工作。"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "取消"

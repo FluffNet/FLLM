@@ -278,3 +278,23 @@ msgstr "انگلی دے نشان پڑھن والے آلے اُتے اپنی ان
 
 msgid "Authentication method unavailable"
 msgstr "تصدیق دا طریقہ دستیاب نئیں"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "ایہ کمپیوٹر فیر شروع کریے؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "ایہ کمپیوٹر بند کریے؟"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "لاگ اِن کیتے سارے لوکاں دا ان سیو کیتا کم ضائع ہو سکدا اے۔"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "دوروں جڑے ورتن والیاں سمیت لاگ اِن کیتے سارے لوکاں دا ان سیو کیتا کم ضائع ہو سکدا اے۔"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "منسوخ کرو"

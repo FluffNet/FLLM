@@ -303,3 +303,23 @@ msgstr "Legg fingeren på fingeravtrykksleseren"
 
 msgid "Authentication method unavailable"
 msgstr "Autentiseringsmetoden er ikke tilgjengelig"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Starte denne datamaskinen på nytt?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Slå av denne datamaskinen?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Alle som er logget på kan miste arbeid som ikke er lagret."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Alle som er logget på, også eksterne brukere, kan miste arbeid som ikke er lagret."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Avbryt"

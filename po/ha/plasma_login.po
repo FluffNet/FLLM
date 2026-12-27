@@ -277,3 +277,23 @@ msgstr "Sanya yatsanka a kan na’urar karanta sawun yatsa"
 
 msgid "Authentication method unavailable"
 msgstr "Babu hanyar tantancewa"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "A sake kunna wannan kwamfuta?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "A kashe wannan kwamfuta?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Duk wanda ya shiga na iya rasa aikin da bai adana ba."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Duk wanda ya shiga, har da waɗanda suka haɗu daga nesa, na iya rasa aikin da bai adana ba."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Soke"

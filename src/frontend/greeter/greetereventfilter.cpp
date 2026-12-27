@@ -52,7 +52,6 @@ void GreeterEventFilter::turnOffScreens()
 bool GreeterEventFilter::eventFilter(QObject *obj, QEvent *event)
 {
     if (event->type() == QEvent::KeyPress && static_cast<QKeyEvent *>(event)->key() == Qt::Key_Escape) {
-        turnOffScreens();
         Q_EMIT escapeKeyPressed();
         return true;
     }

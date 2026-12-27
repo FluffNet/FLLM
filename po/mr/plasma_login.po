@@ -278,3 +278,23 @@ msgstr "बोटांचे ठसे वाचणाऱ्या उपकर
 
 msgid "Authentication method unavailable"
 msgstr "प्रमाणीकरण पद्धत उपलब्ध नाही"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "हा संगणक पुन्हा सुरू करायचा का?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "हा संगणक बंद करायचा का?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "साइन इन केलेल्या सर्वांचे जतन न केलेले काम गमावले जाऊ शकते."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "दूरस्थ वापरकर्त्यांसह साइन इन केलेल्या सर्वांचे जतन न केलेले काम गमावले जाऊ शकते."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "रद्द करा"

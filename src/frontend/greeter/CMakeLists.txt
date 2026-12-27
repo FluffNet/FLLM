@@ -14,6 +14,7 @@ set(LOGIN_GREETER_SRCS
     backend/GreeterProxy.cpp
     mockbackend/MockGreeterProxy.cpp
     blurscreenbridge.cpp
+    SessionInfo.h
     WindowInput.cpp
     greetereventfilter.cpp
 )
@@ -48,6 +49,7 @@ ecm_target_qml_sources(plasma-login-greeter
     qml/SessionButton.qml
     qml/KeyboardButton.qml
     qml/KeyboardIndicator.qml
+    qml/SessionActions.qml
     qml/Footer.qml
     qml/GreeterState.qml
 
@@ -65,6 +67,7 @@ target_link_libraries(plasma-login-greeter PRIVATE
     Qt6::WaylandClientPrivate
     PkgConfig::XKBCOMMON
     settings
+    fllm-connection-status PkgConfig::LIBSYSTEMD
     fllm-memory
     Qt::Quick
     Qt::DBus

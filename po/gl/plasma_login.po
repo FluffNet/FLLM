@@ -301,3 +301,23 @@ msgstr "Poña o dedo no lector de pegadas dixitais"
 
 msgid "Authentication method unavailable"
 msgstr "O método de autenticación non está dispoñíbel"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Reiniciar este ordenador?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Apagar este ordenador?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Calquera persoa coa sesión iniciada podería perder o traballo sen gardar."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Calquera persoa coa sesión iniciada, mesmo a distancia, podería perder o traballo sen gardar."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Cancelar"

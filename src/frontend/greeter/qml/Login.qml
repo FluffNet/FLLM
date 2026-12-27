@@ -96,6 +96,11 @@ LoginScreen {
         Qt.callLater(focusFirstVisibleFormControl);
     }
 
+    function selectUsername() {
+        userNameInput.clear();
+        userNameInput.forceActiveFocus();
+    }
+
     function focusFirstVisibleFormControl() {
         if (QQC2.StackView.view?.currentItem !== root) return;
 

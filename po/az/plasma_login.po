@@ -301,3 +301,23 @@ msgstr "Barmağınızı barmaq izi oxuyucusuna qoyun"
 
 msgid "Authentication method unavailable"
 msgstr "Kimlik doğrulama üsulu əlçatan deyil"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Restart this computer?"
+msgstr "Bu kompüter yenidən başladılsın?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Shut down this computer?"
+msgstr "Bu kompüter söndürülsün?"
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in could lose unsaved work."
+msgstr "Sistemə daxil olmuş hər kəs saxlanmamış işini itirə bilər."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Anyone signed in, including remote users, could lose unsaved work."
+msgstr "Uzaqdan qoşulanlar da daxil olmaqla sistemə daxil olmuş hər kəs saxlanmamış işini itirə bilər."
+
+#: src/frontend/greeter/qml/SessionActions.qml
+msgid "Cancel"
+msgstr "Ləğv et"
