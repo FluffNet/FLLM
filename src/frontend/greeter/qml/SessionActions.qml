@@ -203,8 +203,8 @@ ColumnLayout {
         x: root.LayoutMirroring.enabled ? margins : root.Window.width - width - margins
         y: root.Window.height - height - margins
         background: Rectangle {
-            color: "#f0202427"
-            border.color: "#60666b"
+            color: Qt.alpha(confirmation.palette.window, 0.96)
+            border.color: Qt.alpha(confirmation.palette.windowText, 0.32)
             radius: Kirigami.Units.cornerRadius
         }
         contentItem: ColumnLayout {
@@ -218,7 +218,7 @@ ColumnLayout {
                                            : i18nd("plasma_login", "Shut down this computer?")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
-                color: "#fcfcfc"
+                color: confirmation.palette.windowText
                 font.bold: true
                 font.pointSize: Kirigami.Theme.defaultFont.pointSize + 1
                 horizontalAlignment: Text.AlignLeft
@@ -232,7 +232,7 @@ ColumnLayout {
                     : i18nd("plasma_login", "Anyone signed in could lose unsaved work.")
                 textFormat: Text.PlainText
                 wrapMode: Text.Wrap
-                color: "#fcfcfc"
+                color: confirmation.palette.windowText
                 horizontalAlignment: Text.AlignLeft
             }
             RowLayout {

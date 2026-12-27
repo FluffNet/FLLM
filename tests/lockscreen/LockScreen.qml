@@ -67,6 +67,11 @@ FllmScreen {
         driver.wait(40);
         if (!popup.opened || !popup.warning || !cancel.activeFocus || mockPower.calls) return false;
         const localWarning = warning.text;
+        const question = driver.findChild(popup.contentItem, "powerQuestion");
+        if (!Qt.colorEqual(popup.background.color, Qt.alpha(popup.palette.window, 0.96))
+            || !Qt.colorEqual(popup.background.border.color, Qt.alpha(popup.palette.windowText, 0.32))
+            || !Qt.colorEqual(question.color, popup.palette.windowText)
+            || !Qt.colorEqual(warning.color, popup.palette.windowText)) return false;
         if (!warning.visible || popup.desktopStatus !== 1) return false;
         if (actions.children.some(item => item.visible && item.objectName.endsWith("Button"))) return false;
         if ((popup.x < screen.width / 2 - popup.width / 2) !== rtl ||
