@@ -50,6 +50,14 @@ FllmScreen {
         const cancel = driver.findChild(popup.contentItem, "cancelPower");
         const warning = driver.findChild(popup.contentItem, "powerWarning");
         if (!hibernate.visible || !restart.visible || !shutdown.visible) return false;
+        const label = driver.findChild(restart, "sessionActionLabel");
+        const outline = label.color.hslLightness >= 0.5 ? "black" : "white";
+        restart.forceActiveFocus(Qt.TabFocusReason);
+        if (restart.background.border.width !== 2 || !Qt.colorEqual(restart.background.border.color, outline)) return false;
+        driver.keyClick(Qt.Key_Tab);
+        if (restart.background.border.width || !shutdown.visualFocus || shutdown.background.border.width !== 2) return false;
+        driver.keyClick(Qt.Key_Backtab);
+        if (!restart.visualFocus || shutdown.background.border.width) return false;
         shutdown.clicked();
         driver.wait(40);
         driver.mouseClick(screen, 10, 10);

@@ -54,6 +54,16 @@ ColumnLayout {
         Layout.minimumHeight: Kirigami.Units.gridUnit * 2.5
         leftPadding: Kirigami.Units.largeSpacing
         rightPadding: Kirigami.Units.largeSpacing
+        topPadding: Kirigami.Units.smallSpacing
+        bottomPadding: Kirigami.Units.smallSpacing
+        background: Rectangle {
+            // Keep keyboard focus distinct from hover, independent of the desktop accent.
+            readonly property color contrast: GreeterForeground.color.hslLightness >= 0.5 ? "black" : "white"
+            radius: Kirigami.Units.cornerRadius
+            border.width: actionButton.visualFocus ? 2 : 0
+            border.color: contrast
+            color: Qt.alpha(contrast, actionButton.down ? 0.30 : actionButton.hovered ? 0.15 : 0)
+        }
         contentItem: RowLayout {
             LayoutMirroring.enabled: root.LayoutMirroring.enabled
             LayoutMirroring.childrenInherit: true
