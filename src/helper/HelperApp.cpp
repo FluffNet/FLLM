@@ -145,7 +145,7 @@ void HelperApp::doAuth()
     Q_ASSERT(getuid() == 0);
     if (!m_backend->authenticate()) {
         authenticated(QString());
-        exit(m_backend->retryFingerprint() ? Auth::HELPER_FINGERPRINT_RETRY : Auth::HELPER_AUTH_ERROR);
+        exit(m_backend->authenticationFailure());
         return;
     }
 

@@ -69,6 +69,7 @@ public:
         HELPER_OTHER_ERROR,
         HELPER_TTY_ERROR,
         HELPER_FINGERPRINT_RETRY,
+        HELPER_FINGERPRINT_UNAVAILABLE,
     };
     Q_ENUM(HelperExitStatus)
 

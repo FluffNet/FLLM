@@ -10,7 +10,7 @@ The bundled library keeps the `libKScreenLocker.so.6` interface used by KWin.
 The locker and keyboard ship as modules of the same FLLM package. Both
 modules and their `kscreenlocker` and `plasma-keyboard` aliases use the full
 FLLM release from `pkgver`. Pacman compares this release numerically against
-version requirements. For example, `2027.1-1` satisfies `kscreenlocker>=6.9`.
+version requirements. For example, `2027.1-2` satisfies `kscreenlocker>=6.9`.
 Check compatibility with KWin separately when upgrading Plasma.
 The locker keeps a separate Plasma API level for CMake clients.
 FLLM still uses Plasma, Qt, KDE Frameworks and system PAM. A new ABI or a
@@ -108,7 +108,7 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
 
 ### Build and stage for Fluff Linux packaging
 
-Version: **2027.1-1** (`2027.1` application version, package release `1`).
+Version: **2027.1-2** (`2027.1` application version, package release `2`).
 
 On the default Fluff Linux PAM stack, a user with fingerprints enrolled in KDE
 System Settings can scan at the local greeter while the password field is
@@ -116,6 +116,12 @@ available. Fingerprint login can open the desktop, and a password-protected
 KWallet may prompt for its password afterward. A customized password
 authentication stack that FLLM does not recognize uses the existing password
 login path.
+
+During a cold FNRDP login the new desktop's locker can still hold the
+reader when the console returns to the greeter. If PAM reports the reader
+unavailable before the scan prompt, the greeter briefly retries discovery
+on the active seat. Each attempt rechecks enrollment and starts a fresh PAM
+transaction. This recovery is separate from normal scan retries.
 
 On Fluff Linux or Arch Linux, run as your normal user:
 

@@ -236,8 +236,11 @@ bool PamBackend::start(const QString &user)
 bool PamBackend::authenticate()
 {
     if (!m_pam->authenticate()) {
-        m_retryFingerprint = m_fingerprint && (m_pam->result() == PAM_MAXTRIES
-            || (m_pam->result() == PAM_AUTHINFO_UNAVAIL && m_fingerprintTimedOut));
+        // Preserve the PAM outcome across the helper process boundary.
+        if (m_fingerprint && m_pam->result() == PAM_AUTHINFO_UNAVAIL)
+            m_authFailure = m_fingerprintTimedOut ? Auth::HELPER_FINGERPRINT_RETRY : Auth::HELPER_FINGERPRINT_UNAVAILABLE;
+        else if (m_fingerprint && m_pam->result() == PAM_MAXTRIES)
+            m_authFailure = Auth::HELPER_FINGERPRINT_RETRY;
         // Scan feedback comes from the PAM conversation. An unavailable reader
         // should disappear from the greeter without showing a scan mismatch.
         if (!m_fingerprint) m_app->error(m_pam->errorString(), Auth::ERROR_AUTHENTICATION);

@@ -54,7 +54,7 @@ public:
     void setAutologin(bool on = true);
     void setGreeter(bool on = true);
     void setFingerprint() { m_fingerprint = true; }
-    bool retryFingerprint() const { return m_retryFingerprint; }
+    Auth::HelperExitStatus authenticationFailure() const { return m_authFailure; }
 
 public slots:
     bool start(const QString &user = QString());
@@ -71,7 +71,7 @@ private:
     bool m_greeter{false};
     bool m_fingerprint{false};
     bool m_fingerprintTimedOut{false};
-    bool m_retryFingerprint{false};
+    Auth::HelperExitStatus m_authFailure{Auth::HELPER_AUTH_ERROR};
     PamData *m_data{nullptr};
     PamHandle *m_pam{nullptr};
 };
