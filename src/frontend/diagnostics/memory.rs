@@ -68,11 +68,67 @@ pub extern "C" fn fllm_memory_event(phase: u32, output: u64, controls: i32, scre
 
 mod incident;
 
+fn pending(component: &str) -> Option<String> {
+    use incident::{read, valid_id};
+
+    let current = read(component, "active").unwrap_or_default();
+    let current_id = current.lines().next();
+    for field in ["oom", "warning"] {
+        let Some(id) = read(component, field) else {
+            continue;
+        };
+        let ack = read(component, &format!("{field}-ack"));
+        if !valid_id(&id) || ack.as_deref() == Some(&id) {
+            continue;
+        }
+        if field == "warning" && read(component, "oom").as_deref() == Some(&id) {
+            continue;
+        }
+        let mut state = field;
+        if field == "oom" && current_id.is_some_and(|v| v != id && valid_id(v)) {
+            state = "restarted";
+        }
+        return Some(format!("{component}/{state}/{id}"));
+    }
+    None
+}
+
+#[cfg(test)]
+mod incident_tests {
+    use super::incident::{write, COMPONENTS};
+    use super::pending;
+    use std::{env, fs};
+
+    #[test]
+    fn outage_recovery_and_dismissal_survive_missing_views() {
+        // Only this test uses incident storage in this test executable.
+        let dir = env::temp_dir().join(format!("fllm-incident-test-{}", std::process::id()));
+        fs::create_dir(&dir).unwrap();
+        env::set_var("XDG_RUNTIME_DIR", &dir);
+        let first = "1".repeat(32);
+        let next = "2".repeat(32);
+        for name in COMPONENTS {
+            assert_eq!(pending(name), None);
+            write(name, "warning", &first).unwrap();
+            assert_eq!(pending(name), Some(format!("{name}/warning/{first}")));
+            write(name, "warning-ack", &first).unwrap();
+            assert_eq!(pending(name), None);
+            write(name, "oom", &first).unwrap();
+            assert_eq!(pending(name), Some(format!("{name}/oom/{first}")));
+            write(name, "active", &format!("{next}\ngroup")).unwrap();
+            assert_eq!(pending(name), Some(format!("{name}/restarted/{first}")));
+            write(name, "oom-ack", &first).unwrap();
+            assert_eq!(pending(name), None);
+        }
+        fs::remove_dir_all(dir).unwrap();
+    }
+}
+
 // Qt receives only locally constructed ASCII component/state/invocation tokens.
 #[no_mangle]
 pub unsafe extern "C" fn fllm_pending_incident(buffer: *mut u8, capacity: usize) -> usize {
     for component in incident::COMPONENTS {
-        if let Some(token) = incident::pending(component) {
+        if let Some(token) = pending(component) {
             if token.len() <= capacity && !buffer.is_null() {
                 unsafe { std::ptr::copy_nonoverlapping(token.as_ptr(), buffer, token.len()) };
                 return token.len();

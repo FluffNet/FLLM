@@ -189,7 +189,7 @@ void runStartupConfig()
 
     if (!formatsConfig.hasKey("LANG") && !qEnvironmentVariableIsEmpty("LANG")) {
         formatsConfig.writeEntry("LANG", qgetenv("LANG"));
-        formatsConfig.sync();
+        formatsConfig.syncNow();
     }
 }
 
@@ -337,7 +337,7 @@ void setupPlasmaEnvironment()
                 if (fileHash != generalGroup.readEntry("ColorSchemeHash", QString())) {
                     lnfManager.setColors(colorScheme, path);
                     generalGroup.writeEntry("ColorSchemeHash", fileHash);
-                    generalGroup.sync();
+                    generalGroup.syncNow();
                 }
             }
         }

@@ -21,7 +21,12 @@ ecm_add_test(mockinputmethodcompositor.cpp LINK_LIBRARIES
     Wayland::Server
 )
 
+# Preserve the pre-Qt 6.12 public symbols for the mock compositor.
+if(Qt6_VERSION VERSION_GREATER_EQUAL 6.12)
+    set(protocol_visibility PUBLIC_CODE)
+endif()
 qt6_generate_wayland_protocol_server_sources(mockinputmethodcompositor
+    ${protocol_visibility}
     FILES
         ${WaylandProtocols_DATADIR}/unstable/input-method/input-method-unstable-v1.xml
         ${Wayland_DATADIR}/wayland.xml

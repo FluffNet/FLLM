@@ -66,7 +66,7 @@ void PamAuthenticators::saveAuthenticatorType(Authenticator authenticator)
     auto authenticators = QMetaEnum::fromType<Authenticator>();
     auto group = KSharedConfig::openStateConfig(u"kscreenlockerrc"_s)->group(u"Greeter"_s);
     group.writeEntry("Authenticator", authenticators.valueToKey(std::to_underlying(authenticator)));
-    group.sync();
+    group.syncNow();
 }
 
 bool PamAuthenticators::isUnlocked() const

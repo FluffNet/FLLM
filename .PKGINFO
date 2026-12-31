@@ -38,7 +38,7 @@ depend = qt6-declarative>=6.11.0
 depend = qt6-5compat
 depend = kauth
 depend = kcmutils
-depend = kconfig
+depend = kconfig>=6.33.0
 depend = kcoreaddons
 depend = kdbusaddons
 depend = ki18n

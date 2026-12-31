@@ -35,6 +35,7 @@ include(ECMQmlModule)
 
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS DBus Widgets Quick Test)
 
+find_package(KF6Config 6.33.0 REQUIRED)
 find_package(KF6 ${KF6_MIN_VERSION} REQUIRED COMPONENTS
     Crash
     KCMUtils

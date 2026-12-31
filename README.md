@@ -150,7 +150,7 @@ The default is two build jobs. `make build` compiles without staging. Keep the
 build directory separate from the source root and outside `fakeroot/`.
 
 Build requirements include CMake 3.24+, a C++23 compiler, gettext, pkgconf,
-extra-cmake-modules 6.30+, Qt 6.11+ (including tools and shader tools), and the
+extra-cmake-modules 6.30+, KConfig 6.33+, Qt 6.11+ (including tools and shader tools), and the
 KDE/PAM/systemd development dependencies specified in `CMakeLists.txt`.
 The bundled Plasma Keyboard also needs Qt Virtual Keyboard, Qt Wayland private
 headers, and wayland-protocols.

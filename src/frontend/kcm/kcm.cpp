@@ -129,7 +129,7 @@ void PlasmaLoginKcm::save()
     //       we'd trip up on that later
     const bool configHasContent = tempConfig.isDirty();
     if (configHasContent) {
-        tempConfig.sync();
+        tempConfig.syncNow();
     }
 
     // Read our temporary saved config into auth helper args

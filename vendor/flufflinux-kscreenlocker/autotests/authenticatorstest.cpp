@@ -32,7 +32,7 @@ void AuthenticatorsTest::initTestCase()
     auto authenticators = config.group(u"Authenticators"_s);
     authenticators.writeEntry("Fingerprint", true);
     authenticators.writeEntry("Face", false);
-    QVERIFY(config.sync());
+    QVERIFY(config.syncNow());
 }
 
 void AuthenticatorsTest::testRememberedAuthenticator_data()
@@ -60,7 +60,7 @@ void AuthenticatorsTest::testRememberedAuthenticator()
     } else {
         greeter.writeEntry("Authenticator", remembered);
     }
-    QVERIFY(config->sync());
+    QVERIFY(config->syncNow());
 
     PamAuthenticators authenticators(u"test_user"_s);
     QCOMPARE(authenticators.property("authenticator").value<PamAuthenticators::Authenticator>(), expected);
