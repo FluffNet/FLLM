@@ -19,6 +19,17 @@ library=$stage/lib/libKScreenLocker.so.6
 [[ "$library" -ef "$stage/lib/libKScreenLocker.so.$release" ]]
 readelf -d "$library" | grep -F 'Library soname: [libKScreenLocker.so.6]'
 
+# Each installed qmldir must point to the type information produced by Qt.
+for module in org/flufflinux/fllm/locker/fllmlocker \
+              QtQuick/VirtualKeyboard/Styles/Breeze/breezestyle \
+              org/kde/plasma/keyboard/lib/keyboardlib \
+              org/kde/kscreenlocker/kscreenlocker_greet; do
+    dir="$stage/lib/qt6/qml/${module%/*}"
+    types="${module##*/}.qmltypes"
+    grep -Fqx "typeinfo $types" "$dir/qmldir"
+    test -s "$dir/$types"
+done
+
 # Compare the public interface when the distribution package is available.
 if [[ -f /usr/lib/libKScreenLocker.so.6 ]]; then
     exports() { nm -D --defined-only "$1" | awk '/ScreenLocker/ {print $3}' | sort -u; }

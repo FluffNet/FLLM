@@ -25,4 +25,4 @@ target_link_libraries(keyboardlib
         Qt::Quick
 )
 
-ecm_finalize_qml_module(keyboardlib)
+fllm_install_qml_module(keyboardlib)

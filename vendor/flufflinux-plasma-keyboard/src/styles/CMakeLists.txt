@@ -16,4 +16,4 @@ target_link_libraries(breezestyle
         Qt::Quick
 )
 
-ecm_finalize_qml_module(breezestyle)
+fllm_install_qml_module(breezestyle)

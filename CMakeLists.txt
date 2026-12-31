@@ -2,6 +2,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 include(cmake/FLLMVersion.cmake)
+include(cmake/InstallQmlModule.cmake)
 
 project(PLASMALOGIN VERSION ${PROJECT_VERSION})
 

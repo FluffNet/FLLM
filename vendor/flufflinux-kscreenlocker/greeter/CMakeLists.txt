@@ -86,15 +86,6 @@ target_link_libraries(kscreenlocker_greet PRIVATE
 
 qt_generate_foreign_qml_types(kscreenlocker_authenticator kscreenlocker_greet)
 
-# manually install type info since it's not installed by default for executables but we want it
-# for the kscreenlocker UI in shellpackage
-qt6_query_qml_module(kscreenlocker_greet
-        TARGET_PATH qml_module_target_path
-        QMLDIR qml_module_qmldir
-        TYPEINFO qml_module_typeinfo
-)
-
-install(FILES "${qml_module_qmldir}"   DESTINATION ${KDE_INSTALL_QMLDIR}/${qml_module_target_path})
-install(FILES "${qml_module_typeinfo}" DESTINATION ${KDE_INSTALL_QMLDIR}/${qml_module_target_path})
-
+# The shell package uses the executable's QML type information.
+fllm_install_qml_module(kscreenlocker_greet)
 install(TARGETS kscreenlocker_greet DESTINATION ${KDE_INSTALL_LIBEXECDIR})

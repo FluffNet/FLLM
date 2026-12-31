@@ -28,4 +28,4 @@ target_link_libraries(fllmlocker PRIVATE Qt6::Qml Qt6::Quick Qt6::DBus Qt6::Wayl
     Qt6::Concurrent KF6::CoreAddons PW::KWorkspace fllm-connection-status PkgConfig::LIBSYSTEMD settings)
 # Keep the daemon's unused Rust entry points out of the QML plugin.
 target_link_options(fllmlocker PRIVATE "LINKER:--exclude-libs,libfllm_connection_status.a" "LINKER:--gc-sections")
-ecm_finalize_qml_module(fllmlocker)
+fllm_install_qml_module(fllmlocker)
