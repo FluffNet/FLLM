@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright FluffNet LLC, 2026.
+// Copyright FluffNet LLC, 2027.
 use std::ffi::{c_char, CStr};
 
 // Transport fields: name, uid, seat, class, type, remote, state, service,

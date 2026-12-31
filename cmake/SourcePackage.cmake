@@ -1,6 +1,6 @@
 # Modified by FluffNet LLC, 2026-10-29.
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SPDX-FileCopyrightText: 2026 FluffNet LLC
+# SPDX-FileCopyrightText: 2027 FluffNet LLC
 cmake_minimum_required(VERSION 3.24)
 file(REAL_PATH "${FLLM_SOURCE_DIR}" FLLM_SOURCE_DIR)
 include("${FLLM_SOURCE_DIR}/cmake/FLLMVersion.cmake")

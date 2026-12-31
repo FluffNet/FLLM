@@ -1,5 +1,5 @@
 // Modified by FluffNet LLC, 2026-10-30.
-// SPDX-FileCopyrightText: 2026 FluffNet LLC
+// SPDX-FileCopyrightText: 2027 FluffNet LLC
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Adapted from FluffNet/fluffsetup qml/KeyboardIndicator.qml.
 

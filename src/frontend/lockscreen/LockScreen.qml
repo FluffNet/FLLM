@@ -1,6 +1,6 @@
 /*
     Adapted from Plasma Desktop 6.8.4, contents/lockscreen/LockScreenUi.qml.
-    SPDX-FileCopyrightText: 2026 FluffNet LLC
+    SPDX-FileCopyrightText: 2027 FluffNet LLC
     SPDX-FileCopyrightText: 2014 Aleix Pol Gonzalez <aleixpol@blue-systems.com>
     SPDX-FileCopyrightText: 2026 Kristen McWilliam <kristen@kde.org>
 

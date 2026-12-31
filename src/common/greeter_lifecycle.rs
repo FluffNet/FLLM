@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Copyright FluffNet LLC, 2026.
+// Copyright FluffNet LLC, 2027.
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
