@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 FluffNet LLC
+// SPDX-FileCopyrightText: 2027 FluffNet LLC
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include <QtTest>
 #include "../../src/daemon/UserLockout.h"

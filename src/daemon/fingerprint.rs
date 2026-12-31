@@ -89,6 +89,28 @@ extern "C" fn fllm_fingerprint_policy_supported() -> bool {
     supported_policy(Path::new("/etc/pam.d"), Path::new("/usr/lib/pam.d"))
 }
 
+// A locker can still own fprintd's claim as the greeter regains the VT.
+// Releasing a claim is not a hotplug event. Bound discovery attempts so
+// persistently unavailable PAM services do not spin up helpers forever.
+// Ordinary scan failures and PAM timeouts have their own renewal path.
+#[no_mangle]
+extern "C" fn fllm_fingerprint_reprobe_ms(
+    attempts: &mut u8,
+    unavailable: bool,
+    prompted: bool,
+) -> c_int {
+    const DELAYS_MS: [c_int; 4] = [500, 1500, 4000, 10000];
+    if !unavailable || prompted {
+        *attempts = 0;
+        return 0;
+    }
+    let Some(&delay) = DELAYS_MS.get(usize::from(*attempts)) else {
+        return 0;
+    };
+    *attempts += 1;
+    delay
+}
+
 #[link(name = "systemd")]
 unsafe extern "C" {
     fn sd_seat_get_active(seat: *const c_char, session: *mut *mut c_char, uid: *mut u32) -> c_int;
@@ -185,6 +207,21 @@ unsafe extern "C" fn fllm_fingerprint_monitor_stop(monitor: *mut c_void) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn busy_reader_retries_are_bounded_and_independent_of_scan_retries() {
+        let mut attempts = 0;
+        for delay in [500, 1500, 4000, 10000, 0, 0] {
+            assert_eq!(
+                fllm_fingerprint_reprobe_ms(&mut attempts, true, false),
+                delay
+            );
+        }
+        assert_eq!(fllm_fingerprint_reprobe_ms(&mut attempts, true, true), 0);
+        assert_eq!(fllm_fingerprint_reprobe_ms(&mut attempts, true, false), 500);
+        assert_eq!(fllm_fingerprint_reprobe_ms(&mut attempts, false, false), 0);
+        assert_eq!(attempts, 0);
+    }
 
     #[test]
     fn rejects_additional_authentication_rules() {

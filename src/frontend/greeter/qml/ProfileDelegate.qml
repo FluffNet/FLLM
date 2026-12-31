@@ -1,7 +1,7 @@
 // Modified by FluffNet LLC, 2026-10-30.
 // SPDX-FileCopyrightText: 2014 David Edmundson <davidedmundson@kde.org>
 // SPDX-FileCopyrightText: 2014 Aleix Pol Gonzalez <aleixpol@blue-systems.com>
-// SPDX-FileCopyrightText: 2026 FluffNet LLC
+// SPDX-FileCopyrightText: 2027 FluffNet LLC
 // SPDX-License-Identifier: LGPL-2.0-or-later
 import QtQuick
 import org.kde.breeze.components as BreezeComponents

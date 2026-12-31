@@ -55,6 +55,7 @@ private:
     Session m_confirmedSession;
     quint32 m_serial = 0;
     quint64 m_probe = 0;
+    quint8 m_recoveryAttempts = 0;
     FingerprintStatus m_status = FingerprintStatus::Hidden;
     bool m_seatAvailable = false;
     bool m_enrolled = false;

@@ -1,7 +1,7 @@
 mod display_scale;
 mod greeter_lifecycle;
 mod session_reuse;
-// SPDX-FileCopyrightText: 2026 FluffNet LLC
+// SPDX-FileCopyrightText: 2027 FluffNet LLC
 // SPDX-License-Identifier: GPL-2.0-or-later
 use std::{
     collections::HashMap,

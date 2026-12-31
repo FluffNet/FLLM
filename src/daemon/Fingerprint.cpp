@@ -16,6 +16,7 @@
 #include <pwd.h>
 
 extern "C" bool fllm_fingerprint_policy_supported();
+extern "C" int fllm_fingerprint_reprobe_ms(quint8 *attempts, bool unavailable, bool prompted);
 extern "C" bool fllm_fingerprint_active_vt(const char *seat, uint vt);
 extern "C" int fllm_fingerprint_monitor_start(void **monitor);
 extern "C" bool fllm_fingerprint_monitor_has_arrivals(void *monitor);
@@ -29,6 +30,7 @@ constexpr auto fprintService = "net.reactivated.Fprint";
 constexpr auto manager = "net.reactivated.Fprint.Manager";
 constexpr auto device = "net.reactivated.Fprint.Device";
 constexpr auto managerPath = "/net/reactivated/Fprint/Manager";
+constexpr int discoveryDelayMs = 500;
 }
 
 Fingerprint::Fingerprint(const QString &seat, uint vt, QObject *parent)
@@ -43,7 +45,6 @@ Fingerprint::Fingerprint(const QString &seat, uint vt, QObject *parent)
     connect(&m_commitTimer, &QTimer::timeout, this, &Fingerprint::cancelWorker);
 
     m_discoveryTimer.setSingleShot(true);
-    m_discoveryTimer.setInterval(500);
     connect(&m_discoveryTimer, &QTimer::timeout, this, [this] {
         if (!m_seatAvailable || m_worker) return;
         m_discoveryPending = false;
@@ -111,6 +112,7 @@ void Fingerprint::checkSeat()
     const bool available = availableOnSeat();
     if (m_seatAvailable == available) return;
     m_seatAvailable = available;
+    m_recoveryAttempts = 0;
     if (available) {
         probe();
     } else {
@@ -125,8 +127,9 @@ void Fingerprint::checkSeat()
 void Fingerprint::scheduleDiscovery()
 {
     if (!m_seatAvailable) return;
+    m_recoveryAttempts = 0;
     m_discoveryPending = true;
-    if (!m_worker) m_discoveryTimer.start();
+    if (!m_worker) m_discoveryTimer.start(discoveryDelayMs);
 }
 
 void Fingerprint::probe()
@@ -201,6 +204,8 @@ void Fingerprint::startWorker()
             QTimer::singleShot(0, this, &Fingerprint::startWorker);
             return;
         }
+        const int recoveryMs = fllm_fingerprint_reprobe_ms(&m_recoveryAttempts,
+            !m_cancelled && status == Auth::HELPER_FINGERPRINT_UNAVAILABLE, m_status != FingerprintStatus::Hidden);
         if (!m_cancelled && status == Auth::HELPER_FINGERPRINT_RETRY && !m_discoveryPending) {
             // A normal retry starts a new PAM transaction immediately.
             QTimer::singleShot(0, this, &Fingerprint::startWorker);
@@ -208,7 +213,8 @@ void Fingerprint::startWorker()
         }
         setStatus(FingerprintStatus::Hidden);
         m_enrolled = false;
-        if (m_discoveryPending) m_discoveryTimer.start();
+        if (m_discoveryPending || recoveryMs > 0)
+            m_discoveryTimer.start(m_discoveryPending ? discoveryDelayMs : recoveryMs);
     });
     worker->start();
 }
