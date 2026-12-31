@@ -46,6 +46,7 @@
 #include <unistd.h>
 #include <pwd.h>
 extern "C" bool fllm_reuse_same(const char *, const char *);
+extern "C" int fllm_reuse_takeover(const char *, unsigned, const char *);
 
 namespace PLASMALOGIN
 {
@@ -128,6 +129,19 @@ QString Seat::reusableSessionId(const QString &user, const QString &type, QStrin
     *error = inventory.error;
     m_reusePin = inventory.pin;
     return inventory.id;
+}
+
+QString Seat::prepareReuse(const QString &user)
+{
+    const auto failure = revalidateReuse(user);
+    if (!failure.isEmpty()) return failure;
+    const auto account = getpwnam(user.toUtf8().constData());
+    if (!account) return QStringLiteral("Cannot resolve the login account.");
+    const int result = fllm_reuse_takeover(user.toUtf8().constData(), account->pw_uid, m_name.toUtf8().constData());
+    if (result < 0) return QStringLiteral("Could not end remote control of the desktop. Please try again.");
+    if (result == 0) return {};
+    qInfo() << "Remote control ended before physical desktop activation";
+    return revalidateReuse(user);
 }
 
 QString Seat::revalidateReuse(const QString &user)

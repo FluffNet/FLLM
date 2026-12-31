@@ -10,7 +10,7 @@ The bundled library keeps the `libKScreenLocker.so.6` interface used by KWin.
 The locker and keyboard ship as modules of the same FLLM package. Both
 modules and their `kscreenlocker` and `plasma-keyboard` aliases use the full
 FLLM release from `pkgver`. Pacman compares this release numerically against
-version requirements. For example, `2027.1-2` satisfies `kscreenlocker>=6.9`.
+version requirements. For example, `2027.1-3` satisfies `kscreenlocker>=6.9`.
 Check compatibility with KWin separately when upgrading Plasma.
 The locker keeps a separate Plasma API level for CMake clients.
 FLLM still uses Plasma, Qt, KDE Frameworks and system PAM. A new ABI or a
@@ -108,7 +108,7 @@ https://invent.kde.org/plasma/plasma-login-manager/-/issues/48
 
 ### Build and stage for Fluff Linux packaging
 
-Version: **2027.1-2** (`2027.1` application version, package release `2`).
+Version: **2027.1-3** (`2027.1` application version, package release `3`).
 
 On the default Fluff Linux PAM stack, a user with fingerprints enrolled in KDE
 System Settings can scan at the local greeter while the password field is

@@ -1,6 +1,86 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Copyright FluffNet LLC, 2027.
-use std::ffi::{c_char, CStr};
+use std::{
+    ffi::{c_char, CStr},
+    fs,
+    io::{self, Read, Write},
+    os::unix::{
+        fs::{FileTypeExt, MetadataExt},
+        net::UnixStream,
+    },
+    path::Path,
+    time::Duration,
+};
+
+// The password PAM hook normally completes takeover before this point.
+// FNRDP 2027.1-2 doesn't recognize the fingerprint PAM service. Use its
+// same root-only seat broker after authentication and identity validation.
+fn take_over(run: &Path, user: &str, uid: u32, seat: &str) -> io::Result<bool> {
+    if seat != "seat0" {
+        return Ok(false);
+    }
+    if user.is_empty() || user.contains('/') {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    let marker = run.join(format!("fnrdp-host-{user}/active"));
+    match fs::symlink_metadata(&marker) {
+        Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(false),
+        Err(e) => return Err(e),
+        Ok(m) if m.is_file() && m.uid() == uid => {}
+        _ => return Err(io::ErrorKind::PermissionDenied.into()),
+    }
+    // Match the broker's single-account command grammar exactly.
+    if uid < 1000
+        || user.len() > 32
+        || user.starts_with('-')
+        || !user
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
+    {
+        return Err(io::ErrorKind::InvalidInput.into());
+    }
+    let socket = run.join("fnrdp-seat/control");
+    let meta = fs::symlink_metadata(&socket)?;
+    if !meta.file_type().is_socket() || meta.uid() != 0 || meta.mode() & 0o077 != 0 {
+        return Err(io::ErrorKind::PermissionDenied.into());
+    }
+    request_takeover(UnixStream::connect(socket)?, user, &marker)?;
+    Ok(true)
+}
+
+fn request_takeover(mut stream: UnixStream, user: &str, marker: &Path) -> io::Result<()> {
+    // The broker waits up to five seconds for the matching RDP worker.
+    stream.set_write_timeout(Some(Duration::from_secs(1)))?;
+    stream.set_read_timeout(Some(Duration::from_secs(8)))?;
+    writeln!(stream, "T {user}")?;
+    let mut reply = [0];
+    stream.read_exact(&mut reply)?;
+    if reply != [1]
+        || !matches!(fs::symlink_metadata(marker), Err(e) if e.kind() == io::ErrorKind::NotFound)
+    {
+        return Err(io::ErrorKind::PermissionDenied.into());
+    }
+    Ok(())
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn fllm_reuse_takeover(
+    user: *const c_char,
+    uid: u32,
+    seat: *const c_char,
+) -> i32 {
+    let (Ok(user), Ok(seat)) = (CStr::from_ptr(user).to_str(), CStr::from_ptr(seat).to_str())
+    else {
+        return -1;
+    };
+    match take_over(Path::new("/run"), user, uid, seat) {
+        Ok(requested) => i32::from(requested),
+        Err(e) => {
+            eprintln!("FLLM: physical desktop takeover failed: {e}");
+            -1
+        }
+    }
+}
 
 // Transport fields: name, uid, seat, class, type, remote, state, service,
 // VT, leader, monotonic session birth, id. Fail closed on malformed metadata.
@@ -21,7 +101,11 @@ fn candidate(row: &str, user: &str, uid: u32, seat: &str, kind: &str) -> i32 {
         || f[4] != kind
         || f[5] != "0"
         || !matches!(f[6], "online" | "active")
-        || !matches!(f[7], "plasmalogin" | "fnrdp-host-session")
+        // logind records how the desktop started, even after an RDP handoff.
+        || !matches!(
+            f[7],
+            "plasmalogin" | "plasmalogin-autologin" | "plasmalogin-fingerprint" | "fnrdp-host-session"
+        )
         || f[8..11]
             .iter()
             .any(|v| v.parse::<u64>().ok().filter(|n| *n > 0).is_none())
@@ -48,11 +132,45 @@ pub unsafe extern "C" fn fllm_reuse_candidate(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn broker_must_acknowledge_and_release_remote_control() {
+        for (reply, present, success) in [(1, false, true), (0, false, false), (1, true, false)] {
+            let (client, mut broker) = UnixStream::pair().unwrap();
+            let marker = if present {
+                Path::new(".")
+            } else {
+                Path::new("/dev/null-missing-fllm-test")
+            };
+            broker.write_all(&[reply]).unwrap();
+            assert_eq!(request_takeover(client, "shy", marker).is_ok(), success);
+            let mut command = String::new();
+            broker.read_to_string(&mut command).unwrap();
+            assert_eq!(command, "T shy\n");
+        }
+    }
+
+    #[test]
+    fn local_desktops_need_no_broker() {
+        assert!(!take_over(
+            Path::new("/dev/null-missing-fllm-test"),
+            "shy",
+            1000,
+            "seat0"
+        )
+        .unwrap());
+        assert!(!take_over(Path::new("/run"), "shy", 1000, "seat1").unwrap());
+        assert!(take_over(Path::new("/run"), "../other", 1000, "seat0").is_err());
+    }
     const ROW: &str =
         "shy\t1000\tseat0\tuser\twayland\t0\tonline\tfnrdp-host-session\t8\t2564\t12345\t4";
     #[test]
     fn accepts_existing_local_and_fnrdp() {
-        for service in ["fnrdp-host-session", "plasmalogin"] {
+        for service in [
+            "fnrdp-host-session",
+            "plasmalogin",
+            "plasmalogin-autologin",
+            "plasmalogin-fingerprint",
+        ] {
             assert_eq!(
                 candidate(
                     &ROW.replace("fnrdp-host-session", service),
@@ -71,6 +189,8 @@ mod tests {
             ROW.replace("1000", "1001"),
             ROW.replace("\t0\t", "\t1\t"),
             ROW.replace("fnrdp-host-session", "ssh"),
+            ROW.replace("fnrdp-host-session", "plasmalogin-greeter"),
+            ROW.replace("fnrdp-host-session", "plasmalogin-unknown"),
             ROW.replace("12345", "0"),
             ROW.replace("\t8\t", "\t0\t"),
         ] {

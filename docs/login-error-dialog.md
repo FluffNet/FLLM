@@ -69,12 +69,33 @@ Actual FNRDP handoff reproduction remains a user acceptance test.
 
 ## Bounded local reuse of FNRDP desktops
 
-The existing password-authenticated reuse path now accepts a single matching
-`fnrdp-host-session` desktop as well as `plasmalogin`. It checks account UID,
+FLLM can resume a single matching desktop started by `fnrdp-host-session`,
+`plasmalogin`, `plasmalogin-autologin` or `plasmalogin-fingerprint`.
+The service identifies how the desktop started. Returning to it still
+requires authentication. FLLM checks account UID,
 seat, graphical session type, local status, live state and nonzero VT, leader
 and birth timestamp. Ambiguous or unsuitable desktops are refused rather than
 starting a duplicate. The original identity and logind owner are rechecked after
 authentication. No session is renamed and its original PAM lifetime is retained.
+
+FNRDP 2027.1-2 normally ends remote control through the password PAM
+account hook. Its physical-login filter skips the fingerprint PAM service.
+When the authenticated seat0 desktop still has an active FNRDP connection,
+FLLM asks the root-only FNRDP seat broker to take over that account. The
+broker must confirm success and the account's active marker must disappear.
+FLLM checks the pinned desktop again after that wait, before unlocking it.
+Failure keeps the greeter available. A local desktop without an active
+connection needs no broker.
+
+For the 2027.1-3 regression test, start a desktop locally and record its
+logind session, leader, compositor, shell and physical output layout.
+Connect from the FNRDP client and wait for a live remote desktop. Leave
+the client connected while signing in at the physical greeter. Verify
+the host records `physical-takeover`, the connection closes and the same
+desktop presents fresh frames. Check both screens, positions, scales and
+actual resolutions and refresh rates. KWin can reassign mode IDs.
+Repeat 20 times, then use an enrolled finger and repeat with a password.
+Do not close the RDP client to trigger recovery.
 
 After successful activation, greeter cleanup does not launch a replacement
 compositor. It waits for the retained session's removal before starting a new

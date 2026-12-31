@@ -40,7 +40,7 @@ public:
     bool tryLockFirstLogin();
     VirtualTerminal::Terminal availableVt() const;
     QString reusableSessionId(const QString &user, const QString &type, QString *error);
-    QString revalidateReuse(const QString &user);
+    QString prepareReuse(const QString &user);
     QString activateSession(const QString &sessionId) const;
     std::optional<int> vtForSession(const QString &sessionId) const;
 
@@ -48,6 +48,7 @@ private slots:
     void displayStopped();
 
 private:
+    QString revalidateReuse(const QString &user);
     bool isTtyInUse(const QString &tty) const;
     void setupAutoLogin(Display *display);
 

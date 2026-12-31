@@ -391,7 +391,7 @@ void Display::slotAuthenticationFinished(const QString &user, bool success)
         qDebug() << "Authentication for user " << user << " successful";
 
         if (!m_reuseSessionId.isNull()) {
-            auto failure = seat()->revalidateReuse(user);
+            auto failure = seat()->prepareReuse(user);
             if (failure.isEmpty()) failure = seat()->activateSession(m_reuseSessionId);
             if (!failure.isEmpty()) {
                 LoginFailure::call(2, seat()->name(), failure);
